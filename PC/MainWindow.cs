@@ -34,6 +34,7 @@ internal sealed partial class MainWindow : Window
     private bool transferringBackup;
     private Window? dialog;
     private Action? back;
+    private Action? escape;
     private CallOutput? output;
     private LiveCall? activeCall;
     private Conversation? pendingConversation;
@@ -81,7 +82,17 @@ internal sealed partial class MainWindow : Window
         };
         PreviewKeyDown += (_, args) =>
         {
-            if (args.Key == Key.System && args.SystemKey == Key.Left
+            if (args.Key == Key.Escape && escape is { } goHome)
+            {
+                args.Handled = true;
+                if (!args.IsRepeat) goHome();
+            }
+            else if ((args.OriginalSource as TranscriptView ?? Keyboard.FocusedElement as TranscriptView) is { } transcript
+                && transcript.Navigate(args.Key, args.KeyboardDevice.Modifiers))
+            {
+                args.Handled = true;
+            }
+            else if (args.Key == Key.System && args.SystemKey == Key.Left
                 && Keyboard.Modifiers.HasFlag(ModifierKeys.Alt) && back is { } goBack)
             {
                 args.Handled = true;
@@ -150,6 +161,7 @@ internal sealed partial class MainWindow : Window
         content.Children.Add(Button("favorites", () => ShowHistory(true)));
         content.Children.Add(settingsButton);
         Display(Scroll(content), settings.ApiKey.Length != 0 ? start : settingsButton, null);
+        escape = null;
     }
 
     private bool NeedsWelcome => !settings.WelcomeCompleted && settings.ApiKey.Length == 0;
@@ -233,6 +245,7 @@ internal sealed partial class MainWindow : Window
             SaveSettings(settings with { CameraId = device.Id });
         };
         var saveFailed = false;
+        var returnHome = false;
         call.Changed += UpdateControls;
         call.TranscriptChanged += () =>
         {
@@ -248,12 +261,16 @@ internal sealed partial class MainWindow : Window
             refresh.Stop();
             activeCall = null;
             outputIdle.Start();
-            if (continuing) ShowConversation(call.Conversation, favorites);
+            if (continuing && !returnHome) ShowConversation(call.Conversation, favorites);
             else ShowHome();
             SetStatus(strings[message] + (saveFailed ? " " + strings["history_error"] : ""));
         };
 
-        Display(layout, end, null);
+        Display(layout, end, null, () =>
+        {
+            returnHome = true;
+            call.End();
+        });
         UpdateControls();
 
         void UpdateControls()
@@ -269,10 +286,11 @@ internal sealed partial class MainWindow : Window
         }
     }
 
-    private void Display(FrameworkElement content, UIElement first, Action? backAction)
+    private void Display(FrameworkElement content, UIElement first, Action? backAction, Action? escapeAction = null)
     {
         preview.Stop();
         back = backAction;
+        escape = escapeAction ?? ShowHome;
         page.FlowDirection = strings.Culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         status.FlowDirection = page.FlowDirection;
         page.Language = System.Windows.Markup.XmlLanguage.GetLanguage(strings.Language);

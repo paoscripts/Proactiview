@@ -1,6 +1,7 @@
 using System.Text;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -8,9 +9,6 @@ namespace Proactiview;
 
 internal sealed class TranscriptView : TextBox
 {
-    private enum Destination { PreviousMessage, NextMessage, Start, End }
-
-    private static readonly RoutedCommand Navigate = new(nameof(Navigate), typeof(TranscriptView));
     private List<int> messageStarts = [];
 
     public TranscriptView(string name)
@@ -26,15 +24,6 @@ internal sealed class TranscriptView : TextBox
         AutomationProperties.SetName(this, name);
         KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.None);
 
-        CommandBindings.Add(new CommandBinding(Navigate, (_, args) =>
-        {
-            GoTo((Destination)args.Parameter);
-            args.Handled = true;
-        }));
-        Bind(Key.Up, Destination.PreviousMessage);
-        Bind(Key.Down, Destination.NextMessage);
-        Bind(Key.Home, Destination.Start);
-        Bind(Key.End, Destination.End);
     }
 
     public override void OnApplyTemplate()
@@ -71,22 +60,23 @@ internal sealed class TranscriptView : TextBox
         else ScrollToVerticalOffset(offset);
     }
 
-    private void Bind(Key key, Destination destination) =>
-        InputBindings.Add(new KeyBinding(Navigate, key, ModifierKeys.Control) { CommandParameter = destination });
-
-    private void GoTo(Destination destination)
+    public bool Navigate(Key key, ModifierKeys modifiers)
     {
-        var position = destination switch
+        if (modifiers != ModifierKeys.Control) return false;
+        var position = key switch
         {
-            Destination.Start => 0,
-            Destination.End => Text.Length,
-            Destination.PreviousMessage => Neighbor(previous: true),
-            Destination.NextMessage => Neighbor(previous: false),
-            _ => CaretIndex
+            Key.Home => 0,
+            Key.End => Text.Length,
+            Key.Up or Key.Left => Neighbor(previous: true),
+            Key.Down or Key.Right => Neighbor(previous: false),
+            _ => -1
         };
+        if (position < 0) return false;
         Select(position, 0);
         var line = GetLineIndexFromCharacterIndex(position);
         if (line >= 0) ScrollToLine(line);
+        AnnounceMessage(position);
+        return true;
     }
 
     private int Neighbor(bool previous)
@@ -96,5 +86,18 @@ internal sealed class TranscriptView : TextBox
         if (previous) index--;
         else if (hit >= 0) index++;
         return index >= 0 && index < messageStarts.Count ? messageStarts[index] : CaretIndex;
+    }
+
+    private void AnnounceMessage(int position)
+    {
+        var hit = messageStarts.BinarySearch(position);
+        var index = hit >= 0 ? hit : ~hit - 1;
+        if (index < 0) return;
+
+        var end = index + 1 < messageStarts.Count ? messageStarts[index + 1] : Text.Length;
+        var message = Text[messageStarts[index]..end].TrimEnd();
+        UIElementAutomationPeer.CreatePeerForElement(this)?.RaiseNotificationEvent(
+            AutomationNotificationKind.ActionCompleted, AutomationNotificationProcessing.MostRecent,
+            message, nameof(TranscriptView));
     }
 }
