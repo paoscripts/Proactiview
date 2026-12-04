@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -19,6 +18,8 @@ internal sealed partial class MainWindow : Window
     private readonly LocalStore store;
     private readonly ContentControl page = new()
     {
+        Focusable = false,
+        IsTabStop = false,
         HorizontalContentAlignment = HorizontalAlignment.Stretch,
         VerticalContentAlignment = VerticalAlignment.Stretch
     };
@@ -207,7 +208,7 @@ internal sealed partial class MainWindow : Window
         AutomationProperties.SetName(devices, strings["camera_device"]);
         controls.Children.Add(FieldLabel(strings["camera_device"], devices));
         controls.Children.Add(devices);
-        var liveTranscript = TranscriptBox("transcript_heading");
+        var liveTranscript = new TranscriptView(strings["transcript_heading"]);
         var expander = new Expander
         {
             Header = strings["transcript_heading"],
@@ -222,9 +223,9 @@ internal sealed partial class MainWindow : Window
         refresh.Tick += (_, _) =>
         {
             refresh.Stop();
-            if (expander.IsExpanded) UpdateTranscript(liveTranscript, call.Conversation, true);
+            if (expander.IsExpanded) liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
         };
-        expander.Expanded += (_, _) => UpdateTranscript(liveTranscript, call.Conversation, true);
+        expander.Expanded += (_, _) => liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
         devices.SelectionChanged += (_, _) =>
         {
             if (devices.SelectedItem is not CameraDevice device || device == call.SelectedCamera) return;
@@ -266,42 +267,6 @@ internal sealed partial class MainWindow : Window
             if (saveFailed) message += " " + strings["history_error"];
             SetStatus(message);
         }
-    }
-
-    private TextBox TranscriptBox(string name)
-    {
-        var box = new TextBox
-        {
-            IsReadOnly = true,
-            IsReadOnlyCaretVisible = true,
-            AcceptsReturn = true,
-            TextWrapping = TextWrapping.Wrap,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Padding = new Thickness(8),
-            MinHeight = 90
-        };
-        AutomationProperties.SetName(box, strings[name]);
-        return box;
-    }
-
-    private void UpdateTranscript(TextBox box, Conversation conversation, bool follow)
-    {
-        var text = new StringBuilder();
-        foreach (var line in conversation.Transcript)
-        {
-            if (text.Length > 0) text.AppendLine().AppendLine();
-            text.Append(strings.Format("transcript_line", strings[line.Gemini ? "speaker_gemini" : "speaker_user"], line.Text));
-        }
-        var result = text.Length == 0 ? strings["transcript_empty"] : text.ToString();
-        if (box.Text == result) return;
-        var start = box.SelectionStart;
-        var length = box.SelectionLength;
-        var offset = box.VerticalOffset;
-        box.Text = result;
-        box.Select(Math.Min(start, result.Length), Math.Min(length, Math.Max(0, result.Length - start)));
-        if (follow && !box.IsKeyboardFocusWithin) box.ScrollToEnd();
-        else box.ScrollToVerticalOffset(offset);
     }
 
     private void Display(FrameworkElement content, UIElement first, Action? backAction)

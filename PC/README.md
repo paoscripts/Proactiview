@@ -18,7 +18,7 @@ If a device is unavailable, check the permissions for desktop apps in Windows pr
 - **Tab** and **Shift+Tab** move between controls. **Alt+Left Arrow** returns to the previous view.
 - In Settings, **Enter** saves your changes. In the multiline system instruction field, **Enter** inserts a new line. **Space** activates a focused button.
 - In history, **Enter** opens the selected conversation and **Delete** deletes it after confirmation. In Favorites, **Delete** removes it from Favorites. **Shift+F10** opens conversation actions. When selecting multiple entries, **Delete** acts on the checked entries.
-- In a transcript, **Up/Down** moves by line and **Ctrl+Up/Down** moves by paragraph. Expand **Live transcript** to read the current call.
+- In a transcript, **Up/Down** moves by line and **Ctrl+Up/Down** moves between messages. **Ctrl+Home/End** goes to the start or end. In a saved conversation, **Tab** goes directly from the transcript to **Continue conversation**. Expand **Live transcript** to read the current call.
 - Select **Continue conversation** below a saved transcript to provide Gemini with the latest portion as context. New turns appear in the same history entry.
 
 ## Settings

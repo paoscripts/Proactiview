@@ -182,20 +182,23 @@ internal sealed partial class MainWindow
 
     private void ShowConversation(Conversation item, bool favorites)
     {
-        var layout = new DockPanel();
+        var layout = new Grid();
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition());
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var heading = Heading(item.Title(strings));
         heading.MaxHeight = 88;
-        DockPanel.SetDock(heading, Dock.Top);
         layout.Children.Add(heading);
+        var transcript = new TranscriptView(strings["transcript_heading"]);
+        transcript.ShowTranscript(item, strings);
+        Grid.SetRow(transcript, 1);
+        layout.Children.Add(transcript);
         var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
         var resume = Button("resume_conversation", () => StartConversation(item, favorites));
         actions.Children.Add(resume);
         actions.Children.Add(Button("back", () => ShowHistory(favorites, item.Id)));
-        DockPanel.SetDock(actions, Dock.Bottom);
+        Grid.SetRow(actions, 2);
         layout.Children.Add(actions);
-        var transcript = TranscriptBox("transcript_heading");
-        UpdateTranscript(transcript, item, false);
-        layout.Children.Add(transcript);
         Display(layout, transcript, () => ShowHistory(favorites, item.Id));
     }
 

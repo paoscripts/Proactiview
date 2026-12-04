@@ -23,7 +23,7 @@ Use Settings to choose a voice, play its sample, edit the system instruction for
 
 - On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions. With TalkBack, use a double-tap and hold.
 - On Windows, create a Start menu conversation shortcut from Settings. In Settings, press **Enter** to save. In the multiline system instruction field, **Enter** inserts a new line. Use **Space** to activate a focused Settings button.
-- In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line and **Ctrl+Up/Down** moves by paragraph.
+- In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line, **Ctrl+Up/Down** moves between messages, and **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices
 
