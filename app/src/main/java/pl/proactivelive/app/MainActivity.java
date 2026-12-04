@@ -1,0 +1,1310 @@
+package pl.proactivelive.app;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.LocaleManager;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ShortcutManager;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.graphics.Typeface;
+import android.media.AudioManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.LocaleList;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.window.OnBackInvokedDispatcher;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Consumer;
+import java.util.regex.Pattern;
+
+public final class MainActivity extends Activity implements ActiveCall.Listener {
+    private static final String SHORTCUT_EXTRA = "pl.proactivelive.app.shortcut";
+    private static final String SHORTCUT_TOKEN = UUID.randomUUID().toString();
+    private static final String VOICE_PREFERENCE = "voice";
+    private static final String ECHO_PROTECTION_PREFERENCE = "echo_protection";
+    private static final String SETTINGS_MIGRATED = "app_settings_migrated";
+    private static final String WELCOME_COMPLETE = "welcome_complete";
+    private static final String PORTABLE_LANGUAGE = "portable_language";
+    private static final String WINDOWS_CAMERA = "windows_camera";
+    private static final String PROMPT_PREFERENCE_PREFIX = "system_prompt_";
+    private static final Pattern KEY_BOUNDARY = Pattern.compile("^[\\p{Z}\\s\\p{Cf}]+|[\\p{Z}\\s\\p{Cf}]+$");
+    private static final Pattern KEY_FORMAT = Pattern.compile("[A-Za-z0-9._~-]+");
+    private static final String[] VOICE_NAMES = {
+            "", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"
+    };
+    private static final int CALL_PERMISSIONS = 1;
+    private static final int MICROPHONE_PERMISSION = 2;
+    private static final int CAMERA_PERMISSION = 3;
+    private static final int IMPORT_BACKUP = 4;
+    private static final int EXPORT_BACKUP = 5;
+    private static final int INK = 0xff172d25;
+    private static final int SECONDARY_INK = 0xff3d5148;
+    private static final int PRIMARY = 0xff165b42;
+    private static final int SUBTLE = 0xffe6efe9;
+    private static final int DANGER = 0xff952c36;
+
+    private enum Screen { HOME, WELCOME, SETTINGS, CALL, HISTORY, CONVERSATION }
+    private enum ButtonStyle { PRIMARY, SECONDARY, DANGER }
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService storage = Executors.newSingleThreadExecutor();
+    private final Runnable saveTranscript = () -> {
+        saveScheduled = false;
+        persist(this.call);
+    };
+    private final Runnable refreshTranscript = () -> {
+        refreshScheduled = false;
+        renderLiveTranscript();
+    };
+    private final List<TextView> liveRows = new ArrayList<>();
+    private final VoicePreview voicePreview = new VoicePreview();
+    private final Set<String> selectedConversations = new LinkedHashSet<>();
+
+    private ApiKeyStore keys;
+    private SharedPreferences preferences;
+    private HistoryStore history;
+    private Screen screen;
+    private LinearLayout page;
+    private ScrollView scroll;
+    private LinearLayout content;
+    private TextView notice;
+    private ActiveCall call;
+    private HistoryStore.Conversation pendingConversation;
+    private List<HistoryStore.Conversation> historyItems = Collections.emptyList();
+    private boolean favoritesOnly;
+    private boolean selectingHistory;
+    private boolean historyBusy;
+    private boolean backupBusy;
+    private boolean visible;
+    private boolean destroyed;
+    private boolean pendingShortcut;
+    private boolean starting;
+    private boolean startAfterKey;
+    private boolean saveScheduled;
+    private boolean refreshScheduled;
+    private int screenGeneration;
+    private int homeNotice;
+
+    private TextView callStatus;
+    private TextView microphoneStatus;
+    private TextView cameraStatus;
+    private Button microphoneButton;
+    private Button cameraButton;
+    private Button transcriptButton;
+    private LinearLayout transcriptPanel;
+    private TextView transcriptPlaceholder;
+
+    static Intent shortcutIntent(Context context) {
+        return new Intent(context, MainActivity.class).putExtra(SHORTCUT_EXTRA, SHORTCUT_TOKEN);
+    }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        keys = new ApiKeyStore(this);
+        preferences = keys.preferences();
+        migrateSettings();
+        history = new HistoryStore(this);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+        }
+        readShortcut(getIntent());
+        if (state != null && !pendingShortcut) {
+            String savedScreen = state.getString("screen");
+            if (Screen.WELCOME.name().equals(savedScreen) && needsWelcome()) {
+                showWelcome(state.getBoolean("startAfterKey"), 0);
+                return;
+            }
+            if (Screen.SETTINGS.name().equals(savedScreen)) {
+                String conversationId = state.getString("pendingConversationId");
+                if (conversationId != null) {
+                    pendingConversation = new HistoryStore.Conversation(
+                            conversationId, state.getLong("pendingConversationDate"), null, null, false);
+                }
+                showSettings(state.getBoolean("startAfterKey"), 0);
+                return;
+            }
+            if (Screen.HISTORY.name().equals(savedScreen) || Screen.CONVERSATION.name().equals(savedScreen)) {
+                showHistory(state.getBoolean("favoritesOnly"), 0);
+                return;
+            }
+        }
+        showInitialPage(0);
+    }
+
+    private void migrateSettings() {
+        if (preferences.getBoolean(SETTINGS_MIGRATED, false)) return;
+        SharedPreferences previous = getSharedPreferences("app_settings", MODE_PRIVATE);
+        SharedPreferences.Editor editor = preferences.edit();
+        previous.getAll().forEach((name, value) -> {
+            if (value instanceof String text
+                    && (VOICE_PREFERENCE.equals(name) || name.startsWith(PROMPT_PREFERENCE_PREFIX))) {
+                editor.putString(name, text);
+            } else if (ECHO_PROTECTION_PREFERENCE.equals(name) && value instanceof Boolean enabled) {
+                editor.putBoolean(name, enabled);
+            }
+        });
+        editor.putBoolean(SETTINGS_MIGRATED, true).apply();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        visible = true;
+    }
+
+    @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        processShortcut();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        readShortcut(intent);
+        getWindow().getDecorView().post(this::processShortcut);
+    }
+
+    private void readShortcut(Intent intent) {
+        if (intent != null && SHORTCUT_TOKEN.equals(intent.getStringExtra(SHORTCUT_EXTRA))) {
+            intent.removeExtra(SHORTCUT_EXTRA);
+            pendingShortcut = true;
+        }
+    }
+
+    private void processShortcut() {
+        if (visible && pendingShortcut) {
+            pendingShortcut = false;
+            requestCall();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("screen", screen.name());
+        state.putBoolean("startAfterKey", startAfterKey);
+        state.putBoolean("favoritesOnly", favoritesOnly);
+        if (screen == Screen.SETTINGS && startAfterKey && pendingConversation != null) {
+            state.putString("pendingConversationId", pendingConversation.id());
+            state.putLong("pendingConversationDate", pendingConversation.startedAt());
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        visible = false;
+        starting = false;
+        voicePreview.stop();
+        if (call != null) finishCall(R.string.call_left_app);
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        destroyed = true;
+        main.removeCallbacksAndMessages(null);
+        storage.execute(history::close);
+        storage.shutdown();
+        super.onDestroy();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        goBack();
+    }
+
+    private void goBack() {
+        if (backupBusy) return;
+        switch (screen) {
+            case HOME, WELCOME -> finish();
+            case SETTINGS -> showHome(0);
+            case HISTORY -> {
+                if (selectingHistory) showHistory(favoritesOnly, 0);
+                else showHome(0);
+            }
+            case CONVERSATION -> showHistory(favoritesOnly, 0);
+            case CALL -> finishCall(R.string.call_ended);
+        }
+    }
+
+    private boolean needsWelcome() {
+        return !keys.hasKey() && !preferences.getBoolean(WELCOME_COMPLETE, false);
+    }
+
+    private void showInitialPage(int message) {
+        if (needsWelcome()) showWelcome(false, message);
+        else showHome(message);
+    }
+
+    private void showWelcome(boolean continueToCall, int message) {
+        startAfterKey = continueToCall;
+        screen(Screen.WELCOME, R.string.welcome_title, false);
+        if (message != 0) setNotice(message);
+        add(content, label(R.string.welcome_description, 17), 0);
+        EditText key = keyEditor();
+        add(content, key, 18);
+        add(content, button(R.string.key_paste, ButtonStyle.SECONDARY, () -> pasteKey(key)), 4);
+        Button save = button(R.string.save, ButtonStyle.PRIMARY, null);
+        save.setOnClickListener(view -> {
+            if (backupBusy) return;
+            String value = normalizeKey(key.getText());
+            if (!KEY_FORMAT.matcher(value).matches()) {
+                key.setError(getText(value.isEmpty() ? R.string.key_missing : R.string.key_invalid));
+                key.requestFocus();
+                return;
+            }
+            save.setEnabled(false);
+            load(() -> {
+                SharedPreferences.Editor editor = preferences.edit().putBoolean(WELCOME_COMPLETE, true);
+                keys.update(editor, value);
+                if (!editor.commit()) throw new IOException("Could not save credentials");
+                return null;
+            }, ignored -> {
+                getSystemService(InputMethodManager.class).hideSoftInputFromWindow(key.getWindowToken(), 0);
+                showHome(R.string.settings_saved);
+                if (continueToCall) requestCall();
+            }, () -> {
+                setNotice(R.string.settings_save_error);
+                save.setEnabled(true);
+            });
+        });
+        key.setOnEditorActionListener((view, action, event) ->
+                action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
+        add(content, save, 8);
+        add(content, button(R.string.get_api_key, ButtonStyle.SECONDARY,
+                () -> openInBrowser("https://aistudio.google.com/apikey")), 8);
+        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(false)), 8);
+    }
+
+    private void showHome(int message) {
+        pendingConversation = null;
+        homeNotice = message;
+        screen(Screen.HOME, R.string.app_name, false);
+        if (message != 0) setNotice(message);
+        if (keys.hasKey()) add(content, button(R.string.start_call, ButtonStyle.PRIMARY, this::requestCall), 22);
+        add(content, button(R.string.settings, ButtonStyle.SECONDARY, () -> showSettings(false, 0)), 10);
+        add(content, button(R.string.history, ButtonStyle.SECONDARY, () -> showHistory(false, 0)), 10);
+        add(content, button(R.string.favorites, ButtonStyle.SECONDARY, () -> showHistory(true, 0)), 10);
+    }
+
+    private void showSettings(boolean continueToCall, int message) {
+        if (!continueToCall) pendingConversation = null;
+        startAfterKey = continueToCall;
+        screen(Screen.SETTINGS, R.string.settings, true);
+        if (message != 0) setNotice(message);
+
+        add(content, heading(R.string.api_settings, 20), 8);
+        EditText key = keyEditor();
+        add(content, key, 4);
+        Button paste = button(R.string.key_paste, ButtonStyle.SECONDARY, () -> pasteKey(key));
+        add(content, paste, 4);
+        Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
+        remove.setOnClickListener(view -> {
+            remove.setTag(true);
+            key.setText("");
+            key.setError(null);
+            key.requestFocus();
+        });
+        add(content, remove, 4);
+        remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
+
+        String promptPreference = systemPromptKey();
+        String defaultPrompt = getString(R.string.assistant_instruction);
+        EditText prompt = new EditText(this);
+        prompt.setId(View.generateViewId());
+        prompt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        prompt.setMinLines(4);
+        prompt.setMaxLines(6);
+        prompt.setGravity(Gravity.TOP | Gravity.START);
+        prompt.setTextColor(INK);
+        prompt.setHintTextColor(SECONDARY_INK);
+        prompt.setHint(R.string.system_prompt);
+        prompt.setText(preferences.getString(promptPreference, defaultPrompt));
+        TextView promptHeading = heading(R.string.system_prompt, 20);
+        promptHeading.setLabelFor(prompt.getId());
+        add(content, promptHeading, 20);
+        add(content, prompt, 4);
+        add(content, button(R.string.reset_system_prompt, ButtonStyle.SECONDARY,
+                () -> prompt.setText(defaultPrompt)), 4);
+
+        add(content, heading(R.string.voice_heading, 20), 20);
+        Button voice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(voice, preferences.getString(VOICE_PREFERENCE, ""));
+        voice.setOnClickListener(view -> chooseVoice(voice));
+        add(content, voice, 4);
+
+        CheckBox echoProtection = new CheckBox(this);
+        echoProtection.setText(R.string.echo_protection);
+        echoProtection.setTextColor(INK);
+        echoProtection.setTextSize(17);
+        echoProtection.setMinHeight(dp(48));
+        echoProtection.setChecked(preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false));
+        add(content, echoProtection, 20);
+        add(content, label(R.string.echo_protection_info, 15), 0);
+        add(content, button(R.string.get_api_key, ButtonStyle.SECONDARY,
+                () -> openInBrowser("https://aistudio.google.com/apikey")), 20);
+        add(content, button(R.string.open_billing, ButtonStyle.SECONDARY,
+                () -> openInBrowser("https://aistudio.google.com/billing")), 8);
+        add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY, this::pinConversationShortcut), 8);
+        add(content, heading(R.string.backup_heading, 20), 20);
+        add(content, label(R.string.backup_notice, 15), 0);
+        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(false)), 8);
+        add(content, button(R.string.backup_export, ButtonStyle.SECONDARY, () -> pickBackup(true)), 8);
+
+        Button save = button(R.string.save, ButtonStyle.PRIMARY, null);
+        LinearLayout actions = column();
+        content.removeView(notice);
+        add(actions, notice, 0);
+        add(actions, save, 0);
+        pinActions(actions, false);
+        save.setOnClickListener(view -> {
+            if (backupBusy) return;
+            String value = normalizeKey(key.getText());
+            if (!value.isEmpty() && !KEY_FORMAT.matcher(value).matches()) {
+                key.setError(getText(R.string.key_invalid));
+                key.requestFocus();
+                return;
+            }
+            String storedKey = (String) key.getTag();
+            boolean updateKey = Boolean.TRUE.equals(remove.getTag())
+                    || (storedKey == null ? !value.isEmpty() : !value.equals(storedKey));
+            String selectedVoice = (String) voice.getTag();
+            boolean protectFromEcho = echoProtection.isChecked();
+            String instruction = prompt.getText().toString().trim();
+            save.setEnabled(false);
+            remove.setEnabled(false);
+            load(() -> {
+                SharedPreferences.Editor editor = preferences.edit()
+                        .putString(VOICE_PREFERENCE, selectedVoice)
+                        .putBoolean(ECHO_PROTECTION_PREFERENCE, protectFromEcho);
+                if (!value.isEmpty() || keys.hasKey()) editor.putBoolean(WELCOME_COMPLETE, true);
+                if (instruction.isEmpty() || defaultPrompt.equals(instruction)) editor.remove(promptPreference);
+                else editor.putString(promptPreference, instruction);
+                if (updateKey) keys.update(editor, value);
+                if (!editor.commit()) throw new IOException("Could not save settings");
+                return null;
+            }, ignored -> {
+                if (updateKey || storedKey != null) key.setTag(value);
+                if (value.equals(normalizeKey(key.getText()))) key.setText(value);
+                key.setError(null);
+                remove.setTag(null);
+                save.setEnabled(true);
+                remove.setEnabled(true);
+                remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
+                getSystemService(InputMethodManager.class).hideSoftInputFromWindow(key.getWindowToken(), 0);
+                if (continueToCall && !value.isEmpty()) {
+                    HistoryStore.Conversation selected = pendingConversation;
+                    showHome(R.string.settings_saved);
+                    if (visible) requestCall(selected);
+                } else {
+                    setNotice(continueToCall ? R.string.key_missing : R.string.settings_saved);
+                }
+            }, () -> {
+                setNotice(R.string.settings_save_error);
+                save.setEnabled(true);
+                remove.setEnabled(true);
+            });
+        });
+        key.setOnEditorActionListener((view, action, event) ->
+                action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
+
+        if (keys.hasKey()) {
+            key.setEnabled(false);
+            paste.setEnabled(false);
+            save.setEnabled(false);
+            remove.setEnabled(false);
+            Runnable enableKeyControls = () -> {
+                key.setEnabled(true);
+                paste.setEnabled(true);
+                save.setEnabled(true);
+                remove.setEnabled(true);
+            };
+            load(keys::read, value -> {
+                key.setTag(value);
+                key.setText(value);
+                key.setSelection(key.length());
+                enableKeyControls.run();
+            }, () -> {
+                setNotice(R.string.key_error);
+                enableKeyControls.run();
+            });
+        }
+    }
+
+    private EditText keyEditor() {
+        EditText key = new EditText(this);
+        key.setId(View.generateViewId());
+        key.setSingleLine(true);
+        key.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        key.setTextDirection(View.TEXT_DIRECTION_LTR);
+        key.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        key.setSaveEnabled(false);
+        key.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        key.setMinHeight(dp(56));
+        key.setTextColor(INK);
+        key.setHintTextColor(SECONDARY_INK);
+        key.setHint(R.string.key_field);
+        return key;
+    }
+
+    private void pinConversationShortcut() {
+        ShortcutManager manager = getSystemService(ShortcutManager.class);
+        if (manager == null || !manager.isRequestPinShortcutSupported()
+                || !manager.requestPinShortcut(ShortcutActivity.conversationShortcut(this), null)) {
+            setNotice(R.string.shortcut_pin_error);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void pickBackup(boolean export) {
+        if (backupBusy) return;
+        Intent intent = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType(export ? "application/json" : "*/*");
+        if (export) intent.putExtra(Intent.EXTRA_TITLE, "Proactiview-backup.json");
+        try {
+            startActivityForResult(intent, export ? EXPORT_BACKUP : IMPORT_BACKUP);
+        } catch (ActivityNotFoundException error) {
+            setNotice(export ? R.string.backup_export_error : R.string.backup_import_error);
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent result) {
+        super.onActivityResult(requestCode, resultCode, result);
+        if (resultCode != RESULT_OK || result == null || result.getData() == null) return;
+        Uri file = result.getData();
+        if (requestCode == EXPORT_BACKUP) {
+            backupBusy = true;
+            load(() -> {
+                PortableBackup backup = snapshotBackup();
+                try (OutputStream output = getContentResolver().openOutputStream(file, "wt")) {
+                    if (output == null) throw new IOException("Backup destination unavailable");
+                    backup.write(output);
+                }
+                return null;
+            }, ignored -> {
+                backupBusy = false;
+                setNotice(R.string.backup_exported);
+            }, () -> {
+                backupBusy = false;
+                setNotice(R.string.backup_export_error);
+            });
+        } else if (requestCode == IMPORT_BACKUP) {
+            backupBusy = true;
+            load(() -> {
+                PortableBackup backup;
+                try (InputStream input = getContentResolver().openInputStream(file)) {
+                    if (input == null) throw new IOException("Backup source unavailable");
+                    backup = PortableBackup.read(input);
+                }
+                importBackup(backup);
+                return backup.language();
+            }, language -> {
+                backupBusy = false;
+                if (screen == Screen.WELCOME) showInitialPage(R.string.backup_imported);
+                else showSettings(startAfterKey, R.string.backup_imported);
+                if (Build.VERSION.SDK_INT >= 33) {
+                    LocaleManager manager = getSystemService(LocaleManager.class);
+                    LocaleList locales = LocaleList.forLanguageTags(language);
+                    if (!locales.equals(manager.getApplicationLocales())) {
+                        Toast.makeText(this, R.string.backup_imported, Toast.LENGTH_LONG).show();
+                        manager.setApplicationLocales(locales);
+                    }
+                }
+            }, () -> {
+                backupBusy = false;
+                setNotice(R.string.backup_import_error);
+            });
+        }
+    }
+
+    private PortableBackup snapshotBackup() throws Exception {
+        Map<String, String> prompts = new LinkedHashMap<>();
+        preferences.getAll().forEach((name, value) -> {
+            if (name.startsWith(PROMPT_PREFERENCE_PREFIX) && value instanceof String text) {
+                prompts.put(name.substring(PROMPT_PREFERENCE_PREFIX.length()), text);
+            }
+        });
+        List<PortableBackup.SavedConversation> conversations = new ArrayList<>();
+        for (HistoryStore.Conversation item : history.conversations(false)) {
+            conversations.add(new PortableBackup.SavedConversation(item.id(), item.startedAt(),
+                    item.title() == null ? "" : item.title(), item.favorite(), history.entries(item.id())));
+        }
+        String key = keys.read();
+        String language = Build.VERSION.SDK_INT >= 33
+                ? getSystemService(LocaleManager.class).getApplicationLocales().toLanguageTags()
+                : preferences.getString(PORTABLE_LANGUAGE, "");
+        if (language.contains(",")) language = language.substring(0, language.indexOf(','));
+        if (!PortableBackup.supportsLanguage(language)) language = getString(R.string.prompt_language);
+        return new PortableBackup(key == null ? "" : key, preferences.getString(VOICE_PREFERENCE, ""),
+                preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false), language,
+                preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations);
+    }
+
+    private void importBackup(PortableBackup backup) throws Exception {
+        if ((!backup.apiKey().isEmpty() && !KEY_FORMAT.matcher(backup.apiKey()).matches())
+                || !Arrays.asList(VOICE_NAMES).contains(backup.voice())) throw new IOException("Invalid settings");
+        SharedPreferences.Editor editor = preferences.edit()
+                .putString(VOICE_PREFERENCE, backup.voice())
+                .putBoolean(ECHO_PROTECTION_PREFERENCE, backup.echoProtection())
+                .putString(PORTABLE_LANGUAGE, backup.language())
+                .putString(WINDOWS_CAMERA, backup.windowsCameraId());
+        if (keys.hasKey() || !backup.apiKey().isEmpty()) editor.putBoolean(WELCOME_COMPLETE, true);
+        for (String name : preferences.getAll().keySet()) {
+            if (name.startsWith(PROMPT_PREFERENCE_PREFIX)) editor.remove(name);
+        }
+        backup.prompts().forEach((language, value) -> editor.putString(PROMPT_PREFERENCE_PREFIX + language, value));
+        keys.update(editor, backup.apiKey());
+        history.importConversations(backup.conversations());
+        if (!editor.commit()) throw new IOException("Could not import settings");
+    }
+
+    private String systemPromptKey() {
+        return PROMPT_PREFERENCE_PREFIX + getString(R.string.prompt_language);
+    }
+
+    private void pasteKey(EditText field) {
+        ClipboardManager clipboard = getSystemService(ClipboardManager.class);
+        ClipData clip = clipboard == null ? null : clipboard.getPrimaryClip();
+        CharSequence clipboardText = clip == null || clip.getItemCount() == 0
+                ? null : clip.getItemAt(0).getText();
+        String key = normalizeKey(clipboardText);
+        if (!KEY_FORMAT.matcher(key).matches()) {
+            setNotice(R.string.key_clipboard_error);
+            return;
+        }
+        field.setText(key);
+        field.setError(null);
+        field.setSelection(field.length());
+        setNotice(R.string.key_pasted);
+    }
+
+    private String normalizeKey(CharSequence value) {
+        return value == null ? "" : KEY_BOUNDARY.matcher(value).replaceAll("");
+    }
+
+    private void chooseVoice(Button button) {
+        String current = (String) button.getTag();
+        int selected = Math.max(0, Arrays.asList(VOICE_NAMES).indexOf(current));
+        CharSequence[] choices = new CharSequence[VOICE_NAMES.length];
+        for (int i = 0; i < VOICE_NAMES.length; i++) choices[i] = voiceLabel(VOICE_NAMES[i]);
+        AlertDialog picker = new AlertDialog.Builder(this)
+                .setTitle(R.string.voice_heading)
+                .setSingleChoiceItems(choices, selected, (dialog, index) -> voicePreview.stop())
+                .setNeutralButton(R.string.voice_preview, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int index = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
+                    setVoiceChoice(button, VOICE_NAMES[index]);
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .create();
+        picker.setOnShowListener(dialog -> {
+            Button preview = picker.getButton(AlertDialog.BUTTON_NEUTRAL);
+            preview.setOnClickListener(view -> {
+                if (voicePreview.isActive()) {
+                    voicePreview.stop();
+                    return;
+                }
+                int index = picker.getListView().getCheckedItemPosition();
+                preview.setText(R.string.voice_preview_stop);
+                voicePreview.play(VOICE_NAMES[index], failed -> {
+                    preview.setText(R.string.voice_preview);
+                    if (failed) Toast.makeText(this, R.string.voice_preview_error, Toast.LENGTH_LONG).show();
+                });
+            });
+        });
+        picker.setOnDismissListener(dialog -> voicePreview.stop());
+        picker.show();
+    }
+
+    private String voiceLabel(String voiceName) {
+        return voiceName.isEmpty() ? getString(R.string.voice_default) : voiceName;
+    }
+
+    private void setVoiceChoice(Button button, String voiceName) {
+        button.setTag(voiceName);
+        button.setText(getString(R.string.voice_button, voiceLabel(voiceName)));
+    }
+
+    private void openInBrowser(String address) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(address)));
+        } catch (ActivityNotFoundException error) {
+            setNotice(R.string.no_browser);
+        }
+    }
+
+    private void requestCall() {
+        requestCall(null);
+    }
+
+    private void requestCall(HistoryStore.Conversation conversation) {
+        if (!visible || call != null || starting || historyBusy || backupBusy) return;
+        pendingConversation = conversation;
+        if (!keys.hasKey()) {
+            if (needsWelcome()) showWelcome(true, R.string.key_missing);
+            else showSettings(true, R.string.key_missing);
+            return;
+        }
+        if (screen != Screen.HOME && (screen != Screen.CONVERSATION || conversation == null)) {
+            showHome(0);
+            pendingConversation = conversation;
+        }
+        starting = true;
+        List<String> permissions = new ArrayList<>();
+        if (!hasPermission(Manifest.permission.RECORD_AUDIO)) permissions.add(Manifest.permission.RECORD_AUDIO);
+        if (!hasPermission(Manifest.permission.CAMERA)) permissions.add(Manifest.permission.CAMERA);
+        if (permissions.isEmpty()) {
+            connect();
+        } else {
+            requestPermissions(permissions.toArray(new String[0]), CALL_PERMISSIONS);
+        }
+    }
+
+    private void connect() {
+        if (call != null || !visible || !starting) {
+            starting = false;
+            return;
+        }
+        HistoryStore.Conversation conversation = pendingConversation;
+        load(keys::read, key -> {
+            if (!visible || !starting) return;
+            if (key == null) {
+                showSettings(true, R.string.key_missing);
+            } else if (conversation == null) {
+                startCall(key, null, Collections.emptyList());
+            } else {
+                load(() -> history.entries(conversation.id()), entries -> {
+                    if (!visible || !starting) return;
+                    if (entries.isEmpty()) {
+                        starting = false;
+                        setNotice(R.string.history_error);
+                    } else {
+                        startCall(key, conversation, entries);
+                    }
+                }, () -> {
+                    starting = false;
+                    setNotice(R.string.history_error);
+                });
+            }
+        }, () -> {
+            starting = false;
+            if (visible) showSettings(true, R.string.key_error);
+        });
+    }
+
+    private void startCall(String key, HistoryStore.Conversation conversation, List<HistoryStore.Entry> entries) {
+        pendingConversation = null;
+        String voiceName = preferences.getString(VOICE_PREFERENCE, "");
+        boolean echoProtection = preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false);
+        String instruction = preferences.getString(systemPromptKey(), getString(R.string.assistant_instruction));
+        call = new ActiveCall(this, instruction, voiceName, echoProtection, hasPermission(Manifest.permission.RECORD_AUDIO),
+                hasPermission(Manifest.permission.CAMERA), conversation, entries, this);
+        showCall();
+        call.start(key);
+    }
+
+    private boolean hasPermission(String permission) {
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == CALL_PERMISSIONS) {
+            if (starting && results.length > 0) connect();
+            else starting = false;
+        } else if (call != null && visible) {
+            if (code == MICROPHONE_PERMISSION) {
+                if (hasPermission(Manifest.permission.RECORD_AUDIO)) call.setMicrophone(true);
+                else setNotice(R.string.permission_mic);
+            } else if (code == CAMERA_PERMISSION) {
+                if (hasPermission(Manifest.permission.CAMERA)) call.setCamera(true);
+                else setNotice(R.string.permission_camera);
+            }
+        }
+    }
+
+    private void showCall() {
+        screen(Screen.CALL, R.string.call_heading, false);
+        setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        liveRows.clear();
+        callStatus = label(0, 17);
+        callStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(content, callStatus, 0);
+        add(content, button(R.string.call_end, ButtonStyle.DANGER,
+                () -> finishCall(R.string.call_ended)), 14);
+        microphoneButton = button(0, ButtonStyle.SECONDARY, () -> {
+            setNotice(0);
+            if (call.wantsMicrophone()) call.setMicrophone(false);
+            else if (hasPermission(Manifest.permission.RECORD_AUDIO)) call.setMicrophone(true);
+            else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE_PERMISSION);
+        });
+        add(content, microphoneButton, 8);
+        microphoneStatus = label(0, 15);
+        microphoneStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(content, microphoneStatus, 0);
+
+        cameraButton = button(0, ButtonStyle.SECONDARY, () -> {
+            setNotice(0);
+            if (call.wantsCamera()) call.setCamera(false);
+            else if (hasPermission(Manifest.permission.CAMERA)) call.setCamera(true);
+            else requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION);
+        });
+        add(content, cameraButton, 10);
+        cameraStatus = label(0, 15);
+        cameraStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(content, cameraStatus, 0);
+
+        add(content, heading(R.string.lens_heading, 18), 14);
+        RadioGroup lenses = new RadioGroup(this);
+        lenses.setOrientation(RadioGroup.VERTICAL);
+        RadioButton rear = lens(R.string.lens_back);
+        RadioButton front = lens(R.string.lens_front);
+        lenses.addView(rear, new RadioGroup.LayoutParams(-1, -2));
+        lenses.addView(front, new RadioGroup.LayoutParams(-1, -2));
+        lenses.check(rear.getId());
+        lenses.setOnCheckedChangeListener((group, id) -> call.setFrontCamera(id == front.getId()));
+        add(content, lenses, 0);
+        transcriptButton = button(R.string.show_transcript, ButtonStyle.SECONDARY, this::toggleTranscript);
+        add(content, transcriptButton, 10);
+        transcriptPanel = column();
+        transcriptPanel.setVisibility(View.GONE);
+        add(transcriptPanel, heading(R.string.transcript_heading, 20), 0);
+        transcriptPlaceholder = label(R.string.transcript_empty, 16);
+        add(transcriptPanel, transcriptPlaceholder, 6);
+        add(content, transcriptPanel, 16);
+        onStateChanged();
+    }
+
+    @Override
+    public void onStateChanged() {
+        if (call == null) return;
+        textIfChanged(callStatus, call.status);
+        textIfChanged(microphoneButton, call.wantsMicrophone() ? R.string.mic_mute : R.string.mic_unmute);
+        textIfChanged(microphoneStatus, switch (call.microphoneState) {
+            case OFF -> R.string.mic_off;
+            case STARTING -> R.string.mic_starting;
+            case ON -> R.string.mic_on;
+            case ERROR -> R.string.mic_error;
+        });
+        textIfChanged(cameraButton, call.wantsCamera() ? R.string.camera_disable : R.string.camera_enable);
+        textIfChanged(cameraStatus, switch (call.cameraState) {
+            case OFF -> R.string.camera_off;
+            case STARTING -> R.string.camera_starting;
+            case ON -> R.string.camera_sharing;
+            case ERROR -> R.string.camera_error;
+        });
+    }
+
+    @Override
+    public void onTranscriptChanged() {
+        if (!saveScheduled) {
+            saveScheduled = true;
+            main.postDelayed(saveTranscript, 650);
+        }
+        if (transcriptPanel.isShown() && !refreshScheduled) {
+            refreshScheduled = true;
+            main.postDelayed(refreshTranscript, 350);
+        }
+    }
+
+    private void toggleTranscript() {
+        boolean expand = transcriptPanel.getVisibility() != View.VISIBLE;
+        transcriptPanel.setVisibility(expand ? View.VISIBLE : View.GONE);
+        transcriptButton.setText(expand ? R.string.hide_transcript : R.string.show_transcript);
+        if (expand) renderLiveTranscript();
+    }
+
+    private void renderLiveTranscript() {
+        if (call == null || transcriptPanel.getVisibility() != View.VISIBLE) return;
+        List<HistoryStore.Entry> lines = call.transcript();
+        transcriptPlaceholder.setVisibility(lines.isEmpty() ? View.VISIBLE : View.GONE);
+        for (int index = 0; index < lines.size(); index++) {
+            HistoryStore.Entry line = lines.get(index);
+            if (index == liveRows.size()) {
+                TextView row = transcriptRow(line);
+                liveRows.add(row);
+                add(transcriptPanel, row, 12);
+            } else {
+                TextView row = liveRows.get(index);
+                String formatted = formatEntry(line);
+                if (!formatted.contentEquals(row.getText())) row.setText(formatted);
+            }
+        }
+    }
+
+    private void persist(ActiveCall source) {
+        if (source == null) return;
+        List<HistoryStore.Entry> changes = source.takeChanges();
+        if (changes.isEmpty()) return;
+        storage.execute(() -> {
+            try {
+                history.save(source.id, source.startedAt, changes);
+            } catch (RuntimeException error) {
+                main.post(() -> {
+                    if (destroyed) return;
+                    if (source == call) setNotice(R.string.history_error);
+                    else if (screen == Screen.HOME && homeNotice == R.string.call_ended) {
+                        setNotice(R.string.history_error);
+                    }
+                });
+            }
+        });
+    }
+
+    @Override
+    public void onCallEnded(int status) {
+        finishCall(status);
+    }
+
+    private void finishCall(int status) {
+        if (call == null) return;
+        main.removeCallbacks(saveTranscript);
+        main.removeCallbacks(refreshTranscript);
+        saveScheduled = false;
+        refreshScheduled = false;
+        ActiveCall finished = call;
+        call = null;
+        finished.close();
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        persist(finished);
+        liveRows.clear();
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        showHome(status);
+    }
+
+    private void showHistory(boolean onlyFavorites, int message) {
+        favoritesOnly = onlyFavorites;
+        selectingHistory = false;
+        selectedConversations.clear();
+        historyItems = Collections.emptyList();
+        historyScreen(message);
+        load(() -> history.conversations(onlyFavorites), conversations -> {
+            historyItems = conversations;
+            addHistoryItems();
+        }, () -> setNotice(R.string.history_error));
+    }
+
+    private void historyScreen(int message) {
+        screen(Screen.HISTORY, favoritesOnly ? R.string.favorites : R.string.history, true);
+        if (message != 0) setNotice(message);
+    }
+
+    private void addHistoryItems() {
+        if (historyItems.isEmpty()) {
+            add(content, label(favoritesOnly ? R.string.favorites_empty : R.string.history_empty, 17), 8);
+            return;
+        }
+        if (selectingHistory) {
+            addSelectionControls();
+            return;
+        }
+        for (HistoryStore.Conversation conversation : historyItems) {
+            Button item = button(0, ButtonStyle.SECONDARY, () -> {
+                if (!historyBusy) showConversation(conversation);
+            });
+            item.setText(conversationSummary(conversation));
+            item.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            item.setOnLongClickListener(view -> {
+                if (!historyBusy) showConversationOptions(conversation);
+                return true;
+            });
+            item.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                @Override
+                public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                    super.onInitializeAccessibilityNodeInfo(host, info);
+                    AccessibilityNodeInfo.AccessibilityAction longClick =
+                            AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK;
+                    info.removeAction(longClick);
+                    info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
+                            longClick.getId(), getText(R.string.conversation_options)));
+                }
+            });
+            add(content, item, 8);
+        }
+    }
+
+    private String conversationSummary(HistoryStore.Conversation conversation) {
+        String title = conversationName(conversation);
+        if (conversation.title() != null) title += "\n" + conversationDate(conversation.startedAt());
+        if (conversation.preview() != null) title += "\n" + conversation.preview().trim();
+        return title;
+    }
+
+    private String conversationName(HistoryStore.Conversation conversation) {
+        return conversation.title() == null ? conversationDate(conversation.startedAt()) : conversation.title();
+    }
+
+    private void showConversationOptions(HistoryStore.Conversation conversation) {
+        int favoriteOption = conversation.favorite() ? R.string.remove_favorite : R.string.add_favorite;
+        CharSequence[] options = {getText(R.string.select), getText(R.string.delete),
+                getText(R.string.rename), getText(favoriteOption)};
+        List<String> id = Collections.singletonList(conversation.id());
+        new AlertDialog.Builder(this).setTitle(conversationName(conversation))
+                .setItems(options, (dialog, option) -> {
+                    switch (option) {
+                        case 0 -> enterHistorySelection(conversation);
+                        case 1 -> confirmDelete(id, getString(R.string.delete_prompt, conversationName(conversation)),
+                                R.string.conversation_deleted);
+                        case 2 -> renameConversation(conversation);
+                        case 3 -> updateHistory(() -> history.setFavorites(id, !conversation.favorite()));
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void enterHistorySelection(HistoryStore.Conversation conversation) {
+        int offset = scroll.getScrollY();
+        selectingHistory = true;
+        selectedConversations.add(conversation.id());
+        historyScreen(0);
+        addHistoryItems();
+        ScrollView list = scroll;
+        list.post(() -> list.scrollTo(0, offset));
+    }
+
+    private void addSelectionControls() {
+        LinearLayout actions = column();
+        Button delete = button(R.string.delete, ButtonStyle.DANGER, () ->
+                confirmDelete(new ArrayList<>(selectedConversations),
+                        getText(R.string.delete_selected_prompt), R.string.conversations_deleted));
+        Button favorite = button(favoritesOnly ? R.string.remove_favorite : R.string.add_favorite,
+                ButtonStyle.SECONDARY, () -> {
+                    List<String> ids = new ArrayList<>(selectedConversations);
+                    boolean addToFavorites = !favoritesOnly;
+                    updateHistory(() -> history.setFavorites(ids, addToFavorites));
+                });
+        add(actions, delete, 0);
+        add(actions, favorite, 0);
+        add(actions, button(R.string.done_selecting, ButtonStyle.SECONDARY, this::goBack), 0);
+        pinActions(actions, true);
+
+        for (HistoryStore.Conversation conversation : historyItems) {
+            CheckBox item = new CheckBox(this);
+            item.setText(conversationSummary(conversation));
+            item.setTextSize(17);
+            item.setTextColor(INK);
+            item.setMinHeight(dp(56));
+            item.setChecked(selectedConversations.contains(conversation.id()));
+            item.setOnCheckedChangeListener((view, checked) -> {
+                if (checked) selectedConversations.add(conversation.id());
+                else selectedConversations.remove(conversation.id());
+                delete.setEnabled(!selectedConversations.isEmpty());
+                favorite.setEnabled(!selectedConversations.isEmpty());
+            });
+            add(content, item, 8);
+        }
+    }
+
+    private void renameConversation(HistoryStore.Conversation conversation) {
+        EditText title = new EditText(this);
+        title.setSingleLine(true);
+        title.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        title.setHint(R.string.conversation_name);
+        title.setText(conversation.title());
+        title.setSelection(title.length());
+        new AlertDialog.Builder(this).setTitle(R.string.rename)
+                .setView(dialogField(title))
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.save, (dialog, button) -> {
+                    String updated = title.getText().toString().trim();
+                    updateHistory(() -> history.rename(conversation.id(), updated.isEmpty() ? null : updated));
+                })
+                .show();
+    }
+
+    private void confirmDelete(List<String> ids, CharSequence prompt, int message) {
+        if (ids.isEmpty() || starting || historyBusy) return;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.delete)
+                .setMessage(prompt)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (dialog, button) ->
+                        updateHistory(() -> history.delete(ids), message))
+                .show();
+    }
+
+    private void updateHistory(Runnable write) {
+        updateHistory(write, 0);
+    }
+
+    private void updateHistory(Runnable write, int message) {
+        if (historyBusy || starting) return;
+        historyBusy = true;
+        boolean onlyFavorites = favoritesOnly;
+        load(() -> {
+            write.run();
+            return null;
+        }, ignored -> showHistory(onlyFavorites, message), () -> {
+            historyBusy = false;
+            setNotice(R.string.history_error);
+        });
+    }
+
+    private void showConversation(HistoryStore.Conversation conversation) {
+        screen(Screen.CONVERSATION, R.string.conversation, true);
+        add(content, heading(conversationName(conversation), 18), 0);
+        if (conversation.title() != null) {
+            TextView date = label(0, 15);
+            date.setText(conversationDate(conversation.startedAt()));
+            add(content, date, 4);
+        }
+
+        Button resume = button(R.string.resume_conversation, ButtonStyle.PRIMARY, () -> requestCall(conversation));
+        resume.setEnabled(false);
+        LinearLayout actions = column();
+        add(actions, resume, 0);
+        pinActions(actions, false);
+
+        add(content, button(R.string.delete_conversation, ButtonStyle.DANGER, () ->
+                confirmDelete(Collections.singletonList(conversation.id()),
+                        getString(R.string.delete_prompt, conversationName(conversation)),
+                        R.string.conversation_deleted)), 12);
+        load(() -> history.entries(conversation.id()), entries -> {
+            resume.setEnabled(!entries.isEmpty());
+            for (HistoryStore.Entry entry : entries) {
+                add(content, transcriptRow(entry), 12);
+            }
+        }, () -> setNotice(R.string.history_error));
+    }
+
+    private String conversationDate(long startedAt) {
+        Date time = new Date(startedAt);
+        return android.text.format.DateFormat.getMediumDateFormat(this).format(time) + " · "
+                + android.text.format.DateFormat.getTimeFormat(this).format(time);
+    }
+
+    private TextView transcriptRow(HistoryStore.Entry entry) {
+        TextView row = label(0, 17);
+        row.setText(formatEntry(entry));
+        row.setPadding(dp(12), dp(10), dp(12), dp(10));
+        row.setBackgroundColor(entry.gemini() ? SUBTLE : Color.WHITE);
+        return row;
+    }
+
+    private String formatEntry(HistoryStore.Entry entry) {
+        String speaker = getString(entry.gemini() ? R.string.speaker_gemini : R.string.speaker_user);
+        return getString(R.string.transcript_line, speaker, entry.text());
+    }
+
+    private <T> void load(Callable<T> read, Consumer<T> success, Runnable failure) {
+        int generation = screenGeneration;
+        storage.execute(() -> {
+            try {
+                T result = read.call();
+                main.post(() -> {
+                    if (!destroyed && generation == screenGeneration) success.accept(result);
+                });
+            } catch (Exception error) {
+                main.post(() -> {
+                    if (!destroyed && generation == screenGeneration) failure.run();
+                });
+            }
+        });
+    }
+
+    private void screen(Screen destination, int title, boolean back) {
+        starting = false;
+        historyBusy = false;
+        screen = destination;
+        screenGeneration++;
+        page = column();
+        if (Build.VERSION.SDK_INT >= 28) page.setAccessibilityPaneTitle(getText(title));
+        scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        content = column();
+        content.setPadding(dp(20), dp(14), dp(20), dp(24));
+        scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
+        if (Build.VERSION.SDK_INT >= 30) page.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets padding = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            view.setPadding(padding.left, padding.top, padding.right, padding.bottom);
+            return insets;
+        });
+        setContentView(page);
+        if (back) add(content, button(R.string.back, ButtonStyle.SECONDARY, this::goBack), 0);
+        View heading = destination == Screen.HOME ? homeHeading() : heading(title, 30);
+        LinearLayout.LayoutParams titleLayout = new LinearLayout.LayoutParams(-1, -2);
+        titleLayout.topMargin = dp(back ? 12 : 4);
+        titleLayout.bottomMargin = dp(12);
+        content.addView(heading, titleLayout);
+        notice = label(0, 16);
+        notice.setVisibility(View.GONE);
+        notice.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(content, notice, 0);
+    }
+
+    private LinearLayout homeHeading() {
+        LinearLayout group = column();
+        TextView title = heading(R.string.app_name, 30);
+        TextView model = label(R.string.model_name, 18);
+        model.setTextColor(PRIMARY);
+        model.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        TextView description = label(R.string.home_description, 17);
+        add(group, title, 0);
+        add(group, model, 12);
+        add(group, description, 10);
+        for (TextView child : new TextView[]{title, model, description}) {
+            child.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+        group.setContentDescription(title.getText() + "\n" + model.getText() + "\n" + description.getText());
+        group.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        if (Build.VERSION.SDK_INT >= 28) {
+            group.setScreenReaderFocusable(true);
+            group.setAccessibilityHeading(true);
+        } else {
+            group.setFocusable(true);
+        }
+        return group;
+    }
+
+    private void pinActions(LinearLayout actions, boolean atTop) {
+        actions.setPadding(dp(20), dp(6), dp(20), dp(6));
+        actions.setBackgroundColor(0xfff5f8f5);
+        page.addView(actions, atTop ? 0 : page.getChildCount(), new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    private LinearLayout dialogField(EditText field) {
+        LinearLayout wrapper = column();
+        wrapper.setPadding(dp(20), dp(8), dp(20), dp(4));
+        add(wrapper, field, 0);
+        return wrapper;
+    }
+
+    private void setNotice(int message) {
+        if (message == 0) {
+            notice.setVisibility(View.GONE);
+        } else {
+            notice.setVisibility(View.VISIBLE);
+            notice.setText(message);
+        }
+    }
+
+    private void textIfChanged(TextView view, int resource) {
+        CharSequence value = getText(resource);
+        if (!value.toString().contentEquals(view.getText())) view.setText(value);
+    }
+
+    private LinearLayout column() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        return layout;
+    }
+
+    private TextView label(int text, int size) {
+        TextView label = new TextView(this);
+        label.setTextSize(size);
+        label.setTextColor(INK);
+        if (text != 0) label.setText(text);
+        return label;
+    }
+
+    private TextView heading(int text, int size) {
+        return heading(getText(text), size);
+    }
+
+    private TextView heading(CharSequence text, int size) {
+        TextView title = label(0, size);
+        title.setText(text);
+        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        return title;
+    }
+
+    private Button button(int text, ButtonStyle style, Runnable action) {
+        Button button = new Button(this);
+        if (text != 0) button.setText(text);
+        if (action != null) button.setOnClickListener(view -> action.run());
+        button.setAllCaps(false);
+        button.setTextSize(17);
+        button.setMinHeight(dp(56));
+        button.setPadding(dp(16), dp(10), dp(16), dp(10));
+        button.setTextColor(style == ButtonStyle.SECONDARY ? INK : Color.WHITE);
+        int background = switch (style) {
+            case PRIMARY -> PRIMARY;
+            case SECONDARY -> SUBTLE;
+            case DANGER -> DANGER;
+        };
+        button.setBackgroundTintList(new ColorStateList(
+                new int[][]{new int[]{-android.R.attr.state_enabled}, new int[0]},
+                new int[]{0xffa6aea9, background}));
+        return button;
+    }
+
+    private RadioButton lens(int text) {
+        RadioButton radio = new RadioButton(this);
+        radio.setId(View.generateViewId());
+        radio.setText(text);
+        radio.setTextColor(INK);
+        radio.setTextSize(17);
+        radio.setMinHeight(dp(48));
+        return radio;
+    }
+
+    private void add(LinearLayout parent, View view, int topMargin) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(topMargin);
+        parent.addView(view, params);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+}

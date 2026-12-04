@@ -1,0 +1,378 @@
+package pl.proactivelive.app;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Base64;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+
+import okhttp3.HttpUrl;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.WebSocket;
+import okhttp3.WebSocketListener;
+import okio.ByteString;
+
+final class GeminiLive {
+    private static final String ENDPOINT = "https://generativelanguage.googleapis.com/ws/"
+            + "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+    private static final int HISTORY_CHAR_LIMIT = 48_000;
+    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .pingInterval(20, TimeUnit.SECONDS)
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .build();
+
+    interface Listener {
+        void onConnected();
+        void onReconnecting();
+        void onAudio(byte[] pcm);
+        void onInterrupted();
+        void onTranscript(boolean gemini, String text);
+        void onTurnComplete();
+        void onEnded(int status);
+    }
+
+    private final String instruction;
+    private final String voiceName;
+    private final JSONArray initialTurns;
+    private final Listener listener;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable timeout = () -> end(R.string.call_timeout);
+    private final Runnable rollover = this::resumeOrEnd;
+    private final Object mediaLock = new Object();
+    private String apiKey;
+    private String resumptionHandle;
+    private WebSocket socket;
+    private boolean ready;
+    private boolean closed;
+    private boolean goingAway;
+    private int microphoneToken;
+    private int cameraToken;
+    private boolean sentAudio;
+
+    GeminiLive(String instruction, String voiceName, List<HistoryStore.Entry> history, Listener listener) {
+        this.instruction = instruction;
+        this.voiceName = voiceName;
+        initialTurns = recentTurns(history);
+        this.listener = listener;
+    }
+
+    void start(String key) {
+        apiKey = key;
+        open(null);
+    }
+
+    private void open(String handle) {
+        Request request = new Request.Builder()
+                .url(HttpUrl.get(ENDPOINT).newBuilder().addQueryParameter("key", apiKey).build())
+                .build();
+        synchronized (mediaLock) {
+            socket = HTTP.newWebSocket(request, new Connection(handle));
+        }
+        main.removeCallbacks(timeout);
+        main.postDelayed(timeout, 25_000);
+    }
+
+    static JSONObject setup(String instruction, String voiceName, String handle, boolean seedHistory) {
+        JSONObject resumption = new JSONObject();
+        if (handle != null) put(resumption, "handle", handle);
+        JSONObject setup = json("model", "models/gemini-4-live");
+        JSONObject generation = json("responseModalities", new JSONArray().put("AUDIO"));
+        if (!voiceName.isEmpty()) {
+            JSONObject voice = json("prebuiltVoiceConfig", json("voiceName", voiceName));
+            put(generation, "speechConfig", json("voiceConfig", voice));
+        }
+        put(setup, "generationConfig", generation);
+        put(setup, "systemInstruction", json("parts", new JSONArray().put(json("text", instruction))));
+        put(setup, "inputAudioTranscription", new JSONObject());
+        put(setup, "outputAudioTranscription", new JSONObject());
+        JSONObject proactivity = json("proactiveAudio", true);
+        put(proactivity, "proactiveVideo", true);
+        put(setup, "proactivity", proactivity);
+        put(setup, "realtimeInputConfig", json("turnCoverage", "TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO"));
+        put(setup, "contextWindowCompression", json("slidingWindow", new JSONObject()));
+        put(setup, "sessionResumption", resumption);
+        if (seedHistory) put(setup, "historyConfig", json("initialHistoryInClientContent", true));
+        return json("setup", setup);
+    }
+
+    private static JSONArray recentTurns(List<HistoryStore.Entry> history) {
+        int first = history.size();
+        int remaining = HISTORY_CHAR_LIMIT;
+        while (first > 0 && remaining > 0) {
+            remaining -= history.get(--first).text().length();
+        }
+
+        JSONArray turns = new JSONArray();
+        for (int i = first; i < history.size(); i++) {
+            HistoryStore.Entry entry = history.get(i);
+            String text = entry.text();
+            if (i == first && remaining < 0) {
+                int offset = -remaining;
+                if (Character.isLowSurrogate(text.charAt(offset))) offset++;
+                text = text.substring(offset);
+            }
+            if (text.isEmpty()) continue;
+            JSONObject turn = json("role", entry.gemini() ? "model" : "user");
+            put(turn, "parts", new JSONArray().put(json("text", text)));
+            turns.put(turn);
+        }
+        return turns;
+    }
+
+    int replaceMicrophone() {
+        synchronized (mediaLock) {
+            if (ready && sentAudio) {
+                socket.send(json("realtimeInput", json("audioStreamEnd", true)).toString());
+                sentAudio = false;
+            }
+            return ++microphoneToken;
+        }
+    }
+
+    int replaceCamera() {
+        synchronized (mediaLock) {
+            return ++cameraToken;
+        }
+    }
+
+    boolean audio(int token, byte[] data, int length) {
+        synchronized (mediaLock) {
+            if (ready && token == microphoneToken && socket.queueSize() < 128 * 1024) {
+                boolean queued = sendMedia("audio", "audio/pcm;rate=16000", data, length);
+                sentAudio |= queued;
+                return queued;
+            }
+            return false;
+        }
+    }
+
+    void video(int token, byte[] jpeg) {
+        synchronized (mediaLock) {
+            if (ready && token == cameraToken && socket.queueSize() < 32 * 1024) {
+                sendMedia("video", "image/jpeg", jpeg, jpeg.length);
+            }
+        }
+    }
+
+    private boolean sendMedia(String type, String mime, byte[] data, int length) {
+        JSONObject blob = json("mimeType", mime);
+        put(blob, "data", Base64.encodeToString(data, 0, length, Base64.NO_WRAP));
+        return socket.send(json("realtimeInput", json(type, blob)).toString());
+    }
+
+    private final class Connection extends WebSocketListener {
+        private final String handle;
+        private final boolean seedHistory;
+
+        Connection(String handle) {
+            this.handle = handle;
+            seedHistory = handle == null && initialTurns.length() != 0;
+        }
+
+        @Override
+        public void onOpen(WebSocket webSocket, Response response) {
+            main.post(() -> {
+                if (current(webSocket)) {
+                    webSocket.send(setup(instruction, voiceName, handle, seedHistory).toString());
+                }
+            });
+        }
+
+        @Override
+        public void onMessage(WebSocket webSocket, String message) {
+            main.post(() -> {
+                if (current(webSocket)) receive(message, seedHistory);
+            });
+        }
+
+        @Override
+        public void onMessage(WebSocket webSocket, ByteString message) {
+            onMessage(webSocket, message.utf8());
+        }
+
+        @Override
+        public void onClosing(WebSocket webSocket, int code, String reason) {
+            webSocket.close(1000, null);
+            main.post(() -> {
+                if (!current(webSocket)) return;
+                int status = serviceStatus(code, reason);
+                boolean canResume = goingAway || code == 1001 || code == 1011
+                        || code == 1012 || code == 1013;
+                if (status == R.string.call_closed && canResume && resumptionHandle != null) {
+                    resumeOrEnd();
+                } else {
+                    end(status);
+                }
+            });
+        }
+
+        @Override
+        public void onFailure(WebSocket webSocket, Throwable error, Response response) {
+            int code = response == null ? 0 : response.code();
+            main.post(() -> {
+                if (!current(webSocket)) return;
+                if (response == null && ready && resumptionHandle != null) {
+                    resumeOrEnd();
+                } else {
+                    end(code == 0 || code >= 500 ? R.string.call_network_error
+                            : serviceStatus(code, ""));
+                }
+            });
+        }
+    }
+
+    private int serviceStatus(int code, String message) {
+        String normalized = message.toLowerCase(Locale.ROOT);
+        if (code == 429 || normalized.contains("quota") || normalized.contains("resource_exhausted")) {
+            return R.string.call_quota_error;
+        }
+        if (code == 1007 || code == 1008 || (code >= 400 && code < 500)) {
+            return R.string.call_api_error;
+        }
+        return R.string.call_closed;
+    }
+
+    private void receive(String message, boolean seedHistory) {
+        try {
+            JSONObject data = new JSONObject(message);
+            if (data.has("setupComplete") && !ready) {
+                main.removeCallbacks(timeout);
+                if (seedHistory) {
+                    JSONObject clientContent = json("turns", initialTurns);
+                    put(clientContent, "turnComplete", true);
+                    if (!socket.send(json("clientContent", clientContent).toString())) {
+                        end(R.string.call_network_error);
+                        return;
+                    }
+                }
+                synchronized (mediaLock) {
+                    ready = true;
+                }
+                listener.onConnected();
+            }
+            JSONObject update = data.optJSONObject("sessionResumptionUpdate");
+            if (update != null && update.optBoolean("resumable")) {
+                String handle = update.optString("newHandle");
+                if (!handle.isEmpty()) resumptionHandle = handle;
+            }
+            JSONObject goAway = data.optJSONObject("goAway");
+            if (goAway != null) {
+                goingAway = true;
+                main.removeCallbacks(rollover);
+                main.postDelayed(rollover, rolloverDelay(goAway.optString("timeLeft")));
+            }
+            JSONObject error = data.optJSONObject("error");
+            if (error != null) {
+                int status = serviceStatus(error.optInt("code"), error.optString("status")
+                        + " " + error.optString("message"));
+                end(status == R.string.call_closed ? R.string.call_api_error : status);
+                return;
+            }
+            JSONObject content = data.optJSONObject("serverContent");
+            if (content != null) receiveContent(content);
+        } catch (JSONException | IllegalArgumentException error) {
+            end(R.string.call_api_error);
+        }
+    }
+
+    private void receiveContent(JSONObject content) {
+        boolean interrupted = content.optBoolean("interrupted");
+        if (interrupted) listener.onInterrupted();
+        transcript(content.optJSONObject("inputTranscription"), false);
+        transcript(content.optJSONObject("outputTranscription"), true);
+        JSONObject turn = content.optJSONObject("modelTurn");
+        JSONArray parts = turn == null ? null : turn.optJSONArray("parts");
+        if (!interrupted && parts != null) {
+            for (int i = 0; i < parts.length(); i++) {
+                JSONObject part = parts.optJSONObject(i);
+                JSONObject blob = part == null ? null : part.optJSONObject("inlineData");
+                if (blob != null && blob.optString("mimeType").startsWith("audio/pcm")) {
+                    listener.onAudio(Base64.decode(blob.optString("data"), Base64.DEFAULT));
+                }
+            }
+        }
+        if (content.optBoolean("turnComplete")) listener.onTurnComplete();
+    }
+
+    private void transcript(JSONObject entry, boolean gemini) {
+        if (entry == null) return;
+        String text = entry.optString("text");
+        if (!text.isEmpty()) listener.onTranscript(gemini, text);
+    }
+
+    private long rolloverDelay(String timeLeft) {
+        if (timeLeft.endsWith("s")) {
+            try {
+                double ms = 1000 * Double.parseDouble(timeLeft.substring(0, timeLeft.length() - 1));
+                return Math.max(0, Math.round(ms) - 1500);
+            } catch (NumberFormatException ignored) {
+                // Try resumption promptly when a deadline was not provided.
+            }
+        }
+        return 0;
+    }
+
+    private void resumeOrEnd() {
+        if (resumptionHandle == null) {
+            if (!goingAway || !ready) end(R.string.call_closed);
+            return;
+        }
+        String handle = resumptionHandle;
+        resumptionHandle = null;
+        goingAway = false;
+        main.removeCallbacks(rollover);
+        disconnect();
+        listener.onReconnecting();
+        open(handle);
+    }
+
+    private boolean current(WebSocket webSocket) {
+        return !closed && webSocket == socket;
+    }
+
+    private void disconnect() {
+        WebSocket old;
+        synchronized (mediaLock) {
+            ready = false;
+            sentAudio = false;
+            old = socket;
+            socket = null;
+        }
+        if (old != null) old.cancel();
+    }
+
+    void close() {
+        closed = true;
+        apiKey = null;
+        resumptionHandle = null;
+        main.removeCallbacksAndMessages(null);
+        disconnect();
+    }
+
+    private void end(int status) {
+        close();
+        listener.onEnded(status);
+    }
+
+    private static JSONObject json(String key, Object value) {
+        return put(new JSONObject(), key, value);
+    }
+
+    private static JSONObject put(JSONObject object, String key, Object value) {
+        try {
+            return object.put(key, value);
+        } catch (JSONException error) {
+            throw new IllegalArgumentException(error);
+        }
+    }
+}

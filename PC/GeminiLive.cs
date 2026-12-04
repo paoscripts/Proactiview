@@ -1,0 +1,310 @@
+using System.Globalization;
+using System.IO;
+using System.Net.WebSockets;
+using System.Text.Json;
+using System.Threading.Channels;
+
+namespace Proactiview;
+
+internal sealed class GeminiLive(string apiKey, string instruction, string voice,
+    IReadOnlyList<TranscriptLine> history, Uri? endpoint = null)
+{
+    private static readonly Uri GoogleEndpoint = new(
+        "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent");
+    private const int HistoryLimit = 48_000;
+    private const int MaxQueuedMedia = 16;
+    private readonly object gate = new();
+    private Channel<Media>? channel;
+    private int microphone;
+    private int camera;
+    private int queued;
+    private bool sentAudio;
+    private string? handle;
+
+    public event Action? Ready;
+    public event Action? Reconnecting;
+    public event Action<int>? FirstAudioSent;
+    public event Action<int>? FirstVideoSent;
+    public event Action<byte[]>? Audio;
+    public event Action<bool, string>? Transcript;
+    public event Action? Interrupted;
+    public event Action? TurnComplete;
+
+    private enum Kind { Audio, Video, AudioEnd }
+    private record Media(Kind Kind, int Device, byte[] Data);
+    private record Result(string Status, bool CanResume);
+    private sealed record Turn(string role, object[] parts);
+
+    public int ReplaceMicrophone()
+    {
+        lock (gate)
+        {
+            if (sentAudio) channel?.Writer.TryWrite(new Media(Kind.AudioEnd, microphone, []));
+            sentAudio = false;
+            return ++microphone;
+        }
+    }
+
+    public int ReplaceCamera()
+    {
+        lock (gate) return ++camera;
+    }
+
+    public void SendAudio(int device, ReadOnlySpan<byte> pcm) => Enqueue(Kind.Audio, device, pcm);
+    public void SendVideo(int device, ReadOnlySpan<byte> jpeg) => Enqueue(Kind.Video, device, jpeg);
+
+    private void Enqueue(Kind kind, int device, ReadOnlySpan<byte> data)
+    {
+        lock (gate)
+        {
+            if (channel is null || data.IsEmpty || device != (kind == Kind.Audio ? microphone : camera)) return;
+            if (queued >= (kind == Kind.Video ? 4 : MaxQueuedMedia)) return;
+            if (channel.Writer.TryWrite(new Media(kind, device, data.ToArray())))
+            {
+                queued++;
+                if (kind == Kind.Audio) sentAudio = true;
+            }
+        }
+    }
+
+    public async Task<string> RunAsync(CancellationToken cancellation)
+    {
+        var uri = new UriBuilder(endpoint ?? GoogleEndpoint) { Query = "key=" + Uri.EscapeDataString(apiKey) }.Uri;
+        var resumeAttempts = 0;
+        try
+        {
+            while (true)
+            {
+                var previousHandle = handle;
+                var result = await ConnectAsync(uri, previousHandle, cancellation);
+                if (previousHandle != handle) resumeAttempts = 0;
+                if (!result.CanResume || handle is null || resumeAttempts >= 2) return result.Status;
+                Reconnecting?.Invoke();
+                if (resumeAttempts++ > 0) await Task.Delay(TimeSpan.FromSeconds(1), cancellation);
+            }
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+            return "call_ended";
+        }
+    }
+
+    private async Task<Result> ConnectAsync(Uri uri, string? previousHandle, CancellationToken cancellation)
+    {
+        using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        lifetime.CancelAfter(TimeSpan.FromSeconds(25));
+        using var socket = new ClientWebSocket();
+        socket.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
+        socket.Options.CollectHttpResponseDetails = true;
+        var pending = Channel.CreateUnbounded<Media>(new UnboundedChannelOptions { SingleReader = true });
+        var sending = Task.CompletedTask;
+        var ready = false;
+        var rollingOver = false;
+        try
+        {
+            await socket.ConnectAsync(uri, lifetime.Token);
+            var turns = previousHandle is null ? RecentTurns(history) : [];
+            await SendAsync(socket, Setup(previousHandle, turns.Length != 0), lifetime.Token);
+            var buffer = new byte[16 * 1024];
+            using var message = new MemoryStream();
+            while (true)
+            {
+                var fragment = await socket.ReceiveAsync(buffer.AsMemory(), lifetime.Token);
+                if (fragment.MessageType == WebSocketMessageType.Close)
+                {
+                    var code = (int?)socket.CloseStatus ?? 0;
+                    var status = ServiceStatus(code, socket.CloseStatusDescription);
+                    return new Result(status, status == "call_closed" &&
+                        (rollingOver || code is 1001 or 1011 or 1012 or 1013));
+                }
+                message.Write(buffer, 0, fragment.Count);
+                if (message.Length > 8 * 1024 * 1024) return new Result("call_api_error", false);
+                if (!fragment.EndOfMessage) continue;
+
+                using var document = JsonDocument.Parse(message.GetBuffer().AsMemory(0, (int)message.Length));
+                message.SetLength(0);
+                var root = document.RootElement;
+                if (root.TryGetProperty("error", out var error))
+                {
+                    var code = error.TryGetProperty("code", out var value) && value.TryGetInt32(out var number) ? number : 0;
+                    var status = ServiceStatus(code, GetString(error, "status") + " " + GetString(error, "message"));
+                    return new Result(status == "call_closed" ? "call_api_error" : status, false);
+                }
+                if (!ready && root.TryGetProperty("setupComplete", out _))
+                {
+                    if (turns.Length > 0)
+                        await SendAsync(socket, new { clientContent = new { turns, turnComplete = true } }, lifetime.Token);
+                    lifetime.CancelAfter(Timeout.InfiniteTimeSpan);
+                    lock (gate) channel = pending;
+                    ready = true;
+                    sending = SendMediaAsync(socket, pending.Reader, lifetime);
+                    Ready?.Invoke();
+                }
+                if (root.TryGetProperty("sessionResumptionUpdate", out var update) && IsTrue(update, "resumable"))
+                    handle = GetString(update, "newHandle") ?? handle;
+                if (root.TryGetProperty("goAway", out var notice))
+                {
+                    rollingOver = true;
+                    lifetime.CancelAfter(ParseTimeLeft(GetString(notice, "timeLeft")));
+                }
+                if (ready && root.TryGetProperty("serverContent", out var content)) ReceiveContent(content);
+            }
+        }
+        catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
+        {
+            return new Result(ready ? "call_network_error" : "call_timeout", ready || previousHandle is not null);
+        }
+        catch (WebSocketException) when (!cancellation.IsCancellationRequested)
+        {
+            var code = (int)socket.HttpStatusCode;
+            return new Result(code is >= 400 and < 500 ? ServiceStatus(code, null) : "call_network_error",
+                (ready || previousHandle is not null) && code is not (>= 400 and < 500));
+        }
+        catch (Exception ex) when (ex is JsonException or FormatException or InvalidOperationException)
+        {
+            return new Result("call_api_error", false);
+        }
+        finally
+        {
+            lock (gate)
+            {
+                channel = null;
+                queued = 0;
+                sentAudio = false;
+            }
+            await lifetime.CancelAsync();
+            try { await sending; }
+            catch (Exception ex) when (ex is OperationCanceledException or WebSocketException) { }
+        }
+    }
+
+    private async Task SendMediaAsync(ClientWebSocket socket, ChannelReader<Media> reader,
+        CancellationTokenSource lifetime)
+    {
+        var audioDevice = -1;
+        var videoDevice = -1;
+        try
+        {
+            await foreach (var item in reader.ReadAllAsync(lifetime.Token))
+            {
+                if (item.Kind == Kind.AudioEnd)
+                {
+                    await SendAsync(socket, new { realtimeInput = new { audioStreamEnd = true } }, lifetime.Token);
+                    continue;
+                }
+                lock (gate)
+                {
+                    if (channel is null || lifetime.IsCancellationRequested) return;
+                    queued--;
+                    if (item.Device != (item.Kind == Kind.Audio ? microphone : camera)) continue;
+                }
+                var data = Convert.ToBase64String(item.Data);
+                if (item.Kind == Kind.Audio)
+                {
+                    await SendAsync(socket, new { realtimeInput = new { audio = new { mimeType = "audio/pcm;rate=16000", data } } },
+                        lifetime.Token);
+                    if (audioDevice == item.Device) continue;
+                    audioDevice = item.Device;
+                    FirstAudioSent?.Invoke(audioDevice);
+                }
+                else
+                {
+                    await SendAsync(socket, new { realtimeInput = new { video = new { mimeType = "image/jpeg", data } } },
+                        lifetime.Token);
+                    if (videoDevice == item.Device) continue;
+                    videoDevice = item.Device;
+                    FirstVideoSent?.Invoke(videoDevice);
+                }
+            }
+        }
+        catch (WebSocketException)
+        {
+            await lifetime.CancelAsync();
+            throw;
+        }
+    }
+
+    private static Task SendAsync(ClientWebSocket socket, object value, CancellationToken cancellation) =>
+        socket.SendAsync(new ArraySegment<byte>(JsonSerializer.SerializeToUtf8Bytes(value)),
+            WebSocketMessageType.Text, true, cancellation);
+
+    private object Setup(string? previousHandle, bool seedHistory)
+    {
+        var generationConfig = new Dictionary<string, object> { ["responseModalities"] = new[] { "AUDIO" } };
+        if (voice.Length > 0)
+            generationConfig["speechConfig"] = new { voiceConfig = new { prebuiltVoiceConfig = new { voiceName = voice } } };
+        var setup = new Dictionary<string, object>
+        {
+            ["model"] = "models/gemini-4-live",
+            ["generationConfig"] = generationConfig,
+            ["systemInstruction"] = new { parts = new[] { new { text = instruction } } },
+            ["inputAudioTranscription"] = new { },
+            ["outputAudioTranscription"] = new { },
+            ["proactivity"] = new { proactiveAudio = true, proactiveVideo = true },
+            ["realtimeInputConfig"] = new { turnCoverage = "TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO" },
+            ["contextWindowCompression"] = new { slidingWindow = new { } },
+            ["sessionResumption"] = previousHandle is null ? new { } : (object)new { handle = previousHandle }
+        };
+        if (seedHistory) setup["historyConfig"] = new { initialHistoryInClientContent = true };
+        return new { setup };
+    }
+
+    private static Turn[] RecentTurns(IReadOnlyList<TranscriptLine> lines)
+    {
+        var turns = new List<Turn>();
+        var remaining = HistoryLimit;
+        for (var index = lines.Count - 1; index >= 0 && remaining > 0; index--)
+        {
+            var line = lines[index];
+            var offset = Math.Max(0, line.Text.Length - remaining);
+            if (offset > 0 && char.IsLowSurrogate(line.Text[offset])) offset++;
+            var text = line.Text[offset..];
+            if (text.Length == 0) continue;
+            turns.Add(new Turn(line.Gemini ? "model" : "user", [new { text }]));
+            remaining -= text.Length;
+        }
+        turns.Reverse();
+        return [.. turns];
+    }
+
+    private void ReceiveContent(JsonElement content)
+    {
+        var interrupted = IsTrue(content, "interrupted");
+        if (interrupted) Interrupted?.Invoke();
+        if (content.TryGetProperty("inputTranscription", out var input) && GetString(input, "text") is { } userText)
+            Transcript?.Invoke(false, userText);
+        if (content.TryGetProperty("outputTranscription", out var output) && GetString(output, "text") is { } modelText)
+            Transcript?.Invoke(true, modelText);
+        if (!interrupted && content.TryGetProperty("modelTurn", out var model)
+            && model.TryGetProperty("parts", out var parts))
+        {
+            foreach (var part in parts.EnumerateArray())
+                if (part.TryGetProperty("inlineData", out var blob)
+                    && GetString(blob, "mimeType")?.StartsWith("audio/pcm", StringComparison.OrdinalIgnoreCase) == true
+                    && GetString(blob, "data") is { } data)
+                    Audio?.Invoke(Convert.FromBase64String(data));
+        }
+        if (interrupted || IsTrue(content, "turnComplete")) TurnComplete?.Invoke();
+    }
+
+    private static bool IsTrue(JsonElement data, string key) =>
+        data.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.True;
+
+    private static string? GetString(JsonElement data, string key) =>
+        data.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+
+    private static TimeSpan ParseTimeLeft(string? timeLeft)
+    {
+        var number = timeLeft?.TrimEnd('s');
+        var seconds = double.TryParse(number, CultureInfo.InvariantCulture, out var value) ? value - 1 : 0.1;
+        return TimeSpan.FromSeconds(double.IsFinite(seconds) ? Math.Clamp(seconds, 0.1, 180) : 0.1);
+    }
+
+    private static string ServiceStatus(int code, string? reason)
+    {
+        if (code == 429 || reason?.Contains("quota", StringComparison.OrdinalIgnoreCase) == true
+            || reason?.Contains("RESOURCE_EXHAUSTED", StringComparison.OrdinalIgnoreCase) == true)
+            return "call_quota_error";
+        return code is 1007 or 1008 or (>= 400 and < 500) ? "call_api_error" : "call_closed";
+    }
+}

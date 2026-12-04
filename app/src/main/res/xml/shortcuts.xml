@@ -1,0 +1,13 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_call"
+        android:enabled="true"
+        android:icon="@drawable/ic_app"
+        android:shortcutShortLabel="@string/shortcut_short"
+        android:shortcutLongLabel="@string/start_call">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="pl.proactivelive.app"
+            android:targetClass="pl.proactivelive.app.ShortcutActivity" />
+    </shortcut>
+</shortcuts>

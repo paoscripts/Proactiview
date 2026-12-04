@@ -1,0 +1,54 @@
+# Proactiview
+
+Proactiview is an Android and Windows app for live voice conversations with Gemini 4 Live. It is designed for blind and low-vision users. With Proactive Video, Gemini can speak when it notices a useful change in the camera view. It can describe where something is and suggest how to reposition the camera when it needs a clearer view. [Gemini Live API documentation](https://aistudio.google.com/docs/live-api/capabilities#proactive-video)
+
+## Download
+
+- [Latest Android version (APK)](https://github.com/paoscripts/Proactiview/releases/latest/download/Proactiview-Android.apk)
+- [Latest Windows x64 version (ZIP)](https://github.com/paoscripts/Proactiview/releases/latest/download/Proactiview-Windows-x64.zip)
+
+Install the APK on Android 8.0 or later. On Windows, extract the ZIP to a writable folder and run `Proactiview.exe`. The Windows package includes .NET.
+
+## Start a conversation
+
+1. Enter a Gemini API key on the welcome screen and select **Save**. You can also import a Proactiview data file. [Get a Gemini API key from Google AI Studio](https://aistudio.google.com/apikey)
+2. Select **Start conversation** and allow access to the microphone and camera. Both are on at the start of a call. Proactiview selects a rear camera when one is available and no other camera has been selected.
+3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens.
+
+Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
+
+Use Settings to choose a voice, play its sample, edit the system instruction for the active language, or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in English, Polish, and 12 other languages.
+
+## Shortcuts and keyboard controls
+
+- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions. With TalkBack, use a double-tap and hold.
+- On Windows, create a Start menu conversation shortcut from Settings. In Settings, press **Enter** to save. In the multiline system instruction field, **Enter** inserts a new line. Use **Space** to activate a focused Settings button.
+- In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line and **Ctrl+Up/Down** moves by paragraph.
+
+## Move data between devices
+
+Use **Export data** and **Import data** in Settings. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces settings and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
+
+During a call, the app sends microphone audio and camera frames to Gemini. The app keeps conversation transcripts locally. The exported JSON and the Windows data file contain the API key and transcripts in readable form. Store these files securely.
+
+The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
+
+- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
+- Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
+
+## Build from source
+
+### Android
+
+Install JDK 17 and Android SDK 35. From the repository root, run `gradlew.bat :app:assembleDebug :app:lintDebug` on Windows or `./gradlew :app:assembleDebug :app:lintDebug` on macOS and Linux. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+### Windows
+
+Install the .NET 10 SDK. Run `dotnet run --project PC/Proactiview.csproj` from the repository root.
+
+To publish a self-contained executable, run this command.
+
+```powershell
+dotnet publish PC/Proactiview.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -o PC/release
+```
+

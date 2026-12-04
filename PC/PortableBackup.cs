@@ -1,0 +1,71 @@
+using System.IO;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+
+namespace Proactiview;
+
+internal static class PortableBackup
+{
+    private sealed record Document(string Format, int Version, Settings Settings, List<Entry> Conversations);
+    private sealed record Entry(Guid Id, long UpdatedAt, string Name, bool Favorite, List<TranscriptLine> Transcript);
+
+    private const string FormatName = "Proactiview";
+    private const int MaxBytes = 32 * 1024 * 1024;
+    private const int Version = 1;
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        RespectRequiredConstructorParameters = true,
+        RespectNullableAnnotations = true
+    };
+
+    public static void Write(string path, SavedData data)
+    {
+        var conversations = data.Conversations.Values.Select(item => new Entry(item.Id,
+            item.Updated.ToUnixTimeMilliseconds(), item.Name, item.Favorite, item.Transcript)).ToList();
+        var document = new Document(FormatName, Version, data.Settings, conversations);
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, document, Json);
+                if (stream.Length > MaxBytes) throw new InvalidDataException();
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally { File.Delete(temporary); }
+    }
+
+    public static JsonDocument Open(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        if (stream.Length > MaxBytes) throw new InvalidDataException();
+        return JsonDocument.Parse(stream);
+    }
+
+    public static SavedData Read(JsonElement root)
+    {
+        var backup = root.Deserialize<Document>(Json);
+        if (backup is null || backup.Format != FormatName || backup.Version != Version
+            || !MainWindow.IsKeyFormat(backup.Settings.ApiKey)
+            || !VoicePreview.Voices.Contains(backup.Settings.Voice)
+            || (backup.Settings.Language.Length != 0 && !Strings.Languages.Contains(backup.Settings.Language))
+            || backup.Settings.Prompts.Any(prompt => !Strings.Languages.Contains(prompt.Key) || prompt.Value is null))
+            throw new InvalidDataException();
+        var conversations = new Dictionary<Guid, Conversation>(backup.Conversations.Count);
+        foreach (var item in backup.Conversations)
+        {
+            if (item is null || item.Id == Guid.Empty || item.UpdatedAt is < -62135596800000L or > 253402300799999L
+                || item.Transcript.Any(line => line is null))
+                throw new InvalidDataException();
+            if (!conversations.TryAdd(item.Id, new Conversation(item.Id, DateTimeOffset.FromUnixTimeMilliseconds(item.UpdatedAt),
+                item.Name, item.Favorite, item.Transcript)))
+                throw new InvalidDataException();
+        }
+        return new SavedData(backup.Settings, conversations);
+    }
+}

@@ -1,0 +1,7 @@
+/bin/
+/obj/
+/release/
+/*.zip
+/settings.json
+/settings.json.tmp
+/settings.json.*.tmp
