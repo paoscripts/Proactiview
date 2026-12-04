@@ -67,8 +67,8 @@ internal sealed class TranscriptView : TextBox
         {
             Key.Home => 0,
             Key.End => Text.Length,
-            Key.Up or Key.Left => Neighbor(previous: true),
-            Key.Down or Key.Right => Neighbor(previous: false),
+            Key.Up => Neighbor(previous: true),
+            Key.Down => Neighbor(previous: false),
             _ => -1
         };
         if (position < 0) return false;
