@@ -98,7 +98,7 @@ internal sealed partial class MainWindow
         {
             Text = strings["echo_protection_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10)
         });
-        var enterActions = new HashSet<Button>();
+        var enterActions = new HashSet<Button> { voiceButton };
         var callShortcuts = EditCallShortcuts(content, enterActions);
         var saved = Draft();
         goBack.Click += (_, _) => Leave();
