@@ -6,7 +6,6 @@
     <string name="voice_heading">সহকারীর কণ্ঠ</string>
     <string name="voice_button">কণ্ঠ বেছে নিন (%1$s)</string>
     <string name="voice_default">Gemini-এর ডিফল্ট কণ্ঠ</string>
-    <string name="voice_preview">নমুনা চালান</string>
     <string name="voice_preview_stop">নমুনা বন্ধ করুন</string>
     <string name="voice_preview_error">কণ্ঠের নমুনা চালানো গেল না। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
     <string name="echo_protection">প্রতিধ্বনি থেকে অতিরিক্ত সুরক্ষা</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">API কী সংগ্রহ করুন</string>
     <string name="open_billing">Google AI Studio-তে অবশিষ্ট ক্রেডিট দেখুন</string>
     <string name="no_browser">Google AI Studio খোলার মতো কোনো ব্রাউজার নেই।</string>
-    <string name="back">ফিরে যান</string>
     <string name="history">কথোপকথনের ইতিহাস</string>
     <string name="history_empty">সংরক্ষিত কথোপকথন নেই।</string>
     <string name="favorites">পছন্দের কথোপকথন</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">ডেটা এক্সপোর্ট করা যায়নি।</string>
     <string name="shortcut_pin">হোম স্ক্রিনে কথোপকথনের শর্টকাট যোগ করুন</string>
     <string name="shortcut_pin_error">লঞ্চার শর্টকাট পিন করতে পারেনি।</string>
+    <string name="navigate_up">উপরের স্তরে যান</string>
+    <string name="camera_light_enable">ক্যামেরার আলো চালু করুন</string>
+    <string name="camera_light_disable">ক্যামেরার আলো বন্ধ করুন</string>
+    <string name="flashlight_enable">টর্চ চালু করুন</string>
+    <string name="flashlight_disable">টর্চ বন্ধ করুন</string>
+    <string name="camera_light_without_camera">আলো ব্যবহার করতে ক্যামেরা চালু করুন।</string>
+    <string name="camera_light_missing">নির্বাচিত ক্যামেরার আলো উপলভ্য নেই।</string>
+    <string name="light_unavailable">আলো উপলভ্য নেই বা ব্যবহৃত হচ্ছে।</string>
+    <string name="light_on">আলো চালু হয়েছে।</string>
+    <string name="light_off">আলো বন্ধ হয়েছে।</string>
+    <string name="call_media_paused">মাইক্রোফোন, ক্যামেরা ও আলো বন্ধ।</string>
+    <string name="call_media_resumed">আগের অবস্থায় ফেরা হচ্ছে।</string>
+    <string name="call_pause_light_error">মাইক্রোফোন ও ক্যামেরা বন্ধ। টর্চ বন্ধ করা যায়নি।</string>
+    <string name="call_shake_hint">মাইক্রোফোন, ক্যামেরা ও আলো বন্ধ করতে ফোন ঝাঁকান। আগের অবস্থায় ফেরাতে আবার ঝাঁকান।</string>
+    <string name="voice_catalog_loading">আপনার ভাষার কণ্ঠ লোড হচ্ছে।</string>
+    <string name="voice_catalog_empty">ক্যাটালগে আপনার ভাষার ট্যাগ দেওয়া কোনো কণ্ঠ নেই। সাধারণ কণ্ঠগুলি উপলভ্য।</string>
+    <string name="voice_catalog_error">কণ্ঠের ক্যাটালগ লোড করা যায়নি। সাধারণ কণ্ঠগুলি উপলভ্য।</string>
+    <string name="voice_sample_text">হ্যালো। Proactiview-এ আমার কণ্ঠ এমন শোনায়।</string>
+    <string name="settings_unsaved">সেটিংসের পরিবর্তন সেভ করবেন?</string>
+    <string name="settings_discard">পরিবর্তন বাতিল করুন</string>
+    <string name="shake_enabled">কলের সময় ফোন ঝাঁকানোর অঙ্গভঙ্গি</string>
+    <string name="shake_sensitivity">ঝাঁকানোর সংবেদনশীলতা</string>
+    <string name="shake_sensitivity_low">কম</string>
+    <string name="shake_sensitivity_standard">সাধারণ</string>
+    <string name="shake_sensitivity_high">বেশি</string>
 </resources>

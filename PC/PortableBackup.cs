@@ -52,7 +52,7 @@ internal static class PortableBackup
         var backup = root.Deserialize<Document>(Json);
         if (backup is null || backup.Format != FormatName || backup.Version != Version
             || !MainWindow.IsKeyFormat(backup.Settings.ApiKey)
-            || !VoicePreview.Voices.Contains(backup.Settings.Voice)
+            || backup.Settings.Voice is not { Length: <= 256 } voice || voice != voice.Trim() || voice.Any(char.IsControl)
             || (backup.Settings.Language.Length != 0 && !Strings.Languages.Contains(backup.Settings.Language))
             || backup.Settings.Prompts.Any(prompt => !Strings.Languages.Contains(prompt.Key) || prompt.Value is null))
             throw new InvalidDataException();

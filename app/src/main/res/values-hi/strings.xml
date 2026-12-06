@@ -6,7 +6,6 @@
     <string name="voice_heading">असिस्टेंट की आवाज़</string>
     <string name="voice_button">आवाज़ चुनें (%1$s)</string>
     <string name="voice_default">Gemini की डिफ़ॉल्ट आवाज़</string>
-    <string name="voice_preview">नमूना चलाएँ</string>
     <string name="voice_preview_stop">नमूना रोकें</string>
     <string name="voice_preview_error">आवाज़ का नमूना नहीं चल सका। अपना इंटरनेट कनेक्शन जाँचें।</string>
     <string name="echo_protection">गूँज से अतिरिक्त सुरक्षा</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">API कुंजी पाएँ</string>
     <string name="open_billing">Google AI Studio में बचा क्रेडिट देखें</string>
     <string name="no_browser">Google AI Studio खोलने के लिए कोई ब्राउज़र उपलब्ध नहीं है।</string>
-    <string name="back">वापस</string>
     <string name="history">बातचीत का इतिहास</string>
     <string name="history_empty">कोई सहेजी गई बातचीत नहीं है।</string>
     <string name="favorites">पसंदीदा बातचीत</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">डेटा एक्सपोर्ट नहीं हो सका।</string>
     <string name="shortcut_pin">होम स्क्रीन पर बातचीत का शॉर्टकट जोड़ें</string>
     <string name="shortcut_pin_error">लॉन्चर शॉर्टकट पिन नहीं कर सका।</string>
+    <string name="navigate_up">ऊपर जाएँ</string>
+    <string name="camera_light_enable">कैमरे की लाइट चालू करें</string>
+    <string name="camera_light_disable">कैमरे की लाइट बंद करें</string>
+    <string name="flashlight_enable">टॉर्च चालू करें</string>
+    <string name="flashlight_disable">टॉर्च बंद करें</string>
+    <string name="camera_light_without_camera">लाइट का इस्तेमाल करने के लिए कैमरा चालू करें।</string>
+    <string name="camera_light_missing">चुने गए कैमरे की लाइट उपलब्ध नहीं है।</string>
+    <string name="light_unavailable">लाइट उपलब्ध नहीं है या इस्तेमाल में है।</string>
+    <string name="light_on">लाइट चालू है।</string>
+    <string name="light_off">लाइट बंद है।</string>
+    <string name="call_media_paused">माइक्रोफ़ोन, कैमरा और लाइट बंद हैं।</string>
+    <string name="call_media_resumed">फिर से शुरू हो रहा है।</string>
+    <string name="call_pause_light_error">माइक्रोफ़ोन और कैमरा बंद हैं। टॉर्च बंद नहीं हो सकी।</string>
+    <string name="call_shake_hint">माइक्रोफ़ोन, कैमरा और लाइट बंद करने के लिए फ़ोन हिलाएँ। वापस चालू करने के लिए फिर हिलाएँ।</string>
+    <string name="voice_catalog_loading">आपकी भाषा की आवाज़ें लोड हो रही हैं।</string>
+    <string name="voice_catalog_empty">कैटलॉग में आपकी भाषा के लिए लेबल की गई कोई आवाज़ नहीं है। मानक आवाज़ें उपलब्ध हैं।</string>
+    <string name="voice_catalog_error">आवाज़ों का कैटलॉग लोड नहीं हो सका। मानक आवाज़ें उपलब्ध हैं।</string>
+    <string name="voice_sample_text">नमस्ते। Proactiview में मेरी आवाज़ ऐसी सुनाई देती है।</string>
+    <string name="settings_unsaved">सेटिंग के बदलाव सेव करें?</string>
+    <string name="settings_discard">बदलाव छोड़ें</string>
+    <string name="shake_enabled">कॉल के दौरान फ़ोन हिलाने का जेस्चर</string>
+    <string name="shake_sensitivity">हिलाने की संवेदनशीलता</string>
+    <string name="shake_sensitivity_low">कम</string>
+    <string name="shake_sensitivity_standard">सामान्य</string>
+    <string name="shake_sensitivity_high">ज़्यादा</string>
 </resources>

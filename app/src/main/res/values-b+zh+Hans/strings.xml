@@ -6,7 +6,6 @@
     <string name="voice_heading">助手语音</string>
     <string name="voice_button">选择语音（%1$s）</string>
     <string name="voice_default">Gemini 默认语音</string>
-    <string name="voice_preview">播放试听</string>
     <string name="voice_preview_stop">停止试听</string>
     <string name="voice_preview_error">无法播放语音试听。请检查网络连接。</string>
     <string name="echo_protection">额外的回声防护</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">获取 API 密钥</string>
     <string name="open_billing">前往 Google AI Studio 查询额度余额</string>
     <string name="no_browser">没有可用于打开 Google AI Studio 的浏览器。</string>
-    <string name="back">返回</string>
     <string name="history">对话记录</string>
     <string name="history_empty">没有已保存的对话。</string>
     <string name="favorites">收藏的对话</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">无法导出数据。</string>
     <string name="shortcut_pin">将对话快捷方式添加到主屏幕</string>
     <string name="shortcut_pin_error">启动器无法固定快捷方式。</string>
+    <string name="navigate_up">向上导航</string>
+    <string name="camera_light_enable">开启相机补光灯</string>
+    <string name="camera_light_disable">关闭相机补光灯</string>
+    <string name="flashlight_enable">打开手电筒</string>
+    <string name="flashlight_disable">关闭手电筒</string>
+    <string name="camera_light_without_camera">请开启相机以使用补光灯。</string>
+    <string name="camera_light_missing">所选相机没有可用的补光灯。</string>
+    <string name="light_unavailable">灯不可用或正在使用。</string>
+    <string name="light_on">灯已开启。</string>
+    <string name="light_off">灯已关闭。</string>
+    <string name="call_media_paused">麦克风、相机和灯光已关闭。</string>
+    <string name="call_media_resumed">正在恢复。</string>
+    <string name="call_pause_light_error">麦克风和相机已关闭。无法关闭手电筒。</string>
+    <string name="call_shake_hint">摇晃手机可关闭麦克风、相机和灯光。再次摇晃即可恢复。</string>
+    <string name="voice_catalog_loading">正在加载你所用语言的语音。</string>
+    <string name="voice_catalog_empty">目录中没有标记为你所用语言的语音。可以选择标准语音。</string>
+    <string name="voice_catalog_error">无法加载语音目录。可以选择标准语音。</string>
+    <string name="voice_sample_text">你好。这就是我在 Proactiview 中的声音。</string>
+    <string name="settings_unsaved">保存设置更改吗？</string>
+    <string name="settings_discard">放弃更改</string>
+    <string name="shake_enabled">通话中使用摇晃手势</string>
+    <string name="shake_sensitivity">摇晃灵敏度</string>
+    <string name="shake_sensitivity_low">低</string>
+    <string name="shake_sensitivity_standard">标准</string>
+    <string name="shake_sensitivity_high">高</string>
 </resources>

@@ -48,6 +48,10 @@ final class CameraFeed {
     private ImageReader images;
     private CameraDevice device;
     private CameraCaptureSession session;
+    private CaptureRequest.Builder request;
+    private String cameraId;
+    private boolean flashAvailable;
+    private boolean lightOn;
     private long nextFrameAt;
     private boolean receivedFrame;
     private int sensorOrientation;
@@ -72,6 +76,8 @@ final class CameraFeed {
                     int wanted = front ? CameraCharacteristics.LENS_FACING_FRONT
                             : CameraCharacteristics.LENS_FACING_BACK;
                     if (facing != null && facing == wanted && prepareReader(info)) {
+                        cameraId = id;
+                        flashAvailable = Boolean.TRUE.equals(info.get(CameraCharacteristics.FLASH_INFO_AVAILABLE));
                         manager.openCamera(id, deviceCallback, main);
                         return;
                     }
@@ -144,10 +150,14 @@ final class CameraFeed {
             }
             session = configured;
             try {
-                CaptureRequest.Builder request = device.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                request = device.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
                 request.addTarget(images.getSurface());
                 if (continuousFocus) {
                     request.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO);
+                }
+                if (flashAvailable) {
+                    request.set(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON);
+                    request.set(CaptureRequest.FLASH_MODE, CaptureRequest.FLASH_MODE_OFF);
                 }
                 configured.setRepeatingRequest(request.build(), null, main);
             } catch (CameraAccessException | RuntimeException error) {
@@ -161,6 +171,32 @@ final class CameraFeed {
             fail();
         }
     };
+
+    boolean usesCamera(String id) {
+        return id != null && id.equals(cameraId);
+    }
+
+    boolean canSetLight() {
+        return !closed && flashAvailable && request != null;
+    }
+
+    boolean lightOn() {
+        return lightOn;
+    }
+
+    boolean setLight(boolean enabled) {
+        if (!canSetLight()) return false;
+        if (lightOn == enabled) return true;
+        try {
+            request.set(CaptureRequest.FLASH_MODE,
+                    enabled ? CaptureRequest.FLASH_MODE_TORCH : CaptureRequest.FLASH_MODE_OFF);
+            session.setRepeatingRequest(request.build(), null, main);
+            lightOn = enabled;
+            return true;
+        } catch (CameraAccessException | RuntimeException error) {
+            return false;
+        }
+    }
 
     private void onImage(ImageReader reader) {
         if (closed) return;

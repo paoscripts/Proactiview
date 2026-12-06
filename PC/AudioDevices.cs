@@ -165,9 +165,7 @@ internal sealed class VoicePreview : IDisposable
     public static readonly string[] Voices = ["", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"];
     private CancellationTokenSource? active;
 
-    public bool IsPlaying => active is not null;
-
-    public async Task PlayAsync(string voice)
+    public async Task PlayAsync(string voice, string key, string text, bool useDemo)
     {
         Stop();
         using var request = new CancellationTokenSource();
@@ -176,7 +174,8 @@ internal sealed class VoicePreview : IDisposable
         {
             var file = voice switch { "" => "zephyr", "Aoede" => "aoeda", _ => voice.ToLowerInvariant() };
             var url = $"https://firebase.google.com/static/docs/ai-logic/audio/voices/chirp3-hd-{file}.wav";
-            var bytes = await Http.GetByteArrayAsync(url, request.Token);
+            var bytes = useDemo ? await Http.GetByteArrayAsync(url, request.Token)
+                : await GeminiVoices.SampleAsync(key, voice, text, request.Token);
             request.Token.ThrowIfCancellationRequested();
             using var stream = new MemoryStream(bytes, writable: false);
             using var wave = new WaveFileReader(stream);

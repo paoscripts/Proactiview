@@ -108,4 +108,14 @@
     <string name="backup_exported">データをエクスポートしました。</string>
     <string name="backup_import_error">この Proactiview バックアップをインポートできませんでした。</string>
     <string name="backup_export_error">データをエクスポートできませんでした。</string>
+    <string name="screen_share_start">メイン画面を共有</string>
+    <string name="screen_share_stop">画面共有を停止</string>
+    <string name="screen_share_starting">画面共有を開始しています。</string>
+    <string name="screen_sharing">メイン画面を共有しています。</string>
+    <string name="screen_share_off">画面共有を停止しました。</string>
+    <string name="screen_share_error">画面を共有できませんでした。</string>
+    <string name="voice_catalog_loading">お使いの言語の音声を読み込んでいます。</string>
+    <string name="voice_catalog_empty">カタログにはお使いの言語の音声がありません。標準の音声を選択できます。</string>
+    <string name="voice_catalog_error">音声カタログを読み込めませんでした。標準の音声を選択できます。</string>
+    <string name="voice_sample_text">こんにちは。Proactiviewではこのような声で話します。</string>
 </resources>

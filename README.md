@@ -17,7 +17,11 @@ Install the APK on Android 8.0 or later. On Windows, extract the ZIP to a writab
 
 Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
 
-Use Settings to choose a voice, play its sample, edit the system instruction for the active language, or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in English, Polish, and 12 other languages.
+In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Use **Save** to keep your choice. Settings also lets you edit the system instruction for the active language or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in English, Polish, and 12 other languages.
+
+On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
+
+On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. The gesture can be disabled or adjusted in Settings.
 
 ## Shortcuts and keyboard controls
 
@@ -29,7 +33,7 @@ Use Settings to choose a voice, play its sample, edit the system instruction for
 
 Use **Export data** and **Import data** in Settings. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces settings and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
 
-During a call, the app sends microphone audio and camera frames to Gemini. The app keeps conversation transcripts locally. The exported JSON and the Windows data file contain the API key and transcripts in readable form. Store these files securely.
+During a call, the app sends microphone audio and frames from the active video source to Gemini. The app keeps conversation transcripts locally. The exported JSON and the Windows data file contain the API key and transcripts in readable form. Store these files securely.
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 

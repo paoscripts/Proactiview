@@ -108,4 +108,14 @@
     <string name="backup_exported">Wyeksportowano dane.</string>
     <string name="backup_import_error">Nie udało się zaimportować tej kopii Proactiview.</string>
     <string name="backup_export_error">Nie udało się wyeksportować danych.</string>
+    <string name="screen_share_start">Udostępnij ekran główny</string>
+    <string name="screen_share_stop">Zatrzymaj udostępnianie ekranu</string>
+    <string name="screen_share_starting">Uruchamianie udostępniania ekranu.</string>
+    <string name="screen_sharing">Ekran główny jest udostępniany.</string>
+    <string name="screen_share_off">Udostępnianie ekranu zakończone.</string>
+    <string name="screen_share_error">Nie udało się udostępnić ekranu.</string>
+    <string name="voice_catalog_loading">Wczytywanie głosów w Twoim języku.</string>
+    <string name="voice_catalog_empty">W katalogu nie ma głosów oznaczonych Twoim językiem. Dostępne są głosy standardowe.</string>
+    <string name="voice_catalog_error">Nie udało się wczytać katalogu głosów. Dostępne są głosy standardowe.</string>
+    <string name="voice_sample_text">Cześć. Tak brzmi mój głos w aplikacji Proactiview.</string>
 </resources>

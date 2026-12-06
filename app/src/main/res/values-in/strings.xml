@@ -6,7 +6,6 @@
     <string name="voice_heading">Suara asisten</string>
     <string name="voice_button">Pilih suara (%1$s)</string>
     <string name="voice_default">Suara bawaan Gemini</string>
-    <string name="voice_preview">Putar sampel</string>
     <string name="voice_preview_stop">Hentikan sampel</string>
     <string name="voice_preview_error">Sampel suara tidak dapat diputar. Periksa koneksi internet Anda.</string>
     <string name="echo_protection">Perlindungan gema tambahan</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">Dapatkan kunci API</string>
     <string name="open_billing">Periksa saldo kredit di Google AI Studio</string>
     <string name="no_browser">Tidak ada browser yang dapat membuka Google AI Studio.</string>
-    <string name="back">Kembali</string>
     <string name="history">Riwayat percakapan</string>
     <string name="history_empty">Belum ada percakapan tersimpan.</string>
     <string name="favorites">Percakapan favorit</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">Data tidak dapat diekspor.</string>
     <string name="shortcut_pin">Tambahkan pintasan percakapan ke layar utama</string>
     <string name="shortcut_pin_error">Peluncur tidak dapat menyematkan pintasan.</string>
+    <string name="navigate_up">Naik satu tingkat</string>
+    <string name="camera_light_enable">Nyalakan lampu kamera</string>
+    <string name="camera_light_disable">Matikan lampu kamera</string>
+    <string name="flashlight_enable">Nyalakan senter</string>
+    <string name="flashlight_disable">Matikan senter</string>
+    <string name="camera_light_without_camera">Aktifkan kamera untuk menggunakan lampunya.</string>
+    <string name="camera_light_missing">Kamera yang dipilih tidak memiliki lampu yang tersedia.</string>
+    <string name="light_unavailable">Lampu tidak tersedia atau sedang digunakan.</string>
+    <string name="light_on">Lampu menyala.</string>
+    <string name="light_off">Lampu mati.</string>
+    <string name="call_media_paused">Mikrofon, kamera, dan lampu mati.</string>
+    <string name="call_media_resumed">Melanjutkan.</string>
+    <string name="call_pause_light_error">Mikrofon dan kamera mati. Senter tidak dapat dimatikan.</string>
+    <string name="call_shake_hint">Goyangkan ponsel untuk mematikan mikrofon, kamera, dan lampu. Goyangkan lagi untuk memulihkannya.</string>
+    <string name="voice_catalog_loading">Memuat suara untuk bahasa Anda.</string>
+    <string name="voice_catalog_empty">Katalog tidak berisi suara berlabel bahasa Anda. Suara standar tersedia.</string>
+    <string name="voice_catalog_error">Katalog suara tidak dapat dimuat. Suara standar tersedia.</string>
+    <string name="voice_sample_text">Halo. Seperti inilah suara saya di Proactiview.</string>
+    <string name="settings_unsaved">Simpan perubahan setelan?</string>
+    <string name="settings_discard">Buang perubahan</string>
+    <string name="shake_enabled">Gestur menggoyangkan ponsel saat panggilan</string>
+    <string name="shake_sensitivity">Sensitivitas guncangan</string>
+    <string name="shake_sensitivity_low">Rendah</string>
+    <string name="shake_sensitivity_standard">Standar</string>
+    <string name="shake_sensitivity_high">Tinggi</string>
 </resources>

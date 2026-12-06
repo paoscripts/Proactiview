@@ -108,4 +108,14 @@
     <string name="backup_exported">Данные экспортированы.</string>
     <string name="backup_import_error">Не удалось импортировать эту копию Proactiview.</string>
     <string name="backup_export_error">Не удалось экспортировать данные.</string>
+    <string name="screen_share_start">Поделиться основным экраном</string>
+    <string name="screen_share_stop">Прекратить показ экрана</string>
+    <string name="screen_share_starting">Запуск показа экрана.</string>
+    <string name="screen_sharing">Основной экран транслируется.</string>
+    <string name="screen_share_off">Показ экрана остановлен.</string>
+    <string name="screen_share_error">Не удалось начать показ экрана.</string>
+    <string name="voice_catalog_loading">Загружаются голоса для вашего языка.</string>
+    <string name="voice_catalog_empty">В каталоге нет голосов с меткой вашего языка. Доступны стандартные голоса.</string>
+    <string name="voice_catalog_error">Не удалось загрузить каталог голосов. Доступны стандартные голоса.</string>
+    <string name="voice_sample_text">Здравствуйте. Вот как звучит мой голос в Proactiview.</string>
 </resources>

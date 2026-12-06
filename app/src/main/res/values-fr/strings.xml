@@ -6,7 +6,6 @@
     <string name="voice_heading">Voix de l’assistant</string>
     <string name="voice_button">Choisir la voix (%1$s)</string>
     <string name="voice_default">Voix par défaut de Gemini</string>
-    <string name="voice_preview">Écouter un extrait</string>
     <string name="voice_preview_stop">Arrêter l’extrait</string>
     <string name="voice_preview_error">Impossible de lire l’extrait vocal. Vérifiez votre connexion Internet.</string>
     <string name="echo_protection">Protection supplémentaire contre l’écho</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">Obtenir une clé API</string>
     <string name="open_billing">Consulter le solde de crédits dans Google AI Studio</string>
     <string name="no_browser">Aucun navigateur ne peut ouvrir Google AI Studio.</string>
-    <string name="back">Retour</string>
     <string name="history">Historique des conversations</string>
     <string name="history_empty">Aucune conversation enregistrée.</string>
     <string name="favorites">Conversations favorites</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">Impossible d’exporter les données.</string>
     <string name="shortcut_pin">Ajouter le raccourci de conversation à l’écran d’accueil</string>
     <string name="shortcut_pin_error">Le lanceur n’a pas pu épingler le raccourci.</string>
+    <string name="navigate_up">Remonter d’un niveau</string>
+    <string name="camera_light_enable">Allumer la lampe de la caméra</string>
+    <string name="camera_light_disable">Éteindre la lampe de la caméra</string>
+    <string name="flashlight_enable">Allumer la lampe torche</string>
+    <string name="flashlight_disable">Éteindre la lampe torche</string>
+    <string name="camera_light_without_camera">Activez la caméra pour utiliser sa lampe.</string>
+    <string name="camera_light_missing">La lampe de la caméra sélectionnée est indisponible.</string>
+    <string name="light_unavailable">La lampe est indisponible ou déjà utilisée.</string>
+    <string name="light_on">Lampe allumée.</string>
+    <string name="light_off">Lampe éteinte.</string>
+    <string name="call_media_paused">Micro, caméra et lumières désactivés.</string>
+    <string name="call_media_resumed">Reprise.</string>
+    <string name="call_pause_light_error">Le micro et la caméra sont désactivés. Impossible d’éteindre la lampe torche.</string>
+    <string name="call_shake_hint">Secouez le téléphone pour couper le micro, la caméra et les lumières. Secouez-le de nouveau pour les rétablir.</string>
+    <string name="voice_catalog_loading">Chargement des voix dans votre langue.</string>
+    <string name="voice_catalog_empty">Le catalogue ne contient aucune voix dans votre langue. Les voix standard sont disponibles.</string>
+    <string name="voice_catalog_error">Impossible de charger le catalogue. Les voix standard sont disponibles.</string>
+    <string name="voice_sample_text">Bonjour. Voici à quoi ressemble ma voix dans Proactiview.</string>
+    <string name="settings_unsaved">Enregistrer les modifications des paramètres ?</string>
+    <string name="settings_discard">Ignorer les modifications</string>
+    <string name="shake_enabled">Geste de secousse pendant les appels</string>
+    <string name="shake_sensitivity">Sensibilité à la secousse</string>
+    <string name="shake_sensitivity_low">Faible</string>
+    <string name="shake_sensitivity_standard">Standard</string>
+    <string name="shake_sensitivity_high">Élevée</string>
 </resources>

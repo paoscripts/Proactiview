@@ -3,6 +3,7 @@ package pl.proactivelive.app;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -13,6 +14,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ShortcutManager;
 import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
@@ -26,38 +28,45 @@ import android.os.LocaleList;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.Toolbar;
 import android.window.OnBackInvokedDispatcher;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 public final class MainActivity extends Activity implements ActiveCall.Listener {
@@ -67,14 +76,16 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final String ECHO_PROTECTION_PREFERENCE = "echo_protection";
     private static final String SETTINGS_MIGRATED = "app_settings_migrated";
     private static final String WELCOME_COMPLETE = "welcome_complete";
+    private static final String SHAKE_HINT_SHOWN = "shake_hint_shown";
+    private static final String SHAKE_ENABLED = "shake_enabled";
+    private static final String SHAKE_SENSITIVITY = "shake_sensitivity";
     private static final String PORTABLE_LANGUAGE = "portable_language";
     private static final String WINDOWS_CAMERA = "windows_camera";
     private static final String PROMPT_PREFERENCE_PREFIX = "system_prompt_";
     private static final Pattern KEY_BOUNDARY = Pattern.compile("^[\\p{Z}\\s\\p{Cf}]+|[\\p{Z}\\s\\p{Cf}]+$");
     private static final Pattern KEY_FORMAT = Pattern.compile("[A-Za-z0-9._~-]+");
-    private static final String[] VOICE_NAMES = {
-            "", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"
-    };
+    private static final List<String> VOICE_DEMOS = List.of("", "Aoede", "Charon", "Fenrir", "Kore", "Leda",
+            "Orus", "Puck", "Zephyr");
     private static final int CALL_PERMISSIONS = 1;
     private static final int MICROPHONE_PERMISSION = 2;
     private static final int CAMERA_PERMISSION = 3;
@@ -89,8 +100,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private enum Screen { HOME, WELCOME, SETTINGS, CALL, HISTORY, CONVERSATION }
     private enum ButtonStyle { PRIMARY, SECONDARY, DANGER }
 
+    private record SettingsValues(String voice, String instruction, boolean echoProtection,
+                                  boolean shakeEnabled, int sensitivity) {}
+
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService storage = Executors.newSingleThreadExecutor();
+    private final ExecutorService voiceRequests = Executors.newSingleThreadExecutor();
     private final Runnable saveTranscript = () -> {
         saveScheduled = false;
         persist(this.call);
@@ -104,6 +119,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private final Set<String> selectedConversations = new LinkedHashSet<>();
 
     private ApiKeyStore keys;
+    private ShakeGesture shakeGesture;
     private SharedPreferences preferences;
     private HistoryStore history;
     private Screen screen;
@@ -118,6 +134,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private boolean selectingHistory;
     private boolean historyBusy;
     private boolean backupBusy;
+    private boolean settingsSaving;
+    private BooleanSupplier settingsDirty;
+    private Consumer<Boolean> saveSettings;
+    private AlertDialog settingsConfirmation;
+    private Dialog voicePicker;
     private boolean visible;
     private boolean destroyed;
     private boolean pendingShortcut;
@@ -133,6 +154,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private TextView cameraStatus;
     private Button microphoneButton;
     private Button cameraButton;
+    private Button cameraLightButton;
+    private Button flashlightButton;
+    private RadioButton rearLens;
+    private RadioButton frontLens;
     private Button transcriptButton;
     private LinearLayout transcriptPanel;
     private TextView transcriptPlaceholder;
@@ -148,6 +173,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         preferences = keys.preferences();
         migrateSettings();
         history = new HistoryStore(this);
+        shakeGesture = new ShakeGesture(this, () -> {
+            if (call != null) call.toggleMediaPause();
+        });
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -221,9 +249,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void processShortcut() {
-        if (visible && pendingShortcut) {
+        if (visible && pendingShortcut && !settingsSaving && !backupBusy && settingsConfirmation == null) {
             pendingShortcut = false;
-            requestCall();
+            if (screen == Screen.SETTINGS) leaveSettings(true);
+            else requestCall();
         }
     }
 
@@ -251,7 +280,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (settingsConfirmation != null) settingsConfirmation.dismiss();
+        if (voicePicker != null) voicePicker.dismiss();
+        shakeGesture.stop();
         main.removeCallbacksAndMessages(null);
+        voiceRequests.shutdownNow();
         storage.execute(history::close);
         storage.shutdown();
         super.onDestroy();
@@ -267,7 +300,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (backupBusy) return;
         switch (screen) {
             case HOME, WELCOME -> finish();
-            case SETTINGS -> showHome(0);
+            case SETTINGS -> leaveSettings(false);
             case HISTORY -> {
                 if (selectingHistory) showHistory(favoritesOnly, 0);
                 else showHome(0);
@@ -275,6 +308,30 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             case CONVERSATION -> showHistory(favoritesOnly, 0);
             case CALL -> finishCall(R.string.call_ended);
         }
+    }
+
+    private void leaveSettings(boolean startFromShortcut) {
+        if (backupBusy || settingsSaving || settingsConfirmation != null) return;
+        if (voicePicker != null) voicePicker.dismiss();
+        Runnable leave = () -> {
+            showHome(0);
+            if (startFromShortcut) requestCall();
+        };
+        if (!settingsDirty.getAsBoolean()) {
+            leave.run();
+            return;
+        }
+        AlertDialog confirm = new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_unsaved)
+                .setPositiveButton(R.string.save, (dialog, which) -> saveSettings.accept(startFromShortcut))
+                .setNegativeButton(R.string.settings_discard, (dialog, which) -> leave.run())
+                .setNeutralButton(R.string.cancel, null)
+                .create();
+        settingsConfirmation = confirm;
+        confirm.setOnDismissListener(dialog -> {
+            if (settingsConfirmation == confirm) settingsConfirmation = null;
+        });
+        confirm.show();
     }
 
     private boolean needsWelcome() {
@@ -293,7 +350,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, label(R.string.welcome_description, 17), 0);
         EditText key = keyEditor();
         add(content, key, 18);
-        add(content, button(R.string.key_paste, ButtonStyle.SECONDARY, () -> pasteKey(key)), 4);
+        addKeyActions(button(R.string.key_paste, ButtonStyle.SECONDARY, () -> pasteKey(key)));
         Button save = button(R.string.save, ButtonStyle.PRIMARY, null);
         save.setOnClickListener(view -> {
             if (backupBusy) return;
@@ -321,8 +378,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         key.setOnEditorActionListener((view, action, event) ->
                 action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
         add(content, save, 8);
-        add(content, button(R.string.get_api_key, ButtonStyle.SECONDARY,
-                () -> openInBrowser("https://aistudio.google.com/apikey")), 8);
         add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(false)), 8);
     }
 
@@ -347,7 +402,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         EditText key = keyEditor();
         add(content, key, 4);
         Button paste = button(R.string.key_paste, ButtonStyle.SECONDARY, () -> pasteKey(key));
-        add(content, paste, 4);
+        addKeyActions(paste);
         Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
         remove.setOnClickListener(view -> {
             remove.setTag(true);
@@ -360,6 +415,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
         String promptPreference = systemPromptKey();
         String defaultPrompt = getString(R.string.assistant_instruction);
+        String storedPrompt = preferences.getString(promptPreference, defaultPrompt);
+        SettingsValues previous = new SettingsValues(preferences.getString(VOICE_PREFERENCE, ""),
+                normalizePrompt(storedPrompt, defaultPrompt), preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false),
+                preferences.getBoolean(SHAKE_ENABLED, true), shakeSensitivity().ordinal());
         EditText prompt = new EditText(this);
         prompt.setId(View.generateViewId());
         prompt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
@@ -370,7 +429,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         prompt.setTextColor(INK);
         prompt.setHintTextColor(SECONDARY_INK);
         prompt.setHint(R.string.system_prompt);
-        prompt.setText(preferences.getString(promptPreference, defaultPrompt));
+        prompt.setText(storedPrompt);
         TextView promptHeading = heading(R.string.system_prompt, 20);
         promptHeading.setLabelFor(prompt.getId());
         add(content, promptHeading, 20);
@@ -380,8 +439,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
         add(content, heading(R.string.voice_heading, 20), 20);
         Button voice = button(0, ButtonStyle.SECONDARY, null);
-        setVoiceChoice(voice, preferences.getString(VOICE_PREFERENCE, ""));
-        voice.setOnClickListener(view -> chooseVoice(voice));
+        setVoiceChoice(voice, previous.voice());
+        voice.setOnClickListener(view -> chooseVoice(voice, normalizeKey(key.getText())));
         add(content, voice, 4);
 
         CheckBox echoProtection = new CheckBox(this);
@@ -389,13 +448,36 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         echoProtection.setTextColor(INK);
         echoProtection.setTextSize(17);
         echoProtection.setMinHeight(dp(48));
-        echoProtection.setChecked(preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false));
+        echoProtection.setChecked(previous.echoProtection());
         add(content, echoProtection, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
-        add(content, button(R.string.get_api_key, ButtonStyle.SECONDARY,
-                () -> openInBrowser("https://aistudio.google.com/apikey")), 20);
+
+        Switch shakeEnabled = new Switch(this);
+        shakeEnabled.setText(R.string.shake_enabled);
+        shakeEnabled.setTextSize(17);
+        shakeEnabled.setTextColor(INK);
+        shakeEnabled.setMinHeight(dp(48));
+        shakeEnabled.setChecked(previous.shakeEnabled());
+        shakeEnabled.setContentDescription(getString(R.string.shake_enabled) + ". " + getString(R.string.call_shake_hint));
+        add(content, shakeEnabled, 20);
+        TextView shakeHelp = label(R.string.call_shake_hint, 15);
+        shakeHelp.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        add(content, shakeHelp, 0);
+        add(content, heading(R.string.shake_sensitivity, 18), 4);
+        RadioGroup sensitivity = new RadioGroup(this);
+        sensitivity.setOrientation(RadioGroup.VERTICAL);
+        List<RadioButton> levels = List.of(lens(R.string.shake_sensitivity_low),
+                lens(R.string.shake_sensitivity_standard), lens(R.string.shake_sensitivity_high));
+        for (RadioButton level : levels) {
+            sensitivity.addView(level, new RadioGroup.LayoutParams(-1, -2));
+            level.setEnabled(previous.shakeEnabled());
+        }
+        sensitivity.check(levels.get(previous.sensitivity()).getId());
+        shakeEnabled.setOnCheckedChangeListener((view, enabled) -> levels.forEach(level -> level.setEnabled(enabled)));
+        add(content, sensitivity, 0);
+
         add(content, button(R.string.open_billing, ButtonStyle.SECONDARY,
-                () -> openInBrowser("https://aistudio.google.com/billing")), 8);
+                () -> openInBrowser("https://aistudio.google.com/billing")), 20);
         add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY, this::pinConversationShortcut), 8);
         add(content, heading(R.string.backup_heading, 20), 20);
         add(content, label(R.string.backup_notice, 15), 0);
@@ -408,67 +490,65 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(actions, notice, 0);
         add(actions, save, 0);
         pinActions(actions, false);
-        save.setOnClickListener(view -> {
-            if (backupBusy) return;
+        Supplier<SettingsValues> edited = () -> new SettingsValues((String) voice.getTag(),
+                normalizePrompt(prompt.getText().toString(), defaultPrompt), echoProtection.isChecked(),
+                shakeEnabled.isChecked(), sensitivity.indexOfChild(sensitivity.findViewById(sensitivity.getCheckedRadioButtonId())));
+        settingsDirty = () -> keyChanged(normalizeKey(key.getText()), (String) key.getTag(),
+                Boolean.TRUE.equals(remove.getTag())) || !previous.equals(edited.get());
+        saveSettings = startFromShortcut -> {
+            if (backupBusy || settingsSaving) return;
             String value = normalizeKey(key.getText());
             if (!value.isEmpty() && !KEY_FORMAT.matcher(value).matches()) {
                 key.setError(getText(R.string.key_invalid));
                 key.requestFocus();
                 return;
             }
-            String storedKey = (String) key.getTag();
-            boolean updateKey = Boolean.TRUE.equals(remove.getTag())
-                    || (storedKey == null ? !value.isEmpty() : !value.equals(storedKey));
-            String selectedVoice = (String) voice.getTag();
-            boolean protectFromEcho = echoProtection.isChecked();
-            String instruction = prompt.getText().toString().trim();
+            boolean updateKey = keyChanged(value, (String) key.getTag(), Boolean.TRUE.equals(remove.getTag()));
+            SettingsValues next = edited.get();
+            boolean beginCall = continueToCall || startFromShortcut;
+            settingsSaving = true;
+            voicePreview.stop();
             save.setEnabled(false);
             remove.setEnabled(false);
             load(() -> {
                 SharedPreferences.Editor editor = preferences.edit()
-                        .putString(VOICE_PREFERENCE, selectedVoice)
-                        .putBoolean(ECHO_PROTECTION_PREFERENCE, protectFromEcho);
+                        .putString(VOICE_PREFERENCE, next.voice())
+                        .putBoolean(ECHO_PROTECTION_PREFERENCE, next.echoProtection())
+                        .putBoolean(SHAKE_ENABLED, next.shakeEnabled())
+                        .putInt(SHAKE_SENSITIVITY, next.sensitivity());
                 if (!value.isEmpty() || keys.hasKey()) editor.putBoolean(WELCOME_COMPLETE, true);
-                if (instruction.isEmpty() || defaultPrompt.equals(instruction)) editor.remove(promptPreference);
-                else editor.putString(promptPreference, instruction);
+                if (next.instruction().isEmpty()) editor.remove(promptPreference);
+                else editor.putString(promptPreference, next.instruction());
                 if (updateKey) keys.update(editor, value);
                 if (!editor.commit()) throw new IOException("Could not save settings");
                 return null;
             }, ignored -> {
-                if (updateKey || storedKey != null) key.setTag(value);
-                if (value.equals(normalizeKey(key.getText()))) key.setText(value);
-                key.setError(null);
-                remove.setTag(null);
-                save.setEnabled(true);
-                remove.setEnabled(true);
-                remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
                 getSystemService(InputMethodManager.class).hideSoftInputFromWindow(key.getWindowToken(), 0);
-                if (continueToCall && !value.isEmpty()) {
-                    HistoryStore.Conversation selected = pendingConversation;
-                    showHome(R.string.settings_saved);
-                    if (visible) requestCall(selected);
-                } else {
-                    setNotice(continueToCall ? R.string.key_missing : R.string.settings_saved);
-                }
+                HistoryStore.Conversation selected = pendingConversation;
+                showHome(beginCall && !keys.hasKey() ? R.string.key_missing : R.string.settings_saved);
+                if (beginCall && visible && keys.hasKey()) requestCall(selected);
+                else processShortcut();
             }, () -> {
+                settingsSaving = false;
                 setNotice(R.string.settings_save_error);
                 save.setEnabled(true);
                 remove.setEnabled(true);
             });
-        });
+        };
+        save.setOnClickListener(view -> saveSettings.accept(false));
         key.setOnEditorActionListener((view, action, event) ->
                 action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
 
         if (keys.hasKey()) {
             key.setEnabled(false);
             paste.setEnabled(false);
-            save.setEnabled(false);
+            voice.setEnabled(false);
             remove.setEnabled(false);
             Runnable enableKeyControls = () -> {
                 key.setEnabled(true);
                 paste.setEnabled(true);
-                save.setEnabled(true);
-                remove.setEnabled(true);
+                voice.setEnabled(true);
+                remove.setEnabled(!settingsSaving);
             };
             load(keys::read, value -> {
                 key.setTag(value);
@@ -480,6 +560,33 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 enableKeyControls.run();
             });
         }
+    }
+
+    private static boolean keyChanged(String entered, String stored, boolean removed) {
+        return stored == null ? !entered.isEmpty() || removed : !entered.equals(stored);
+    }
+
+    private static String normalizePrompt(String instruction, String defaultPrompt) {
+        String normalized = instruction.trim();
+        return normalized.equals(defaultPrompt.trim()) ? "" : normalized;
+    }
+
+    private ShakeGesture.Sensitivity shakeSensitivity() {
+        return ShakeGesture.Sensitivity.fromPreference(preferences.getInt(SHAKE_SENSITIVITY,
+                ShakeGesture.Sensitivity.STANDARD.ordinal()));
+    }
+
+    private void addKeyActions(Button paste) {
+        LinearLayout row = new LinearLayout(this);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        row.setBaselineAligned(false);
+        Button getKey = button(R.string.get_api_key, ButtonStyle.SECONDARY,
+                () -> openInBrowser("https://aistudio.google.com/apikey"));
+        LinearLayout.LayoutParams left = new LinearLayout.LayoutParams(0, -2, 1);
+        left.rightMargin = dp(8);
+        row.addView(paste, left);
+        row.addView(getKey, new LinearLayout.LayoutParams(0, -2, 1));
+        add(content, row, 4);
     }
 
     private EditText keyEditor() {
@@ -596,7 +703,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private void importBackup(PortableBackup backup) throws Exception {
         if ((!backup.apiKey().isEmpty() && !KEY_FORMAT.matcher(backup.apiKey()).matches())
-                || !Arrays.asList(VOICE_NAMES).contains(backup.voice())) throw new IOException("Invalid settings");
+                || !GeminiVoices.validVoiceId(backup.voice())) throw new IOException("Invalid settings");
         SharedPreferences.Editor editor = preferences.edit()
                 .putString(VOICE_PREFERENCE, backup.voice())
                 .putBoolean(ECHO_PROTECTION_PREFERENCE, backup.echoProtection())
@@ -636,38 +743,85 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return value == null ? "" : KEY_BOUNDARY.matcher(value).replaceAll("");
     }
 
-    private void chooseVoice(Button button) {
+    private void chooseVoice(Button button, String key) {
+        if (!KEY_FORMAT.matcher(key).matches()) {
+            showVoicePicker(button, "", Collections.emptyList());
+            return;
+        }
+        button.setEnabled(false);
+        setNotice(R.string.voice_catalog_loading);
+        Locale locale = Locale.forLanguageTag(getString(R.string.prompt_language));
+        load(voiceRequests, () -> GeminiVoices.list(key, locale), voices -> {
+            button.setEnabled(true);
+            if (visible && !backupBusy && !settingsSaving && settingsConfirmation == null) {
+                setNotice(voices.isEmpty() ? R.string.voice_catalog_empty : 0);
+                showVoicePicker(button, key, voices);
+            } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
+        }, () -> {
+            button.setEnabled(true);
+            if (visible && !backupBusy && !settingsSaving && settingsConfirmation == null) {
+                setNotice(R.string.voice_catalog_error);
+                showVoicePicker(button, key, Collections.emptyList());
+            } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
+        });
+    }
+
+    private void showVoicePicker(Button button, String key, List<GeminiVoices.Voice> voices) {
         String current = (String) button.getTag();
-        int selected = Math.max(0, Arrays.asList(VOICE_NAMES).indexOf(current));
-        CharSequence[] choices = new CharSequence[VOICE_NAMES.length];
-        for (int i = 0; i < VOICE_NAMES.length; i++) choices[i] = voiceLabel(VOICE_NAMES[i]);
-        AlertDialog picker = new AlertDialog.Builder(this)
-                .setTitle(R.string.voice_heading)
-                .setSingleChoiceItems(choices, selected, (dialog, index) -> voicePreview.stop())
-                .setNeutralButton(R.string.voice_preview, null)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    int index = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
-                    setVoiceChoice(button, VOICE_NAMES[index]);
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .create();
-        picker.setOnShowListener(dialog -> {
-            Button preview = picker.getButton(AlertDialog.BUTTON_NEUTRAL);
-            preview.setOnClickListener(view -> {
-                if (voicePreview.isActive()) {
-                    voicePreview.stop();
-                    return;
-                }
-                int index = picker.getListView().getCheckedItemPosition();
-                preview.setText(R.string.voice_preview_stop);
-                voicePreview.play(VOICE_NAMES[index], failed -> {
-                    preview.setText(R.string.voice_preview);
-                    if (failed) Toast.makeText(this, R.string.voice_preview_error, Toast.LENGTH_LONG).show();
-                });
+        Map<String, String> options = new LinkedHashMap<>();
+        options.put("", getString(R.string.voice_default));
+        if (voices.isEmpty()) {
+            for (String id : VOICE_DEMOS) options.put(id, voiceLabel(id));
+        } else {
+            for (GeminiVoices.Voice voice : voices) options.put(voice.id(), voice.label());
+        }
+        options.putIfAbsent(current, voiceLabel(current));
+        List<String> ids = new ArrayList<>(options.keySet());
+        List<String> choices = new ArrayList<>(options.values());
+        int selected = ids.indexOf(current);
+        Dialog picker = new Dialog(this, R.style.AppTheme);
+        voicePicker = picker;
+        LinearLayout layout = column();
+        if (Build.VERSION.SDK_INT >= 28) layout.setAccessibilityPaneTitle(getText(R.string.voice_heading));
+        Toolbar header = addUpToolbar(layout, picker::dismiss);
+        header.setTitle(R.string.voice_heading);
+        header.setTitleTextColor(INK);
+
+        ListView list = new ListView(this);
+        list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_single_choice, choices));
+        list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        list.setItemChecked(selected, true);
+        list.setSelection(selected);
+        layout.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        Button stop = button(R.string.voice_preview_stop, ButtonStyle.SECONDARY, voicePreview::stop);
+        stop.setEnabled(false);
+        add(layout, stop, 0);
+        list.setOnItemClickListener((parent, row, index, itemId) -> {
+            String id = ids.get(index);
+            setVoiceChoice(button, id, choices.get(index));
+            voicePreview.stop();
+            boolean useDemo = id.isEmpty() || (voices.isEmpty() && VOICE_DEMOS.contains(id));
+            if (!useDemo && key.isEmpty()) {
+                Toast.makeText(this, R.string.key_missing, Toast.LENGTH_LONG).show();
+                return;
+            }
+            stop.setEnabled(true);
+            voicePreview.play(id, key, getString(R.string.voice_sample_text), useDemo, failed -> {
+                stop.setEnabled(false);
+                if (failed) Toast.makeText(this, R.string.voice_preview_error, Toast.LENGTH_LONG).show();
             });
         });
-        picker.setOnDismissListener(dialog -> voicePreview.stop());
+        picker.setOnDismissListener(dialog -> {
+            if (voicePicker == picker) voicePicker = null;
+            voicePreview.stop();
+        });
+        Window window = picker.getWindow();
+        if (Build.VERSION.SDK_INT >= 30 && window != null) window.setDecorFitsSystemWindows(false);
+        applyInsets(layout);
+        picker.setContentView(layout);
         picker.show();
+        if (window != null) window.setLayout(-1, -1);
     }
 
     private String voiceLabel(String voiceName) {
@@ -675,8 +829,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void setVoiceChoice(Button button, String voiceName) {
+        setVoiceChoice(button, voiceName, voiceLabel(voiceName));
+    }
+
+    private void setVoiceChoice(Button button, String voiceName, CharSequence label) {
         button.setTag(voiceName);
-        button.setText(getString(R.string.voice_button, voiceLabel(voiceName)));
+        button.setText(getString(R.string.voice_button, label));
     }
 
     private void openInBrowser(String address) {
@@ -779,7 +937,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void showCall() {
-        screen(Screen.CALL, R.string.call_heading, false);
+        screen(Screen.CALL, R.string.call_heading, true);
         setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         liveRows.clear();
@@ -813,13 +971,17 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, heading(R.string.lens_heading, 18), 14);
         RadioGroup lenses = new RadioGroup(this);
         lenses.setOrientation(RadioGroup.VERTICAL);
-        RadioButton rear = lens(R.string.lens_back);
-        RadioButton front = lens(R.string.lens_front);
-        lenses.addView(rear, new RadioGroup.LayoutParams(-1, -2));
-        lenses.addView(front, new RadioGroup.LayoutParams(-1, -2));
-        lenses.check(rear.getId());
-        lenses.setOnCheckedChangeListener((group, id) -> call.setFrontCamera(id == front.getId()));
+        rearLens = lens(R.string.lens_back);
+        frontLens = lens(R.string.lens_front);
+        lenses.addView(rearLens, new RadioGroup.LayoutParams(-1, -2));
+        lenses.addView(frontLens, new RadioGroup.LayoutParams(-1, -2));
+        lenses.check(rearLens.getId());
+        lenses.setOnCheckedChangeListener((group, id) -> call.setFrontCamera(id == frontLens.getId()));
         add(content, lenses, 0);
+        cameraLightButton = button(0, ButtonStyle.SECONDARY, () -> toggleLight(false));
+        add(content, cameraLightButton, 8);
+        flashlightButton = button(0, ButtonStyle.SECONDARY, () -> toggleLight(true));
+        add(content, flashlightButton, 4);
         transcriptButton = button(R.string.show_transcript, ButtonStyle.SECONDARY, this::toggleTranscript);
         add(content, transcriptButton, 10);
         transcriptPanel = column();
@@ -829,11 +991,30 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(transcriptPanel, transcriptPlaceholder, 6);
         add(content, transcriptPanel, 16);
         onStateChanged();
+        boolean shakeEnabled = preferences.getBoolean(SHAKE_ENABLED, true);
+        if (shakeEnabled && shakeGesture.start(shakeSensitivity()) && !preferences.getBoolean(SHAKE_HINT_SHOWN, false)) {
+            setNotice(R.string.call_shake_hint);
+            preferences.edit().putBoolean(SHAKE_HINT_SHOWN, true).apply();
+        }
+    }
+
+    private void toggleLight(boolean flashlight) {
+        boolean enable = !(flashlight ? call.flashlightOn() : call.cameraLightOn());
+        ActiveCall.LightResult result = call.setLight(flashlight, enable);
+        setNotice(result == ActiveCall.LightResult.APPLIED
+                ? (enable ? R.string.light_on : R.string.light_off) : result.message);
     }
 
     @Override
     public void onStateChanged() {
         if (call == null) return;
+        boolean controlsEnabled = !call.isMediaPaused();
+        microphoneButton.setEnabled(controlsEnabled);
+        cameraButton.setEnabled(controlsEnabled);
+        cameraLightButton.setEnabled(controlsEnabled);
+        flashlightButton.setEnabled(controlsEnabled);
+        rearLens.setEnabled(controlsEnabled);
+        frontLens.setEnabled(controlsEnabled);
         textIfChanged(callStatus, call.status);
         textIfChanged(microphoneButton, call.wantsMicrophone() ? R.string.mic_mute : R.string.mic_unmute);
         textIfChanged(microphoneStatus, switch (call.microphoneState) {
@@ -849,6 +1030,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             case ON -> R.string.camera_sharing;
             case ERROR -> R.string.camera_error;
         });
+        textIfChanged(cameraLightButton, call.cameraLightOn()
+                ? R.string.camera_light_disable : R.string.camera_light_enable);
+        textIfChanged(flashlightButton, call.flashlightOn()
+                ? R.string.flashlight_disable : R.string.flashlight_enable);
+    }
+
+    @Override
+    public void onMediaNotice(int message) {
+        if (call != null) setNotice(message);
     }
 
     @Override
@@ -914,6 +1104,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private void finishCall(int status) {
         if (call == null) return;
+        shakeGesture.stop();
         main.removeCallbacks(saveTranscript);
         main.removeCallbacks(refreshTranscript);
         saveScheduled = false;
@@ -1144,8 +1335,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private <T> void load(Callable<T> read, Consumer<T> success, Runnable failure) {
+        load(storage, read, success, failure);
+    }
+
+    private <T> void load(ExecutorService worker, Callable<T> read, Consumer<T> success, Runnable failure) {
         int generation = screenGeneration;
-        storage.execute(() -> {
+        worker.execute(() -> {
             try {
                 T result = read.call();
                 main.post(() -> {
@@ -1160,35 +1355,59 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void screen(Screen destination, int title, boolean back) {
+        if (voicePicker != null) voicePicker.dismiss();
+        if (settingsConfirmation != null) settingsConfirmation.dismiss();
+        settingsSaving = false;
+        settingsDirty = null;
+        saveSettings = null;
         starting = false;
         historyBusy = false;
         screen = destination;
         screenGeneration++;
         page = column();
         if (Build.VERSION.SDK_INT >= 28) page.setAccessibilityPaneTitle(getText(title));
+        if (back) addUpToolbar(page, this::goBack);
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         content = column();
         content.setPadding(dp(20), dp(14), dp(20), dp(24));
         scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
-        if (Build.VERSION.SDK_INT >= 30) page.setOnApplyWindowInsetsListener((view, insets) -> {
-            Insets padding = insets.getInsets(WindowInsets.Type.systemBars()
-                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-            view.setPadding(padding.left, padding.top, padding.right, padding.bottom);
-            return insets;
-        });
+        applyInsets(page);
         setContentView(page);
-        if (back) add(content, button(R.string.back, ButtonStyle.SECONDARY, this::goBack), 0);
         View heading = destination == Screen.HOME ? homeHeading() : heading(title, 30);
         LinearLayout.LayoutParams titleLayout = new LinearLayout.LayoutParams(-1, -2);
-        titleLayout.topMargin = dp(back ? 12 : 4);
+        titleLayout.topMargin = dp(4);
         titleLayout.bottomMargin = dp(12);
         content.addView(heading, titleLayout);
         notice = label(0, 16);
         notice.setVisibility(View.GONE);
         notice.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(content, notice, 0);
+    }
+
+    private Toolbar addUpToolbar(LinearLayout parent, Runnable goUp) {
+        Toolbar toolbar = new Toolbar(this);
+        TypedArray style = obtainStyledAttributes(new int[]{android.R.attr.homeAsUpIndicator,
+                android.R.attr.actionBarSize});
+        try {
+            toolbar.setNavigationIcon(style.getDrawable(0));
+            toolbar.setNavigationContentDescription(R.string.navigate_up);
+            toolbar.setNavigationOnClickListener(view -> goUp.run());
+            parent.addView(toolbar, new LinearLayout.LayoutParams(-1, style.getDimensionPixelSize(1, dp(56))));
+        } finally {
+            style.recycle();
+        }
+        return toolbar;
+    }
+
+    private void applyInsets(View root) {
+        if (Build.VERSION.SDK_INT >= 30) root.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets padding = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            view.setPadding(padding.left, padding.top, padding.right, padding.bottom);
+            return insets;
+        });
     }
 
     private LinearLayout homeHeading() {
@@ -1218,7 +1437,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private void pinActions(LinearLayout actions, boolean atTop) {
         actions.setPadding(dp(20), dp(6), dp(20), dp(6));
         actions.setBackgroundColor(0xfff5f8f5);
-        page.addView(actions, atTop ? 0 : page.getChildCount(), new LinearLayout.LayoutParams(-1, -2));
+        page.addView(actions, atTop ? page.indexOfChild(scroll) : page.getChildCount(),
+                new LinearLayout.LayoutParams(-1, -2));
     }
 
     private LinearLayout dialogField(EditText field) {

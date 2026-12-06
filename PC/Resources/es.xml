@@ -108,4 +108,14 @@
     <string name="backup_exported">Datos exportados.</string>
     <string name="backup_import_error">No se pudo importar esta copia de Proactiview.</string>
     <string name="backup_export_error">No se pudieron exportar los datos.</string>
+    <string name="screen_share_start">Compartir pantalla principal</string>
+    <string name="screen_share_stop">Dejar de compartir pantalla</string>
+    <string name="screen_share_starting">Iniciando la pantalla compartida.</string>
+    <string name="screen_sharing">Compartiendo la pantalla principal.</string>
+    <string name="screen_share_off">Se detuvo la pantalla compartida.</string>
+    <string name="screen_share_error">No se pudo compartir la pantalla.</string>
+    <string name="voice_catalog_loading">Cargando voces para tu idioma.</string>
+    <string name="voice_catalog_empty">El catálogo no tiene voces etiquetadas para tu idioma. Puedes elegir una voz estándar.</string>
+    <string name="voice_catalog_error">No se pudo cargar el catálogo. Puedes elegir una voz estándar.</string>
+    <string name="voice_sample_text">Hola. Así suena mi voz en Proactiview.</string>
 </resources>

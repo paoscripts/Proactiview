@@ -108,4 +108,14 @@
     <string name="backup_exported">已导出数据。</string>
     <string name="backup_import_error">无法导入此 Proactiview 备份。</string>
     <string name="backup_export_error">无法导出数据。</string>
+    <string name="screen_share_start">共享主屏幕</string>
+    <string name="screen_share_stop">停止共享屏幕</string>
+    <string name="screen_share_starting">正在开始共享屏幕。</string>
+    <string name="screen_sharing">正在共享主屏幕。</string>
+    <string name="screen_share_off">已停止共享屏幕。</string>
+    <string name="screen_share_error">无法共享屏幕。</string>
+    <string name="voice_catalog_loading">正在加载你所用语言的语音。</string>
+    <string name="voice_catalog_empty">目录中没有标记为你所用语言的语音。可以选择标准语音。</string>
+    <string name="voice_catalog_error">无法加载语音目录。可以选择标准语音。</string>
+    <string name="voice_sample_text">你好。这就是我在 Proactiview 中的声音。</string>
 </resources>

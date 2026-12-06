@@ -108,4 +108,14 @@
     <string name="backup_exported">Data diekspor.</string>
     <string name="backup_import_error">Cadangan Proactiview ini tidak dapat diimpor.</string>
     <string name="backup_export_error">Data tidak dapat diekspor.</string>
+    <string name="screen_share_start">Bagikan layar utama</string>
+    <string name="screen_share_stop">Hentikan berbagi layar</string>
+    <string name="screen_share_starting">Memulai berbagi layar.</string>
+    <string name="screen_sharing">Sedang berbagi layar utama.</string>
+    <string name="screen_share_off">Berbagi layar dihentikan.</string>
+    <string name="screen_share_error">Layar tidak dapat dibagikan.</string>
+    <string name="voice_catalog_loading">Memuat suara untuk bahasa Anda.</string>
+    <string name="voice_catalog_empty">Katalog tidak berisi suara berlabel bahasa Anda. Suara standar tersedia.</string>
+    <string name="voice_catalog_error">Katalog suara tidak dapat dimuat. Suara standar tersedia.</string>
+    <string name="voice_sample_text">Halo. Seperti inilah suara saya di Proactiview.</string>
 </resources>

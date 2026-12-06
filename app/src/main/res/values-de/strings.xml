@@ -6,7 +6,6 @@
     <string name="voice_heading">Stimme des Assistenten</string>
     <string name="voice_button">Stimme auswählen (%1$s)</string>
     <string name="voice_default">Gemini-Standardstimme</string>
-    <string name="voice_preview">Hörprobe abspielen</string>
     <string name="voice_preview_stop">Hörprobe stoppen</string>
     <string name="voice_preview_error">Die Hörprobe konnte nicht abgespielt werden. Prüfe deine Internetverbindung.</string>
     <string name="echo_protection">Zusätzlicher Echoschutz</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">API-Schlüssel abrufen</string>
     <string name="open_billing">Guthaben in Google AI Studio prüfen</string>
     <string name="no_browser">Kein Browser zum Öffnen von Google AI Studio verfügbar.</string>
-    <string name="back">Zurück</string>
     <string name="history">Gesprächsverlauf</string>
     <string name="history_empty">Keine gespeicherten Gespräche.</string>
     <string name="favorites">Favorisierte Gespräche</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">Daten konnten nicht exportiert werden.</string>
     <string name="shortcut_pin">Gesprächsverknüpfung zum Startbildschirm hinzufügen</string>
     <string name="shortcut_pin_error">Der Launcher konnte die Verknüpfung nicht anheften.</string>
+    <string name="navigate_up">Nach oben navigieren</string>
+    <string name="camera_light_enable">Kameralicht einschalten</string>
+    <string name="camera_light_disable">Kameralicht ausschalten</string>
+    <string name="flashlight_enable">Taschenlampe einschalten</string>
+    <string name="flashlight_disable">Taschenlampe ausschalten</string>
+    <string name="camera_light_without_camera">Schalten Sie die Kamera ein, um ihr Licht zu verwenden.</string>
+    <string name="camera_light_missing">Für die gewählte Kamera ist kein Licht verfügbar.</string>
+    <string name="light_unavailable">Das Licht ist nicht verfügbar oder wird bereits verwendet.</string>
+    <string name="light_on">Licht eingeschaltet.</string>
+    <string name="light_off">Licht ausgeschaltet.</string>
+    <string name="call_media_paused">Mikrofon, Kamera und Licht aus.</string>
+    <string name="call_media_resumed">Wird fortgesetzt.</string>
+    <string name="call_pause_light_error">Mikrofon und Kamera sind aus. Die Taschenlampe konnte nicht ausgeschaltet werden.</string>
+    <string name="call_shake_hint">Schütteln schaltet Mikrofon, Kamera und Licht aus. Erneut schütteln stellt sie wieder her.</string>
+    <string name="voice_catalog_loading">Stimmen für Ihre Sprache werden geladen.</string>
+    <string name="voice_catalog_empty">Der Katalog enthält keine Stimmen mit Ihrer Sprache. Standardstimmen sind verfügbar.</string>
+    <string name="voice_catalog_error">Der Stimmenkatalog konnte nicht geladen werden. Standardstimmen sind verfügbar.</string>
+    <string name="voice_sample_text">Hallo. So klingt meine Stimme in Proactiview.</string>
+    <string name="settings_unsaved">Änderungen an den Einstellungen speichern?</string>
+    <string name="settings_discard">Änderungen verwerfen</string>
+    <string name="shake_enabled">Schüttelgeste während Anrufen</string>
+    <string name="shake_sensitivity">Empfindlichkeit der Schüttelgeste</string>
+    <string name="shake_sensitivity_low">Niedrig</string>
+    <string name="shake_sensitivity_standard">Standard</string>
+    <string name="shake_sensitivity_high">Hoch</string>
 </resources>

@@ -6,7 +6,6 @@
     <string name="voice_heading">アシスタントの声</string>
     <string name="voice_button">声を選択（%1$s）</string>
     <string name="voice_default">Gemini のデフォルトの声</string>
-    <string name="voice_preview">サンプルを再生</string>
     <string name="voice_preview_stop">サンプルを停止</string>
     <string name="voice_preview_error">音声サンプルを再生できませんでした。インターネット接続を確認してください。</string>
     <string name="echo_protection">追加のエコー対策</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">API キーを取得</string>
     <string name="open_billing">Google AI Studio でクレジット残高を確認</string>
     <string name="no_browser">Google AI Studio を開けるブラウザがありません。</string>
-    <string name="back">戻る</string>
     <string name="history">会話履歴</string>
     <string name="history_empty">保存された会話はありません。</string>
     <string name="favorites">お気に入りの会話</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">データをエクスポートできませんでした。</string>
     <string name="shortcut_pin">ホーム画面に会話のショートカットを追加</string>
     <string name="shortcut_pin_error">ランチャーでショートカットを固定できませんでした。</string>
+    <string name="navigate_up">上の階層に移動</string>
+    <string name="camera_light_enable">カメラライトをオンにする</string>
+    <string name="camera_light_disable">カメラライトをオフにする</string>
+    <string name="flashlight_enable">懐中電灯をオンにする</string>
+    <string name="flashlight_disable">懐中電灯をオフにする</string>
+    <string name="camera_light_without_camera">ライトを使うにはカメラをオンにしてください。</string>
+    <string name="camera_light_missing">選択したカメラには利用できるライトがありません。</string>
+    <string name="light_unavailable">ライトは利用できないか、使用中です。</string>
+    <string name="light_on">ライトをオンにしました。</string>
+    <string name="light_off">ライトをオフにしました。</string>
+    <string name="call_media_paused">マイク、カメラ、ライトをオフにしました。</string>
+    <string name="call_media_resumed">再開します。</string>
+    <string name="call_pause_light_error">マイクとカメラはオフです。懐中電灯をオフにできませんでした。</string>
+    <string name="call_shake_hint">スマートフォンを振るとマイク、カメラ、ライトがオフになります。もう一度振ると元に戻ります。</string>
+    <string name="voice_catalog_loading">お使いの言語の音声を読み込んでいます。</string>
+    <string name="voice_catalog_empty">カタログにはお使いの言語の音声がありません。標準の音声を選択できます。</string>
+    <string name="voice_catalog_error">音声カタログを読み込めませんでした。標準の音声を選択できます。</string>
+    <string name="voice_sample_text">こんにちは。Proactiviewではこのような声で話します。</string>
+    <string name="settings_unsaved">設定の変更を保存しますか？</string>
+    <string name="settings_discard">変更を破棄</string>
+    <string name="shake_enabled">通話中に振るジェスチャー</string>
+    <string name="shake_sensitivity">振るジェスチャーの感度</string>
+    <string name="shake_sensitivity_low">低</string>
+    <string name="shake_sensitivity_standard">標準</string>
+    <string name="shake_sensitivity_high">高</string>
 </resources>

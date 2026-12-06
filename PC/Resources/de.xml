@@ -108,4 +108,14 @@
     <string name="backup_exported">Daten exportiert.</string>
     <string name="backup_import_error">Diese Proactiview-Sicherung konnte nicht importiert werden.</string>
     <string name="backup_export_error">Daten konnten nicht exportiert werden.</string>
+    <string name="screen_share_start">Hauptbildschirm freigeben</string>
+    <string name="screen_share_stop">Bildschirmfreigabe beenden</string>
+    <string name="screen_share_starting">Bildschirmfreigabe wird gestartet.</string>
+    <string name="screen_sharing">Hauptbildschirm wird freigegeben.</string>
+    <string name="screen_share_off">Bildschirmfreigabe beendet.</string>
+    <string name="screen_share_error">Der Bildschirm konnte nicht freigegeben werden.</string>
+    <string name="voice_catalog_loading">Stimmen für Ihre Sprache werden geladen.</string>
+    <string name="voice_catalog_empty">Der Katalog enthält keine Stimmen mit Ihrer Sprache. Standardstimmen sind verfügbar.</string>
+    <string name="voice_catalog_error">Der Stimmenkatalog konnte nicht geladen werden. Standardstimmen sind verfügbar.</string>
+    <string name="voice_sample_text">Hallo. So klingt meine Stimme in Proactiview.</string>
 </resources>

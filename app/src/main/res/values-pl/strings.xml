@@ -6,7 +6,6 @@
     <string name="voice_heading">Głos asystenta</string>
     <string name="voice_button">Wybierz głos (%1$s)</string>
     <string name="voice_default">Domyślny głos Gemini</string>
-    <string name="voice_preview">Odtwórz próbkę</string>
     <string name="voice_preview_stop">Zatrzymaj próbkę</string>
     <string name="voice_preview_error">Nie udało się odtworzyć próbki głosu. Sprawdź połączenie z internetem.</string>
     <string name="echo_protection">Dodatkowa ochrona przed echem</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">Uzyskaj klucz API</string>
     <string name="open_billing">Sprawdź saldo kredytów w Google AI Studio</string>
     <string name="no_browser">Brak przeglądarki do otwarcia Google AI Studio.</string>
-    <string name="back">Wróć</string>
     <string name="history">Historia rozmów</string>
     <string name="history_empty">Brak zapisanych rozmów.</string>
     <string name="favorites">Ulubione rozmowy</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">Nie udało się wyeksportować danych.</string>
     <string name="shortcut_pin">Dodaj skrót do rozmowy na ekranie głównym</string>
     <string name="shortcut_pin_error">Launcher nie mógł przypiąć skrótu.</string>
+    <string name="navigate_up">Przejdź wyżej</string>
+    <string name="camera_light_enable">Włącz lampę aparatu</string>
+    <string name="camera_light_disable">Wyłącz lampę aparatu</string>
+    <string name="flashlight_enable">Włącz latarkę</string>
+    <string name="flashlight_disable">Wyłącz latarkę</string>
+    <string name="camera_light_without_camera">Włącz aparat, aby użyć jego lampy.</string>
+    <string name="camera_light_missing">Wybrany aparat nie ma dostępnej lampy.</string>
+    <string name="light_unavailable">Światło jest niedostępne lub zajęte.</string>
+    <string name="light_on">Światło włączone.</string>
+    <string name="light_off">Światło wyłączone.</string>
+    <string name="call_media_paused">Mikrofon, kamera i światło wyłączone.</string>
+    <string name="call_media_resumed">Koniec pauzy.</string>
+    <string name="call_pause_light_error">Mikrofon i aparat wyłączone. Nie udało się wyłączyć latarki.</string>
+    <string name="call_shake_hint">Potrząśnij, by wyłączyć mikrofon, kamerę i światło. Potrząśnij znów, by przywrócić poprzedni stan.</string>
+    <string name="voice_catalog_loading">Wczytywanie głosów w Twoim języku.</string>
+    <string name="voice_catalog_empty">W katalogu nie ma głosów oznaczonych Twoim językiem. Dostępne są głosy standardowe.</string>
+    <string name="voice_catalog_error">Nie udało się wczytać katalogu głosów. Dostępne są głosy standardowe.</string>
+    <string name="voice_sample_text">Cześć. Tak brzmi mój głos w aplikacji Proactiview.</string>
+    <string name="settings_unsaved">Czy zapisać zmiany w ustawieniach?</string>
+    <string name="settings_discard">Odrzuć zmiany</string>
+    <string name="shake_enabled">Gest potrząśnięcia podczas rozmowy</string>
+    <string name="shake_sensitivity">Czułość potrząśnięcia</string>
+    <string name="shake_sensitivity_low">Niska</string>
+    <string name="shake_sensitivity_standard">Standardowa</string>
+    <string name="shake_sensitivity_high">Wysoka</string>
 </resources>

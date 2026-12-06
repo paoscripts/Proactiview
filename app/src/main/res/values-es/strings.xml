@@ -6,7 +6,6 @@
     <string name="voice_heading">Voz del asistente</string>
     <string name="voice_button">Elegir voz (%1$s)</string>
     <string name="voice_default">Voz predeterminada de Gemini</string>
-    <string name="voice_preview">Reproducir muestra</string>
     <string name="voice_preview_stop">Detener muestra</string>
     <string name="voice_preview_error">No se pudo reproducir la muestra de voz. Comprueba tu conexión a Internet.</string>
     <string name="echo_protection">Protección adicional contra el eco</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">Obtener una clave de API</string>
     <string name="open_billing">Consultar el saldo de créditos en Google AI Studio</string>
     <string name="no_browser">No hay un navegador disponible para abrir Google AI Studio.</string>
-    <string name="back">Volver</string>
     <string name="history">Historial de conversaciones</string>
     <string name="history_empty">No hay conversaciones guardadas.</string>
     <string name="favorites">Conversaciones favoritas</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">No se pudieron exportar los datos.</string>
     <string name="shortcut_pin">Añadir acceso a la conversación a la pantalla de inicio</string>
     <string name="shortcut_pin_error">El iniciador no pudo fijar el acceso directo.</string>
+    <string name="navigate_up">Subir un nivel</string>
+    <string name="camera_light_enable">Encender la luz de la cámara</string>
+    <string name="camera_light_disable">Apagar la luz de la cámara</string>
+    <string name="flashlight_enable">Encender la linterna</string>
+    <string name="flashlight_disable">Apagar la linterna</string>
+    <string name="camera_light_without_camera">Activa la cámara para usar su luz.</string>
+    <string name="camera_light_missing">La cámara seleccionada no tiene luz disponible.</string>
+    <string name="light_unavailable">La luz no está disponible o está en uso.</string>
+    <string name="light_on">Luz encendida.</string>
+    <string name="light_off">Luz apagada.</string>
+    <string name="call_media_paused">Micrófono, cámara y luces apagados.</string>
+    <string name="call_media_resumed">Reanudando.</string>
+    <string name="call_pause_light_error">Micrófono y cámara apagados. No se pudo apagar la linterna.</string>
+    <string name="call_shake_hint">Agita el teléfono para apagar el micrófono, la cámara y las luces. Agítalo de nuevo para restaurarlos.</string>
+    <string name="voice_catalog_loading">Cargando voces para tu idioma.</string>
+    <string name="voice_catalog_empty">El catálogo no tiene voces etiquetadas para tu idioma. Puedes elegir una voz estándar.</string>
+    <string name="voice_catalog_error">No se pudo cargar el catálogo. Puedes elegir una voz estándar.</string>
+    <string name="voice_sample_text">Hola. Así suena mi voz en Proactiview.</string>
+    <string name="settings_unsaved">¿Guardar los cambios en los ajustes?</string>
+    <string name="settings_discard">Descartar cambios</string>
+    <string name="shake_enabled">Gesto de agitar durante las llamadas</string>
+    <string name="shake_sensitivity">Sensibilidad al agitar</string>
+    <string name="shake_sensitivity_low">Baja</string>
+    <string name="shake_sensitivity_standard">Estándar</string>
+    <string name="shake_sensitivity_high">Alta</string>
 </resources>

@@ -108,4 +108,14 @@
     <string name="backup_exported">تم تصدير البيانات.</string>
     <string name="backup_import_error">تعذر استيراد هذه النسخة من Proactiview.</string>
     <string name="backup_export_error">تعذر تصدير البيانات.</string>
+    <string name="screen_share_start">مشاركة الشاشة الرئيسية</string>
+    <string name="screen_share_stop">إيقاف مشاركة الشاشة</string>
+    <string name="screen_share_starting">جارٍ بدء مشاركة الشاشة.</string>
+    <string name="screen_sharing">تتم مشاركة الشاشة الرئيسية.</string>
+    <string name="screen_share_off">توقفت مشاركة الشاشة.</string>
+    <string name="screen_share_error">تعذرت مشاركة الشاشة.</string>
+    <string name="voice_catalog_loading">جارٍ تحميل الأصوات بلغتك.</string>
+    <string name="voice_catalog_empty">لا توجد أصوات مصنفة بلغتك في الكتالوج. الأصوات القياسية متاحة.</string>
+    <string name="voice_catalog_error">تعذر تحميل كتالوج الأصوات. الأصوات القياسية متاحة.</string>
+    <string name="voice_sample_text">مرحبًا. هكذا يبدو صوتي في تطبيق Proactiview.</string>
 </resources>

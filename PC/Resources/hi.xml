@@ -108,4 +108,14 @@
     <string name="backup_exported">डेटा एक्सपोर्ट हो गया।</string>
     <string name="backup_import_error">यह Proactiview बैकअप इंपोर्ट नहीं हो सका।</string>
     <string name="backup_export_error">डेटा एक्सपोर्ट नहीं हो सका।</string>
+    <string name="screen_share_start">मुख्य स्क्रीन शेयर करें</string>
+    <string name="screen_share_stop">स्क्रीन शेयर करना बंद करें</string>
+    <string name="screen_share_starting">स्क्रीन शेयर करना शुरू हो रहा है।</string>
+    <string name="screen_sharing">मुख्य स्क्रीन शेयर हो रही है।</string>
+    <string name="screen_share_off">स्क्रीन शेयर करना बंद हो गया।</string>
+    <string name="screen_share_error">स्क्रीन शेयर नहीं हो सकी।</string>
+    <string name="voice_catalog_loading">आपकी भाषा की आवाज़ें लोड हो रही हैं।</string>
+    <string name="voice_catalog_empty">कैटलॉग में आपकी भाषा के लिए लेबल की गई कोई आवाज़ नहीं है। मानक आवाज़ें उपलब्ध हैं।</string>
+    <string name="voice_catalog_error">आवाज़ों का कैटलॉग लोड नहीं हो सका। मानक आवाज़ें उपलब्ध हैं।</string>
+    <string name="voice_sample_text">नमस्ते। Proactiview में मेरी आवाज़ ऐसी सुनाई देती है।</string>
 </resources>

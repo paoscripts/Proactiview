@@ -213,8 +213,10 @@ internal sealed partial class MainWindow : Window
         actions.Children.Add(end);
         var microphone = Button("mic_mute", call.ToggleMicrophone);
         var camera = Button("camera_disable", call.ToggleCamera);
+        var screen = Button("screen_share_start", call.ToggleScreenShare);
         actions.Children.Add(microphone);
         actions.Children.Add(camera);
+        actions.Children.Add(screen);
         controls.Children.Add(actions);
         var devices = new ComboBox { Margin = new Thickness(0, 4, 0, 12), MinHeight = 34, MaxDropDownHeight = 300 };
         AutomationProperties.SetName(devices, strings["camera_device"]);
@@ -277,10 +279,11 @@ internal sealed partial class MainWindow : Window
         {
             SetButtonText(microphone, strings[call.MicrophoneEnabled ? "mic_mute" : "mic_unmute"]);
             SetButtonText(camera, strings[call.CameraEnabled ? "camera_disable" : "camera_enable"]);
+            SetButtonText(screen, strings[call.SharingScreen ? "screen_share_stop" : "screen_share_start"]);
             if (!ReferenceEquals(devices.ItemsSource, call.Cameras)) devices.ItemsSource = call.Cameras;
-            devices.IsEnabled = call.Cameras.Length > 0;
+            devices.IsEnabled = call.Cameras.Length > 0 && !call.SharingScreen;
             devices.SelectedItem = call.SelectedCamera;
-            var message = $"{strings[call.Status]} {strings[call.MicrophoneStatus]} {strings[call.CameraStatus]}";
+            var message = $"{strings[call.Status]} {strings[call.MicrophoneStatus]} {strings[call.VideoStatus]}";
             if (saveFailed) message += " " + strings["history_error"];
             SetStatus(message);
         }
@@ -311,7 +314,7 @@ internal sealed partial class MainWindow : Window
             UIElementAutomationPeer.CreatePeerForElement(status)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 
-    private Button Button(string key, Action action)
+    private Button Button(string key, Action? action = null)
     {
         var button = new Button
         {
@@ -322,7 +325,7 @@ internal sealed partial class MainWindow : Window
             MaxWidth = 510
         };
         SetButtonText(button, strings[key]);
-        button.Click += (_, _) => action();
+        if (action is not null) button.Click += (_, _) => action();
         return button;
     }
 

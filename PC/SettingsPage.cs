@@ -1,7 +1,11 @@
 using System.Globalization;
+using System.IO;
+using System.Net.Http;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -35,19 +39,10 @@ internal sealed partial class MainWindow
             : null;
 
         content.Children.Add(Heading(strings["voice_heading"], false));
-        var voices = Picker("voice_heading", VoicePreview.Voices.Select(value =>
-            new Choice(value, value.Length == 0 ? strings["voice_default"] : value)), settings.Voice);
-        content.Children.Add(voices);
-        var voiceActions = new WrapPanel();
-        Button? sample = null;
-        sample = Button("voice_preview", () => _ = ToggleSample());
-        voiceActions.Children.Add(sample);
-        voices.SelectionChanged += (_, _) =>
-        {
-            preview.Stop();
-            SetButtonText(sample, strings["voice_preview"]);
-        };
-        content.Children.Add(voiceActions);
+        var selectedVoice = settings.Voice;
+        var voiceButton = Button("voice_heading");
+        SetButtonText(voiceButton, strings.Format("voice_button", VoiceLabel(selectedVoice)));
+        content.Children.Add(voiceButton);
         var languages = new[] { new Choice("", strings["system_language"]) }.Concat(Strings.Languages.Select(language =>
             new Choice(language, CultureInfo.GetCultureInfo(language).NativeName)));
         var languagePicker = Picker("language", languages, settings.Language);
@@ -56,6 +51,7 @@ internal sealed partial class MainWindow
 
         var prompts = new Dictionary<string, string>(settings.Prompts);
         var promptStrings = strings;
+        voiceButton.Click += (_, _) => ChooseVoice();
         var prompt = new TextBox
         {
             AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -104,7 +100,7 @@ internal sealed partial class MainWindow
         layout.PreviewKeyDown += (_, args) =>
         {
             if (args.Key != Key.Enter || prompt.IsKeyboardFocusWithin || ReferenceEquals(args.Source, prompt)) return;
-            if (voices.IsDropDownOpen || languagePicker.IsDropDownOpen)
+            if (languagePicker.IsDropDownOpen)
             {
                 if (!args.IsRepeat) _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, SaveAll);
                 return;
@@ -145,7 +141,7 @@ internal sealed partial class MainWindow
             var languageChanged = settings.Language != language;
             if (!SaveSettings(settings with
             {
-                ApiKey = value, Voice = (string)voices.SelectedValue,
+                ApiKey = value, Voice = selectedVoice,
                 Language = language, EchoProtection = echo.IsChecked == true, Prompts = new(prompts),
                 WelcomeCompleted = settings.WelcomeCompleted || settings.ApiKey.Length != 0 || value.Length != 0
             })) return;
@@ -159,26 +155,134 @@ internal sealed partial class MainWindow
             Announce("settings_saved");
         }
 
-        async Task ToggleSample()
+        void ChooseVoice() => ShowVoiceList(NormalizeKey(key.Text), promptStrings, selectedVoice, choice =>
         {
-            if (preview.IsPlaying)
+            selectedVoice = choice.Value;
+            SetButtonText(voiceButton, strings.Format("voice_button", choice.Label));
+        });
+    }
+
+    private string VoiceLabel(string voice) => voice.Length == 0 ? strings["voice_default"] : voice;
+
+    private void ShowVoiceList(string key, Strings voiceStrings, string selected, Action<Choice> select)
+    {
+        var window = new Window
+        {
+            Owner = this, Title = strings["voice_heading"], Width = 560, Height = 670,
+            MaxWidth = SystemParameters.WorkArea.Width, MaxHeight = SystemParameters.WorkArea.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontSize = FontSize,
+            FlowDirection = page.FlowDirection, Language = page.Language
+        };
+        using var cancellation = new CancellationTokenSource();
+        var panel = new DockPanel { Margin = new Thickness(18) };
+        var feedback = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
+        AutomationProperties.SetLiveSetting(feedback, AutomationLiveSetting.Polite);
+        DockPanel.SetDock(feedback, Dock.Top);
+        panel.Children.Add(feedback);
+        var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        DockPanel.SetDock(actions, Dock.Bottom);
+        panel.Children.Add(actions);
+        var stop = Button("voice_preview_stop", preview.Stop);
+        stop.IsEnabled = false;
+        actions.Children.Add(stop);
+        var backButton = Button("back", window.Close);
+        actions.Children.Add(backButton);
+        var list = new ListBox { DisplayMemberPath = nameof(Choice.Label) };
+        VirtualizingStackPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
+        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+        AutomationProperties.SetName(list, strings["voice_heading"]);
+        panel.Children.Add(list);
+        window.Content = panel;
+        window.PreviewKeyDown += (_, args) =>
+        {
+            if (args.Key != Key.Escape) return;
+            args.Handled = true;
+            window.Close();
+        };
+        var validKey = key.Length != 0 && IsKeyFormat(key);
+        var standard = true;
+        var sampleNumber = 0;
+        window.ContentRendered += async (_, _) =>
+        {
+            list.Focus();
+            var catalog = Array.Empty<GeminiVoices.Voice>();
+            if (validKey)
             {
-                preview.Stop();
-                SetButtonText(sample!, strings["voice_preview"]);
+                Report("voice_catalog_loading");
+                try
+                {
+                    catalog = await GeminiVoices.ListAsync(key, voiceStrings.Culture, cancellation.Token);
+                    if (!cancellation.IsCancellationRequested)
+                        Report(catalog.Length == 0 ? "voice_catalog_empty" : "");
+                }
+                catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
+                {
+                    if (!cancellation.IsCancellationRequested) Report("voice_catalog_error");
+                }
+            }
+            if (cancellation.IsCancellationRequested) return;
+            standard = catalog.Length == 0;
+            var choices = new List<Choice> { new("", VoiceLabel("")) };
+            if (standard) choices.AddRange(VoicePreview.Voices.Skip(1).Select(name => new Choice(name, name)));
+            else choices.AddRange(catalog.Select(voice => new Choice(voice.Id, voice.Label)));
+            if (choices.All(voice => voice.Value != selected)) choices.Add(new Choice(selected, VoiceLabel(selected)));
+            list.ItemsSource = choices;
+            list.SelectedItem = choices.First(voice => voice.Value == selected);
+            list.ScrollIntoView(list.SelectedItem);
+            list.SelectionChanged += (_, _) =>
+            {
+                if (list.SelectedItem is Choice choice)
+                {
+                    select(choice);
+                    _ = PlaySample(choice);
+                }
+            };
+            list.PreviewKeyDown += (_, args) =>
+            {
+                if (args.Key is not (Key.Enter or Key.Space) || list.SelectedItem is not Choice choice) return;
+                args.Handled = true;
+                if (!args.IsRepeat) _ = PlaySample(choice);
+            };
+        };
+        window.Closed += (_, _) =>
+        {
+            cancellation.Cancel();
+            preview.Stop();
+        };
+        dialog = window;
+        try { window.ShowDialog(); }
+        finally { ReleaseDialog(); }
+
+        async Task PlaySample(Choice choice)
+        {
+            var number = ++sampleNumber;
+            preview.Stop();
+            var useDemo = choice.Value.Length == 0 || (standard && VoicePreview.Voices.Contains(choice.Value));
+            if (!useDemo && !validKey)
+            {
+                stop.IsEnabled = false;
+                Report("key_missing");
                 return;
             }
-            var voice = (Choice)voices.SelectedItem;
-            SetButtonText(sample!, strings["voice_preview_stop"]);
-            try { await preview.PlayAsync(voice.Value); }
-            catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or
-                System.IO.IOException or OperationCanceledException or NAudio.MmException or InvalidOperationException or FormatException)
+            stop.IsEnabled = true;
+            try { await preview.PlayAsync(choice.Value, key, voiceStrings["voice_sample_text"], useDemo); }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or
+                OperationCanceledException or NAudio.MmException or InvalidOperationException or FormatException)
             {
-                if (sample!.IsLoaded) Announce("voice_preview_error");
+                if (!cancellation.IsCancellationRequested && sampleNumber == number) Report("voice_preview_error");
             }
             finally
             {
-                if (!preview.IsPlaying) SetButtonText(sample!, strings["voice_preview"]);
+                if (!cancellation.IsCancellationRequested && sampleNumber == number) stop.IsEnabled = false;
             }
+        }
+
+        void Report(string message)
+        {
+            feedback.Text = message.Length == 0 ? "" : strings[message];
+            feedback.Visibility = message.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            if (message.Length != 0)
+                UIElementAutomationPeer.CreatePeerForElement(feedback)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
     }
 

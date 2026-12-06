@@ -15,7 +15,9 @@ final class CallSounds {
         CONNECT("connect.ogg"),
         DISCONNECT("disconnect.ogg"),
         ENABLE("enable.ogg"),
-        DISABLE("disable.ogg");
+        DISABLE("disable.ogg"),
+        SHAKE_OFF("shakeoff.ogg"),
+        SHAKE_ON("shakeon.ogg");
 
         final String asset;
 
@@ -49,6 +51,7 @@ final class CallSounds {
 
     void cancelPendingConnect() {
         pending.remove(Cue.CONNECT);
+        pending.removeIf(cue -> cue == Cue.SHAKE_OFF || cue == Cue.SHAKE_ON);
         if (current == Cue.CONNECT && !playing) finish(player);
     }
 

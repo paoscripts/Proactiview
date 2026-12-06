@@ -108,4 +108,14 @@
     <string name="backup_exported">ڈیٹا برآمد ہو گیا۔</string>
     <string name="backup_import_error">یہ Proactiview بیک اپ درآمد نہیں ہو سکا۔</string>
     <string name="backup_export_error">ڈیٹا برآمد نہیں ہو سکا۔</string>
+    <string name="screen_share_start">مرکزی اسکرین شیئر کریں</string>
+    <string name="screen_share_stop">اسکرین شیئر کرنا بند کریں</string>
+    <string name="screen_share_starting">اسکرین شیئر کرنا شروع ہو رہا ہے۔</string>
+    <string name="screen_sharing">مرکزی اسکرین شیئر ہو رہی ہے۔</string>
+    <string name="screen_share_off">اسکرین شیئرنگ بند ہو گئی۔</string>
+    <string name="screen_share_error">اسکرین شیئر نہیں ہو سکی۔</string>
+    <string name="voice_catalog_loading">آپ کی زبان کی آوازیں لوڈ ہو رہی ہیں۔</string>
+    <string name="voice_catalog_empty">کیٹلاگ میں آپ کی زبان کے لیبل والی آوازیں نہیں ہیں۔ عام آوازیں دستیاب ہیں۔</string>
+    <string name="voice_catalog_error">آوازوں کا کیٹلاگ لوڈ نہیں ہو سکا۔ عام آوازیں دستیاب ہیں۔</string>
+    <string name="voice_sample_text">سلام۔ Proactiview میں میری آواز یوں سنائی دیتی ہے۔</string>
 </resources>

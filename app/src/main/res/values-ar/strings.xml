@@ -6,7 +6,6 @@
     <string name="voice_heading">صوت المساعد</string>
     <string name="voice_button">اختيار الصوت (%1$s)</string>
     <string name="voice_default">صوت Gemini الافتراضي</string>
-    <string name="voice_preview">تشغيل العينة</string>
     <string name="voice_preview_stop">إيقاف العينة</string>
     <string name="voice_preview_error">تعذّر تشغيل عينة الصوت. تحقّق من الاتصال بالإنترنت.</string>
     <string name="echo_protection">حماية إضافية من الصدى</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">الحصول على مفتاح API</string>
     <string name="open_billing">التحقّق من الرصيد في Google AI Studio</string>
     <string name="no_browser">لا يوجد متصفّح متاح لفتح Google AI Studio.</string>
-    <string name="back">رجوع</string>
     <string name="history">سجل المحادثات</string>
     <string name="history_empty">لا توجد محادثات محفوظة.</string>
     <string name="favorites">المحادثات المفضلة</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">تعذر تصدير البيانات.</string>
     <string name="shortcut_pin">إضافة اختصار المحادثة إلى الشاشة الرئيسية</string>
     <string name="shortcut_pin_error">تعذر على مشغّل التطبيقات تثبيت الاختصار.</string>
+    <string name="navigate_up">انتقال لأعلى</string>
+    <string name="camera_light_enable">تشغيل ضوء الكاميرا</string>
+    <string name="camera_light_disable">إطفاء ضوء الكاميرا</string>
+    <string name="flashlight_enable">تشغيل المصباح</string>
+    <string name="flashlight_disable">إطفاء المصباح</string>
+    <string name="camera_light_without_camera">شغّل الكاميرا لاستخدام ضوئها.</string>
+    <string name="camera_light_missing">ضوء الكاميرا المحددة غير متاح.</string>
+    <string name="light_unavailable">الضوء غير متاح أو قيد الاستخدام.</string>
+    <string name="light_on">تم تشغيل الضوء.</string>
+    <string name="light_off">تم إطفاء الضوء.</string>
+    <string name="call_media_paused">الميكروفون والكاميرا والإضاءة متوقفة.</string>
+    <string name="call_media_resumed">جارٍ الاستئناف.</string>
+    <string name="call_pause_light_error">تم إيقاف الميكروفون والكاميرا. تعذر إطفاء المصباح.</string>
+    <string name="call_shake_hint">هز الهاتف لإيقاف الميكروفون والكاميرا والإضاءة. هزه مرة أخرى لاستعادتها.</string>
+    <string name="voice_catalog_loading">جارٍ تحميل الأصوات بلغتك.</string>
+    <string name="voice_catalog_empty">لا توجد أصوات مصنفة بلغتك في الكتالوج. الأصوات القياسية متاحة.</string>
+    <string name="voice_catalog_error">تعذر تحميل كتالوج الأصوات. الأصوات القياسية متاحة.</string>
+    <string name="voice_sample_text">مرحبًا. هكذا يبدو صوتي في تطبيق Proactiview.</string>
+    <string name="settings_unsaved">هل تريد حفظ تغييرات الإعدادات؟</string>
+    <string name="settings_discard">تجاهل التغييرات</string>
+    <string name="shake_enabled">إيماءة هز الهاتف أثناء المكالمات</string>
+    <string name="shake_sensitivity">حساسية الهز</string>
+    <string name="shake_sensitivity_low">منخفضة</string>
+    <string name="shake_sensitivity_standard">عادية</string>
+    <string name="shake_sensitivity_high">عالية</string>
 </resources>

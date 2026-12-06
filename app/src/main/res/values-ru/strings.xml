@@ -6,7 +6,6 @@
     <string name="voice_heading">Голос помощника</string>
     <string name="voice_button">Выбрать голос (%1$s)</string>
     <string name="voice_default">Голос Gemini по умолчанию</string>
-    <string name="voice_preview">Воспроизвести образец</string>
     <string name="voice_preview_stop">Остановить образец</string>
     <string name="voice_preview_error">Не удалось воспроизвести образец голоса. Проверьте подключение к интернету.</string>
     <string name="echo_protection">Дополнительная защита от эха</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">Получить ключ API</string>
     <string name="open_billing">Проверить остаток средств в Google AI Studio</string>
     <string name="no_browser">Нет браузера для открытия Google AI Studio.</string>
-    <string name="back">Назад</string>
     <string name="history">История разговоров</string>
     <string name="history_empty">Нет сохранённых разговоров.</string>
     <string name="favorites">Избранные разговоры</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">Не удалось экспортировать данные.</string>
     <string name="shortcut_pin">Добавить ярлык разговора на главный экран</string>
     <string name="shortcut_pin_error">Не удалось закрепить ярлык в лаунчере.</string>
+    <string name="navigate_up">Перейти на уровень выше</string>
+    <string name="camera_light_enable">Включить подсветку камеры</string>
+    <string name="camera_light_disable">Выключить подсветку камеры</string>
+    <string name="flashlight_enable">Включить фонарик</string>
+    <string name="flashlight_disable">Выключить фонарик</string>
+    <string name="camera_light_without_camera">Включите камеру, чтобы использовать её подсветку.</string>
+    <string name="camera_light_missing">Подсветка выбранной камеры недоступна.</string>
+    <string name="light_unavailable">Подсветка недоступна или уже используется.</string>
+    <string name="light_on">Свет включён.</string>
+    <string name="light_off">Свет выключен.</string>
+    <string name="call_media_paused">Микрофон, камера и свет выключены.</string>
+    <string name="call_media_resumed">Возобновление.</string>
+    <string name="call_pause_light_error">Микрофон и камера выключены. Не удалось выключить фонарик.</string>
+    <string name="call_shake_hint">Встряхните телефон, чтобы выключить микрофон, камеру и свет. Встряхните ещё раз, чтобы их восстановить.</string>
+    <string name="voice_catalog_loading">Загружаются голоса для вашего языка.</string>
+    <string name="voice_catalog_empty">В каталоге нет голосов с меткой вашего языка. Доступны стандартные голоса.</string>
+    <string name="voice_catalog_error">Не удалось загрузить каталог голосов. Доступны стандартные голоса.</string>
+    <string name="voice_sample_text">Здравствуйте. Вот как звучит мой голос в Proactiview.</string>
+    <string name="settings_unsaved">Сохранить изменения настроек?</string>
+    <string name="settings_discard">Отменить изменения</string>
+    <string name="shake_enabled">Встряхивание телефона во время звонка</string>
+    <string name="shake_sensitivity">Чувствительность встряхивания</string>
+    <string name="shake_sensitivity_low">Низкая</string>
+    <string name="shake_sensitivity_standard">Стандартная</string>
+    <string name="shake_sensitivity_high">Высокая</string>
 </resources>

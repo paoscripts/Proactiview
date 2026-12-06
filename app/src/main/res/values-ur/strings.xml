@@ -6,7 +6,6 @@
     <string name="voice_heading">معاون کی آواز</string>
     <string name="voice_button">آواز منتخب کریں (%1$s)</string>
     <string name="voice_default">Gemini کی پہلے سے طے شدہ آواز</string>
-    <string name="voice_preview">نمونہ چلائیں</string>
     <string name="voice_preview_stop">نمونہ روکیں</string>
     <string name="voice_preview_error">آواز کا نمونہ نہیں چل سکا۔ انٹرنیٹ کنکشن چیک کریں۔</string>
     <string name="echo_protection">بازگشت سے اضافی تحفظ</string>
@@ -23,7 +22,6 @@
     <string name="get_api_key">API کلید حاصل کریں</string>
     <string name="open_billing">Google AI Studio میں باقی کریڈٹ دیکھیں</string>
     <string name="no_browser">Google AI Studio کھولنے کے لیے کوئی براؤزر دستیاب نہیں ہے۔</string>
-    <string name="back">واپس</string>
     <string name="history">گفتگو کی سرگزشت</string>
     <string name="history_empty">کوئی گفتگو محفوظ نہیں ہے۔</string>
     <string name="favorites">پسندیدہ گفتگوئیں</string>
@@ -100,4 +98,29 @@
     <string name="backup_export_error">ڈیٹا برآمد نہیں ہو سکا۔</string>
     <string name="shortcut_pin">ہوم اسکرین پر گفتگو کا شارٹ کٹ شامل کریں</string>
     <string name="shortcut_pin_error">لانچر شارٹ کٹ پن نہیں کر سکا۔</string>
+    <string name="navigate_up">اوپر جائیں</string>
+    <string name="camera_light_enable">کیمرے کی لائٹ آن کریں</string>
+    <string name="camera_light_disable">کیمرے کی لائٹ بند کریں</string>
+    <string name="flashlight_enable">ٹارچ آن کریں</string>
+    <string name="flashlight_disable">ٹارچ بند کریں</string>
+    <string name="camera_light_without_camera">لائٹ استعمال کرنے کے لیے کیمرہ آن کریں۔</string>
+    <string name="camera_light_missing">منتخب کیمرے کی لائٹ دستیاب نہیں ہے۔</string>
+    <string name="light_unavailable">لائٹ دستیاب نہیں ہے یا استعمال میں ہے۔</string>
+    <string name="light_on">لائٹ آن ہے۔</string>
+    <string name="light_off">لائٹ بند ہے۔</string>
+    <string name="call_media_paused">مائیکروفون، کیمرہ اور لائٹس بند ہیں۔</string>
+    <string name="call_media_resumed">دوبارہ شروع ہو رہا ہے۔</string>
+    <string name="call_pause_light_error">مائیکروفون اور کیمرہ بند ہیں۔ ٹارچ بند نہیں ہو سکی۔</string>
+    <string name="call_shake_hint">مائیکروفون، کیمرہ اور لائٹس بند کرنے کے لیے فون ہلائیں۔ بحال کرنے کے لیے دوبارہ ہلائیں۔</string>
+    <string name="voice_catalog_loading">آپ کی زبان کی آوازیں لوڈ ہو رہی ہیں۔</string>
+    <string name="voice_catalog_empty">کیٹلاگ میں آپ کی زبان کے لیبل والی آوازیں نہیں ہیں۔ عام آوازیں دستیاب ہیں۔</string>
+    <string name="voice_catalog_error">آوازوں کا کیٹلاگ لوڈ نہیں ہو سکا۔ عام آوازیں دستیاب ہیں۔</string>
+    <string name="voice_sample_text">سلام۔ Proactiview میں میری آواز یوں سنائی دیتی ہے۔</string>
+    <string name="settings_unsaved">ترتیبات کی تبدیلیاں محفوظ کریں؟</string>
+    <string name="settings_discard">تبدیلیاں رد کریں</string>
+    <string name="shake_enabled">کال کے دوران فون ہلانے کا اشارہ</string>
+    <string name="shake_sensitivity">فون ہلانے کی حساسیت</string>
+    <string name="shake_sensitivity_low">کم</string>
+    <string name="shake_sensitivity_standard">معیاری</string>
+    <string name="shake_sensitivity_high">زیادہ</string>
 </resources>

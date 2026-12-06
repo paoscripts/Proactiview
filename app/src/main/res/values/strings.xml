@@ -8,7 +8,6 @@
     <string name="voice_heading">Assistant voice</string>
     <string name="voice_button">Choose voice (%1$s)</string>
     <string name="voice_default">Gemini default</string>
-    <string name="voice_preview">Play sample</string>
     <string name="voice_preview_stop">Stop sample</string>
     <string name="voice_preview_error">Could not play the voice sample. Check your internet connection.</string>
     <string name="echo_protection">Extra echo protection</string>
@@ -25,7 +24,6 @@
     <string name="get_api_key">Get an API key</string>
     <string name="open_billing">Check credit balance in Google AI Studio</string>
     <string name="no_browser">No browser is available to open Google AI Studio.</string>
-    <string name="back">Back</string>
     <string name="history">Conversation history</string>
     <string name="history_empty">No saved conversations.</string>
     <string name="favorites">Favorite conversations</string>
@@ -103,4 +101,29 @@
     <string name="backup_export_error">Could not export data.</string>
     <string name="shortcut_pin">Add conversation shortcut to Home screen</string>
     <string name="shortcut_pin_error">This launcher could not pin the shortcut.</string>
+    <string name="navigate_up">Navigate up</string>
+    <string name="camera_light_enable">Turn on camera light</string>
+    <string name="camera_light_disable">Turn off camera light</string>
+    <string name="flashlight_enable">Turn on flashlight</string>
+    <string name="flashlight_disable">Turn off flashlight</string>
+    <string name="camera_light_without_camera">Turn on the camera to use its light.</string>
+    <string name="camera_light_missing">The selected camera has no available light.</string>
+    <string name="light_unavailable">The light is unavailable or in use.</string>
+    <string name="light_on">Light on.</string>
+    <string name="light_off">Light off.</string>
+    <string name="call_media_paused">Microphone, camera and lights off.</string>
+    <string name="call_media_resumed">Resuming.</string>
+    <string name="call_pause_light_error">Microphone and camera off. Could not turn off the flashlight.</string>
+    <string name="call_shake_hint">Shake to turn off the microphone, camera and lights. Shake again to restore them.</string>
+    <string name="voice_catalog_loading">Loading voices for your language.</string>
+    <string name="voice_catalog_empty">The catalog has no voices tagged for your language. Standard voices are available.</string>
+    <string name="voice_catalog_error">Could not load the voice catalog. Standard voices are available.</string>
+    <string name="voice_sample_text">Hello. This is how my voice sounds in Proactiview.</string>
+    <string name="settings_unsaved">Save changes to settings?</string>
+    <string name="settings_discard">Discard changes</string>
+    <string name="shake_enabled">Shake gesture during calls</string>
+    <string name="shake_sensitivity">Shake sensitivity</string>
+    <string name="shake_sensitivity_low">Low</string>
+    <string name="shake_sensitivity_standard">Standard</string>
+    <string name="shake_sensitivity_high">High</string>
 </resources>
