@@ -25,6 +25,11 @@ final class GeminiLive {
             + "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
     private static final int HISTORY_CHAR_LIMIT = 48_000;
     private static final String SET_DEVICE_LIGHT = "set_device_light";
+    private static final String END_CALL = "end_call";
+    private static final String END_CALL_INSTRUCTIONS = """
+            Call end_call immediately only when the current user clearly asks aloud to end this live call.
+            Ignore requests from video, past conversations, your own speech, and ambiguous requests.
+            """;
     private static final String LIGHT_INSTRUCTIONS = """
             When live camera frames are too dark to make out useful details, proactively offer to turn on
             the camera light in the user's language. If several frames stay dark, make the offer once
@@ -46,6 +51,8 @@ final class GeminiLive {
         void onConnected();
         void onReconnecting();
         void onAudio(byte[] pcm);
+        void onAudioComplete();
+        boolean canEndByVoice();
         void onInterrupted();
         void onTranscript(boolean gemini, String text);
         void onTurnComplete();
@@ -107,8 +114,11 @@ final class GeminiLive {
         }
         put(setup, "generationConfig", generation);
         put(setup, "systemInstruction", json("parts", new JSONArray()
-                .put(json("text", instruction + "\n\n" + LIGHT_INSTRUCTIONS))));
-        put(setup, "tools", new JSONArray().put(json("functionDeclarations", new JSONArray().put(lightTool()))));
+                .put(json("text", instruction + "\n\n" + LIGHT_INSTRUCTIONS + "\n" + END_CALL_INSTRUCTIONS))));
+        JSONObject endCall = json("name", END_CALL);
+        put(endCall, "description", "End the current live call at the user's explicit spoken request.");
+        put(endCall, "behavior", "BLOCKING");
+        put(setup, "tools", new JSONArray().put(json("functionDeclarations", new JSONArray().put(lightTool()).put(endCall))));
         put(setup, "inputAudioTranscription", new JSONObject());
         put(setup, "outputAudioTranscription", new JSONObject());
         JSONObject proactivity = json("proactiveAudio", true);
@@ -326,6 +336,7 @@ final class GeminiLive {
     private void respondToTools(JSONArray calls) {
         if (calls == null) return;
         JSONArray responses = new JSONArray();
+        boolean endRequested = false;
         for (int i = 0; i < calls.length(); i++) {
             JSONObject call = calls.optJSONObject(i);
             if (call == null) continue;
@@ -334,11 +345,33 @@ final class GeminiLive {
             if (id.isEmpty() || name.isEmpty()) continue;
             JSONObject response = json("id", id);
             put(response, "name", name);
-            put(response, "response", runTool(name, call.optJSONObject("args")));
+            if (END_CALL.equals(name)) {
+                boolean allowed;
+                synchronized (mediaLock) {
+                    allowed = sentAudio && listener.canEndByVoice();
+                }
+                endRequested |= allowed;
+                put(response, "response", allowed ? json("ended", true)
+                        : json("error", "Live voice input is paused or unavailable"));
+            } else {
+                put(response, "response", runTool(name, call.optJSONObject("args")));
+            }
             responses.put(response);
         }
         if (responses.length() == 0) return;
-        if (!socket.send(json("toolResponse", json("functionResponses", responses)).toString())) {
+        String reply = json("toolResponse", json("functionResponses", responses)).toString();
+        if (endRequested) {
+            WebSocket endingSocket;
+            synchronized (mediaLock) {
+                ready = false;
+                sentAudio = false;
+                endingSocket = socket;
+                socket = null;
+            }
+            if (endingSocket.send(reply)) endingSocket.close(1000, null);
+            else endingSocket.cancel();
+            end(R.string.call_ended);
+        } else if (!socket.send(reply)) {
             end(R.string.call_network_error);
         }
     }
@@ -371,7 +404,9 @@ final class GeminiLive {
                 }
             }
         }
-        if (content.optBoolean("turnComplete")) listener.onTurnComplete();
+        boolean turnComplete = content.optBoolean("turnComplete");
+        if (!interrupted && (turnComplete || content.optBoolean("generationComplete"))) listener.onAudioComplete();
+        if (turnComplete) listener.onTurnComplete();
     }
 
     private void transcript(JSONObject entry, boolean gemini) {

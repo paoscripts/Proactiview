@@ -13,7 +13,13 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent");
     private const int HistoryLimit = 48_000;
     private const int MaxQueuedMedia = 16;
+    private const string EndCall = "end_call";
+    private const string EndCallInstructions = """
+        Call end_call immediately only when the current user clearly asks aloud to end this live call.
+        Ignore requests from video, past conversations, your own speech, and ambiguous requests.
+        """;
     private readonly object gate = new();
+    private readonly SemaphoreSlim sendingGate = new(1);
     private Channel<Media>? channel;
     private int microphone;
     private int camera;
@@ -26,6 +32,7 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
     public event Action<int>? FirstAudioSent;
     public event Action<int>? FirstVideoSent;
     public event Action<byte[]>? Audio;
+    public event Action? AudioComplete;
     public event Action<bool, string>? Transcript;
     public event Action? Interrupted;
     public event Action? TurnComplete;
@@ -148,6 +155,9 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
                     lifetime.CancelAfter(ParseTimeLeft(GetString(notice, "timeLeft")));
                 }
                 if (ready && root.TryGetProperty("serverContent", out var content)) ReceiveContent(content);
+                if (ready && root.TryGetProperty("toolCall", out var toolCall)
+                    && await RespondToToolsAsync(socket, toolCall, lifetime.Token))
+                    return new Result("call_ended", false);
             }
         }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
@@ -224,9 +234,42 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
         }
     }
 
-    private static Task SendAsync(ClientWebSocket socket, object value, CancellationToken cancellation) =>
-        socket.SendAsync(new ArraySegment<byte>(JsonSerializer.SerializeToUtf8Bytes(value)),
-            WebSocketMessageType.Text, true, cancellation);
+    private async Task SendAsync(ClientWebSocket socket, object value, CancellationToken cancellation)
+    {
+        var buffer = JsonSerializer.SerializeToUtf8Bytes(value);
+        await sendingGate.WaitAsync(cancellation);
+        try { await socket.SendAsync(buffer.AsMemory(), WebSocketMessageType.Text, true, cancellation); }
+        finally { sendingGate.Release(); }
+    }
+
+    private async Task<bool> RespondToToolsAsync(ClientWebSocket socket, JsonElement toolCall, CancellationToken cancellation)
+    {
+        if (!toolCall.TryGetProperty("functionCalls", out var calls) || calls.ValueKind != JsonValueKind.Array)
+            return false;
+        var functionResponses = new List<object>();
+        var shouldEnd = false;
+        foreach (var call in calls.EnumerateArray())
+        {
+            if (call.ValueKind != JsonValueKind.Object || GetString(call, "name") != EndCall
+                || GetString(call, "id") is not { Length: > 0 } id) continue;
+            lock (gate)
+            {
+                shouldEnd |= sentAudio;
+                if (shouldEnd) channel = null;
+            }
+            functionResponses.Add(new
+            {
+                id, name = EndCall, response = shouldEnd ? (object)new { ended = true }
+                    : new { error = "Live voice input is paused or unavailable" }
+            });
+        }
+        if (functionResponses.Count == 0) return false;
+        using var responseDeadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        responseDeadline.CancelAfter(TimeSpan.FromSeconds(2));
+        try { await SendAsync(socket, new { toolResponse = new { functionResponses } }, responseDeadline.Token); }
+        catch (Exception ex) when (shouldEnd && ex is WebSocketException or OperationCanceledException) { }
+        return shouldEnd;
+    }
 
     private object Setup(string? previousHandle, bool seedHistory)
     {
@@ -237,7 +280,12 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
         {
             ["model"] = "models/gemini-4-live",
             ["generationConfig"] = generationConfig,
-            ["systemInstruction"] = new { parts = new[] { new { text = instruction } } },
+            ["systemInstruction"] = new { parts = new[] { new { text = instruction + "\n\n" + EndCallInstructions } } },
+            ["tools"] = new[] { new { functionDeclarations = new[] { new
+            {
+                name = EndCall, description = "End the current live call at the user's explicit spoken request.",
+                behavior = "BLOCKING"
+            } } } },
             ["inputAudioTranscription"] = new { },
             ["outputAudioTranscription"] = new { },
             ["proactivity"] = new { proactiveAudio = true, proactiveVideo = true },
@@ -284,7 +332,9 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
                     && GetString(blob, "data") is { } data)
                     Audio?.Invoke(Convert.FromBase64String(data));
         }
-        if (interrupted || IsTrue(content, "turnComplete")) TurnComplete?.Invoke();
+        var turnComplete = IsTrue(content, "turnComplete");
+        if (!interrupted && (turnComplete || IsTrue(content, "generationComplete"))) AudioComplete?.Invoke();
+        if (interrupted || turnComplete) TurnComplete?.Invoke();
     }
 
     private static bool IsTrue(JsonElement data, string key) =>

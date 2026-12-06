@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">কম</string>
     <string name="shake_sensitivity_standard">সাধারণ</string>
     <string name="shake_sensitivity_high">বেশি</string>
+    <string name="speech_speed">Gemini-এর কথা বলার গতি</string>
+    <string name="speech_speed_info">বেশি গতিতে চালালে, Gemini-এর উত্তর তৈরি হতে সময় লাগলে কথায় বিরতি আসতে পারে।</string>
+    <string name="wait_for_complete_speech">পুরো উত্তর তৈরি হওয়ার পরে চালান</string>
 </resources>

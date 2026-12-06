@@ -1,0 +1,8 @@
+LIBRARY sonic
+EXPORTS
+    sonicCreateStream
+    sonicDestroyStream
+    sonicSetSpeed
+    sonicWriteShortToStream
+    sonicReadShortFromStream
+    sonicFlushStream

@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Rendah</string>
     <string name="shake_sensitivity_standard">Standar</string>
     <string name="shake_sensitivity_high">Tinggi</string>
+    <string name="speech_speed">Kecepatan bicara Gemini</string>
+    <string name="speech_speed_info">Pada kecepatan tinggi, ucapan dapat terjeda jika pemutaran menyusul proses pembuatan jawaban Gemini.</string>
+    <string name="wait_for_complete_speech">Putar setelah seluruh jawaban selesai dibuat</string>
 </resources>

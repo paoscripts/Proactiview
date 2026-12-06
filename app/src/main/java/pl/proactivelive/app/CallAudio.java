@@ -15,6 +15,9 @@ import android.os.Process;
 import android.os.SystemClock;
 
 import java.util.ArrayDeque;
+import java.util.Arrays;
+
+import sonic.Sonic;
 
 final class CallAudio {
     interface AudioInput {
@@ -114,11 +117,18 @@ final class CallAudio {
         private static final int RATE = 24000;
         private static final int ECHO_TAIL_MS = 220;
         private static final int MAX_PENDING_BYTES = RATE * 2 * 45;
+        private static final int MAX_BUFFERED_BYTES = RATE * 2 * 600;
 
         private final HandlerThread thread = new HandlerThread("Gemini playback",
                 Process.THREAD_PRIORITY_AUDIO);
         private final Handler worker;
         private final ArrayDeque<byte[]> pending = new ArrayDeque<>();
+        private final ArrayDeque<byte[]> staged = new ArrayDeque<>();
+        private final float speed;
+        private final boolean waitForComplete;
+        private final byte[] processed = new byte[8192];
+        private Sonic sonic;
+        private boolean sonicPending;
         private final Runnable started;
         private final Runnable failed;
         private final Runnable drain = this::drain;
@@ -127,9 +137,12 @@ final class CallAudio {
         private AudioTrack track;
         private long framesWritten;
         private int pendingBytes;
+        private int stagedBytes;
         private int offset;
 
-        Speaker(Runnable started, Runnable failed) {
+        Speaker(float speed, boolean waitForComplete, Runnable started, Runnable failed) {
+            this.speed = speed;
+            this.waitForComplete = waitForComplete;
             this.started = started;
             this.failed = failed;
             thread.start();
@@ -140,6 +153,7 @@ final class CallAudio {
         private void open() {
             if (closed) return;
             try {
+                resetSonic();
                 int minimum = AudioTrack.getMinBufferSize(RATE,
                         AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
                 if (minimum <= 0) throw new IllegalStateException("PCM playback unavailable");
@@ -171,16 +185,64 @@ final class CallAudio {
             if (closed || data.length == 0) return;
             worker.post(() -> {
                 if (closed || track == null) return;
-                if (pendingBytes + data.length > MAX_PENDING_BYTES) {
-                    failed.run();
-                    close();
-                    return;
+                if (sonic == null) enqueue(data);
+                else {
+                    int length = data.length & ~1;
+                    if (length == 0) return;
+                    sonic.writeBytesToStream(data, length);
+                    sonicPending = true;
+                    drainSonic();
                 }
+            });
+        }
+
+        void finishSpeech() {
+            worker.post(() -> {
+                if (closed || track == null) return;
+                if (sonicPending) {
+                    sonicPending = false;
+                    sonic.flushStream();
+                    drainSonic();
+                }
+                boolean wasEmpty = pending.isEmpty();
+                pending.addAll(staged);
+                pendingBytes += stagedBytes;
+                staged.clear();
+                stagedBytes = 0;
+                if (wasEmpty) drain();
+            });
+        }
+
+        private void drainSonic() {
+            int count;
+            while (!closed && (count = sonic.readBytesFromStream(processed, processed.length)) > 0) {
+                enqueue(Arrays.copyOf(processed, count));
+            }
+        }
+
+        private void enqueue(byte[] data) {
+            if (closed) return;
+            int limit = waitForComplete ? MAX_BUFFERED_BYTES : MAX_PENDING_BYTES;
+            if (pendingBytes + stagedBytes + data.length > limit) {
+                failed.run();
+                close();
+                return;
+            }
+            if (waitForComplete) {
+                staged.add(data);
+                stagedBytes += data.length;
+            } else {
                 boolean wasEmpty = pending.isEmpty();
                 pending.add(data);
                 pendingBytes += data.length;
                 if (wasEmpty) drain();
-            });
+            }
+        }
+
+        private void resetSonic() {
+            sonic = speed == 1 ? null : new Sonic(RATE, 1);
+            if (sonic != null) sonic.setSpeed(speed);
+            sonicPending = false;
         }
 
         private void drain() {
@@ -225,6 +287,7 @@ final class CallAudio {
             worker.post(() -> {
                 clearQueue();
                 if (closed || track == null) return;
+                resetSonic();
                 track.pause();
                 track.flush();
                 framesWritten = 0;
@@ -249,7 +312,9 @@ final class CallAudio {
         private void clearQueue() {
             worker.removeCallbacks(drain);
             pending.clear();
+            staged.clear();
             pendingBytes = 0;
+            stagedBytes = 0;
             offset = 0;
         }
     }

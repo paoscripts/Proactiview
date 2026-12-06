@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Низкая</string>
     <string name="shake_sensitivity_standard">Стандартная</string>
     <string name="shake_sensitivity_high">Высокая</string>
+    <string name="speech_speed">Скорость речи Gemini</string>
+    <string name="speech_speed_info">На высокой скорости речь может прерываться, если воспроизведение догоняет генерацию ответа Gemini.</string>
+    <string name="wait_for_complete_speech">Воспроизводить ответ после его полной генерации</string>
 </resources>

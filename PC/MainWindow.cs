@@ -8,6 +8,7 @@ using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 
@@ -37,6 +38,7 @@ internal sealed partial class MainWindow : Window
     private Action? escape;
     private CallOutput? output;
     private LiveCall? activeCall;
+    private GlobalCallShortcuts? globalCallShortcuts;
     private Conversation? pendingConversation;
     private bool pendingFavorites;
 
@@ -82,7 +84,8 @@ internal sealed partial class MainWindow : Window
         };
         PreviewKeyDown += (_, args) =>
         {
-            if (args.Key == Key.Escape && escape is { } goHome)
+            if (HandleCallShortcut(args)) args.Handled = true;
+            else if (args.Key == Key.Escape && escape is { } goHome)
             {
                 args.Handled = true;
                 if (!args.IsRepeat) goHome();
@@ -99,9 +102,15 @@ internal sealed partial class MainWindow : Window
                 goBack();
             }
         };
+        SourceInitialized += (_, _) =>
+        {
+            if (HwndSource.FromHwnd(new WindowInteropHelper(this).Handle) is { } source)
+                globalCallShortcuts = new GlobalCallShortcuts(source, InvokeCallShortcut);
+        };
         Closing += ClosingApp;
         Closed += (_, _) =>
         {
+            globalCallShortcuts?.Dispose();
             preview.Dispose();
             outputIdle.Stop();
             output?.Dispose();
@@ -114,6 +123,8 @@ internal sealed partial class MainWindow : Window
         };
     }
 
+    private Func<bool>? confirmSettingsExit;
+
     public void ActivateWindow(bool startCall)
     {
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
@@ -124,12 +135,21 @@ internal sealed partial class MainWindow : Window
             return;
         }
         Activate();
-        if (startCall && activeCall is null && !closingRequested && !transferringBackup) StartConversation();
+        if (startCall && activeCall is null && !closingRequested && !transferringBackup)
+        {
+            if (confirmSettingsExit?.Invoke() == false) return;
+            StartConversation();
+        }
     }
 
     private void ClosingApp(object? sender, CancelEventArgs args)
     {
         if (transferringBackup)
+        {
+            args.Cancel = true;
+            return;
+        }
+        if (confirmSettingsExit?.Invoke() == false)
         {
             args.Cancel = true;
             return;
@@ -203,6 +223,11 @@ internal sealed partial class MainWindow : Window
 
     private void ShowCall(LiveCall call, bool continuing, bool favorites)
     {
+        var shortcuts = settings.CallShortcuts ?? CallShortcuts.Defaults;
+        var unavailable = globalCallShortcuts?.Register(shortcuts)
+            ?? CallShortcuts.Actions.Where(action => shortcuts.For(action).Global).ToList();
+        var shortcutNotice = unavailable.Count == 0 ? "" : strings.Format("call_shortcut_global_unavailable",
+            string.Join(", ", unavailable.Select(action => shortcuts.For(action).Label(strings))));
         var layout = new DockPanel();
         var controls = Column();
         DockPanel.SetDock(controls, Dock.Top);
@@ -214,10 +239,16 @@ internal sealed partial class MainWindow : Window
         var microphone = Button("mic_mute", call.ToggleMicrophone);
         var camera = Button("camera_disable", call.ToggleCamera);
         var screen = Button("screen_share_start", call.ToggleScreenShare);
+        AutomationProperties.SetAcceleratorKey(microphone, shortcuts.Microphone.Label(strings));
+        AutomationProperties.SetAcceleratorKey(camera, shortcuts.Camera.Label(strings));
+        AutomationProperties.SetAcceleratorKey(end, shortcuts.HangUp.Label(strings));
+        AutomationProperties.SetAcceleratorKey(screen, shortcuts.ScreenBinding.Label(strings));
         actions.Children.Add(microphone);
         actions.Children.Add(camera);
         actions.Children.Add(screen);
         controls.Children.Add(actions);
+        if (shortcutNotice.Length != 0)
+            controls.Children.Add(new TextBlock { Text = shortcutNotice, TextWrapping = TextWrapping.Wrap });
         var devices = new ComboBox { Margin = new Thickness(0, 4, 0, 12), MinHeight = 34, MaxDropDownHeight = 300 };
         AutomationProperties.SetName(devices, strings["camera_device"]);
         controls.Children.Add(FieldLabel(strings["camera_device"], devices));
@@ -248,6 +279,7 @@ internal sealed partial class MainWindow : Window
         };
         var saveFailed = false;
         var returnHome = false;
+        var announceShortcutNotice = shortcutNotice.Length != 0;
         call.Changed += UpdateControls;
         call.TranscriptChanged += () =>
         {
@@ -260,12 +292,14 @@ internal sealed partial class MainWindow : Window
         };
         call.Ended += message =>
         {
+            globalCallShortcuts?.Unregister();
             refresh.Stop();
             activeCall = null;
             outputIdle.Start();
             if (continuing && !returnHome) ShowConversation(call.Conversation, favorites);
             else ShowHome();
-            SetStatus(strings[message] + (saveFailed ? " " + strings["history_error"] : ""));
+            SetStatus(string.Join(" ", new[] { message == "call_ended" ? "" : strings[message],
+                saveFailed ? strings["history_error"] : "" }.Where(text => text.Length != 0)));
         };
 
         Display(layout, end, null, () =>
@@ -283,15 +317,52 @@ internal sealed partial class MainWindow : Window
             if (!ReferenceEquals(devices.ItemsSource, call.Cameras)) devices.ItemsSource = call.Cameras;
             devices.IsEnabled = call.Cameras.Length > 0 && !call.SharingScreen;
             devices.SelectedItem = call.SelectedCamera;
-            var message = $"{strings[call.Status]} {strings[call.MicrophoneStatus]} {strings[call.VideoStatus]}";
-            if (saveFailed) message += " " + strings["history_error"];
-            SetStatus(message);
+            var messages = new List<string>();
+            if (call.HasMicrophoneError) messages.Add(strings["mic_error"]);
+            if (call.VideoError is { } videoError) messages.Add(strings[videoError]);
+            if (call.SpeechSpeedUnavailable) messages.Add(strings["speech_speed_unavailable"]);
+            if (announceShortcutNotice)
+            {
+                messages.Add(shortcutNotice);
+                announceShortcutNotice = false;
+            }
+            if (saveFailed) messages.Add(strings["history_error"]);
+            SetStatus(string.Join(" ", messages));
+        }
+    }
+
+    private bool HandleCallShortcut(KeyEventArgs args)
+    {
+        if (activeCall is null) return false;
+        var key = CallShortcut.PressedKey(args);
+        var modifiers = args.KeyboardDevice.Modifiers;
+        var shortcuts = settings.CallShortcuts ?? CallShortcuts.Defaults;
+        foreach (var action in CallShortcuts.Actions)
+        {
+            var shortcut = shortcuts.For(action);
+            if (key != shortcut.Key || modifiers != shortcut.Modifiers) continue;
+            if (!args.IsRepeat && globalCallShortcuts?.IsRegistered(action) != true) InvokeCallShortcut(action);
+            return true;
+        }
+        return false;
+    }
+
+    private void InvokeCallShortcut(CallAction action)
+    {
+        if (activeCall is not { } call) return;
+        switch (action)
+        {
+            case CallAction.Microphone: call.ToggleMicrophone(); break;
+            case CallAction.Camera: call.ToggleCamera(); break;
+            case CallAction.HangUp: call.End(); break;
+            case CallAction.ScreenShare: call.ToggleScreenShare(); break;
         }
     }
 
     private void Display(FrameworkElement content, UIElement first, Action? backAction, Action? escapeAction = null)
     {
         preview.Stop();
+        confirmSettingsExit = null;
         back = backAction;
         escape = escapeAction ?? ShowHome;
         page.FlowDirection = strings.Culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;

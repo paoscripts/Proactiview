@@ -14,6 +14,9 @@ internal sealed record Settings
     [JsonRequired] public string ApiKey { get; init; } = "";
     [JsonRequired] public bool EchoProtection { get; init; }
     public bool WelcomeCompleted { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcuts? CallShortcuts { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public double? SpeechSpeed { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public bool? WaitForCompleteSpeech { get; init; }
     [JsonRequired] public Dictionary<string, string> Prompts { get; init; } = [];
 }
 
@@ -117,6 +120,9 @@ internal sealed class LocalStore
             var current = Load();
             var settings = incoming.Settings with
             {
+                CallShortcuts = incoming.Settings.CallShortcuts ?? current.Settings.CallShortcuts,
+                SpeechSpeed = incoming.Settings.SpeechSpeed ?? current.Settings.SpeechSpeed,
+                WaitForCompleteSpeech = incoming.Settings.WaitForCompleteSpeech ?? current.Settings.WaitForCompleteSpeech,
                 WelcomeCompleted = current.Settings.WelcomeCompleted || current.Settings.ApiKey.Length != 0
                     || incoming.Settings.WelcomeCompleted || incoming.Settings.ApiKey.Length != 0
             };

@@ -67,6 +67,7 @@ internal sealed partial class MainWindow
         try
         {
             if (picker.ShowDialog(this) != true) return;
+            if (!export && confirmSettingsExit?.Invoke() == false) return;
             IsEnabled = false;
             if (export)
             {

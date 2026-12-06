@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Faible</string>
     <string name="shake_sensitivity_standard">Standard</string>
     <string name="shake_sensitivity_high">Élevée</string>
+    <string name="speech_speed">Vitesse de parole de Gemini</string>
+    <string name="speech_speed_info">À vitesse élevée, la lecture peut marquer des pauses si elle rattrape la génération de la réponse par Gemini.</string>
+    <string name="wait_for_complete_speech">Lire la réponse une fois sa génération terminée</string>
 </resources>

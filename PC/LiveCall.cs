@@ -42,9 +42,9 @@ internal sealed class LiveCall
     public event Action? SavingFailed;
 
     public Conversation Conversation { get; private set; }
-    public string Status { get; private set; } = "call_connecting";
-    public string MicrophoneStatus { get; private set; } = "mic_starting";
-    public string VideoStatus { get; private set; } = "camera_starting";
+    public bool HasMicrophoneError { get; private set; }
+    public string? VideoError { get; private set; }
+    public bool SpeechSpeedUnavailable { get; }
     public bool MicrophoneEnabled { get; private set; } = true;
     public bool CameraEnabled => videoSource == VideoSource.Camera;
     public bool SharingScreen => videoSource == VideoSource.Screen;
@@ -58,6 +58,7 @@ internal sealed class LiveCall
         this.store = store;
         this.settings = settings;
         this.output = output;
+        SpeechSpeedUnavailable = !output.TrySetSpeechSpeed(settings.SpeechSpeed ?? 1, settings.WaitForCompleteSpeech ?? false);
         Conversation = previous is null ? Conversation.New() : previous with { Transcript = [.. previous.Transcript] };
         live = new GeminiLive(apiKey, instruction + "\n\nVideo may show the Windows desktop. When it does, "
             + "describe the relevant window or control by its label and location in the user's language.",
@@ -70,6 +71,11 @@ internal sealed class LiveCall
         {
             lock (outputGate)
                 if (!ended) output.Play(pcm);
+        };
+        live.AudioComplete += () =>
+        {
+            lock (outputGate)
+                if (!ended) output.FinishSpeech();
         };
         live.Interrupted += () =>
         {
@@ -110,7 +116,6 @@ internal sealed class LiveCall
     {
         ready = true;
         hadConnection = true;
-        Status = MicrophoneEnabled ? "call_preparing_audio" : "call_connected";
         if (input is null && MicrophoneEnabled) StartMicrophone();
         if (videoCapture is null) StartVideo();
         Changed?.Invoke();
@@ -121,24 +126,21 @@ internal sealed class LiveCall
         ready = false;
         output.Interrupt();
         CompleteTurn();
-        Status = "call_reconnecting";
         Changed?.Invoke();
     }
 
     public void ToggleMicrophone()
     {
         MicrophoneEnabled = !MicrophoneEnabled;
+        HasMicrophoneError = false;
         enableMicCue = MicrophoneEnabled;
         if (MicrophoneEnabled)
         {
-            MicrophoneStatus = "mic_starting";
             if (ready) StartMicrophone();
         }
         else
         {
             StopMicrophone();
-            MicrophoneStatus = "mic_off";
-            if (ready) Status = "call_connected";
             output.Play(Cue.Disable);
         }
         Changed?.Invoke();
@@ -189,16 +191,13 @@ internal sealed class LiveCall
         if (token != microphoneToken) return;
         StopMicrophone();
         MicrophoneEnabled = false;
-        MicrophoneStatus = "mic_error";
-        if (ready) Status = "call_connected";
+        HasMicrophoneError = true;
         Changed?.Invoke();
     }
 
     private void AudioSent(int token)
     {
         if (!ready || !MicrophoneEnabled || token != microphoneToken) return;
-        Status = "call_connected";
-        MicrophoneStatus = "mic_on";
         if (!connectedCue)
         {
             connectedCue = true;
@@ -241,16 +240,10 @@ internal sealed class LiveCall
 
     private void ChangeVideoSource(VideoSource source)
     {
-        var wasSharing = SharingScreen;
         StopVideo();
         videoSource = source;
         enableVideoCue = source != VideoSource.Off;
-        VideoStatus = source switch
-        {
-            VideoSource.Camera => "camera_starting",
-            VideoSource.Screen => "screen_share_starting",
-            _ => wasSharing ? "screen_share_off" : "camera_off"
-        };
+        VideoError = null;
         if (source == VideoSource.Off) output.Play(Cue.Disable);
         else if (source == VideoSource.Camera && SelectedCamera is null) _ = FindCamerasAsync();
         else if (ready) StartVideo();
@@ -272,7 +265,6 @@ internal sealed class LiveCall
         if (source == VideoSource.Off || (source == VideoSource.Camera && device is null)) return;
         if (videoCapture is not null) StopVideo();
         var token = cameraToken;
-        VideoStatus = source == VideoSource.Screen ? "screen_share_starting" : "camera_starting";
         var cancellation = new CancellationTokenSource();
         videoCapture = cancellation;
         _ = CaptureAsync();
@@ -317,7 +309,6 @@ internal sealed class LiveCall
     private void VideoSent(int token)
     {
         if (!ready || videoSource == VideoSource.Off || token != cameraToken) return;
-        VideoStatus = SharingScreen ? "screen_sharing" : "camera_sharing";
         if (enableVideoCue) output.Play(Cue.Enable);
         enableVideoCue = false;
         Changed?.Invoke();
@@ -327,7 +318,7 @@ internal sealed class LiveCall
     {
         StopVideo();
         videoSource = VideoSource.Off;
-        VideoStatus = source == VideoSource.Screen ? "screen_share_error" : "camera_error";
+        VideoError = source == VideoSource.Screen ? "screen_share_error" : "camera_error";
         Changed?.Invoke();
     }
 

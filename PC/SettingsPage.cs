@@ -19,11 +19,11 @@ internal sealed partial class MainWindow
         public override string ToString() => Label;
     }
 
-    private void ShowSettings(bool focusKey = false, bool focusSave = false)
+    private void ShowSettings(bool focusKey = false)
     {
         var content = Column();
         content.Children.Add(Heading(strings["settings"]));
-        var goBack = Button("back", ShowHome);
+        var goBack = Button("back");
         content.Children.Add(goBack);
         content.Children.Add(Heading(strings["api_settings"], false));
         var key = KeyEditor();
@@ -33,16 +33,30 @@ internal sealed partial class MainWindow
         links.Children.Add(Button("get_api_key", () => OpenUrl("https://aistudio.google.com/apikey")));
         links.Children.Add(Button("open_billing", () => OpenUrl("https://aistudio.google.com/billing")));
         content.Children.Add(links);
-        var start = focusKey
-            ? Button(pendingConversation is null ? "start_call" : "resume_conversation",
-                () => StartConversation(pendingConversation, pendingFavorites))
-            : null;
-
         content.Children.Add(Heading(strings["voice_heading"], false));
         var selectedVoice = settings.Voice;
         var voiceButton = Button("voice_heading");
         SetButtonText(voiceButton, strings.Format("voice_button", VoiceLabel(selectedVoice)));
         content.Children.Add(voiceButton);
+        var currentSpeed = settings.SpeechSpeed ?? 1;
+        var speeds = Enumerable.Range(4, 13).Select(quarter => quarter / 4.0).Append(currentSpeed).Distinct().Order();
+        var speedPicker = Picker("speech_speed", speeds.Select(speed => new Choice(
+            speed.ToString(CultureInfo.InvariantCulture), speed.ToString("0.##", strings.Culture) + "×")),
+            currentSpeed.ToString(CultureInfo.InvariantCulture));
+        content.Children.Add(FieldLabel(strings["speech_speed"], speedPicker));
+        content.Children.Add(speedPicker);
+        content.Children.Add(new TextBlock
+        {
+            Text = strings["speech_speed_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
+        });
+        var waitForSpeech = new CheckBox
+        {
+            Content = new TextBlock { Text = strings["wait_for_complete_speech"], TextWrapping = TextWrapping.Wrap },
+            IsChecked = settings.WaitForCompleteSpeech ?? false,
+            Margin = new Thickness(0, 0, 0, 10)
+        };
+        AutomationProperties.SetName(waitForSpeech, strings["wait_for_complete_speech"]);
+        content.Children.Add(waitForSpeech);
         var languages = new[] { new Choice("", strings["system_language"]) }.Concat(Strings.Languages.Select(language =>
             new Choice(language, CultureInfo.GetCultureInfo(language).NativeName)));
         var languagePicker = Picker("language", languages, settings.Language);
@@ -81,6 +95,10 @@ internal sealed partial class MainWindow
         {
             Text = strings["echo_protection_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10)
         });
+        var enterActions = new HashSet<Button>();
+        var callShortcuts = EditCallShortcuts(content, enterActions);
+        var saved = Draft();
+        goBack.Click += (_, _) => Leave();
         content.Children.Add(Button("shortcut_create", CreateShortcut));
         AddBackupActions(content, welcome: false);
         var layout = new Grid();
@@ -90,17 +108,19 @@ internal sealed partial class MainWindow
         var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
         var save = Button("save", SaveAll);
         actions.Children.Add(save);
-        if (start is not null)
-        {
-            start.IsEnabled = key.Text.Length != 0;
-            actions.Children.Add(start);
-        }
         Grid.SetRow(actions, 1);
         layout.Children.Add(actions);
         layout.PreviewKeyDown += (_, args) =>
         {
             if (args.Key != Key.Enter || prompt.IsKeyboardFocusWithin || ReferenceEquals(args.Source, prompt)) return;
-            if (languagePicker.IsDropDownOpen)
+            if ((args.OriginalSource as Button ?? Keyboard.FocusedElement as Button) is { } button
+                && enterActions.Contains(button))
+            {
+                args.Handled = true;
+                if (!args.IsRepeat) button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+                return;
+            }
+            if (languagePicker.IsDropDownOpen || speedPicker.IsDropDownOpen)
             {
                 if (!args.IsRepeat) _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, SaveAll);
                 return;
@@ -108,7 +128,8 @@ internal sealed partial class MainWindow
             args.Handled = true;
             if (!args.IsRepeat) SaveAll();
         };
-        Display(layout, focusSave ? save : focusKey ? key : goBack, ShowHome);
+        Display(layout, focusKey ? key : goBack, Leave, Leave);
+        confirmSettingsExit = ConfirmExit;
 
         void ReadPrompt()
         {
@@ -127,32 +148,77 @@ internal sealed partial class MainWindow
                 prompts[promptStrings.Language] = value;
         }
 
-        void SaveAll()
+        Settings Draft()
         {
+            CapturePrompt();
             var value = NormalizeKey(key.Text);
-            if (!IsKeyFormat(value))
+            return settings with
+            {
+                ApiKey = value, Voice = selectedVoice,
+                Language = (string)languagePicker.SelectedValue, EchoProtection = echo.IsChecked == true,
+                Prompts = new(prompts), CallShortcuts = callShortcuts(),
+                SpeechSpeed = double.Parse((string)speedPicker.SelectedValue, CultureInfo.InvariantCulture),
+                WaitForCompleteSpeech = waitForSpeech.IsChecked == true,
+                WelcomeCompleted = settings.WelcomeCompleted || settings.ApiKey.Length != 0 || value.Length != 0
+            };
+        }
+
+        bool IsDirty(Settings draft)
+        {
+            var oldShortcuts = saved.CallShortcuts ?? CallShortcuts.Defaults;
+            return draft.ApiKey != saved.ApiKey || draft.Voice != saved.Voice || draft.Language != saved.Language
+                || draft.EchoProtection != saved.EchoProtection || draft.SpeechSpeed != (saved.SpeechSpeed ?? 1)
+                || draft.WaitForCompleteSpeech != (saved.WaitForCompleteSpeech ?? false)
+                || draft.Prompts.Count != saved.Prompts.Count
+                || draft.Prompts.Any(prompt => saved.Prompts.GetValueOrDefault(prompt.Key) != prompt.Value)
+                || CallShortcuts.Actions.Any(action => oldShortcuts.For(action) != draft.CallShortcuts!.For(action));
+        }
+
+        bool SaveDraft(Settings draft)
+        {
+            if (!IsKeyFormat(draft.ApiKey))
             {
                 Announce("key_invalid");
                 key.Focus();
-                return;
+                return false;
             }
-            CapturePrompt();
-            var language = (string)languagePicker.SelectedValue;
-            var languageChanged = settings.Language != language;
-            if (!SaveSettings(settings with
+            if (draft.CallShortcuts?.IsValid != true)
             {
-                ApiKey = value, Voice = selectedVoice,
-                Language = language, EchoProtection = echo.IsChecked == true, Prompts = new(prompts),
-                WelcomeCompleted = settings.WelcomeCompleted || settings.ApiKey.Length != 0 || value.Length != 0
-            })) return;
-            key.Text = value;
-            if (start is not null) start.IsEnabled = value.Length != 0;
-            if (languageChanged)
-            {
-                strings = new Strings(settings.Language);
-                ShowSettings(focusKey, focusSave: true);
+                Announce("call_shortcut_duplicate");
+                return false;
             }
+            var languageChanged = settings.Language != draft.Language;
+            if (!SaveSettings(draft)) return false;
+            if (languageChanged) strings = new Strings(settings.Language);
+            return true;
+        }
+
+        void SaveAll()
+        {
+            var draft = Draft();
+            if (!SaveDraft(draft)) return;
+            var conversation = pendingConversation;
+            var favorites = pendingFavorites;
+            ShowHome();
             Announce("settings_saved");
+            if (focusKey && draft.ApiKey.Length != 0) StartConversation(conversation, favorites);
+        }
+
+        void Leave()
+        {
+            if (ConfirmExit()) ShowHome();
+        }
+
+        bool ConfirmExit()
+        {
+            var draft = Draft();
+            if (!IsDirty(draft)) return true;
+            return ConfirmSettingsChanges() switch
+            {
+                MessageBoxResult.Yes => SaveDraft(draft),
+                MessageBoxResult.No => true,
+                _ => false
+            };
         }
 
         void ChooseVoice() => ShowVoiceList(NormalizeKey(key.Text), promptStrings, selectedVoice, choice =>
@@ -160,6 +226,144 @@ internal sealed partial class MainWindow
             selectedVoice = choice.Value;
             SetButtonText(voiceButton, strings.Format("voice_button", choice.Label));
         });
+    }
+
+    private MessageBoxResult ConfirmSettingsChanges()
+    {
+        var window = new Window
+        {
+            Owner = this, Title = strings["settings_unsaved"], Width = 480, MaxWidth = SystemParameters.WorkArea.Width,
+            SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false, FontSize = FontSize, FlowDirection = page.FlowDirection, Language = page.Language
+        };
+        var content = Column();
+        content.Margin = new Thickness(18);
+        content.Children.Add(new TextBlock { Text = strings["settings_unsaved"], TextWrapping = TextWrapping.Wrap });
+        var result = MessageBoxResult.Cancel;
+        var save = Button("save", () => Accept(MessageBoxResult.Yes));
+        content.Children.Add(save);
+        content.Children.Add(Button("settings_discard", () => Accept(MessageBoxResult.No)));
+        var cancel = Button("cancel", () => window.DialogResult = false);
+        cancel.IsCancel = true;
+        content.Children.Add(cancel);
+        window.Content = content;
+        window.Loaded += (_, _) => cancel.Focus();
+        dialog = window;
+        try { window.ShowDialog(); return result; }
+        finally { ReleaseDialog(); }
+
+        void Accept(MessageBoxResult choice)
+        {
+            result = choice;
+            window.DialogResult = true;
+        }
+    }
+
+    private Func<CallShortcuts> EditCallShortcuts(StackPanel parent, HashSet<Button> enterActions)
+    {
+        var content = Column();
+        content.Visibility = Visibility.Collapsed;
+        var section = Button("call_shortcuts", () =>
+        {
+            content.Visibility = content.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+        });
+        section.Click += (_, _) => SetButtonText(section,
+            strings[content.Visibility == Visibility.Visible ? "call_shortcuts_hide" : "call_shortcuts"]);
+        enterActions.Add(section);
+        parent.Children.Add(section);
+        parent.Children.Add(content);
+        content.Children.Add(new TextBlock
+        {
+            Text = strings["call_shortcuts_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
+        });
+        var shortcuts = settings.CallShortcuts ?? CallShortcuts.Defaults;
+        var microphone = EditBinding("call_shortcut_microphone", "call_shortcut_microphone_global", shortcuts.Microphone);
+        var camera = EditBinding("call_shortcut_camera", "call_shortcut_camera_global", shortcuts.Camera);
+        var hangUp = EditBinding("call_shortcut_hangup", "call_shortcut_hangup_global", shortcuts.HangUp);
+        var screen = EditBinding("call_shortcut_screen", "call_shortcut_screen_global", shortcuts.ScreenBinding);
+        return () => new CallShortcuts { Microphone = microphone(), Camera = camera(), HangUp = hangUp(), ScreenShare = screen() };
+
+        Func<CallShortcut> EditBinding(string actionName, string scopeName, CallShortcut initial)
+        {
+            var shortcut = initial;
+            var change = Button(actionName);
+            enterActions.Add(change);
+            var global = new CheckBox
+            {
+                Content = strings[scopeName], IsChecked = initial.Global, Margin = new Thickness(0, 0, 0, 10)
+            };
+            AutomationProperties.SetName(global, strings[scopeName]);
+            UpdateLabel();
+            change.Click += (_, _) => CaptureShortcut(actionName, replacement =>
+            {
+                shortcut = replacement;
+                UpdateLabel();
+            });
+            content.Children.Add(change);
+            content.Children.Add(global);
+            return () => shortcut with { Global = global.IsChecked == true };
+
+            void UpdateLabel() => SetButtonText(change,
+                strings.Format("call_shortcut_binding", strings[actionName], shortcut.Label(strings)));
+        }
+    }
+
+    private void CaptureShortcut(string actionName, Action<CallShortcut> accept)
+    {
+        var window = new Window
+        {
+            Owner = this, Title = strings[actionName], Width = 480, MaxWidth = SystemParameters.WorkArea.Width,
+            SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            ShowInTaskbar = false, FontSize = FontSize, FlowDirection = page.FlowDirection, Language = page.Language
+        };
+        var content = Column();
+        content.Margin = new Thickness(18);
+        var instruction = strings["call_shortcut_capture"];
+        content.Children.Add(new TextBlock { Text = instruction, TextWrapping = TextWrapping.Wrap });
+        var feedback = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetLiveSetting(feedback, AutomationLiveSetting.Polite);
+        content.Children.Add(feedback);
+        var manual = new TextBox { MinHeight = 34, MaxLength = 80, Padding = new Thickness(5),
+            FlowDirection = FlowDirection.LeftToRight };
+        AutomationProperties.SetName(manual, strings["call_shortcut_manual"]);
+        content.Children.Add(FieldLabel(strings["call_shortcut_manual"], manual));
+        content.Children.Add(manual);
+        var confirm = Button("save", () => Accept(CallShortcut.Parse(manual.Text)));
+        confirm.IsDefault = true;
+        content.Children.Add(confirm);
+        var cancel = Button("cancel", () => window.DialogResult = false);
+        cancel.IsCancel = true;
+        AutomationProperties.SetHelpText(cancel, instruction);
+        content.Children.Add(cancel);
+        window.Content = content;
+        window.Loaded += (_, _) => cancel.Focus();
+        window.PreviewKeyDown += (_, args) =>
+        {
+            var key = CallShortcut.PressedKey(args);
+            var modifiers = args.KeyboardDevice.Modifiers;
+            if (modifiers == ModifierKeys.None && key is Key.Tab or Key.Escape or Key.Enter or Key.Space) return;
+            if (modifiers == ModifierKeys.Shift && key == Key.Tab) return;
+            if (manual.IsKeyboardFocusWithin && (modifiers & ModifierKeys.Windows) == 0) return;
+            args.Handled = true;
+            if (args.IsRepeat || CallShortcut.IsModifier(key)) return;
+            var shortcut = new CallShortcut(key, modifiers);
+            Accept(shortcut.IsValid ? shortcut : null);
+        };
+        dialog = window;
+        try { window.ShowDialog(); }
+        finally { ReleaseDialog(); }
+
+        void Accept(CallShortcut? shortcut)
+        {
+            if (shortcut is null)
+            {
+                feedback.Text = strings["call_shortcut_invalid"];
+                UIElementAutomationPeer.CreatePeerForElement(feedback)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+                return;
+            }
+            accept(shortcut.Value);
+            window.DialogResult = true;
+        }
     }
 
     private string VoiceLabel(string voice) => voice.Length == 0 ? strings["voice_default"] : voice;

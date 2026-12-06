@@ -126,4 +126,7 @@
     <string name="shake_sensitivity_low">Low</string>
     <string name="shake_sensitivity_standard">Standard</string>
     <string name="shake_sensitivity_high">High</string>
+    <string name="speech_speed">Gemini speech speed</string>
+    <string name="speech_speed_info">At higher speeds, speech may pause when playback catches up with Gemini.</string>
+    <string name="wait_for_complete_speech">Play after the entire response has been generated</string>
 </resources>

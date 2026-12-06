@@ -13,7 +13,7 @@ Install the APK on Android 8.0 or later. On Windows, extract the ZIP to a writab
 
 1. Enter a Gemini API key on the welcome screen and select **Save**. You can also import a Proactiview data file. [Get a Gemini API key from Google AI Studio](https://aistudio.google.com/apikey)
 2. Select **Start conversation** and allow access to the microphone and camera. Both are on at the start of a call. Proactiview selects a rear camera when one is available and no other camera has been selected.
-3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens.
+3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens. To hang up by voice, say “Gemini, end this call.”
 
 Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
 
@@ -21,12 +21,15 @@ In Settings, **Choose voice** shows Gemini voices tagged for the app language. S
 
 On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
 
+On Android and Windows, **Gemini speech speed** in Settings adjusts playback during calls from 1× to 4×. Proactiview uses Sonic to adjust the speed without raising the pitch. At higher speeds, speech can pause if playback catches up with Gemini. Enable **Play after the entire response has been generated** to avoid these pauses. Each reply will start later, once it is ready to play in full.
+
 On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. The gesture can be disabled or adjusted in Settings.
 
 ## Shortcuts and keyboard controls
 
 - On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions.
 - On Windows, create a Start menu conversation shortcut from Settings.
+- During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Call shortcuts** to change the combinations or let them work while another app is active.
 - In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices
@@ -37,7 +40,7 @@ During a call, the app sends microphone audio and frames from the active video s
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
-- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
+- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. It can also contain `speechSpeed` and `waitForCompleteSpeech`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
 - Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
 
 ## Build from source

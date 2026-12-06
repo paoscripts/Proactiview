@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">کم</string>
     <string name="shake_sensitivity_standard">معیاری</string>
     <string name="shake_sensitivity_high">زیادہ</string>
+    <string name="speech_speed">Gemini کی بولنے کی رفتار</string>
+    <string name="speech_speed_info">زیادہ رفتار پر، اگر پلے بیک جواب بننے کی رفتار تک پہنچ جائے تو گفتگو میں وقفہ آ سکتا ہے۔</string>
+    <string name="wait_for_complete_speech">پورا جواب تیار ہونے کے بعد چلائیں</string>
 </resources>

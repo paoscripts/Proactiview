@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">低</string>
     <string name="shake_sensitivity_standard">标准</string>
     <string name="shake_sensitivity_high">高</string>
+    <string name="speech_speed">Gemini 语速</string>
+    <string name="speech_speed_info">语速较快时，如果播放进度赶上 Gemini 生成回复的进度，语音可能会暂停。</string>
+    <string name="wait_for_complete_speech">生成完整回复后再播放</string>
 </resources>

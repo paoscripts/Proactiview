@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Baixa</string>
     <string name="shake_sensitivity_standard">Padrão</string>
     <string name="shake_sensitivity_high">Alta</string>
+    <string name="speech_speed">Velocidade da fala do Gemini</string>
+    <string name="speech_speed_info">Em velocidades mais altas, a fala pode fazer pausas se a reprodução alcançar a geração da resposta pelo Gemini.</string>
+    <string name="wait_for_complete_speech">Reproduzir após gerar toda a resposta</string>
 </resources>
