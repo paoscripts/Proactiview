@@ -17,7 +17,7 @@ Install the APK on Android 8.0 or later. On Windows, extract the ZIP to a writab
 
 Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
 
-In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Use **Save** to keep your choice. Settings also lets you edit the system instruction for the active language or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in English, Polish, and 12 other languages.
+In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Use **Save** to keep your choice. Settings also lets you edit the system instruction for the active language or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in Arabic, Bengali, Chinese (Simplified), English, French, German, Hindi, Indonesian, Japanese, Polish, Portuguese, Russian, Spanish, and Urdu.
 
 On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
 
@@ -25,8 +25,8 @@ On Android, shake the phone during a call to turn off the microphone, camera, an
 
 ## Shortcuts and keyboard controls
 
-- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions. With TalkBack, use a double-tap and hold.
-- On Windows, create a Start menu conversation shortcut from Settings. In Settings, press **Enter** to save. In the multiline system instruction field, **Enter** inserts a new line. Use **Space** to activate a focused Settings button. **Escape** returns to the home screen and ends the call if one is active.
+- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions.
+- On Windows, create a Start menu conversation shortcut from Settings.
 - In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices
