@@ -101,9 +101,9 @@
     <string name="welcome_title">Willkommen bei Proactiview</string>
     <string name="welcome_description">Proactiview verbindet dich mit Gemini 4 Live. Mit Proactive Video kann Gemini von sich aus auf wichtige Änderungen im Kamerabild hinweisen. Gib deinen Gemini-API-Schlüssel ein, um zu beginnen.</string>
     <string name="backup_heading">Datensicherung</string>
-    <string name="backup_notice">Die Datei enthält den API-Schlüssel und die Gespräche im Klartext. Der Import ersetzt die Einstellungen und fügt fehlende Gespräche hinzu.</string>
-    <string name="backup_import">Daten importieren</string>
-    <string name="backup_export">Daten exportieren</string>
+    <string name="backup_notice">Du kannst eine Datei mit dem Gesprächsverlauf und den App-Einstellungen importieren und exportieren.</string>
+    <string name="backup_import">Verlauf und Einstellungen importieren</string>
+    <string name="backup_export">Verlauf und Einstellungen exportieren</string>
     <string name="backup_imported">Daten importiert.</string>
     <string name="backup_exported">Daten exportiert.</string>
     <string name="backup_import_error">Diese Proactiview-Sicherung konnte nicht importiert werden.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">Der Katalog enthält keine Stimmen mit Ihrer Sprache. Standardstimmen sind verfügbar.</string>
     <string name="voice_catalog_error">Der Stimmenkatalog konnte nicht geladen werden. Standardstimmen sind verfügbar.</string>
     <string name="voice_sample_text">Hallo. So klingt meine Stimme in Proactiview.</string>
-    <string name="call_shortcuts">Tastenkürzel für Anrufe</string>
+    <string name="call_shortcuts">Tastenkürzel während eines Gesprächs</string>
     <string name="call_shortcuts_info">Die Kürzel funktionieren während eines Anrufs. Globale Kürzel funktionieren auch, wenn eine andere App aktiv ist.</string>
     <string name="call_shortcut_microphone">Tastenkürzel für Mikrofon</string>
     <string name="call_shortcut_microphone_global">Globales Tastenkürzel für Mikrofon</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Tastenkürzel eingeben</string>
     <string name="speech_speed_info">Bei höherer Geschwindigkeit kann die Wiedergabe pausieren, wenn sie Gemini bei der Antworterstellung einholt.</string>
     <string name="wait_for_complete_speech">Antwort erst nach vollständiger Generierung abspielen</string>
-    <string name="call_shortcuts_hide">Anruf-Tastenkürzel ausblenden</string>
+    <string name="call_shortcuts_hide">Tastenkürzel während eines Gesprächs ausblenden</string>
     <string name="key_question_mark">Fragezeichen</string>
     <string name="key_slash">Schrägstrich</string>
     <string name="key_punctuation">Satzzeichentaste</string>

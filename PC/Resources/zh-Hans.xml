@@ -101,9 +101,9 @@
     <string name="welcome_title">欢迎使用 Proactiview</string>
     <string name="welcome_description">Proactiview 可连接 Gemini 4 Live。启用 Proactive Video 后，Gemini 可以在看到摄像头画面发生重要变化时主动描述，即使您没有提问。请输入 Gemini API 密钥开始使用。</string>
     <string name="backup_heading">数据备份</string>
-    <string name="backup_notice">文件以可读形式包含 API 密钥和对话。导入会替换设置并添加此设备上缺少的对话。</string>
-    <string name="backup_import">导入数据</string>
-    <string name="backup_export">导出数据</string>
+    <string name="backup_notice">您可以导入和导出包含对话历史记录和应用设置的文件。</string>
+    <string name="backup_import">导入历史记录和设置</string>
+    <string name="backup_export">导出历史记录和设置</string>
     <string name="backup_imported">已导入数据。</string>
     <string name="backup_exported">已导出数据。</string>
     <string name="backup_import_error">无法导入此 Proactiview 备份。</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">目录中没有标记为你所用语言的语音。可以选择标准语音。</string>
     <string name="voice_catalog_error">无法加载语音目录。可以选择标准语音。</string>
     <string name="voice_sample_text">你好。这就是我在 Proactiview 中的声音。</string>
-    <string name="call_shortcuts">通话快捷键</string>
+    <string name="call_shortcuts">通话期间的键盘快捷键</string>
     <string name="call_shortcuts_info">快捷键在通话期间生效。启用全局快捷键后，即使其他应用处于活动状态也能使用。</string>
     <string name="call_shortcut_microphone">麦克风快捷键</string>
     <string name="call_shortcut_microphone_global">全局麦克风快捷键</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">手动输入快捷键</string>
     <string name="speech_speed_info">语速较快时，如果播放进度赶上 Gemini 生成回复的进度，语音可能会暂停。</string>
     <string name="wait_for_complete_speech">生成完整回复后再播放</string>
-    <string name="call_shortcuts_hide">隐藏通话快捷键</string>
+    <string name="call_shortcuts_hide">隐藏通话期间的键盘快捷键</string>
     <string name="key_question_mark">问号</string>
     <string name="key_slash">斜杠</string>
     <string name="key_punctuation">标点符号键</string>

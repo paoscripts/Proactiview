@@ -101,9 +101,9 @@
     <string name="welcome_title">Selamat datang di Proactiview</string>
     <string name="welcome_description">Proactiview menghubungkan Anda dengan Gemini 4 Live. Dengan Proactive Video, Gemini dapat menjelaskan perubahan penting pada tampilan kamera tanpa perlu ditanya. Masukkan kunci API Gemini untuk memulai.</string>
     <string name="backup_heading">Cadangan data</string>
-    <string name="backup_notice">File berisi kunci API dan percakapan dalam bentuk yang bisa dibaca. Impor mengganti setelan dan menambahkan percakapan yang belum ada.</string>
-    <string name="backup_import">Impor data</string>
-    <string name="backup_export">Ekspor data</string>
+    <string name="backup_notice">Anda dapat mengimpor dan mengekspor file yang berisi riwayat percakapan dan setelan aplikasi.</string>
+    <string name="backup_import">Impor riwayat dan setelan</string>
+    <string name="backup_export">Ekspor riwayat dan setelan</string>
     <string name="backup_imported">Data diimpor.</string>
     <string name="backup_exported">Data diekspor.</string>
     <string name="backup_import_error">Cadangan Proactiview ini tidak dapat diimpor.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">Katalog tidak berisi suara berlabel bahasa Anda. Suara standar tersedia.</string>
     <string name="voice_catalog_error">Katalog suara tidak dapat dimuat. Suara standar tersedia.</string>
     <string name="voice_sample_text">Halo. Seperti inilah suara saya di Proactiview.</string>
-    <string name="call_shortcuts">Pintasan panggilan</string>
+    <string name="call_shortcuts">Pintasan keyboard saat panggilan</string>
     <string name="call_shortcuts_info">Pintasan berfungsi selama panggilan. Aktifkan pintasan global untuk menggunakannya saat aplikasi lain aktif.</string>
     <string name="call_shortcut_microphone">Pintasan mikrofon</string>
     <string name="call_shortcut_microphone_global">Pintasan global mikrofon</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Ketik pintasan secara manual</string>
     <string name="speech_speed_info">Pada kecepatan tinggi, ucapan dapat terjeda jika pemutaran menyusul proses pembuatan jawaban Gemini.</string>
     <string name="wait_for_complete_speech">Putar setelah seluruh jawaban selesai dibuat</string>
-    <string name="call_shortcuts_hide">Sembunyikan pintasan panggilan</string>
+    <string name="call_shortcuts_hide">Sembunyikan pintasan keyboard saat panggilan</string>
     <string name="key_question_mark">Tanda tanya</string>
     <string name="key_slash">Garis miring</string>
     <string name="key_punctuation">Tombol tanda baca</string>

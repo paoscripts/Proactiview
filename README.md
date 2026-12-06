@@ -29,12 +29,12 @@ On Android, shake the phone during a call to turn off the microphone, camera, an
 
 - On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions.
 - On Windows, create a Start menu conversation shortcut from Settings.
-- During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Call shortcuts** to change the combinations or let them work while another app is active.
+- During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Keyboard shortcuts during calls** to change the combinations or let them work while another app is active.
 - In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices
 
-Use **Export data** and **Import data** in Settings. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces settings and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
+Use **Export history and settings** and **Import history and settings** in Settings. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces settings and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
 
 During a call, the app sends microphone audio and frames from the active video source to Gemini. The app keeps conversation transcripts locally. The exported JSON and the Windows data file contain the API key and transcripts in readable form. Store these files securely.
 

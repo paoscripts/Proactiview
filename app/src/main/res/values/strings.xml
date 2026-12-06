@@ -92,9 +92,9 @@
     <string name="welcome_title">Welcome to Proactiview</string>
     <string name="welcome_description">Proactiview connects you to Gemini 4 Live. With Proactive Video, Gemini can speak when it notices a useful change in the camera view even if you have not asked a question. Enter your Gemini API key to get started.</string>
     <string name="backup_heading">Data backup</string>
-    <string name="backup_notice">The file contains your API key and conversations in readable form. Import replaces settings and adds conversations that are missing on this device.</string>
-    <string name="backup_import">Import data</string>
-    <string name="backup_export">Export data</string>
+    <string name="backup_notice">You can import and export a file containing your conversation history and app settings.</string>
+    <string name="backup_import">Import history and settings</string>
+    <string name="backup_export">Export history and settings</string>
     <string name="backup_imported">Data imported.</string>
     <string name="backup_exported">Data exported.</string>
     <string name="backup_import_error">Could not import this Proactiview backup.</string>

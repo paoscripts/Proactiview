@@ -104,9 +104,9 @@
     <string name="welcome_title">Welcome to Proactiview</string>
     <string name="welcome_description">Proactiview connects you to Gemini 4 Live. With Proactive Video, Gemini can speak when it notices a useful change in the camera view even if you have not asked a question. Enter your Gemini API key to get started.</string>
     <string name="backup_heading">Data backup</string>
-    <string name="backup_notice">The file contains your API key and conversations in readable form. Import replaces settings and adds conversations that are missing on this device.</string>
-    <string name="backup_import">Import data</string>
-    <string name="backup_export">Export data</string>
+    <string name="backup_notice">You can import and export a file containing your conversation history and app settings.</string>
+    <string name="backup_import">Import history and settings</string>
+    <string name="backup_export">Export history and settings</string>
     <string name="backup_imported">Data imported.</string>
     <string name="backup_exported">Data exported.</string>
     <string name="backup_import_error">Could not import this Proactiview backup.</string>
@@ -121,7 +121,7 @@
     <string name="voice_catalog_empty">The catalog has no voices tagged for your language. Standard voices are available.</string>
     <string name="voice_catalog_error">Could not load the voice catalog. Standard voices are available.</string>
     <string name="voice_sample_text">Hello. This is how my voice sounds in Proactiview.</string>
-    <string name="call_shortcuts">Call shortcuts</string>
+    <string name="call_shortcuts">Keyboard shortcuts during calls</string>
     <string name="call_shortcuts_info">Shortcuts work during a call. Enable a global shortcut to use it while another app is active.</string>
     <string name="call_shortcut_microphone">Microphone shortcut</string>
     <string name="call_shortcut_microphone_global">Global microphone shortcut</string>
@@ -141,7 +141,7 @@
     <string name="call_shortcut_manual">Enter shortcut manually</string>
     <string name="speech_speed_info">At higher speeds, speech may pause when playback catches up with Gemini.</string>
     <string name="wait_for_complete_speech">Play after the entire response has been generated</string>
-    <string name="call_shortcuts_hide">Hide call shortcuts</string>
+    <string name="call_shortcuts_hide">Hide keyboard shortcuts during calls</string>
     <string name="key_question_mark">Question mark</string>
     <string name="key_slash">Slash</string>
     <string name="key_punctuation">Punctuation key</string>

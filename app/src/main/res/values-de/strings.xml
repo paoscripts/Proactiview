@@ -89,9 +89,9 @@
     <string name="welcome_title">Willkommen bei Proactiview</string>
     <string name="welcome_description">Proactiview verbindet dich mit Gemini 4 Live. Mit Proactive Video kann Gemini von sich aus auf wichtige Änderungen im Kamerabild hinweisen. Gib deinen Gemini-API-Schlüssel ein, um zu beginnen.</string>
     <string name="backup_heading">Datensicherung</string>
-    <string name="backup_notice">Die Datei enthält den API-Schlüssel und die Gespräche im Klartext. Der Import ersetzt die Einstellungen und fügt fehlende Gespräche hinzu.</string>
-    <string name="backup_import">Daten importieren</string>
-    <string name="backup_export">Daten exportieren</string>
+    <string name="backup_notice">Du kannst eine Datei mit dem Gesprächsverlauf und den App-Einstellungen importieren und exportieren.</string>
+    <string name="backup_import">Verlauf und Einstellungen importieren</string>
+    <string name="backup_export">Verlauf und Einstellungen exportieren</string>
     <string name="backup_imported">Daten importiert.</string>
     <string name="backup_exported">Daten exportiert.</string>
     <string name="backup_import_error">Diese Proactiview-Sicherung konnte nicht importiert werden.</string>

@@ -101,9 +101,9 @@
     <string name="welcome_title">مرحبًا بك في Proactiview</string>
     <string name="welcome_description">يتيح لك Proactiview التحدث مع Gemini 4 Live. باستخدام Proactive Video يمكن لـ Gemini وصف تغير ملحوظ في صورة الكاميرا دون أن تطرح سؤالًا. أدخل مفتاح Gemini API للبدء.</string>
     <string name="backup_heading">نسخة احتياطية</string>
-    <string name="backup_notice">يحتوي الملف على مفتاح API والمحادثات بصيغة قابلة للقراءة. يستبدل الاستيراد الإعدادات ويضيف المحادثات المفقودة.</string>
-    <string name="backup_import">استيراد البيانات</string>
-    <string name="backup_export">تصدير البيانات</string>
+    <string name="backup_notice">يمكنك استيراد وتصدير ملف يحتوي على سجل المحادثات وإعدادات التطبيق.</string>
+    <string name="backup_import">استيراد سجل المحادثات والإعدادات</string>
+    <string name="backup_export">تصدير سجل المحادثات والإعدادات</string>
     <string name="backup_imported">تم استيراد البيانات.</string>
     <string name="backup_exported">تم تصدير البيانات.</string>
     <string name="backup_import_error">تعذر استيراد هذه النسخة من Proactiview.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">لا توجد أصوات مصنفة بلغتك في الكتالوج. الأصوات القياسية متاحة.</string>
     <string name="voice_catalog_error">تعذر تحميل كتالوج الأصوات. الأصوات القياسية متاحة.</string>
     <string name="voice_sample_text">مرحبًا. هكذا يبدو صوتي في تطبيق Proactiview.</string>
-    <string name="call_shortcuts">اختصارات المكالمة</string>
+    <string name="call_shortcuts">اختصارات لوحة المفاتيح أثناء المكالمات</string>
     <string name="call_shortcuts_info">تعمل الاختصارات أثناء المكالمة. فعّل الاختصار العام لاستخدامه أثناء العمل في تطبيق آخر.</string>
     <string name="call_shortcut_microphone">اختصار الميكروفون</string>
     <string name="call_shortcut_microphone_global">اختصار عام للميكروفون</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">أدخل الاختصار يدويًا</string>
     <string name="speech_speed_info">عند السرعات العالية، قد يتوقف الكلام مؤقتًا إذا سبق التشغيل Gemini في توليد الرد.</string>
     <string name="wait_for_complete_speech">تشغيل الرد بعد اكتمال توليده</string>
-    <string name="call_shortcuts_hide">إخفاء اختصارات المكالمة</string>
+    <string name="call_shortcuts_hide">إخفاء اختصارات لوحة المفاتيح أثناء المكالمات</string>
     <string name="key_question_mark">علامة استفهام</string>
     <string name="key_slash">شرطة مائلة</string>
     <string name="key_punctuation">مفتاح علامات الترقيم</string>

@@ -89,9 +89,9 @@
     <string name="welcome_title">مرحبًا بك في Proactiview</string>
     <string name="welcome_description">يتيح لك Proactiview التحدث مع Gemini 4 Live. باستخدام Proactive Video يمكن لـ Gemini وصف تغير ملحوظ في صورة الكاميرا دون أن تطرح سؤالًا. أدخل مفتاح Gemini API للبدء.</string>
     <string name="backup_heading">نسخة احتياطية</string>
-    <string name="backup_notice">يحتوي الملف على مفتاح API والمحادثات بصيغة قابلة للقراءة. يستبدل الاستيراد الإعدادات ويضيف المحادثات المفقودة.</string>
-    <string name="backup_import">استيراد البيانات</string>
-    <string name="backup_export">تصدير البيانات</string>
+    <string name="backup_notice">يمكنك استيراد وتصدير ملف يحتوي على سجل المحادثات وإعدادات التطبيق.</string>
+    <string name="backup_import">استيراد سجل المحادثات والإعدادات</string>
+    <string name="backup_export">تصدير سجل المحادثات والإعدادات</string>
     <string name="backup_imported">تم استيراد البيانات.</string>
     <string name="backup_exported">تم تصدير البيانات.</string>
     <string name="backup_import_error">تعذر استيراد هذه النسخة من Proactiview.</string>

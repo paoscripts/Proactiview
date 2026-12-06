@@ -101,9 +101,9 @@
     <string name="welcome_title">Bienvenue dans Proactiview</string>
     <string name="welcome_description">Proactiview vous connecte à Gemini 4 Live. Avec Proactive Video, Gemini peut décrire spontanément un changement utile dans la vue de la caméra, même sans question. Saisissez votre clé API Gemini pour commencer.</string>
     <string name="backup_heading">Sauvegarde des données</string>
-    <string name="backup_notice">Le fichier contient votre clé API et les conversations en clair. L’importation remplace les paramètres et ajoute les conversations manquantes.</string>
-    <string name="backup_import">Importer les données</string>
-    <string name="backup_export">Exporter les données</string>
+    <string name="backup_notice">Vous pouvez importer et exporter un fichier contenant l’historique des conversations et les paramètres de l’application.</string>
+    <string name="backup_import">Importer l’historique et les paramètres</string>
+    <string name="backup_export">Exporter l’historique et les paramètres</string>
     <string name="backup_imported">Données importées.</string>
     <string name="backup_exported">Données exportées.</string>
     <string name="backup_import_error">Impossible d’importer cette sauvegarde Proactiview.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">Le catalogue ne contient aucune voix dans votre langue. Les voix standard sont disponibles.</string>
     <string name="voice_catalog_error">Impossible de charger le catalogue. Les voix standard sont disponibles.</string>
     <string name="voice_sample_text">Bonjour. Voici à quoi ressemble ma voix dans Proactiview.</string>
-    <string name="call_shortcuts">Raccourcis d’appel</string>
+    <string name="call_shortcuts">Raccourcis clavier pendant les appels</string>
     <string name="call_shortcuts_info">Les raccourcis fonctionnent pendant un appel. Activez un raccourci global pour l’utiliser depuis une autre application.</string>
     <string name="call_shortcut_microphone">Raccourci du micro</string>
     <string name="call_shortcut_microphone_global">Raccourci global du micro</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Saisir le raccourci</string>
     <string name="speech_speed_info">À vitesse élevée, la lecture peut marquer des pauses si elle rattrape la génération de la réponse par Gemini.</string>
     <string name="wait_for_complete_speech">Lire la réponse une fois sa génération terminée</string>
-    <string name="call_shortcuts_hide">Masquer les raccourcis d’appel</string>
+    <string name="call_shortcuts_hide">Masquer les raccourcis clavier pendant les appels</string>
     <string name="key_question_mark">Point d’interrogation</string>
     <string name="key_slash">Barre oblique</string>
     <string name="key_punctuation">Touche de ponctuation</string>

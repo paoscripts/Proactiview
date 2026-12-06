@@ -101,9 +101,9 @@
     <string name="welcome_title">Boas-vindas ao Proactiview</string>
     <string name="welcome_description">O Proactiview conecta você ao Gemini 4 Live. Com o Proactive Video, o Gemini pode descrever mudanças importantes na imagem da câmera mesmo sem uma pergunta. Digite sua chave da API Gemini para começar.</string>
     <string name="backup_heading">Backup de dados</string>
-    <string name="backup_notice">O arquivo contém a chave da API e as conversas em formato legível. A importação substitui as configurações e adiciona as conversas ausentes.</string>
-    <string name="backup_import">Importar dados</string>
-    <string name="backup_export">Exportar dados</string>
+    <string name="backup_notice">Você pode importar e exportar um arquivo com o histórico de conversas e as configurações do aplicativo.</string>
+    <string name="backup_import">Importar histórico e configurações</string>
+    <string name="backup_export">Exportar histórico e configurações</string>
     <string name="backup_imported">Dados importados.</string>
     <string name="backup_exported">Dados exportados.</string>
     <string name="backup_import_error">Não foi possível importar este backup do Proactiview.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">O catálogo não tem vozes identificadas para o seu idioma. As vozes padrão estão disponíveis.</string>
     <string name="voice_catalog_error">Não foi possível carregar o catálogo. As vozes padrão estão disponíveis.</string>
     <string name="voice_sample_text">Olá. Assim soa a minha voz no Proactiview.</string>
-    <string name="call_shortcuts">Atalhos de chamada</string>
+    <string name="call_shortcuts">Atalhos de teclado durante as chamadas</string>
     <string name="call_shortcuts_info">Os atalhos funcionam durante a chamada. Ative um atalho global para usá-lo quando outro aplicativo estiver ativo.</string>
     <string name="call_shortcut_microphone">Atalho do microfone</string>
     <string name="call_shortcut_microphone_global">Atalho global do microfone</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Digitar atalho</string>
     <string name="speech_speed_info">Em velocidades mais altas, a fala pode fazer pausas se a reprodução alcançar a geração da resposta pelo Gemini.</string>
     <string name="wait_for_complete_speech">Reproduzir após gerar toda a resposta</string>
-    <string name="call_shortcuts_hide">Ocultar atalhos da chamada</string>
+    <string name="call_shortcuts_hide">Ocultar atalhos de teclado durante as chamadas</string>
     <string name="key_question_mark">Ponto de interrogação</string>
     <string name="key_slash">Barra</string>
     <string name="key_punctuation">Tecla de pontuação</string>

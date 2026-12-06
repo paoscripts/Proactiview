@@ -101,9 +101,9 @@
     <string name="welcome_title">Proactiview میں خوش آمدید</string>
     <string name="welcome_description">Proactiview آپ کو Gemini 4 Live سے جوڑتا ہے۔ Proactive Video کے ساتھ Gemini کیمرے کے منظر میں اہم تبدیلی خود بتا سکتا ہے، چاہے آپ نے کوئی سوال نہ کیا ہو۔ شروع کرنے کے لیے Gemini API کلید درج کریں۔</string>
     <string name="backup_heading">ڈیٹا کا بیک اپ</string>
-    <string name="backup_notice">فائل میں API کلید اور گفتگو پڑھنے کے قابل شکل میں موجود ہیں۔ درآمد ترتیبات کو بدلتی ہے اور وہ گفتگو شامل کرتی ہے جو یہاں موجود نہیں۔</string>
-    <string name="backup_import">ڈیٹا درآمد کریں</string>
-    <string name="backup_export">ڈیٹا برآمد کریں</string>
+    <string name="backup_notice">آپ گفتگو کی سرگزشت اور ایپ کی ترتیبات پر مشتمل فائل درآمد اور برآمد کر سکتے ہیں۔</string>
+    <string name="backup_import">سرگزشت اور ترتیبات درآمد کریں</string>
+    <string name="backup_export">سرگزشت اور ترتیبات برآمد کریں</string>
     <string name="backup_imported">ڈیٹا درآمد ہو گیا۔</string>
     <string name="backup_exported">ڈیٹا برآمد ہو گیا۔</string>
     <string name="backup_import_error">یہ Proactiview بیک اپ درآمد نہیں ہو سکا۔</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">کیٹلاگ میں آپ کی زبان کے لیبل والی آوازیں نہیں ہیں۔ عام آوازیں دستیاب ہیں۔</string>
     <string name="voice_catalog_error">آوازوں کا کیٹلاگ لوڈ نہیں ہو سکا۔ عام آوازیں دستیاب ہیں۔</string>
     <string name="voice_sample_text">سلام۔ Proactiview میں میری آواز یوں سنائی دیتی ہے۔</string>
-    <string name="call_shortcuts">کال کے شارٹ کٹس</string>
+    <string name="call_shortcuts">کال کے دوران کی بورڈ شارٹ کٹس</string>
     <string name="call_shortcuts_info">شارٹ کٹس کال کے دوران کام کرتے ہیں۔ دوسری ایپ میں بھی استعمال کرنے کے لیے گلوبل شارٹ کٹ فعال کریں۔</string>
     <string name="call_shortcut_microphone">مائیکروفون کا شارٹ کٹ</string>
     <string name="call_shortcut_microphone_global">مائیکروفون کا گلوبل شارٹ کٹ</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">شارٹ کٹ خود ٹائپ کریں</string>
     <string name="speech_speed_info">زیادہ رفتار پر، اگر پلے بیک جواب بننے کی رفتار تک پہنچ جائے تو گفتگو میں وقفہ آ سکتا ہے۔</string>
     <string name="wait_for_complete_speech">پورا جواب تیار ہونے کے بعد چلائیں</string>
-    <string name="call_shortcuts_hide">کال کے شارٹ کٹس چھپائیں</string>
+    <string name="call_shortcuts_hide">کال کے دوران کی بورڈ شارٹ کٹس چھپائیں</string>
     <string name="key_question_mark">سوالیہ نشان</string>
     <string name="key_slash">ترچھا خط</string>
     <string name="key_punctuation">رموز اوقاف کی کلید</string>

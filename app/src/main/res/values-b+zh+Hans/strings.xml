@@ -89,9 +89,9 @@
     <string name="welcome_title">欢迎使用 Proactiview</string>
     <string name="welcome_description">Proactiview 可连接 Gemini 4 Live。启用 Proactive Video 后，Gemini 可以在看到摄像头画面发生重要变化时主动描述，即使您没有提问。请输入 Gemini API 密钥开始使用。</string>
     <string name="backup_heading">数据备份</string>
-    <string name="backup_notice">文件以可读形式包含 API 密钥和对话。导入会替换设置并添加此设备上缺少的对话。</string>
-    <string name="backup_import">导入数据</string>
-    <string name="backup_export">导出数据</string>
+    <string name="backup_notice">您可以导入和导出包含对话历史记录和应用设置的文件。</string>
+    <string name="backup_import">导入历史记录和设置</string>
+    <string name="backup_export">导出历史记录和设置</string>
     <string name="backup_imported">已导入数据。</string>
     <string name="backup_exported">已导出数据。</string>
     <string name="backup_import_error">无法导入此 Proactiview 备份。</string>

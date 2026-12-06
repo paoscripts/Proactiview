@@ -101,9 +101,9 @@
     <string name="welcome_title">Witaj w Proactiview</string>
     <string name="welcome_description">Proactiview łączy Cię z Gemini 4 Live. Dzięki Proactive Video Gemini może samodzielnie opisać istotną zmianę w obrazie z kamery, nawet gdy o nic nie pytasz. Aby zacząć, wprowadź klucz API Gemini.</string>
     <string name="backup_heading">Kopia danych</string>
-    <string name="backup_notice">Plik zawiera klucz API i rozmowy w postaci jawnej. Import zastępuje ustawienia i dodaje rozmowy, których nie ma na tym urządzeniu.</string>
-    <string name="backup_import">Importuj dane</string>
-    <string name="backup_export">Eksportuj dane</string>
+    <string name="backup_notice">Możesz zaimportować oraz wyeksportować plik zawierający historię rozmów i ustawienia aplikacji.</string>
+    <string name="backup_import">Zaimportuj historię i ustawienia</string>
+    <string name="backup_export">Wyeksportuj historię i ustawienia</string>
     <string name="backup_imported">Zaimportowano dane.</string>
     <string name="backup_exported">Wyeksportowano dane.</string>
     <string name="backup_import_error">Nie udało się zaimportować tej kopii Proactiview.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">W katalogu nie ma głosów oznaczonych Twoim językiem. Dostępne są głosy standardowe.</string>
     <string name="voice_catalog_error">Nie udało się wczytać katalogu głosów. Dostępne są głosy standardowe.</string>
     <string name="voice_sample_text">Cześć. Tak brzmi mój głos w aplikacji Proactiview.</string>
-    <string name="call_shortcuts">Skróty rozmowy</string>
+    <string name="call_shortcuts">Skróty klawiszowe w trakcie rozmowy</string>
     <string name="call_shortcuts_info">Skróty działają podczas rozmowy. Włącz opcję globalną, aby używać skrótu także w innej aplikacji.</string>
     <string name="call_shortcut_microphone">Skrót mikrofonu</string>
     <string name="call_shortcut_microphone_global">Globalny skrót mikrofonu</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Wpisz skrót ręcznie</string>
     <string name="speech_speed_info">Przy większej prędkości mowa może się zatrzymywać, gdy odtwarzanie dogoni generowanie odpowiedzi.</string>
     <string name="wait_for_complete_speech">Odtwarzaj po wygenerowaniu całej wypowiedzi</string>
-    <string name="call_shortcuts_hide">Ukryj skróty rozmowy</string>
+    <string name="call_shortcuts_hide">Ukryj skróty klawiszowe w trakcie rozmowy</string>
     <string name="key_question_mark">Pytajnik</string>
     <string name="key_slash">Ukośnik</string>
     <string name="key_punctuation">Klawisz znaku interpunkcyjnego</string>

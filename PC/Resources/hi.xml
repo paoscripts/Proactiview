@@ -101,9 +101,9 @@
     <string name="welcome_title">Proactiview में आपका स्वागत है</string>
     <string name="welcome_description">Proactiview आपको Gemini 4 Live से जोड़ता है। Proactive Video से Gemini, बिना आपके पूछे, कैमरे में दिखने वाले ज़रूरी बदलाव बता सकता है। शुरू करने के लिए Gemini API कुंजी डालें।</string>
     <string name="backup_heading">डेटा बैकअप</string>
-    <string name="backup_notice">फ़ाइल में API कुंजी और बातचीत पढ़ने योग्य रूप में रहती हैं। इंपोर्ट करने पर सेटिंग्स बदलती हैं और मौजूद न होने वाली बातचीत जुड़ती हैं।</string>
-    <string name="backup_import">डेटा इंपोर्ट करें</string>
-    <string name="backup_export">डेटा एक्सपोर्ट करें</string>
+    <string name="backup_notice">आप बातचीत का इतिहास और ऐप की सेटिंग वाली फ़ाइल इंपोर्ट और एक्सपोर्ट कर सकते हैं।</string>
+    <string name="backup_import">इतिहास और सेटिंग इंपोर्ट करें</string>
+    <string name="backup_export">इतिहास और सेटिंग एक्सपोर्ट करें</string>
     <string name="backup_imported">डेटा इंपोर्ट हो गया।</string>
     <string name="backup_exported">डेटा एक्सपोर्ट हो गया।</string>
     <string name="backup_import_error">यह Proactiview बैकअप इंपोर्ट नहीं हो सका।</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">कैटलॉग में आपकी भाषा के लिए लेबल की गई कोई आवाज़ नहीं है। मानक आवाज़ें उपलब्ध हैं।</string>
     <string name="voice_catalog_error">आवाज़ों का कैटलॉग लोड नहीं हो सका। मानक आवाज़ें उपलब्ध हैं।</string>
     <string name="voice_sample_text">नमस्ते। Proactiview में मेरी आवाज़ ऐसी सुनाई देती है।</string>
-    <string name="call_shortcuts">कॉल शॉर्टकट</string>
+    <string name="call_shortcuts">कॉल के दौरान कीबोर्ड शॉर्टकट</string>
     <string name="call_shortcuts_info">कॉल के दौरान शॉर्टकट काम करते हैं। दूसरे ऐप में उनका उपयोग करने के लिए ग्लोबल विकल्प चालू करें।</string>
     <string name="call_shortcut_microphone">माइक्रोफ़ोन शॉर्टकट</string>
     <string name="call_shortcut_microphone_global">माइक्रोफ़ोन का ग्लोबल शॉर्टकट</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">शॉर्टकट टाइप करें</string>
     <string name="speech_speed_info">ज़्यादा गति पर, अगर सुनने की रफ़्तार Gemini के जवाब बनाने की रफ़्तार तक पहुँच जाए, तो आवाज़ रुक सकती है।</string>
     <string name="wait_for_complete_speech">पूरा जवाब तैयार होने के बाद चलाएँ</string>
-    <string name="call_shortcuts_hide">कॉल के शॉर्टकट छिपाएँ</string>
+    <string name="call_shortcuts_hide">कॉल के दौरान कीबोर्ड शॉर्टकट छिपाएँ</string>
     <string name="key_question_mark">प्रश्न चिह्न</string>
     <string name="key_slash">स्लैश</string>
     <string name="key_punctuation">विराम चिह्न की कुंजी</string>

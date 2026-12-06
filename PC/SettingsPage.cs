@@ -43,11 +43,14 @@ internal sealed partial class MainWindow
         var speedPicker = Picker("speech_speed", speeds.Select(speed => new Choice(
             speed.ToString(CultureInfo.InvariantCulture), speed.ToString("0.##", strings.Culture) + "×")),
             currentSpeed.ToString(CultureInfo.InvariantCulture));
-        content.Children.Add(FieldLabel(strings["speech_speed"], speedPicker));
+        var speedLabel = strings["speech_speed"];
+        var speedWarning = strings["speech_speed_info"];
+        AutomationProperties.SetName(speedPicker, $"{speedLabel}. {speedWarning}");
+        content.Children.Add(FieldLabel(speedLabel, speedPicker));
         content.Children.Add(speedPicker);
         content.Children.Add(new TextBlock
         {
-            Text = strings["speech_speed_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
+            Text = speedWarning, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
         });
         var waitForSpeech = new CheckBox
         {

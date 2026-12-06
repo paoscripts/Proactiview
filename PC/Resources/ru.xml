@@ -101,9 +101,9 @@
     <string name="welcome_title">Добро пожаловать в Proactiview</string>
     <string name="welcome_description">Proactiview подключается к Gemini 4 Live. С Proactive Video Gemini может сам описать важное изменение в кадре, даже если вы не задали вопрос. Введите ключ API Gemini, чтобы начать.</string>
     <string name="backup_heading">Резервная копия данных</string>
-    <string name="backup_notice">Файл содержит ключ API и разговоры в открытом виде. Импорт заменяет настройки и добавляет недостающие разговоры.</string>
-    <string name="backup_import">Импортировать данные</string>
-    <string name="backup_export">Экспортировать данные</string>
+    <string name="backup_notice">Вы можете импортировать и экспортировать файл с историей разговоров и настройками приложения.</string>
+    <string name="backup_import">Импортировать историю и настройки</string>
+    <string name="backup_export">Экспортировать историю и настройки</string>
     <string name="backup_imported">Данные импортированы.</string>
     <string name="backup_exported">Данные экспортированы.</string>
     <string name="backup_import_error">Не удалось импортировать эту копию Proactiview.</string>
@@ -118,7 +118,7 @@
     <string name="voice_catalog_empty">В каталоге нет голосов с меткой вашего языка. Доступны стандартные голоса.</string>
     <string name="voice_catalog_error">Не удалось загрузить каталог голосов. Доступны стандартные голоса.</string>
     <string name="voice_sample_text">Здравствуйте. Вот как звучит мой голос в Proactiview.</string>
-    <string name="call_shortcuts">Горячие клавиши звонка</string>
+    <string name="call_shortcuts">Сочетания клавиш во время звонка</string>
     <string name="call_shortcuts_info">Горячие клавиши действуют во время звонка. Глобальные клавиши работают и при активном окне другого приложения.</string>
     <string name="call_shortcut_microphone">Горячая клавиша микрофона</string>
     <string name="call_shortcut_microphone_global">Глобальная клавиша микрофона</string>
@@ -137,7 +137,7 @@
     <string name="call_shortcut_manual">Ввести сочетание вручную</string>
     <string name="speech_speed_info">На высокой скорости речь может прерываться, если воспроизведение догоняет генерацию ответа Gemini.</string>
     <string name="wait_for_complete_speech">Воспроизводить ответ после его полной генерации</string>
-    <string name="call_shortcuts_hide">Скрыть сочетания клавиш для звонка</string>
+    <string name="call_shortcuts_hide">Скрыть сочетания клавиш во время звонка</string>
     <string name="key_question_mark">Вопросительный знак</string>
     <string name="key_slash">Косая черта</string>
     <string name="key_punctuation">Клавиша знака препинания</string>

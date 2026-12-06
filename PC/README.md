@@ -26,14 +26,14 @@ If a device is unavailable, check the permissions for desktop apps in Windows pr
 - Select a voice to hear a sample. The voice list uses the selected interface language when Gemini provides a catalog for it.
 - Edit the system instruction for the selected language. **Restore default** fills in the default instruction. **Save** applies the changes.
 - Set **Gemini speech speed** from 1× to 4×. At higher speeds, playback may pause when it catches up with Gemini. Enable **Play after the entire response has been generated** to avoid pauses caused by streaming.
-- Open **Call shortcuts** to change the key combinations or make individual shortcuts global.
+- Open **Keyboard shortcuts during calls** to change the key combinations or make individual shortcuts global.
 - If Gemini repeatedly interrupts itself, enable **Extra echo protection** before the next call. The app pauses microphone transmission while Gemini speaks.
 - **Check credit balance in Google AI Studio** opens the billing page. [Gemini API billing](https://aistudio.google.com/docs/billing)
 - Use **Create Start menu call shortcut** to launch `Proactiview.exe --call` from Start. Create the shortcut again if you move the app.
 
 ## Data file
 
-`settings.json` next to `Proactiview.exe` stores settings, the API key, and conversation history. You can copy it to a phone and choose **Import data** in Proactiview on Android. The file contains the key and transcripts in readable form. Store it securely.
+`settings.json` next to `Proactiview.exe` stores settings, the API key, and conversation history. You can copy it to a phone and choose **Import history and settings** in Proactiview on Android. The file contains the key and transcripts in readable form. Store it securely.
 
 On upgrade, the app reads earlier settings from beside the executable or from `%LOCALAPPDATA%\Proactiview\settings.json` and copies history from `%LOCALAPPDATA%\Proactiview\History` into the combined file.
 

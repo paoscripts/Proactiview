@@ -89,9 +89,9 @@
     <string name="welcome_title">Proactiview میں خوش آمدید</string>
     <string name="welcome_description">Proactiview آپ کو Gemini 4 Live سے جوڑتا ہے۔ Proactive Video کے ساتھ Gemini کیمرے کے منظر میں اہم تبدیلی خود بتا سکتا ہے، چاہے آپ نے کوئی سوال نہ کیا ہو۔ شروع کرنے کے لیے Gemini API کلید درج کریں۔</string>
     <string name="backup_heading">ڈیٹا کا بیک اپ</string>
-    <string name="backup_notice">فائل میں API کلید اور گفتگو پڑھنے کے قابل شکل میں موجود ہیں۔ درآمد ترتیبات کو بدلتی ہے اور وہ گفتگو شامل کرتی ہے جو یہاں موجود نہیں۔</string>
-    <string name="backup_import">ڈیٹا درآمد کریں</string>
-    <string name="backup_export">ڈیٹا برآمد کریں</string>
+    <string name="backup_notice">آپ گفتگو کی سرگزشت اور ایپ کی ترتیبات پر مشتمل فائل درآمد اور برآمد کر سکتے ہیں۔</string>
+    <string name="backup_import">سرگزشت اور ترتیبات درآمد کریں</string>
+    <string name="backup_export">سرگزشت اور ترتیبات برآمد کریں</string>
     <string name="backup_imported">ڈیٹا درآمد ہو گیا۔</string>
     <string name="backup_exported">ڈیٹا برآمد ہو گیا۔</string>
     <string name="backup_import_error">یہ Proactiview بیک اپ درآمد نہیں ہو سکا۔</string>
