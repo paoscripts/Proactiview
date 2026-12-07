@@ -25,7 +25,6 @@ If a device is unavailable, check the permissions for desktop apps in Windows pr
 
 - Select a voice to hear a sample. The voice list uses the selected interface language when Gemini provides a catalog for it.
 - Edit the system instruction for the selected language. **Restore default** fills in the default instruction. **Save** applies the changes.
-- Set **Gemini speech speed** from 1× to 4×. At higher speeds, playback may pause when it catches up with Gemini. Enable **Play after the entire response has been generated** to avoid pauses caused by streaming.
 - Open **Keyboard shortcuts during calls** to change the key combinations or make individual shortcuts global.
 - If Gemini repeatedly interrupts itself, enable **Extra echo protection** before the next call. The app pauses microphone transmission while Gemini speaks.
 - **Check credit balance in Google AI Studio** opens the billing page. [Gemini API billing](https://aistudio.google.com/docs/billing)

@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Выберите допустимое сочетание, например Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">Выберите отдельное сочетание для каждого действия во время звонка.</string>
     <string name="call_shortcut_global_unavailable">Глобальные клавиши недоступны: {0}. Выберите другие сочетания в настройках.</string>
-    <string name="speech_speed">Скорость речи Gemini</string>
-    <string name="speech_speed_unavailable">Sonic недоступен. Gemini будет говорить с обычной скоростью.</string>
     <string name="call_shortcut_screen">Горячая клавиша показа экрана</string>
     <string name="call_shortcut_screen_global">Глобальная клавиша показа экрана</string>
     <string name="call_shortcut_manual">Ввести сочетание вручную</string>
-    <string name="speech_speed_info">На высокой скорости речь может прерываться, если воспроизведение догоняет генерацию ответа Gemini.</string>
-    <string name="wait_for_complete_speech">Воспроизводить ответ после его полной генерации</string>
     <string name="call_shortcuts_hide">Скрыть сочетания клавиш во время звонка</string>
     <string name="key_question_mark">Вопросительный знак</string>
     <string name="key_slash">Косая черта</string>

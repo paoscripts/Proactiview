@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">请选择有效组合，例如 Ctrl+Shift+M。</string>
     <string name="call_shortcut_duplicate">请为每个通话操作选择不同的组合。</string>
     <string name="call_shortcut_global_unavailable">以下全局快捷键不可用：{0}。请在设置中选择其他组合。</string>
-    <string name="speech_speed">Gemini 语速</string>
-    <string name="speech_speed_unavailable">Sonic 不可用。Gemini 将以正常语速说话。</string>
     <string name="call_shortcut_screen">屏幕共享快捷键</string>
     <string name="call_shortcut_screen_global">全局屏幕共享快捷键</string>
     <string name="call_shortcut_manual">手动输入快捷键</string>
-    <string name="speech_speed_info">语速较快时，如果播放进度赶上 Gemini 生成回复的进度，语音可能会暂停。</string>
-    <string name="wait_for_complete_speech">生成完整回复后再播放</string>
     <string name="call_shortcuts_hide">隐藏通话期间的键盘快捷键</string>
     <string name="key_question_mark">问号</string>
     <string name="key_slash">斜杠</string>

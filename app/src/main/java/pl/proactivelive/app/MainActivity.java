@@ -42,7 +42,6 @@ import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -52,7 +51,6 @@ import android.window.OnBackInvokedDispatcher;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -62,7 +60,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -77,8 +74,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final String SHORTCUT_TOKEN = UUID.randomUUID().toString();
     private static final String VOICE_PREFERENCE = "voice";
     private static final String ECHO_PROTECTION_PREFERENCE = "echo_protection";
-    private static final String SPEECH_SPEED_PREFERENCE = "speech_speed";
-    private static final String WAIT_FOR_SPEECH_PREFERENCE = "wait_for_complete_speech";
     private static final String SETTINGS_MIGRATED = "app_settings_migrated";
     private static final String WELCOME_COMPLETE = "welcome_complete";
     private static final String SHAKE_HINT_SHOWN = "shake_hint_shown";
@@ -106,7 +101,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private enum ButtonStyle { PRIMARY, SECONDARY, DANGER }
 
     private record SettingsValues(String voice, String instruction, boolean echoProtection,
-                                  boolean shakeEnabled, int sensitivity, float speed, boolean waitForSpeech) {}
+                                  boolean shakeEnabled, int sensitivity) {}
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService storage = Executors.newSingleThreadExecutor();
@@ -423,9 +418,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         String storedPrompt = preferences.getString(promptPreference, defaultPrompt);
         SettingsValues previous = new SettingsValues(preferences.getString(VOICE_PREFERENCE, ""),
                 normalizePrompt(storedPrompt, defaultPrompt), preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false),
-                preferences.getBoolean(SHAKE_ENABLED, true), shakeSensitivity().ordinal(),
-                preferences.getFloat(SPEECH_SPEED_PREFERENCE, 1),
-                preferences.getBoolean(WAIT_FOR_SPEECH_PREFERENCE, false));
+                preferences.getBoolean(SHAKE_ENABLED, true), shakeSensitivity().ordinal());
         EditText prompt = new EditText(this);
         prompt.setId(View.generateViewId());
         prompt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
@@ -449,35 +442,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         setVoiceChoice(voice, previous.voice());
         voice.setOnClickListener(view -> chooseVoice(voice, normalizeKey(key.getText())));
         add(content, voice, 4);
-
-        TreeSet<Float> speedChoices = new TreeSet<>();
-        for (int quarter = 4; quarter <= 16; quarter++) speedChoices.add(quarter / 4f);
-        speedChoices.add(previous.speed());
-        List<Float> speeds = new ArrayList<>(speedChoices);
-        NumberFormat speedFormat = NumberFormat.getNumberInstance(Locale.forLanguageTag(getString(R.string.prompt_language)));
-        speedFormat.setMaximumFractionDigits(5);
-        List<String> speedLabels = new ArrayList<>();
-        for (float speed : speeds) speedLabels.add(speedFormat.format(speed) + "×");
-        Spinner speedPicker = new Spinner(this, Spinner.MODE_DROPDOWN);
-        speedPicker.setId(View.generateViewId());
-        speedPicker.setMinimumHeight(dp(48));
-        ArrayAdapter<String> speedAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, speedLabels);
-        speedAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        speedPicker.setAdapter(speedAdapter);
-        speedPicker.setSelection(speeds.indexOf(previous.speed()));
-        TextView speedLabel = heading(R.string.speech_speed, 20);
-        speedLabel.setLabelFor(speedPicker.getId());
-        add(content, speedLabel, 16);
-        add(content, speedPicker, 0);
-        add(content, label(R.string.speech_speed_info, 15), 0);
-        CheckBox waitForSpeech = new CheckBox(this);
-        waitForSpeech.setText(R.string.wait_for_complete_speech);
-        waitForSpeech.setTextColor(INK);
-        waitForSpeech.setTextSize(17);
-        waitForSpeech.setMinHeight(dp(48));
-        waitForSpeech.setChecked(previous.waitForSpeech());
-        add(content, waitForSpeech, 4);
 
         CheckBox echoProtection = new CheckBox(this);
         echoProtection.setText(R.string.echo_protection);
@@ -528,8 +492,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         pinActions(actions, false);
         Supplier<SettingsValues> edited = () -> new SettingsValues((String) voice.getTag(),
                 normalizePrompt(prompt.getText().toString(), defaultPrompt), echoProtection.isChecked(),
-                shakeEnabled.isChecked(), sensitivity.indexOfChild(sensitivity.findViewById(sensitivity.getCheckedRadioButtonId())),
-                speeds.get(speedPicker.getSelectedItemPosition()), waitForSpeech.isChecked());
+                shakeEnabled.isChecked(), sensitivity.indexOfChild(sensitivity.findViewById(sensitivity.getCheckedRadioButtonId())));
         settingsDirty = () -> keyChanged(normalizeKey(key.getText()), (String) key.getTag(),
                 Boolean.TRUE.equals(remove.getTag())) || !previous.equals(edited.get());
         saveSettings = startFromShortcut -> {
@@ -552,9 +515,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         .putString(VOICE_PREFERENCE, next.voice())
                         .putBoolean(ECHO_PROTECTION_PREFERENCE, next.echoProtection())
                         .putBoolean(SHAKE_ENABLED, next.shakeEnabled())
-                        .putInt(SHAKE_SENSITIVITY, next.sensitivity())
-                        .putFloat(SPEECH_SPEED_PREFERENCE, next.speed())
-                        .putBoolean(WAIT_FOR_SPEECH_PREFERENCE, next.waitForSpeech());
+                        .putInt(SHAKE_SENSITIVITY, next.sensitivity());
                 if (!value.isEmpty() || keys.hasKey()) editor.putBoolean(WELCOME_COMPLETE, true);
                 if (next.instruction().isEmpty()) editor.remove(promptPreference);
                 else editor.putString(promptPreference, next.instruction());
@@ -737,9 +698,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (!PortableBackup.supportsLanguage(language)) language = getString(R.string.prompt_language);
         return new PortableBackup(key == null ? "" : key, preferences.getString(VOICE_PREFERENCE, ""),
                 preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false), language,
-                preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations,
-                (double) preferences.getFloat(SPEECH_SPEED_PREFERENCE, 1),
-                preferences.getBoolean(WAIT_FOR_SPEECH_PREFERENCE, false));
+                preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations);
     }
 
     private void importBackup(PortableBackup backup) throws Exception {
@@ -750,10 +709,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 .putBoolean(ECHO_PROTECTION_PREFERENCE, backup.echoProtection())
                 .putString(PORTABLE_LANGUAGE, backup.language())
                 .putString(WINDOWS_CAMERA, backup.windowsCameraId());
-        if (backup.speechSpeed() != null) editor.putFloat(SPEECH_SPEED_PREFERENCE, backup.speechSpeed().floatValue());
-        if (backup.waitForCompleteSpeech() != null) {
-            editor.putBoolean(WAIT_FOR_SPEECH_PREFERENCE, backup.waitForCompleteSpeech());
-        }
         if (keys.hasKey() || !backup.apiKey().isEmpty()) editor.putBoolean(WELCOME_COMPLETE, true);
         for (String name : preferences.getAll().keySet()) {
             if (name.startsWith(PROMPT_PREFERENCE_PREFIX)) editor.remove(name);
@@ -954,9 +909,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         String voiceName = preferences.getString(VOICE_PREFERENCE, "");
         boolean echoProtection = preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false);
         String instruction = preferences.getString(systemPromptKey(), getString(R.string.assistant_instruction));
-        call = new ActiveCall(this, instruction, voiceName, echoProtection,
-                preferences.getFloat(SPEECH_SPEED_PREFERENCE, 1),
-                preferences.getBoolean(WAIT_FOR_SPEECH_PREFERENCE, false), hasPermission(Manifest.permission.RECORD_AUDIO),
+        call = new ActiveCall(this, instruction, voiceName, echoProtection, hasPermission(Manifest.permission.RECORD_AUDIO),
                 hasPermission(Manifest.permission.CAMERA), conversation, entries, this);
         showCall();
         call.start(key);

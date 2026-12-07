@@ -320,7 +320,6 @@ internal sealed partial class MainWindow : Window
             var messages = new List<string>();
             if (call.HasMicrophoneError) messages.Add(strings["mic_error"]);
             if (call.VideoError is { } videoError) messages.Add(strings[videoError]);
-            if (call.SpeechSpeedUnavailable) messages.Add(strings["speech_speed_unavailable"]);
             if (announceShortcutNotice)
             {
                 messages.Add(shortcutNotice);

@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Ctrl+Shift+M など、有効な組み合わせを選んでください。</string>
     <string name="call_shortcut_duplicate">通話操作ごとに異なる組み合わせを選んでください。</string>
     <string name="call_shortcut_global_unavailable">グローバルで使えないショートカット: {0}。設定で別の組み合わせを選んでください。</string>
-    <string name="speech_speed">Gemini の読み上げ速度</string>
-    <string name="speech_speed_unavailable">Sonic を利用できません。Gemini は標準の速度で話します。</string>
     <string name="call_shortcut_screen">画面共有のショートカット</string>
     <string name="call_shortcut_screen_global">画面共有のグローバルショートカット</string>
     <string name="call_shortcut_manual">ショートカットを入力</string>
-    <string name="speech_speed_info">再生速度を上げると、再生が Gemini の応答生成に追いついたときに音声が途切れることがあります。</string>
-    <string name="wait_for_complete_speech">応答全体の生成が終わってから再生する</string>
     <string name="call_shortcuts_hide">通話中のキーボードショートカットを非表示</string>
     <string name="key_question_mark">疑問符</string>
     <string name="key_slash">スラッシュ</string>

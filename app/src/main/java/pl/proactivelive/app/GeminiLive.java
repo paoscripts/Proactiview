@@ -51,7 +51,6 @@ final class GeminiLive {
         void onConnected();
         void onReconnecting();
         void onAudio(byte[] pcm);
-        void onAudioComplete();
         boolean canEndByVoice();
         void onInterrupted();
         void onTranscript(boolean gemini, String text);
@@ -405,7 +404,6 @@ final class GeminiLive {
             }
         }
         boolean turnComplete = content.optBoolean("turnComplete");
-        if (!interrupted && (turnComplete || content.optBoolean("generationComplete"))) listener.onAudioComplete();
         if (turnComplete) listener.onTurnComplete();
     }
 

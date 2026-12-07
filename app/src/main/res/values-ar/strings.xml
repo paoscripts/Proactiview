@@ -123,7 +123,4 @@
     <string name="shake_sensitivity_low">منخفضة</string>
     <string name="shake_sensitivity_standard">عادية</string>
     <string name="shake_sensitivity_high">عالية</string>
-    <string name="speech_speed">سرعة كلام Gemini</string>
-    <string name="speech_speed_info">عند السرعات العالية، قد يتوقف الكلام مؤقتًا إذا سبق التشغيل Gemini في توليد الرد.</string>
-    <string name="wait_for_complete_speech">تشغيل الرد بعد اكتمال توليده</string>
 </resources>

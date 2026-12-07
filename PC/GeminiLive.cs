@@ -32,7 +32,6 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
     public event Action<int>? FirstAudioSent;
     public event Action<int>? FirstVideoSent;
     public event Action<byte[]>? Audio;
-    public event Action? AudioComplete;
     public event Action<bool, string>? Transcript;
     public event Action? Interrupted;
     public event Action? TurnComplete;
@@ -333,7 +332,6 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
                     Audio?.Invoke(Convert.FromBase64String(data));
         }
         var turnComplete = IsTrue(content, "turnComplete");
-        if (!interrupted && (turnComplete || IsTrue(content, "generationComplete"))) AudioComplete?.Invoke();
         if (interrupted || turnComplete) TurnComplete?.Invoke();
     }
 

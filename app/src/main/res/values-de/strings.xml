@@ -123,7 +123,4 @@
     <string name="shake_sensitivity_low">Niedrig</string>
     <string name="shake_sensitivity_standard">Standard</string>
     <string name="shake_sensitivity_high">Hoch</string>
-    <string name="speech_speed">Sprechgeschwindigkeit von Gemini</string>
-    <string name="speech_speed_info">Bei höherer Geschwindigkeit kann die Wiedergabe pausieren, wenn sie Gemini bei der Antworterstellung einholt.</string>
-    <string name="wait_for_complete_speech">Antwort erst nach vollständiger Generierung abspielen</string>
 </resources>

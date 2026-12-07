@@ -21,8 +21,6 @@ In Settings, **Choose voice** shows Gemini voices tagged for the app language. S
 
 On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
 
-On Android and Windows, **Gemini speech speed** in Settings adjusts playback during calls from 1× to 4×. Proactiview uses Sonic to adjust the speed without raising the pitch. At higher speeds, speech can pause if playback catches up with Gemini. Enable **Play after the entire response has been generated** to avoid these pauses. Each reply will start later, once it is ready to play in full.
-
 On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. The gesture can be disabled or adjusted in Settings.
 
 ## Shortcuts and keyboard controls
@@ -40,7 +38,7 @@ During a call, the app sends microphone audio and frames from the active video s
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
-- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. It can also contain `speechSpeed` and `waitForCompleteSpeech`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
+- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
 - Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
 
 ## Build from source

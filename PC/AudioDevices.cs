@@ -16,19 +16,8 @@ internal sealed class CallOutput : IWaveProvider, IDisposable
     private readonly object gate = new();
     private readonly WaveFormat format = new(24_000, 16, 1);
     private readonly BufferedWaveProvider speech;
-    private readonly Queue<byte[]> stagedSpeech = new();
-    private readonly Queue<byte[]> completeSpeech = new();
-    private const int MaxBufferedBytes = 24_000 * 2 * 600;
-    private bool waitForComplete;
-    private int stagedBytes;
-    private int completeBytes;
-    private int speechOffset;
-    private bool stagedOverflow;
     private readonly Queue<Cue> cues = new();
     private readonly Dictionary<Cue, byte[]> samples = [];
-    private readonly byte[] processed = new byte[8192];
-    private SonicSpeech? sonic;
-    private bool sonicPending;
     private WaveOutEvent? output;
     private long speechUntil;
     private long cueUntil;
@@ -88,10 +77,8 @@ internal sealed class CallOutput : IWaveProvider, IDisposable
 
     public bool IsSpeaking
     {
-        get { lock (gate) return HasSpeech || Stopwatch.GetTimestamp() < speechUntil; }
+        get { lock (gate) return speech.BufferedBytes > 0 || Stopwatch.GetTimestamp() < speechUntil; }
     }
-
-    private bool HasSpeech => waitForComplete ? completeBytes > 0 : speech.BufferedBytes > 0;
 
     public bool HasPendingCues
     {
@@ -102,126 +89,19 @@ internal sealed class CallOutput : IWaveProvider, IDisposable
         }
     }
 
-    public bool TrySetSpeechSpeed(double speed, bool waitForComplete = false)
-    {
-        lock (gate)
-        {
-            sonic?.Dispose();
-            sonic = null;
-            sonicPending = false;
-            ClearSpeech();
-            this.waitForComplete = waitForComplete;
-            if (speed == 1) return true;
-            try
-            {
-                sonic = new SonicSpeech(format.SampleRate, speed);
-                return true;
-            }
-            catch (Exception ex) when (ex is DllNotFoundException or BadImageFormatException or
-                EntryPointNotFoundException or InvalidOperationException)
-            {
-                return false;
-            }
-        }
-    }
-
     public void Play(byte[] pcm)
     {
         lock (gate)
         {
             var length = pcm.Length & ~1;
-            if (length == 0) return;
-            if (sonic is null) QueueSpeech(pcm, length);
-            else
-            {
-                sonic.Write(pcm, length);
-                sonicPending = true;
-                DrainSonic(sonic, play: true);
-            }
-        }
-    }
-
-    public void FinishSpeech()
-    {
-        lock (gate)
-        {
-            FlushSonic(play: true);
-            while (stagedSpeech.TryDequeue(out var part)) completeSpeech.Enqueue(part);
-            completeBytes += stagedBytes;
-            stagedBytes = 0;
-            stagedOverflow = false;
+            if (length > 0 && length <= speech.BufferLength - speech.BufferedBytes)
+                speech.AddSamples(pcm, 0, length);
         }
     }
 
     public void Interrupt()
     {
-        lock (gate)
-        {
-            ClearSpeech();
-            FlushSonic(play: false);
-        }
-    }
-
-    private void FlushSonic(bool play)
-    {
-        if (!sonicPending || sonic is not { } processor) return;
-        sonicPending = false;
-        processor.Flush();
-        DrainSonic(processor, play);
-    }
-
-    private void DrainSonic(SonicSpeech processor, bool play)
-    {
-        int length;
-        while ((length = processor.Read(processed)) != 0)
-            if (play) QueueSpeech(processed, length);
-    }
-
-    private void QueueSpeech(byte[] pcm, int length)
-    {
-        if (!waitForComplete)
-        {
-            if (length <= speech.BufferLength - speech.BufferedBytes) speech.AddSamples(pcm, 0, length);
-            return;
-        }
-        if (stagedOverflow) return;
-        if (length > MaxBufferedBytes - stagedBytes - completeBytes)
-        {
-            stagedSpeech.Clear();
-            stagedBytes = 0;
-            stagedOverflow = true;
-            return;
-        }
-        stagedSpeech.Enqueue(pcm.AsSpan(0, length).ToArray());
-        stagedBytes += length;
-    }
-
-    private void ClearSpeech()
-    {
-        speech.ClearBuffer();
-        stagedSpeech.Clear();
-        completeSpeech.Clear();
-        stagedBytes = completeBytes = speechOffset = 0;
-        stagedOverflow = false;
-        speechUntil = 0;
-    }
-
-    private void ReadCompleteSpeech(Span<byte> buffer)
-    {
-        while (!buffer.IsEmpty && completeSpeech.TryPeek(out var part))
-        {
-            var count = Math.Min(buffer.Length, part.Length - speechOffset);
-            part.AsSpan(speechOffset, count).CopyTo(buffer);
-            buffer = buffer[count..];
-            completeBytes -= count;
-            speechOffset += count;
-            if (speechOffset == part.Length)
-            {
-                completeSpeech.Dequeue();
-                speechOffset = 0;
-            }
-        }
-        buffer.Clear();
+        lock (gate) speech.ClearBuffer();
     }
 
     public void Play(Cue cue)
@@ -233,10 +113,9 @@ internal sealed class CallOutput : IWaveProvider, IDisposable
     {
         lock (gate)
         {
-            if (HasSpeech)
+            if (speech.BufferedBytes > 0)
                 speechUntil = Stopwatch.GetTimestamp() + (LatencyMs + 70) * Stopwatch.Frequency / 1000;
-            if (waitForComplete) ReadCompleteSpeech(buffer.AsSpan(offset, count));
-            else speech.Read(buffer, offset, count);
+            speech.Read(buffer, offset, count);
             var end = offset + count;
             while (offset + 1 < end && cues.TryPeek(out var cue))
             {
@@ -271,21 +150,13 @@ internal sealed class CallOutput : IWaveProvider, IDisposable
         {
             cues.Clear();
             cueOffset = 0;
+            speechUntil = 0;
             cueUntil = 0;
-            ClearSpeech();
-            FlushSonic(play: false);
+            speech.ClearBuffer();
         }
     }
 
-    public void Dispose()
-    {
-        Stop();
-        lock (gate)
-        {
-            sonic?.Dispose();
-            sonic = null;
-        }
-    }
+    public void Dispose() => Stop();
 }
 
 internal sealed class VoicePreview : IDisposable

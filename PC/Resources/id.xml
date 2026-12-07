@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Pilih kombinasi yang valid, misalnya Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">Pilih kombinasi yang berbeda untuk setiap tindakan panggilan.</string>
     <string name="call_shortcut_global_unavailable">Pintasan global tidak tersedia: {0}. Pilih kombinasi lain di Setelan.</string>
-    <string name="speech_speed">Kecepatan bicara Gemini</string>
-    <string name="speech_speed_unavailable">Sonic tidak tersedia. Gemini akan berbicara dengan kecepatan normal.</string>
     <string name="call_shortcut_screen">Pintasan berbagi layar</string>
     <string name="call_shortcut_screen_global">Pintasan global berbagi layar</string>
     <string name="call_shortcut_manual">Ketik pintasan secara manual</string>
-    <string name="speech_speed_info">Pada kecepatan tinggi, ucapan dapat terjeda jika pemutaran menyusul proses pembuatan jawaban Gemini.</string>
-    <string name="wait_for_complete_speech">Putar setelah seluruh jawaban selesai dibuat</string>
     <string name="call_shortcuts_hide">Sembunyikan pintasan keyboard saat panggilan</string>
     <string name="key_question_mark">Tanda tanya</string>
     <string name="key_slash">Garis miring</string>

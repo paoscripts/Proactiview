@@ -6,9 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Version>2.0</Version>
-    <SonicRuntime>$(NETCoreSdkRuntimeIdentifier)</SonicRuntime>
-    <SonicRuntime Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</SonicRuntime>
-    <SonicRuntime Condition="'$(RuntimeIdentifier)' == '' and ('$(PlatformTarget)' == 'x86' or '$(PlatformTarget)' == 'x64' or '$(PlatformTarget)' == 'arm64')">win-$(PlatformTarget)</SonicRuntime>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Resources\Proactiview.ico</ApplicationIcon>
     <Product>Proactiview</Product>
@@ -17,7 +14,5 @@
     <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
     <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
     <EmbeddedResource Include="Resources\*.xml;Resources\Proactiview.ico;Sounds\*.ogg" />
-    <Content Include="ThirdParty\Sonic\$(SonicRuntime)\sonic.dll" Link="sonic.dll"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

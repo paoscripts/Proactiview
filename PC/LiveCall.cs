@@ -44,7 +44,6 @@ internal sealed class LiveCall
     public Conversation Conversation { get; private set; }
     public bool HasMicrophoneError { get; private set; }
     public string? VideoError { get; private set; }
-    public bool SpeechSpeedUnavailable { get; }
     public bool MicrophoneEnabled { get; private set; } = true;
     public bool CameraEnabled => videoSource == VideoSource.Camera;
     public bool SharingScreen => videoSource == VideoSource.Screen;
@@ -58,7 +57,6 @@ internal sealed class LiveCall
         this.store = store;
         this.settings = settings;
         this.output = output;
-        SpeechSpeedUnavailable = !output.TrySetSpeechSpeed(settings.SpeechSpeed ?? 1, settings.WaitForCompleteSpeech ?? false);
         Conversation = previous is null ? Conversation.New() : previous with { Transcript = [.. previous.Transcript] };
         live = new GeminiLive(apiKey, instruction + "\n\nVideo may show the Windows desktop. When it does, "
             + "describe the relevant window or control by its label and location in the user's language.",
@@ -71,11 +69,6 @@ internal sealed class LiveCall
         {
             lock (outputGate)
                 if (!ended) output.Play(pcm);
-        };
-        live.AudioComplete += () =>
-        {
-            lock (outputGate)
-                if (!ended) output.FinishSpeech();
         };
         live.Interrupted += () =>
         {

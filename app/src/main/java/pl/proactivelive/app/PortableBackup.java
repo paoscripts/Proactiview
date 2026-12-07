@@ -20,8 +20,7 @@ import java.util.Set;
 import java.util.UUID;
 
 record PortableBackup(String apiKey, String voice, boolean echoProtection, String language,
-        String windowsCameraId, Map<String, String> prompts, List<SavedConversation> conversations,
-        Double speechSpeed, Boolean waitForCompleteSpeech) {
+        String windowsCameraId, Map<String, String> prompts, List<SavedConversation> conversations) {
     private static final String FORMAT = "Proactiview";
     private static final int MAX_BYTES = 32 * 1024 * 1024;
     private static final Set<String> LANGUAGES = new HashSet<>(Arrays.asList(
@@ -35,8 +34,6 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
                 .put("apiKey", apiKey).put("voice", voice).put("echoProtection", echoProtection)
                 .put("language", language).put("windowsCameraId", windowsCameraId)
                 .put("prompts", new JSONObject(prompts));
-        if (speechSpeed != null) settings.put("speechSpeed", speechSpeed.doubleValue());
-        if (waitForCompleteSpeech != null) settings.put("waitForCompleteSpeech", waitForCompleteSpeech.booleanValue());
         JSONArray items = new JSONArray();
         for (SavedConversation conversation : conversations) {
             JSONArray transcript = new JSONArray();
@@ -66,15 +63,6 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
             throw new JSONException("Unsupported backup version");
         }
         JSONObject settings = root.getJSONObject("settings");
-        Double speed = null;
-        if (!settings.isNull("speechSpeed")) {
-            if (!(settings.get("speechSpeed") instanceof Number value) || !Double.isFinite(value.doubleValue())
-                    || value.doubleValue() < 1 || value.doubleValue() > 4) {
-                throw new JSONException("Invalid speech speed");
-            }
-            speed = value.doubleValue();
-        }
-        Boolean waitForSpeech = settings.isNull("waitForCompleteSpeech") ? null : bool(settings, "waitForCompleteSpeech");
         String language = string(settings, "language");
         if (!supportsLanguage(language)) throw new JSONException("Invalid language");
         JSONObject savedPrompts = settings.getJSONObject("prompts");
@@ -107,8 +95,7 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
                     bool(item, "favorite"), transcript));
         }
         return new PortableBackup(string(settings, "apiKey"), string(settings, "voice"),
-                bool(settings, "echoProtection"), language, string(settings, "windowsCameraId"), prompts, conversations,
-                speed, waitForSpeech);
+                bool(settings, "echoProtection"), language, string(settings, "windowsCameraId"), prompts, conversations);
     }
 
     static boolean supportsLanguage(String language) {

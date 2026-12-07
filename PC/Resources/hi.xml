@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">सही संयोजन चुनें, जैसे Ctrl+Shift+M।</string>
     <string name="call_shortcut_duplicate">कॉल की हर कार्रवाई के लिए अलग संयोजन चुनें।</string>
     <string name="call_shortcut_global_unavailable">ग्लोबल शॉर्टकट उपलब्ध नहीं हैं: {0}। सेटिंग में दूसरे संयोजन चुनें।</string>
-    <string name="speech_speed">Gemini के बोलने की गति</string>
-    <string name="speech_speed_unavailable">Sonic उपलब्ध नहीं है। Gemini सामान्य गति से बोलेगा।</string>
     <string name="call_shortcut_screen">स्क्रीन शेयर शॉर्टकट</string>
     <string name="call_shortcut_screen_global">स्क्रीन शेयर का ग्लोबल शॉर्टकट</string>
     <string name="call_shortcut_manual">शॉर्टकट टाइप करें</string>
-    <string name="speech_speed_info">ज़्यादा गति पर, अगर सुनने की रफ़्तार Gemini के जवाब बनाने की रफ़्तार तक पहुँच जाए, तो आवाज़ रुक सकती है।</string>
-    <string name="wait_for_complete_speech">पूरा जवाब तैयार होने के बाद चलाएँ</string>
     <string name="call_shortcuts_hide">कॉल के दौरान कीबोर्ड शॉर्टकट छिपाएँ</string>
     <string name="key_question_mark">प्रश्न चिह्न</string>
     <string name="key_slash">स्लैश</string>

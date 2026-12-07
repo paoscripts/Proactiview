@@ -38,28 +38,6 @@ internal sealed partial class MainWindow
         var voiceButton = Button("voice_heading");
         SetButtonText(voiceButton, strings.Format("voice_button", VoiceLabel(selectedVoice)));
         content.Children.Add(voiceButton);
-        var currentSpeed = settings.SpeechSpeed ?? 1;
-        var speeds = Enumerable.Range(4, 13).Select(quarter => quarter / 4.0).Append(currentSpeed).Distinct().Order();
-        var speedPicker = Picker("speech_speed", speeds.Select(speed => new Choice(
-            speed.ToString(CultureInfo.InvariantCulture), speed.ToString("0.##", strings.Culture) + "×")),
-            currentSpeed.ToString(CultureInfo.InvariantCulture));
-        var speedLabel = strings["speech_speed"];
-        var speedWarning = strings["speech_speed_info"];
-        AutomationProperties.SetName(speedPicker, $"{speedLabel}. {speedWarning}");
-        content.Children.Add(FieldLabel(speedLabel, speedPicker));
-        content.Children.Add(speedPicker);
-        content.Children.Add(new TextBlock
-        {
-            Text = speedWarning, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
-        });
-        var waitForSpeech = new CheckBox
-        {
-            Content = new TextBlock { Text = strings["wait_for_complete_speech"], TextWrapping = TextWrapping.Wrap },
-            IsChecked = settings.WaitForCompleteSpeech ?? false,
-            Margin = new Thickness(0, 0, 0, 10)
-        };
-        AutomationProperties.SetName(waitForSpeech, strings["wait_for_complete_speech"]);
-        content.Children.Add(waitForSpeech);
         var languages = new[] { new Choice("", strings["system_language"]) }.Concat(Strings.Languages.Select(language =>
             new Choice(language, CultureInfo.GetCultureInfo(language).NativeName)));
         var languagePicker = Picker("language", languages, settings.Language);
@@ -123,7 +101,7 @@ internal sealed partial class MainWindow
                 if (!args.IsRepeat) button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                 return;
             }
-            if (languagePicker.IsDropDownOpen || speedPicker.IsDropDownOpen)
+            if (languagePicker.IsDropDownOpen)
             {
                 if (!args.IsRepeat) _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, SaveAll);
                 return;
@@ -160,8 +138,6 @@ internal sealed partial class MainWindow
                 ApiKey = value, Voice = selectedVoice,
                 Language = (string)languagePicker.SelectedValue, EchoProtection = echo.IsChecked == true,
                 Prompts = new(prompts), CallShortcuts = callShortcuts(),
-                SpeechSpeed = double.Parse((string)speedPicker.SelectedValue, CultureInfo.InvariantCulture),
-                WaitForCompleteSpeech = waitForSpeech.IsChecked == true,
                 WelcomeCompleted = settings.WelcomeCompleted || settings.ApiKey.Length != 0 || value.Length != 0
             };
         }
@@ -170,8 +146,7 @@ internal sealed partial class MainWindow
         {
             var oldShortcuts = saved.CallShortcuts ?? CallShortcuts.Defaults;
             return draft.ApiKey != saved.ApiKey || draft.Voice != saved.Voice || draft.Language != saved.Language
-                || draft.EchoProtection != saved.EchoProtection || draft.SpeechSpeed != (saved.SpeechSpeed ?? 1)
-                || draft.WaitForCompleteSpeech != (saved.WaitForCompleteSpeech ?? false)
+                || draft.EchoProtection != saved.EchoProtection
                 || draft.Prompts.Count != saved.Prompts.Count
                 || draft.Prompts.Any(prompt => saved.Prompts.GetValueOrDefault(prompt.Key) != prompt.Value)
                 || CallShortcuts.Actions.Any(action => oldShortcuts.For(action) != draft.CallShortcuts!.For(action));

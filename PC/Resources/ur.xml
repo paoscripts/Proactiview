@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">درست امتزاج منتخب کریں، مثلاً Ctrl+Shift+M۔</string>
     <string name="call_shortcut_duplicate">کال کے ہر عمل کے لیے الگ امتزاج منتخب کریں۔</string>
     <string name="call_shortcut_global_unavailable">گلوبل شارٹ کٹس دستیاب نہیں: {0}۔ ترتیبات میں دوسرے امتزاج منتخب کریں۔</string>
-    <string name="speech_speed">Gemini کے بولنے کی رفتار</string>
-    <string name="speech_speed_unavailable">Sonic دستیاب نہیں۔ Gemini معمول کی رفتار سے بولے گا۔</string>
     <string name="call_shortcut_screen">اسکرین شیئر کا شارٹ کٹ</string>
     <string name="call_shortcut_screen_global">اسکرین شیئر کا گلوبل شارٹ کٹ</string>
     <string name="call_shortcut_manual">شارٹ کٹ خود ٹائپ کریں</string>
-    <string name="speech_speed_info">زیادہ رفتار پر، اگر پلے بیک جواب بننے کی رفتار تک پہنچ جائے تو گفتگو میں وقفہ آ سکتا ہے۔</string>
-    <string name="wait_for_complete_speech">پورا جواب تیار ہونے کے بعد چلائیں</string>
     <string name="call_shortcuts_hide">کال کے دوران کی بورڈ شارٹ کٹس چھپائیں</string>
     <string name="key_question_mark">سوالیہ نشان</string>
     <string name="key_slash">ترچھا خط</string>

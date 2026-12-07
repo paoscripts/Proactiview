@@ -123,7 +123,4 @@
     <string name="shake_sensitivity_low">कम</string>
     <string name="shake_sensitivity_standard">सामान्य</string>
     <string name="shake_sensitivity_high">ज़्यादा</string>
-    <string name="speech_speed">Gemini के बोलने की गति</string>
-    <string name="speech_speed_info">ज़्यादा गति पर, अगर सुनने की रफ़्तार Gemini के जवाब बनाने की रफ़्तार तक पहुँच जाए, तो आवाज़ रुक सकती है।</string>
-    <string name="wait_for_complete_speech">पूरा जवाब तैयार होने के बाद चलाएँ</string>
 </resources>

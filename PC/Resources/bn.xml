@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">সঠিক কী সমন্বয় বেছে নিন, যেমন Ctrl+Shift+M।</string>
     <string name="call_shortcut_duplicate">কলের প্রতিটি কাজের জন্য আলাদা কী সমন্বয় বেছে নিন।</string>
     <string name="call_shortcut_global_unavailable">গ্লোবাল শর্টকাট অনুপলব্ধ: {0}। সেটিংসে অন্য কী সমন্বয় বেছে নিন।</string>
-    <string name="speech_speed">Gemini-র বলার গতি</string>
-    <string name="speech_speed_unavailable">Sonic উপলভ্য নেই। Gemini স্বাভাবিক গতিতে কথা বলবে।</string>
     <string name="call_shortcut_screen">স্ক্রিন শেয়ারের শর্টকাট</string>
     <string name="call_shortcut_screen_global">স্ক্রিন শেয়ারের গ্লোবাল শর্টকাট</string>
     <string name="call_shortcut_manual">হাতে শর্টকাট লিখুন</string>
-    <string name="speech_speed_info">বেশি গতিতে চালালে, Gemini-এর উত্তর তৈরি হতে সময় লাগলে কথায় বিরতি আসতে পারে।</string>
-    <string name="wait_for_complete_speech">পুরো উত্তর তৈরি হওয়ার পরে চালান</string>
     <string name="call_shortcuts_hide">কল চলাকালীন কিবোর্ড শর্টকাট লুকান</string>
     <string name="key_question_mark">প্রশ্নবোধক চিহ্ন</string>
     <string name="key_slash">স্ল্যাশ</string>

@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">اختر تركيبة صالحة، مثل Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">اختر تركيبة مختلفة لكل إجراء في المكالمة.</string>
     <string name="call_shortcut_global_unavailable">الاختصارات العامة غير المتاحة: {0}. اختر تركيبات أخرى في الإعدادات.</string>
-    <string name="speech_speed">سرعة كلام Gemini</string>
-    <string name="speech_speed_unavailable">مكتبة Sonic غير متاحة. سيتحدث Gemini بالسرعة العادية.</string>
     <string name="call_shortcut_screen">اختصار مشاركة الشاشة</string>
     <string name="call_shortcut_screen_global">اختصار عام لمشاركة الشاشة</string>
     <string name="call_shortcut_manual">أدخل الاختصار يدويًا</string>
-    <string name="speech_speed_info">عند السرعات العالية، قد يتوقف الكلام مؤقتًا إذا سبق التشغيل Gemini في توليد الرد.</string>
-    <string name="wait_for_complete_speech">تشغيل الرد بعد اكتمال توليده</string>
     <string name="call_shortcuts_hide">إخفاء اختصارات لوحة المفاتيح أثناء المكالمات</string>
     <string name="key_question_mark">علامة استفهام</string>
     <string name="key_slash">شرطة مائلة</string>

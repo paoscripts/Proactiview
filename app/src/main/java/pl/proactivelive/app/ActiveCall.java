@@ -46,8 +46,6 @@ final class ActiveCall implements GeminiLive.Listener {
     private final CallSounds sounds;
     private final PhoneFlashlight flashlight;
     private final boolean echoProtection;
-    private final float speechSpeed;
-    private final boolean waitForSpeech;
     private final List<HistoryStore.Entry> transcript;
     private final Map<Integer, HistoryStore.Entry> changes = new LinkedHashMap<>();
     private final StringBuilder userText = new StringBuilder();
@@ -77,15 +75,12 @@ final class ActiveCall implements GeminiLive.Listener {
     private boolean restoreCameraLight;
     private boolean restoreFlashlight;
 
-    ActiveCall(Context context, String instruction, String voiceName, boolean echoProtection, float speechSpeed,
-               boolean waitForSpeech, boolean microphoneAllowed,
+    ActiveCall(Context context, String instruction, String voiceName, boolean echoProtection, boolean microphoneAllowed,
                boolean cameraAllowed, HistoryStore.Conversation conversation,
                List<HistoryStore.Entry> history, Listener listener) {
         this.context = context;
         this.listener = listener;
         this.echoProtection = echoProtection;
-        this.speechSpeed = speechSpeed;
-        this.waitForSpeech = waitForSpeech;
         id = conversation == null ? UUID.randomUUID().toString() : conversation.id();
         startedAt = conversation == null ? System.currentTimeMillis() : conversation.startedAt();
         transcript = new ArrayList<>(history);
@@ -313,7 +308,7 @@ final class ActiveCall implements GeminiLive.Listener {
         status = R.string.call_connected;
         if (speaker == null) {
             audioRoute = new CommunicationAudio(context);
-            speaker = new CallAudio.Speaker(speechSpeed, waitForSpeech, () -> main.post(() -> {
+            speaker = new CallAudio.Speaker(() -> main.post(() -> {
                 if (closed) return;
                 playbackReady = true;
                 playConnectionCueWhenReady();
@@ -347,11 +342,6 @@ final class ActiveCall implements GeminiLive.Listener {
     @Override
     public void onAudio(byte[] pcm) {
         if (speaker != null) speaker.play(pcm);
-    }
-
-    @Override
-    public void onAudioComplete() {
-        if (speaker != null) speaker.finishSpeech();
     }
 
     @Override

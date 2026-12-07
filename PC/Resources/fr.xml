@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Choisissez une combinaison valide, par exemple Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">Choisissez une combinaison différente pour chaque action d’appel.</string>
     <string name="call_shortcut_global_unavailable">Raccourcis globaux indisponibles : {0}. Choisissez d’autres combinaisons dans les paramètres.</string>
-    <string name="speech_speed">Vitesse de parole de Gemini</string>
-    <string name="speech_speed_unavailable">Sonic est indisponible. Gemini parlera à la vitesse normale.</string>
     <string name="call_shortcut_screen">Raccourci de partage d’écran</string>
     <string name="call_shortcut_screen_global">Raccourci global de partage d’écran</string>
     <string name="call_shortcut_manual">Saisir le raccourci</string>
-    <string name="speech_speed_info">À vitesse élevée, la lecture peut marquer des pauses si elle rattrape la génération de la réponse par Gemini.</string>
-    <string name="wait_for_complete_speech">Lire la réponse une fois sa génération terminée</string>
     <string name="call_shortcuts_hide">Masquer les raccourcis clavier pendant les appels</string>
     <string name="key_question_mark">Point d’interrogation</string>
     <string name="key_slash">Barre oblique</string>

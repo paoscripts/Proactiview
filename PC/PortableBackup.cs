@@ -53,7 +53,6 @@ internal static class PortableBackup
         if (backup is null || backup.Format != FormatName || backup.Version != Version
             || !MainWindow.IsKeyFormat(backup.Settings.ApiKey)
             || backup.Settings.CallShortcuts is { IsValid: false }
-            || (backup.Settings.SpeechSpeed is { } speed && !SonicSpeech.SupportsSpeed(speed))
             || backup.Settings.Voice is not { Length: <= 256 } voice || voice != voice.Trim() || voice.Any(char.IsControl)
             || (backup.Settings.Language.Length != 0 && !Strings.Languages.Contains(backup.Settings.Language))
             || backup.Settings.Prompts.Any(prompt => !Strings.Languages.Contains(prompt.Key) || prompt.Value is null))

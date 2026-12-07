@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Escolha uma combinação válida, por exemplo Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">Escolha uma combinação diferente para cada ação da chamada.</string>
     <string name="call_shortcut_global_unavailable">Atalhos globais indisponíveis: {0}. Escolha outras combinações nas configurações.</string>
-    <string name="speech_speed">Velocidade da fala do Gemini</string>
-    <string name="speech_speed_unavailable">O Sonic está indisponível. O Gemini vai falar na velocidade normal.</string>
     <string name="call_shortcut_screen">Atalho para compartilhar tela</string>
     <string name="call_shortcut_screen_global">Atalho global para compartilhar tela</string>
     <string name="call_shortcut_manual">Digitar atalho</string>
-    <string name="speech_speed_info">Em velocidades mais altas, a fala pode fazer pausas se a reprodução alcançar a geração da resposta pelo Gemini.</string>
-    <string name="wait_for_complete_speech">Reproduzir após gerar toda a resposta</string>
     <string name="call_shortcuts_hide">Ocultar atalhos de teclado durante as chamadas</string>
     <string name="key_question_mark">Ponto de interrogação</string>
     <string name="key_slash">Barra</string>

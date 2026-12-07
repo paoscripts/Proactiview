@@ -134,13 +134,9 @@
     <string name="call_shortcut_duplicate">Choose a different combination for each call action.</string>
     <string name="call_shortcut_global_unavailable">Global shortcuts unavailable: {0}. Choose different combinations in Settings.</string>
     <string name="call_shortcut_binding">{0} ({1})</string>
-    <string name="speech_speed">Gemini speech speed</string>
-    <string name="speech_speed_unavailable">Sonic is unavailable. Gemini will speak at normal speed.</string>
     <string name="call_shortcut_screen">Screen sharing shortcut</string>
     <string name="call_shortcut_screen_global">Global screen sharing shortcut</string>
     <string name="call_shortcut_manual">Enter shortcut manually</string>
-    <string name="speech_speed_info">At higher speeds, speech may pause when playback catches up with Gemini.</string>
-    <string name="wait_for_complete_speech">Play after the entire response has been generated</string>
     <string name="call_shortcuts_hide">Hide keyboard shortcuts during calls</string>
     <string name="key_question_mark">Question mark</string>
     <string name="key_slash">Slash</string>

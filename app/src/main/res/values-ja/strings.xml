@@ -123,7 +123,4 @@
     <string name="shake_sensitivity_low">低</string>
     <string name="shake_sensitivity_standard">標準</string>
     <string name="shake_sensitivity_high">高</string>
-    <string name="speech_speed">Gemini の話す速さ</string>
-    <string name="speech_speed_info">再生速度を上げると、再生が Gemini の応答生成に追いついたときに音声が途切れることがあります。</string>
-    <string name="wait_for_complete_speech">応答全体の生成が終わってから再生する</string>
 </resources>

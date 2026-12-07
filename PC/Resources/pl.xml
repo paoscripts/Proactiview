@@ -130,13 +130,9 @@
     <string name="call_shortcut_invalid">Wybierz prawidłową kombinację, np. Ctrl+Shift+M.</string>
     <string name="call_shortcut_duplicate">Ustaw inną kombinację dla każdej czynności.</string>
     <string name="call_shortcut_global_unavailable">Niedostępne skróty globalne: {0}. Zmień kombinacje w ustawieniach.</string>
-    <string name="speech_speed">Tempo mowy Gemini</string>
-    <string name="speech_speed_unavailable">Biblioteka Sonic jest niedostępna. Gemini będzie mówić w zwykłym tempie.</string>
     <string name="call_shortcut_screen">Skrót udostępniania ekranu</string>
     <string name="call_shortcut_screen_global">Globalny skrót udostępniania ekranu</string>
     <string name="call_shortcut_manual">Wpisz skrót ręcznie</string>
-    <string name="speech_speed_info">Przy większej prędkości mowa może się zatrzymywać, gdy odtwarzanie dogoni generowanie odpowiedzi.</string>
-    <string name="wait_for_complete_speech">Odtwarzaj po wygenerowaniu całej wypowiedzi</string>
     <string name="call_shortcuts_hide">Ukryj skróty klawiszowe w trakcie rozmowy</string>
     <string name="key_question_mark">Pytajnik</string>
     <string name="key_slash">Ukośnik</string>
