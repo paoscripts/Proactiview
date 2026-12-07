@@ -139,4 +139,5 @@
     <string name="key_punctuation">Touche de ponctuation</string>
     <string name="settings_unsaved">Enregistrer les modifications des paramètres ?</string>
     <string name="settings_discard">Ignorer les modifications</string>
+    <string name="backup_include_api_key">Inclure la clé API</string>
 </resources>

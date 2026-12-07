@@ -48,6 +48,7 @@ import android.widget.Toast;
 import android.widget.Toolbar;
 import android.window.OnBackInvokedDispatcher;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -91,6 +92,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final int CAMERA_PERMISSION = 3;
     private static final int IMPORT_BACKUP = 4;
     private static final int EXPORT_BACKUP = 5;
+    private static final int EXPORT_BACKUP_WITH_KEY = 6;
     private static final int INK = 0xff172d25;
     private static final int SECONDARY_INK = 0xff3d5148;
     private static final int PRIMARY = 0xff165b42;
@@ -102,6 +104,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private record SettingsValues(String voice, String instruction, boolean echoProtection,
                                   boolean shakeEnabled, int sensitivity) {}
+    private record HistoryAction(int id, int label, Runnable handler) {}
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService storage = Executors.newSingleThreadExecutor();
@@ -115,7 +118,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         renderLiveTranscript();
     };
     private final List<TextView> liveRows = new ArrayList<>();
-    private final VoicePreview voicePreview = new VoicePreview();
+    private VoiceCache voiceCache;
+    private VoicePreview voicePreview;
     private final Set<String> selectedConversations = new LinkedHashSet<>();
 
     private ApiKeyStore keys;
@@ -136,6 +140,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private boolean backupBusy;
     private boolean settingsSaving;
     private BooleanSupplier settingsDirty;
+    private final Map<String, String> promptDrafts = new LinkedHashMap<>();
+    private Runnable capturePromptDraft;
     private Consumer<Boolean> saveSettings;
     private AlertDialog settingsConfirmation;
     private Dialog voicePicker;
@@ -170,6 +176,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         keys = new ApiKeyStore(this);
+        voiceCache = new VoiceCache(new File(getCacheDir(), "voices"));
+        voicePreview = new VoicePreview(voiceCache, voiceRequests);
         preferences = keys.preferences();
         migrateSettings();
         history = new HistoryStore(this);
@@ -190,6 +198,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 return;
             }
             if (Screen.SETTINGS.name().equals(savedScreen)) {
+                Bundle drafts = state.getBundle("promptDrafts");
+                if (drafts != null) {
+                    for (String language : drafts.keySet()) {
+                        String draft = drafts.getString(language);
+                        if (draft != null && !language.isEmpty() && PortableBackup.supportsLanguage(language)) {
+                            promptDrafts.put(language, draft);
+                        }
+                    }
+                }
                 String conversationId = state.getString("pendingConversationId");
                 if (conversationId != null) {
                     pendingConversation = new HistoryStore.Conversation(
@@ -262,6 +279,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         state.putString("screen", screen.name());
         state.putBoolean("startAfterKey", startAfterKey);
         state.putBoolean("favoritesOnly", favoritesOnly);
+        if (screen == Screen.SETTINGS && capturePromptDraft != null) {
+            capturePromptDraft.run();
+            Bundle drafts = new Bundle();
+            promptDrafts.forEach(drafts::putString);
+            state.putBundle("promptDrafts", drafts);
+        }
         if (screen == Screen.SETTINGS && startAfterKey && pendingConversation != null) {
             state.putString("pendingConversationId", pendingConversation.id());
             state.putLong("pendingConversationDate", pendingConversation.startedAt());
@@ -378,7 +401,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         key.setOnEditorActionListener((view, action, event) ->
                 action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
         add(content, save, 8);
-        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(false)), 8);
+        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(IMPORT_BACKUP)), 8);
     }
 
     private void showHome(int message) {
@@ -413,6 +436,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, remove, 4);
         remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
 
+        String promptLanguage = getString(R.string.prompt_language);
         String promptPreference = systemPromptKey();
         String defaultPrompt = getString(R.string.assistant_instruction);
         String storedPrompt = preferences.getString(promptPreference, defaultPrompt);
@@ -429,7 +453,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         prompt.setTextColor(INK);
         prompt.setHintTextColor(SECONDARY_INK);
         prompt.setHint(R.string.system_prompt);
-        prompt.setText(storedPrompt);
+        prompt.setText(promptForEditor(promptDrafts, promptLanguage, storedPrompt, defaultPrompt));
+        capturePromptDraft = () -> retainPromptDraft(promptDrafts, promptLanguage, previous.instruction(),
+                prompt.getText().toString(), defaultPrompt);
         TextView promptHeading = heading(R.string.system_prompt, 20);
         promptHeading.setLabelFor(prompt.getId());
         add(content, promptHeading, 20);
@@ -463,7 +489,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         TextView shakeHelp = label(R.string.call_shake_hint, 15);
         shakeHelp.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         add(content, shakeHelp, 0);
-        add(content, heading(R.string.shake_sensitivity, 18), 4);
         RadioGroup sensitivity = new RadioGroup(this);
         sensitivity.setOrientation(RadioGroup.VERTICAL);
         List<RadioButton> levels = List.of(lens(R.string.shake_sensitivity_low),
@@ -473,16 +498,40 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             level.setEnabled(previous.shakeEnabled());
         }
         sensitivity.check(levels.get(previous.sensitivity()).getId());
-        shakeEnabled.setOnCheckedChangeListener((view, enabled) -> levels.forEach(level -> level.setEnabled(enabled)));
+        sensitivity.setVisibility(View.GONE);
+        Button sensitivityButton = button(R.string.shake_sensitivity, ButtonStyle.SECONDARY, null);
+        sensitivityButton.setEnabled(previous.shakeEnabled());
+        sensitivityButton.setOnClickListener(view -> {
+            boolean expanded = sensitivity.getVisibility() == View.VISIBLE;
+            sensitivity.setVisibility(expanded ? View.GONE : View.VISIBLE);
+            sensitivityButton.setText(expanded ? R.string.shake_sensitivity : R.string.shake_sensitivity_hide);
+        });
+        add(content, sensitivityButton, 4);
         add(content, sensitivity, 0);
+        shakeEnabled.setOnCheckedChangeListener((view, enabled) -> {
+            sensitivityButton.setEnabled(enabled);
+            levels.forEach(level -> level.setEnabled(enabled));
+            if (!enabled) {
+                sensitivity.setVisibility(View.GONE);
+                sensitivityButton.setText(R.string.shake_sensitivity);
+            }
+        });
 
         add(content, button(R.string.open_billing, ButtonStyle.SECONDARY,
                 () -> openInBrowser("https://aistudio.google.com/billing")), 20);
         add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY, this::pinConversationShortcut), 8);
         add(content, heading(R.string.backup_heading, 20), 20);
         add(content, label(R.string.backup_notice, 15), 0);
-        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(false)), 8);
-        add(content, button(R.string.backup_export, ButtonStyle.SECONDARY, () -> pickBackup(true)), 8);
+        add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(IMPORT_BACKUP)), 8);
+        CheckBox includeKey = new CheckBox(this);
+        includeKey.setText(R.string.backup_include_api_key);
+        includeKey.setTextColor(INK);
+        includeKey.setTextSize(17);
+        includeKey.setMinHeight(dp(48));
+        includeKey.setChecked(true);
+        add(content, includeKey, 8);
+        add(content, button(R.string.backup_export, ButtonStyle.SECONDARY,
+                () -> pickBackup(includeKey.isChecked() ? EXPORT_BACKUP_WITH_KEY : EXPORT_BACKUP)), 0);
 
         Button save = button(R.string.save, ButtonStyle.PRIMARY, null);
         LinearLayout actions = column();
@@ -493,8 +542,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         Supplier<SettingsValues> edited = () -> new SettingsValues((String) voice.getTag(),
                 normalizePrompt(prompt.getText().toString(), defaultPrompt), echoProtection.isChecked(),
                 shakeEnabled.isChecked(), sensitivity.indexOfChild(sensitivity.findViewById(sensitivity.getCheckedRadioButtonId())));
-        settingsDirty = () -> keyChanged(normalizeKey(key.getText()), (String) key.getTag(),
-                Boolean.TRUE.equals(remove.getTag())) || !previous.equals(edited.get());
+        settingsDirty = () -> {
+            capturePromptDraft.run();
+            return keyChanged(normalizeKey(key.getText()), (String) key.getTag(), Boolean.TRUE.equals(remove.getTag()))
+                    || !previous.equals(edited.get()) || !promptDrafts.isEmpty();
+        };
         saveSettings = startFromShortcut -> {
             if (backupBusy || settingsSaving) return;
             String value = normalizeKey(key.getText());
@@ -505,6 +557,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             }
             boolean updateKey = keyChanged(value, (String) key.getTag(), Boolean.TRUE.equals(remove.getTag()));
             SettingsValues next = edited.get();
+            capturePromptDraft.run();
+            Map<String, String> prompts = new LinkedHashMap<>(promptDrafts);
             boolean beginCall = continueToCall || startFromShortcut;
             settingsSaving = true;
             voicePreview.stop();
@@ -517,8 +571,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         .putBoolean(SHAKE_ENABLED, next.shakeEnabled())
                         .putInt(SHAKE_SENSITIVITY, next.sensitivity());
                 if (!value.isEmpty() || keys.hasKey()) editor.putBoolean(WELCOME_COMPLETE, true);
-                if (next.instruction().isEmpty()) editor.remove(promptPreference);
-                else editor.putString(promptPreference, next.instruction());
+                prompts.forEach((language, instruction) -> {
+                    String preference = PROMPT_PREFERENCE_PREFIX + language;
+                    if (instruction.isEmpty()) editor.remove(preference);
+                    else editor.putString(preference, instruction);
+                });
                 if (updateKey) keys.update(editor, value);
                 if (!editor.commit()) throw new IOException("Could not save settings");
                 return null;
@@ -571,6 +628,19 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return normalized.equals(defaultPrompt.trim()) ? "" : normalized;
     }
 
+    static String promptForEditor(Map<String, String> drafts, String language, String stored, String localizedDefault) {
+        String draft = drafts.get(language);
+        if (draft == null) return stored;
+        return draft.isEmpty() ? localizedDefault : draft;
+    }
+
+    static void retainPromptDraft(Map<String, String> drafts, String language, String previous,
+                                  String text, String localizedDefault) {
+        String edited = normalizePrompt(text, localizedDefault);
+        if (previous.equals(edited)) drafts.remove(language);
+        else drafts.put(language, edited);
+    }
+
     private ShakeGesture.Sensitivity shakeSensitivity() {
         return ShakeGesture.Sensitivity.fromPreference(preferences.getInt(SHAKE_SENSITIVITY,
                 ShakeGesture.Sensitivity.STANDARD.ordinal()));
@@ -614,14 +684,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     @SuppressWarnings("deprecation")
-    private void pickBackup(boolean export) {
-        if (backupBusy) return;
+    private void pickBackup(int request) {
+        if (backupBusy || settingsSaving) return;
+        boolean export = request != IMPORT_BACKUP;
         Intent intent = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType(export ? "application/json" : "*/*");
         if (export) intent.putExtra(Intent.EXTRA_TITLE, "Proactiview-backup.json");
         try {
-            startActivityForResult(intent, export ? EXPORT_BACKUP : IMPORT_BACKUP);
+            startActivityForResult(intent, request);
         } catch (ActivityNotFoundException error) {
             setNotice(export ? R.string.backup_export_error : R.string.backup_import_error);
         }
@@ -633,10 +704,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         super.onActivityResult(requestCode, resultCode, result);
         if (resultCode != RESULT_OK || result == null || result.getData() == null) return;
         Uri file = result.getData();
-        if (requestCode == EXPORT_BACKUP) {
+        if (requestCode == EXPORT_BACKUP || requestCode == EXPORT_BACKUP_WITH_KEY) {
             backupBusy = true;
             load(() -> {
-                PortableBackup backup = snapshotBackup();
+                PortableBackup backup = snapshotBackup(requestCode == EXPORT_BACKUP_WITH_KEY);
                 try (OutputStream output = getContentResolver().openOutputStream(file, "wt")) {
                     if (output == null) throw new IOException("Backup destination unavailable");
                     backup.write(output);
@@ -661,6 +732,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 return backup.language();
             }, language -> {
                 backupBusy = false;
+                promptDrafts.clear();
                 if (screen == Screen.WELCOME) showInitialPage(R.string.backup_imported);
                 else showSettings(startAfterKey, R.string.backup_imported);
                 if (Build.VERSION.SDK_INT >= 33) {
@@ -678,7 +750,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         }
     }
 
-    private PortableBackup snapshotBackup() throws Exception {
+    private PortableBackup snapshotBackup(boolean includeApiKey) throws Exception {
         Map<String, String> prompts = new LinkedHashMap<>();
         preferences.getAll().forEach((name, value) -> {
             if (name.startsWith(PROMPT_PREFERENCE_PREFIX) && value instanceof String text) {
@@ -690,31 +762,32 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             conversations.add(new PortableBackup.SavedConversation(item.id(), item.startedAt(),
                     item.title() == null ? "" : item.title(), item.favorite(), history.entries(item.id())));
         }
-        String key = keys.read();
+        String key = includeApiKey ? keys.read() : null;
         String language = Build.VERSION.SDK_INT >= 33
                 ? getSystemService(LocaleManager.class).getApplicationLocales().toLanguageTags()
                 : preferences.getString(PORTABLE_LANGUAGE, "");
         if (language.contains(",")) language = language.substring(0, language.indexOf(','));
         if (!PortableBackup.supportsLanguage(language)) language = getString(R.string.prompt_language);
-        return new PortableBackup(key == null ? "" : key, preferences.getString(VOICE_PREFERENCE, ""),
+        return new PortableBackup(includeApiKey && key == null ? "" : key, preferences.getString(VOICE_PREFERENCE, ""),
                 preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false), language,
                 preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations);
     }
 
     private void importBackup(PortableBackup backup) throws Exception {
-        if ((!backup.apiKey().isEmpty() && !KEY_FORMAT.matcher(backup.apiKey()).matches())
+        String key = backup.apiKey();
+        if ((key != null && !key.isEmpty() && !KEY_FORMAT.matcher(key).matches())
                 || !GeminiVoices.validVoiceId(backup.voice())) throw new IOException("Invalid settings");
         SharedPreferences.Editor editor = preferences.edit()
                 .putString(VOICE_PREFERENCE, backup.voice())
                 .putBoolean(ECHO_PROTECTION_PREFERENCE, backup.echoProtection())
                 .putString(PORTABLE_LANGUAGE, backup.language())
                 .putString(WINDOWS_CAMERA, backup.windowsCameraId());
-        if (keys.hasKey() || !backup.apiKey().isEmpty()) editor.putBoolean(WELCOME_COMPLETE, true);
+        if (keys.hasKey() || (key != null && !key.isEmpty())) editor.putBoolean(WELCOME_COMPLETE, true);
         for (String name : preferences.getAll().keySet()) {
             if (name.startsWith(PROMPT_PREFERENCE_PREFIX)) editor.remove(name);
         }
         backup.prompts().forEach((language, value) -> editor.putString(PROMPT_PREFERENCE_PREFIX + language, value));
-        keys.update(editor, backup.apiKey());
+        if (key != null) keys.update(editor, key);
         history.importConversations(backup.conversations());
         if (!editor.commit()) throw new IOException("Could not import settings");
     }
@@ -744,24 +817,21 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void chooseVoice(Button button, String key) {
-        if (!KEY_FORMAT.matcher(key).matches()) {
-            showVoicePicker(button, "", Collections.emptyList());
-            return;
-        }
+        String apiKey = KEY_FORMAT.matcher(key).matches() ? key : "";
         button.setEnabled(false);
-        setNotice(R.string.voice_catalog_loading);
+        if (!apiKey.isEmpty()) setNotice(R.string.voice_catalog_loading);
         Locale locale = Locale.forLanguageTag(getString(R.string.prompt_language));
-        load(voiceRequests, () -> GeminiVoices.list(key, locale), voices -> {
+        load(voiceRequests, () -> GeminiVoices.list(apiKey, locale, voiceCache), voices -> {
             button.setEnabled(true);
             if (visible && !backupBusy && !settingsSaving && settingsConfirmation == null) {
-                setNotice(voices.isEmpty() ? R.string.voice_catalog_empty : 0);
-                showVoicePicker(button, key, voices);
+                setNotice(!apiKey.isEmpty() && voices.isEmpty() ? R.string.voice_catalog_empty : 0);
+                showVoicePicker(button, apiKey, voices);
             } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
         }, () -> {
             button.setEnabled(true);
             if (visible && !backupBusy && !settingsSaving && settingsConfirmation == null) {
                 setNotice(R.string.voice_catalog_error);
-                showVoicePicker(button, key, Collections.emptyList());
+                showVoicePicker(button, apiKey, Collections.emptyList());
             } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
         });
     }
@@ -802,14 +872,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             setVoiceChoice(button, id, choices.get(index));
             voicePreview.stop();
             boolean useDemo = id.isEmpty() || (voices.isEmpty() && VOICE_DEMOS.contains(id));
-            if (!useDemo && key.isEmpty()) {
-                Toast.makeText(this, R.string.key_missing, Toast.LENGTH_LONG).show();
-                return;
-            }
             stop.setEnabled(true);
-            voicePreview.play(id, key, getString(R.string.voice_sample_text), useDemo, failed -> {
+            voicePreview.play(id, key, getString(R.string.voice_sample_text), useDemo, message -> {
                 stop.setEnabled(false);
-                if (failed) Toast.makeText(this, R.string.voice_preview_error, Toast.LENGTH_LONG).show();
+                if (message != 0) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
             });
         });
         picker.setOnDismissListener(dialog -> {
@@ -1146,13 +1212,14 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             return;
         }
         for (HistoryStore.Conversation conversation : historyItems) {
+            List<HistoryAction> actions = historyActions(conversation);
             Button item = button(0, ButtonStyle.SECONDARY, () -> {
-                if (!historyBusy) showConversation(conversation);
+                if (historyActionAvailable()) showConversation(conversation);
             });
             item.setText(conversationSummary(conversation));
             item.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             item.setOnLongClickListener(view -> {
-                if (!historyBusy) showConversationOptions(conversation);
+                if (historyActionAvailable()) showConversationOptions(conversation, actions);
                 return true;
             });
             item.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -1164,6 +1231,20 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                     info.removeAction(longClick);
                     info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
                             longClick.getId(), getText(R.string.conversation_options)));
+                    for (HistoryAction action : actions) {
+                        info.addAction(new AccessibilityNodeInfo.AccessibilityAction(action.id(), getText(action.label())));
+                    }
+                }
+
+                @Override
+                public boolean performAccessibilityAction(View host, int id, Bundle arguments) {
+                    for (HistoryAction action : actions) {
+                        if (action.id() != id) continue;
+                        if (!historyActionAvailable() || !host.isAttachedToWindow()) return false;
+                        action.handler().run();
+                        return true;
+                    }
+                    return super.performAccessibilityAction(host, id, arguments);
                 }
             });
             add(content, item, 8);
@@ -1181,20 +1262,31 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return conversation.title() == null ? conversationDate(conversation.startedAt()) : conversation.title();
     }
 
-    private void showConversationOptions(HistoryStore.Conversation conversation) {
+    private boolean historyActionAvailable() {
+        return screen == Screen.HISTORY && !selectingHistory && !historyBusy && !starting && !backupBusy;
+    }
+
+    private List<HistoryAction> historyActions(HistoryStore.Conversation conversation) {
         int favoriteOption = conversation.favorite() ? R.string.remove_favorite : R.string.add_favorite;
-        CharSequence[] options = {getText(R.string.select), getText(R.string.delete),
-                getText(R.string.rename), getText(favoriteOption)};
         List<String> id = Collections.singletonList(conversation.id());
+        return List.of(
+                new HistoryAction(R.id.history_open, R.string.open_conversation, () -> showConversation(conversation)),
+                new HistoryAction(R.id.history_continue, R.string.resume_conversation, () -> requestCall(conversation)),
+                new HistoryAction(R.id.history_rename, R.string.rename, () -> renameConversation(conversation)),
+                new HistoryAction(R.id.history_favorite, favoriteOption,
+                        () -> updateHistory(() -> history.setFavorites(id, !conversation.favorite()))),
+                new HistoryAction(R.id.history_delete, R.string.delete, () ->
+                        confirmDelete(id, getString(R.string.delete_prompt, conversationName(conversation)),
+                                R.string.conversation_deleted)),
+                new HistoryAction(R.id.history_select, R.string.select, () -> enterHistorySelection(conversation)));
+    }
+
+    private void showConversationOptions(HistoryStore.Conversation conversation, List<HistoryAction> actions) {
+        CharSequence[] options = new CharSequence[actions.size()];
+        for (int i = 0; i < options.length; i++) options[i] = getText(actions.get(i).label());
         new AlertDialog.Builder(this).setTitle(conversationName(conversation))
                 .setItems(options, (dialog, option) -> {
-                    switch (option) {
-                        case 0 -> enterHistorySelection(conversation);
-                        case 1 -> confirmDelete(id, getString(R.string.delete_prompt, conversationName(conversation)),
-                                R.string.conversation_deleted);
-                        case 2 -> renameConversation(conversation);
-                        case 3 -> updateHistory(() -> history.setFavorites(id, !conversation.favorite()));
-                    }
+                    if (historyActionAvailable()) actions.get(option).handler().run();
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
@@ -1359,6 +1451,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (settingsConfirmation != null) settingsConfirmation.dismiss();
         settingsSaving = false;
         settingsDirty = null;
+        capturePromptDraft = null;
+        if (destination != Screen.SETTINGS) promptDrafts.clear();
         saveSettings = null;
         starting = false;
         historyBusy = false;
@@ -1441,7 +1535,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 new LinearLayout.LayoutParams(-1, -2));
     }
 
-    private LinearLayout dialogField(EditText field) {
+    private LinearLayout dialogField(View field) {
         LinearLayout wrapper = column();
         wrapper.setPadding(dp(20), dp(8), dp(20), dp(4));
         add(wrapper, field, 0);

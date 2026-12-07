@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Niska</string>
     <string name="shake_sensitivity_standard">Standardowa</string>
     <string name="shake_sensitivity_high">Wysoka</string>
+    <string name="backup_include_api_key">Dołącz klucz API</string>
+    <string name="shake_sensitivity_hide">Ukryj ustawienie czułości potrząśnięcia</string>
+    <string name="open_conversation">Otwórz rozmowę</string>
 </resources>

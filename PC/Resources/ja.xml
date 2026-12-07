@@ -139,4 +139,5 @@
     <string name="key_punctuation">句読点キー</string>
     <string name="settings_unsaved">設定の変更を保存しますか？</string>
     <string name="settings_discard">変更を破棄</string>
+    <string name="backup_include_api_key">API キーを含める</string>
 </resources>

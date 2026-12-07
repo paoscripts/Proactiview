@@ -139,4 +139,5 @@
     <string name="key_punctuation">विराम चिह्न की कुंजी</string>
     <string name="settings_unsaved">सेटिंग के बदलाव सेव करें?</string>
     <string name="settings_discard">बदलाव छोड़ें</string>
+    <string name="backup_include_api_key">API कुंजी शामिल करें</string>
 </resources>

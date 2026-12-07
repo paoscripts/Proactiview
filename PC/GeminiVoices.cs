@@ -14,8 +14,22 @@ internal static class GeminiVoices
 
     public sealed record Voice(string Id, string Label);
 
-    public static async Task<Voice[]> ListAsync(string key, CultureInfo culture, CancellationToken cancellation)
+    public static async Task<Voice[]> ListAsync(string key, CultureInfo culture, CancellationToken cancellation, VoiceCache? cache = null)
     {
+        cache ??= VoiceCache.Default;
+        var identity = "catalog:prebuilt:" + culture.Name;
+        var cached = await Task.Run(() => cache.Read(identity), cancellation).ConfigureAwait(false);
+        if (cached is not null)
+        {
+            try
+            {
+                if (JsonSerializer.Deserialize<Voice[]>(cached) is { Length: > 0 } voices
+                    && voices.All(voice => voice is { Id.Length: > 0, Label.Length: > 0 })) return voices;
+            }
+            catch (JsonException) { }
+        }
+        if (key.Length == 0) return [];
+
         const string catalog = Api + "voices?type=prebuilt&page_size=1000";
         var matches = new Dictionary<string, Voice>(StringComparer.Ordinal);
         var seenTokens = new HashSet<string>(StringComparer.Ordinal);
@@ -29,7 +43,10 @@ internal static class GeminiVoices
             if (token.Length != 0 && !seenTokens.Add(token)) throw new IOException("Repeated voice page token.");
         } while (token.Length != 0);
 
-        return matches.Values.OrderBy(voice => voice.Label, StringComparer.Create(culture, true)).ToArray();
+        var result = matches.Values.OrderBy(voice => voice.Label, StringComparer.Create(culture, true)).ToArray();
+        if (result.Length > 0) await Task.Run(() => cache.Write(identity, JsonSerializer.SerializeToUtf8Bytes(result)),
+            cancellation).ConfigureAwait(false);
+        return result;
     }
 
     internal static string ReadPage(JsonElement page, CultureInfo culture, Dictionary<string, Voice> matches)

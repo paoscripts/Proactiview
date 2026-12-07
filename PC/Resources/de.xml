@@ -139,4 +139,5 @@
     <string name="key_punctuation">Satzzeichentaste</string>
     <string name="settings_unsaved">Änderungen an den Einstellungen speichern?</string>
     <string name="settings_discard">Änderungen verwerfen</string>
+    <string name="backup_include_api_key">API-Schlüssel einschließen</string>
 </resources>

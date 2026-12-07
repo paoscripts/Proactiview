@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">کم</string>
     <string name="shake_sensitivity_standard">معیاری</string>
     <string name="shake_sensitivity_high">زیادہ</string>
+    <string name="backup_include_api_key">API کلید شامل کریں</string>
+    <string name="shake_sensitivity_hide">جھٹکے کی حساسیت چھپائیں</string>
+    <string name="open_conversation">گفتگو کھولیں</string>
 </resources>

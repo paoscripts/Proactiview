@@ -81,7 +81,7 @@ internal sealed partial class MainWindow
         var saved = Draft();
         goBack.Click += (_, _) => Leave();
         content.Children.Add(Button("shortcut_create", CreateShortcut));
-        AddBackupActions(content, welcome: false);
+        AddBackupActions(content, welcome: false, enterActions);
         var layout = new Grid();
         layout.RowDefinitions.Add(new RowDefinition());
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -388,19 +388,16 @@ internal sealed partial class MainWindow
         {
             list.Focus();
             var catalog = Array.Empty<GeminiVoices.Voice>();
-            if (validKey)
+            if (validKey) Report("voice_catalog_loading");
+            try
             {
-                Report("voice_catalog_loading");
-                try
-                {
-                    catalog = await GeminiVoices.ListAsync(key, voiceStrings.Culture, cancellation.Token);
-                    if (!cancellation.IsCancellationRequested)
-                        Report(catalog.Length == 0 ? "voice_catalog_empty" : "");
-                }
-                catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
-                {
-                    if (!cancellation.IsCancellationRequested) Report("voice_catalog_error");
-                }
+                catalog = await GeminiVoices.ListAsync(validKey ? key : "", voiceStrings.Culture, cancellation.Token);
+                if (!cancellation.IsCancellationRequested)
+                    Report(validKey && catalog.Length == 0 ? "voice_catalog_empty" : "");
+            }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
+            {
+                if (!cancellation.IsCancellationRequested) Report("voice_catalog_error");
             }
             if (cancellation.IsCancellationRequested) return;
             standard = catalog.Length == 0;
@@ -440,14 +437,12 @@ internal sealed partial class MainWindow
             var number = ++sampleNumber;
             preview.Stop();
             var useDemo = choice.Value.Length == 0 || (standard && VoicePreview.Voices.Contains(choice.Value));
-            if (!useDemo && !validKey)
-            {
-                stop.IsEnabled = false;
-                Report("key_missing");
-                return;
-            }
             stop.IsEnabled = true;
-            try { await preview.PlayAsync(choice.Value, key, voiceStrings["voice_sample_text"], useDemo); }
+            try
+            {
+                if (!await preview.PlayAsync(choice.Value, validKey ? key : "", voiceStrings["voice_sample_text"], useDemo)
+                    && !cancellation.IsCancellationRequested && sampleNumber == number) Report("key_missing");
+            }
             catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or
                 OperationCanceledException or NAudio.MmException or InvalidOperationException or FormatException)
             {

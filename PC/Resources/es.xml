@@ -139,4 +139,5 @@
     <string name="key_punctuation">Tecla de puntuación</string>
     <string name="settings_unsaved">¿Guardar los cambios en los ajustes?</string>
     <string name="settings_discard">Descartar cambios</string>
+    <string name="backup_include_api_key">Incluir la clave API</string>
 </resources>

@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Baixa</string>
     <string name="shake_sensitivity_standard">Padrão</string>
     <string name="shake_sensitivity_high">Alta</string>
+    <string name="backup_include_api_key">Incluir a chave da API</string>
+    <string name="shake_sensitivity_hide">Ocultar a sensibilidade ao agitar</string>
+    <string name="open_conversation">Abrir conversa</string>
 </resources>

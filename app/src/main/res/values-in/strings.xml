@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Rendah</string>
     <string name="shake_sensitivity_standard">Standar</string>
     <string name="shake_sensitivity_high">Tinggi</string>
+    <string name="backup_include_api_key">Sertakan kunci API</string>
+    <string name="shake_sensitivity_hide">Sembunyikan sensitivitas guncangan</string>
+    <string name="open_conversation">Buka percakapan</string>
 </resources>

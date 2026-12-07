@@ -126,4 +126,7 @@
     <string name="shake_sensitivity_low">Low</string>
     <string name="shake_sensitivity_standard">Standard</string>
     <string name="shake_sensitivity_high">High</string>
+    <string name="backup_include_api_key">Include the API key</string>
+    <string name="shake_sensitivity_hide">Hide shake sensitivity</string>
+    <string name="open_conversation">Open conversation</string>
 </resources>

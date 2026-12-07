@@ -165,7 +165,7 @@ internal sealed class VoicePreview : IDisposable
     public static readonly string[] Voices = ["", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"];
     private CancellationTokenSource? active;
 
-    public async Task PlayAsync(string voice, string key, string text, bool useDemo)
+    public async Task<bool> PlayAsync(string voice, string key, string text, bool useDemo)
     {
         Stop();
         using var request = new CancellationTokenSource();
@@ -174,11 +174,16 @@ internal sealed class VoicePreview : IDisposable
         {
             var file = voice switch { "" => "zephyr", "Aoede" => "aoeda", _ => voice.ToLowerInvariant() };
             var url = $"https://firebase.google.com/static/docs/ai-logic/audio/voices/chirp3-hd-{file}.wav";
-            var bytes = useDemo ? await Http.GetByteArrayAsync(url, request.Token)
+            var identity = useDemo ? "sample:demo:" + url : $"sample:gemini-3.8-flash-lite-tts:{voice}\n{text}";
+            var bytes = await Task.Run(() => VoiceCache.Default.Read(identity), request.Token);
+            var download = bytes is null;
+            if (download && !useDemo && key.Length == 0) return false;
+            bytes ??= useDemo ? await Http.GetByteArrayAsync(url, request.Token)
                 : await GeminiVoices.SampleAsync(key, voice, text, request.Token);
             request.Token.ThrowIfCancellationRequested();
             using var stream = new MemoryStream(bytes, writable: false);
             using var wave = new WaveFileReader(stream);
+            if (download) await Task.Run(() => VoiceCache.Default.Write(identity, bytes), request.Token);
             using var output = new WaveOutEvent();
             var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             output.PlaybackStopped += (_, args) =>
@@ -195,6 +200,7 @@ internal sealed class VoicePreview : IDisposable
         {
             if (active == request) active = null;
         }
+        return true;
     }
 
     public void Stop()

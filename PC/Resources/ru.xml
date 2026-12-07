@@ -139,4 +139,5 @@
     <string name="key_punctuation">Клавиша знака препинания</string>
     <string name="settings_unsaved">Сохранить изменения настроек?</string>
     <string name="settings_discard">Отменить изменения</string>
+    <string name="backup_include_api_key">Включить ключ API</string>
 </resources>

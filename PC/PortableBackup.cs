@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Proactiview;
 
@@ -19,8 +20,22 @@ internal static class PortableBackup
         RespectRequiredConstructorParameters = true,
         RespectNullableAnnotations = true
     };
+    private static readonly JsonSerializerOptions JsonWithoutKey = new(Json)
+    {
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver
+        {
+            Modifiers =
+            {
+                type =>
+                {
+                    if (type.Type == typeof(Settings))
+                        type.Properties.Single(property => property.Name == "apiKey").ShouldSerialize = (_, _) => false;
+                }
+            }
+        }
+    };
 
-    public static void Write(string path, SavedData data)
+    public static void Write(string path, SavedData data, bool includeApiKey = true)
     {
         var conversations = data.Conversations.Values.Select(item => new Entry(item.Id,
             item.Updated.ToUnixTimeMilliseconds(), item.Name, item.Favorite, item.Transcript)).ToList();
@@ -31,7 +46,7 @@ internal static class PortableBackup
         {
             using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
-                JsonSerializer.Serialize(stream, document, Json);
+                JsonSerializer.Serialize(stream, document, includeApiKey ? Json : JsonWithoutKey);
                 if (stream.Length > MaxBytes) throw new InvalidDataException();
                 stream.Flush(flushToDisk: true);
             }

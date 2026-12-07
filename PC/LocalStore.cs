@@ -11,7 +11,7 @@ internal sealed record Settings
     [JsonRequired] public string Language { get; init; } = "";
     [JsonRequired] public string Voice { get; init; } = "";
     [JsonRequired, JsonPropertyName("windowsCameraId")] public string CameraId { get; init; } = "";
-    [JsonRequired] public string ApiKey { get; init; } = "";
+    public string ApiKey { get; init; } = "";
     [JsonRequired] public bool EchoProtection { get; init; }
     public bool WelcomeCompleted { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcuts? CallShortcuts { get; init; }
@@ -104,9 +104,11 @@ internal sealed class LocalStore
         }
     }
 
-    public void Export(string path)
+    public void Export(string path, bool includeApiKey = true)
     {
-        lock (gate) PortableBackup.Write(path, Load());
+        if (!includeApiKey && string.Equals(Path.GetFullPath(path), settingsPath, StringComparison.OrdinalIgnoreCase))
+            throw new IOException("An export cannot replace the application's data file.");
+        lock (gate) PortableBackup.Write(path, Load(), includeApiKey);
     }
 
     public Settings Import(string path)
@@ -118,6 +120,8 @@ internal sealed class LocalStore
             var current = Load();
             var settings = incoming.Settings with
             {
+                ApiKey = document.RootElement.GetProperty("settings").TryGetProperty("apiKey", out _)
+                    ? incoming.Settings.ApiKey : current.Settings.ApiKey,
                 CallShortcuts = incoming.Settings.CallShortcuts ?? current.Settings.CallShortcuts,
                 WelcomeCompleted = current.Settings.WelcomeCompleted || current.Settings.ApiKey.Length != 0
                     || incoming.Settings.WelcomeCompleted || incoming.Settings.ApiKey.Length != 0

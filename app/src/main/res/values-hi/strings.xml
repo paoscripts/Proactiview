@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">कम</string>
     <string name="shake_sensitivity_standard">सामान्य</string>
     <string name="shake_sensitivity_high">ज़्यादा</string>
+    <string name="backup_include_api_key">API कुंजी शामिल करें</string>
+    <string name="shake_sensitivity_hide">फ़ोन हिलाने की संवेदनशीलता छिपाएँ</string>
+    <string name="open_conversation">बातचीत खोलें</string>
 </resources>

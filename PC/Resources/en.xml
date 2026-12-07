@@ -143,4 +143,5 @@
     <string name="key_punctuation">Punctuation key</string>
     <string name="settings_unsaved">Save changes to settings?</string>
     <string name="settings_discard">Discard changes</string>
+    <string name="backup_include_api_key">Include the API key</string>
 </resources>

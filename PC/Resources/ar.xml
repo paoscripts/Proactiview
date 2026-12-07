@@ -139,4 +139,5 @@
     <string name="key_punctuation">مفتاح علامات الترقيم</string>
     <string name="settings_unsaved">هل تريد حفظ تغييرات الإعدادات؟</string>
     <string name="settings_discard">تجاهل التغييرات</string>
+    <string name="backup_include_api_key">تضمين مفتاح API</string>
 </resources>

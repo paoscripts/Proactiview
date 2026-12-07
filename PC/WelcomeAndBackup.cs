@@ -42,20 +42,30 @@ internal sealed partial class MainWindow
         Display(Scroll(content), startAfterSave ? key : heading, null);
     }
 
-    private void AddBackupActions(StackPanel content, bool welcome)
+    private void AddBackupActions(StackPanel content, bool welcome, HashSet<Button>? enterActions = null)
     {
         if (!welcome)
         {
             content.Children.Add(Heading(strings["backup_heading"], false));
             content.Children.Add(new TextBlock { Text = strings["backup_notice"], TextWrapping = TextWrapping.Wrap });
         }
-        var actions = new WrapPanel();
-        actions.Children.Add(Button("backup_import", () => _ = TransferBackupAsync(export: false, welcome)));
-        if (!welcome) actions.Children.Add(Button("backup_export", () => _ = TransferBackupAsync(export: true, welcome)));
-        content.Children.Add(actions);
+        content.Children.Add(Button("backup_import", () => _ = TransferBackupAsync(export: false, welcome)));
+        if (welcome) return;
+
+        var includeKey = new CheckBox
+        {
+            Content = strings["backup_include_api_key"], IsChecked = true, MinHeight = 32,
+            VerticalContentAlignment = VerticalAlignment.Center
+        };
+        AutomationProperties.SetName(includeKey, strings["backup_include_api_key"]);
+        content.Children.Add(includeKey);
+        var export = Button("backup_export", () =>
+            _ = TransferBackupAsync(export: true, welcome: false, includeApiKey: includeKey.IsChecked == true));
+        enterActions?.Add(export);
+        content.Children.Add(export);
     }
 
-    private async Task TransferBackupAsync(bool export, bool welcome)
+    private async Task TransferBackupAsync(bool export, bool welcome, bool includeApiKey = true)
     {
         if (transferringBackup) return;
         const string filter = "Proactiview (*.json)|*.json";
@@ -71,7 +81,7 @@ internal sealed partial class MainWindow
             IsEnabled = false;
             if (export)
             {
-                await Task.Run(() => store.Export(picker.FileName));
+                await Task.Run(() => store.Export(picker.FileName, includeApiKey));
                 Announce("backup_exported");
             }
             else

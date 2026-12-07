@@ -139,4 +139,5 @@
     <string name="key_punctuation">رموز اوقاف کی کلید</string>
     <string name="settings_unsaved">ترتیبات کی تبدیلیاں محفوظ کریں؟</string>
     <string name="settings_discard">تبدیلیاں رد کریں</string>
+    <string name="backup_include_api_key">API کلید شامل کریں</string>
 </resources>

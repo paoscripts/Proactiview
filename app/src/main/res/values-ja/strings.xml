@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">低</string>
     <string name="shake_sensitivity_standard">標準</string>
     <string name="shake_sensitivity_high">高</string>
+    <string name="backup_include_api_key">API キーを含める</string>
+    <string name="shake_sensitivity_hide">振る動作の感度を非表示</string>
+    <string name="open_conversation">会話を開く</string>
 </resources>

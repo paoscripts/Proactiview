@@ -1,0 +1,8 @@
+<resources>
+    <item type="id" name="history_open" />
+    <item type="id" name="history_continue" />
+    <item type="id" name="history_rename" />
+    <item type="id" name="history_favorite" />
+    <item type="id" name="history_delete" />
+    <item type="id" name="history_select" />
+</resources>

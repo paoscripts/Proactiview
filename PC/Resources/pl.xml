@@ -139,4 +139,5 @@
     <string name="key_punctuation">Klawisz znaku interpunkcyjnego</string>
     <string name="settings_unsaved">Czy zapisać zmiany w ustawieniach?</string>
     <string name="settings_discard">Odrzuć zmiany</string>
+    <string name="backup_include_api_key">Dołącz klucz API</string>
 </resources>

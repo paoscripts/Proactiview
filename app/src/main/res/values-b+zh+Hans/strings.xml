@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">低</string>
     <string name="shake_sensitivity_standard">标准</string>
     <string name="shake_sensitivity_high">高</string>
+    <string name="backup_include_api_key">包含 API 密钥</string>
+    <string name="shake_sensitivity_hide">隐藏摇动灵敏度设置</string>
+    <string name="open_conversation">打开对话</string>
 </resources>

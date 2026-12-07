@@ -31,9 +31,10 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
 
     void write(OutputStream output) throws IOException, JSONException {
         JSONObject settings = new JSONObject()
-                .put("apiKey", apiKey).put("voice", voice).put("echoProtection", echoProtection)
+                .put("voice", voice).put("echoProtection", echoProtection)
                 .put("language", language).put("windowsCameraId", windowsCameraId)
                 .put("prompts", new JSONObject(prompts));
+        if (apiKey != null) settings.put("apiKey", apiKey);
         JSONArray items = new JSONArray();
         for (SavedConversation conversation : conversations) {
             JSONArray transcript = new JSONArray();
@@ -94,7 +95,7 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
             conversations.add(new SavedConversation(id, updatedAt, string(item, "name"),
                     bool(item, "favorite"), transcript));
         }
-        return new PortableBackup(string(settings, "apiKey"), string(settings, "voice"),
+        return new PortableBackup(settings.has("apiKey") ? string(settings, "apiKey") : null, string(settings, "voice"),
                 bool(settings, "echoProtection"), language, string(settings, "windowsCameraId"), prompts, conversations);
     }
 

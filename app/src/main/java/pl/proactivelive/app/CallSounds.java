@@ -14,8 +14,8 @@ final class CallSounds {
     enum Cue {
         CONNECT("connect.ogg"),
         DISCONNECT("disconnect.ogg"),
-        ENABLE("enable.ogg"),
-        DISABLE("disable.ogg"),
+        ENABLE("new-enable.ogg"),
+        DISABLE("new-disable.ogg"),
         SHAKE_OFF("shakeoff.ogg"),
         SHAKE_ON("shakeon.ogg");
 

@@ -7,6 +7,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -36,7 +37,24 @@ final class GeminiVoices {
 
     record Voice(String id, String label) {}
 
-    static List<Voice> list(String key, Locale locale) throws IOException, JSONException {
+    static List<Voice> list(String key, Locale locale, VoiceCache cache) throws IOException, JSONException {
+        String identity = "catalog:prebuilt:" + locale.toLanguageTag();
+        byte[] cached = cache.read(identity);
+        if (cached != null) {
+            try {
+                JSONArray data = new JSONArray(new String(cached, StandardCharsets.UTF_8));
+                List<Voice> voices = new ArrayList<>();
+                for (int i = 0; i < data.length(); i++) {
+                    JSONObject voice = data.getJSONObject(i);
+                    String id = voice.getString("id");
+                    if (id.isEmpty() || !validVoiceId(id)) throw new JSONException("Invalid voice");
+                    voices.add(new Voice(id, voice.getString("label")));
+                }
+                if (!voices.isEmpty()) return voices;
+            } catch (JSONException ignored) { }
+        }
+        if (key.isEmpty()) return List.of();
+
         HttpUrl catalog = HttpUrl.get(API + "voices").newBuilder()
                 .addQueryParameter("type", "prebuilt")
                 .addQueryParameter("page_size", "1000")
@@ -58,6 +76,13 @@ final class GeminiVoices {
         Collator order = Collator.getInstance(locale);
         List<Voice> voices = new ArrayList<>(matches.values());
         voices.sort((left, right) -> order.compare(left.label(), right.label()));
+        if (!voices.isEmpty()) {
+            JSONArray data = new JSONArray();
+            for (Voice voice : voices) {
+                data.put(new JSONObject().put("id", voice.id()).put("label", voice.label()));
+            }
+            cache.write(identity, data.toString().getBytes(StandardCharsets.UTF_8));
+        }
         return voices;
     }
 

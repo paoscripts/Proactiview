@@ -8,26 +8,39 @@ import android.os.Looper;
 
 import java.io.IOException;
 import java.util.Locale;
-import java.util.function.Consumer;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.function.IntConsumer;
 
 import org.json.JSONException;
 
 import okhttp3.Call;
 import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 final class VoicePreview {
     // These are the demonstrations linked from Firebase's Gemini voice table.
     private static final String DEMOS =
             "https://firebase.google.com/static/docs/ai-logic/audio/voices/chirp3-hd-";
+    private static final OkHttpClient HTTP = new OkHttpClient.Builder().callTimeout(20, TimeUnit.SECONDS).build();
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable timeout = () -> finish(true);
+    private final Runnable timeout = () -> finish(R.string.voice_preview_error);
+    private final VoiceCache cache;
+    private final Executor worker;
     private MediaPlayer player;
     private Call download;
-    private Consumer<Boolean> onFinished;
+    private IntConsumer onFinished;
 
-    void play(String voice, String key, String sampleText, boolean useDemo, Consumer<Boolean> finished) {
+    VoicePreview(VoiceCache cache, Executor worker) {
+        this.cache = cache;
+        this.worker = worker;
+    }
+
+    void play(String voice, String key, String sampleText, boolean useDemo, IntConsumer finished) {
         stop();
         MediaPlayer next = new MediaPlayer();
         player = next;
@@ -36,50 +49,51 @@ final class VoicePreview {
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build());
-        next.setOnPreparedListener(ready -> {
-            if (player != ready) return;
-            main.removeCallbacks(timeout);
-            try {
-                ready.start();
-            } catch (IllegalStateException error) {
-                finish(true);
-            }
-        });
         next.setOnCompletionListener(ended -> {
-            if (player == ended) finish(false);
+            if (player == ended) finish(0);
         });
         next.setOnErrorListener((failed, what, extra) -> {
-            if (player == failed) finish(true);
+            if (player == failed) finish(R.string.voice_preview_error);
             return true;
         });
-        try {
-            if (useDemo) {
-                next.setDataSource(demoUrl(voice));
-                next.prepareAsync();
-            } else {
-                loadSample(next, key, voice, sampleText);
-            }
-            main.postDelayed(timeout, 25_000);
-        } catch (IOException | JSONException | RuntimeException error) {
-            finish(true);
-        }
+        String demo = useDemo ? demoUrl(voice) : null;
+        String identity = demo != null ? "sample:demo:" + demo : "sample:gemini-3.8-flash-lite-tts:" + voice + "\n" + sampleText;
+        main.postDelayed(timeout, 25_000);
+        worker.execute(() -> {
+            byte[] cached = cache.read(identity);
+            main.post(() -> {
+                if (player != next) return;
+                if (cached != null) prepareSample(next, cached, null);
+                else if (demo == null && key.isEmpty()) finish(R.string.key_missing);
+                else {
+                    try {
+                        download = demo != null ? HTTP.newCall(new Request.Builder().url(demo).build())
+                                : GeminiVoices.sample(key, voice, sampleText);
+                        loadSample(next, download, identity, demo != null);
+                    } catch (JSONException | IllegalArgumentException error) {
+                        finish(R.string.voice_preview_error);
+                    }
+                }
+            });
+        });
     }
 
-    private void loadSample(MediaPlayer next, String key, String voice, String sampleText) throws JSONException {
-        download = GeminiVoices.sample(key, voice, sampleText);
-        download.enqueue(new Callback() {
+    private void loadSample(MediaPlayer next, Call request, String identity, boolean demo) {
+        request.enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException error) {
                 main.post(() -> {
-                    if (next == player) finish(true);
+                    if (next == player) finish(R.string.voice_preview_error);
                 });
             }
 
             @Override
             public void onResponse(Call call, Response response) {
                 try (response) {
-                    byte[] audio = GeminiVoices.readSample(response);
-                    main.post(() -> prepareSample(next, audio));
+                    ResponseBody body = response.body();
+                    if (!response.isSuccessful() || body == null) throw new IOException("Voice sample unavailable");
+                    byte[] audio = demo ? body.bytes() : GeminiVoices.readSample(response);
+                    main.post(() -> prepareSample(next, audio, identity));
                 } catch (IOException | JSONException | IllegalArgumentException error) {
                     onFailure(call, new IOException(error));
                 }
@@ -87,10 +101,20 @@ final class VoicePreview {
         });
     }
 
-    private void prepareSample(MediaPlayer next, byte[] audio) {
+    private void prepareSample(MediaPlayer next, byte[] audio, String newCacheEntry) {
         if (next != player) return;
         download = null;
         try {
+            next.setOnPreparedListener(ready -> {
+                if (player != ready) return;
+                main.removeCallbacks(timeout);
+                if (newCacheEntry != null) worker.execute(() -> cache.write(newCacheEntry, audio));
+                try {
+                    ready.start();
+                } catch (IllegalStateException error) {
+                    finish(R.string.voice_preview_error);
+                }
+            });
             next.setDataSource(new MediaDataSource() {
                 @Override
                 public int readAt(long position, byte[] buffer, int offset, int size) {
@@ -108,7 +132,7 @@ final class VoicePreview {
             });
             next.prepareAsync();
         } catch (RuntimeException error) {
-            finish(true);
+            finish(R.string.voice_preview_error);
         }
     }
 
@@ -122,20 +146,20 @@ final class VoicePreview {
     }
 
     void stop() {
-        if (player != null) finish(false);
+        if (player != null) finish(0);
     }
 
-    private void finish(boolean failed) {
+    private void finish(int notice) {
         main.removeCallbacks(timeout);
         if (download != null) {
             download.cancel();
             download = null;
         }
         MediaPlayer previous = player;
-        Consumer<Boolean> completed = onFinished;
+        IntConsumer completed = onFinished;
         player = null;
         onFinished = null;
         previous.release();
-        completed.accept(failed);
+        completed.accept(notice);
     }
 }

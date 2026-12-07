@@ -139,4 +139,5 @@
     <string name="key_punctuation">标点符号键</string>
     <string name="settings_unsaved">保存设置更改吗？</string>
     <string name="settings_discard">放弃更改</string>
+    <string name="backup_include_api_key">包含 API 密钥</string>
 </resources>

@@ -23,7 +23,7 @@ If a device is unavailable, check the permissions for desktop apps in Windows pr
 
 ## Settings
 
-- Select a voice to hear a sample. The voice list uses the selected interface language when Gemini provides a catalog for it.
+- Select a voice to hear a sample. The voice list uses the selected interface language when Gemini provides a catalog for it. Proactiview caches samples locally for up to seven days.
 - Edit the system instruction for the selected language. **Restore default** fills in the default instruction. **Save** applies the changes.
 - Open **Keyboard shortcuts during calls** to change the key combinations or make individual shortcuts global.
 - If Gemini repeatedly interrupts itself, enable **Extra echo protection** before the next call. The app pauses microphone transmission while Gemini speaks.
@@ -33,6 +33,8 @@ If a device is unavailable, check the permissions for desktop apps in Windows pr
 ## Data file
 
 `settings.json` next to `Proactiview.exe` stores settings, the API key, and conversation history. You can copy it to a phone and choose **Import history and settings** in Proactiview on Android. The file contains the key and transcripts in readable form. Store it securely.
+
+Use **Export history and settings** for a portable copy. The **Include the API key** checkbox above the export button is selected by default. Clear it to export without the key. Importing that copy preserves the destination device's key.
 
 On upgrade, the app reads earlier settings from beside the executable or from `%LOCALAPPDATA%\Proactiview\settings.json` and copies history from `%LOCALAPPDATA%\Proactiview\History` into the combined file.
 

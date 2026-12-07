@@ -17,28 +17,28 @@ Install the APK on Android 8.0 or later. On Windows, extract the ZIP to a writab
 
 Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
 
-In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Use **Save** to keep your choice. Settings also lets you edit the system instruction for the active language or open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in Arabic, Bengali, Chinese (Simplified), English, French, German, Hindi, Indonesian, Japanese, Polish, Portuguese, Russian, Spanish, and Urdu.
+In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Proactiview caches voice samples and the voice list on the device for up to seven days. Use **Save** to keep your choice. Each interface language has its own system instruction. Settings also lets you open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in Arabic, Bengali, Chinese (Simplified), English, French, German, Hindi, Indonesian, Japanese, Polish, Portuguese, Russian, Spanish, and Urdu.
 
 On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
 
-On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. The gesture can be disabled or adjusted in Settings.
+On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. You can disable the gesture or open **Shake sensitivity** in Settings.
 
 ## Shortcuts and keyboard controls
 
-- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Long-press a conversation to open its actions.
+- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Open TalkBack's actions menu on a conversation to open, continue, rename, favorite, delete, or select it. You can also open these actions by long-pressing the conversation.
 - On Windows, create a Start menu conversation shortcut from Settings.
 - During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Keyboard shortcuts during calls** to change the combinations or let them work while another app is active.
 - In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices
 
-Use **Export history and settings** and **Import history and settings** in Settings. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces settings and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
+Use **Export history and settings** and **Import history and settings** in Settings. The **Include the API key** checkbox above the export button is selected by default. Clear it to create a copy without the key. Importing that copy preserves the API key saved on the destination device. On Windows, you can also copy `settings.json` from beside `Proactiview.exe` and import it directly on Android. Import replaces the settings included in the file and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
 
-During a call, the app sends microphone audio and frames from the active video source to Gemini. The app keeps conversation transcripts locally. The exported JSON and the Windows data file contain the API key and transcripts in readable form. Store these files securely.
+During a call, the app sends microphone audio and frames from the active video source to Gemini. The app keeps conversation transcripts locally. Exports contain readable transcripts. They also contain a readable API key if you include it. The Windows data file contains both.
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
-- `settings` contains `apiKey`, `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
+- `settings` contains `voice`, `language`, `windowsCameraId`, `echoProtection`, and `prompts`, plus `apiKey` if included. The `prompts` object maps language tags to system instructions. Empty voice and language values select the defaults.
 - Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
 
 ## Build from source

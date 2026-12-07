@@ -123,4 +123,7 @@
     <string name="shake_sensitivity_low">Niedrig</string>
     <string name="shake_sensitivity_standard">Standard</string>
     <string name="shake_sensitivity_high">Hoch</string>
+    <string name="backup_include_api_key">API-Schlüssel einschließen</string>
+    <string name="shake_sensitivity_hide">Schüttelempfindlichkeit ausblenden</string>
+    <string name="open_conversation">Gespräch öffnen</string>
 </resources>

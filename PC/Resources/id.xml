@@ -139,4 +139,5 @@
     <string name="key_punctuation">Tombol tanda baca</string>
     <string name="settings_unsaved">Simpan perubahan setelan?</string>
     <string name="settings_discard">Buang perubahan</string>
+    <string name="backup_include_api_key">Sertakan kunci API</string>
 </resources>
