@@ -140,4 +140,8 @@
     <string name="settings_unsaved">Enregistrer les modifications des paramètres ?</string>
     <string name="settings_discard">Ignorer les modifications</string>
     <string name="backup_include_api_key">Inclure la clé API</string>
+    <string name="call_photo_saved">Photo enregistrée dans Images/Proactiview.</string>
+    <string name="call_photo">Prendre une photo</string>
+    <string name="call_photo_failed">Impossible de prendre la photo.</string>
+    <string name="call_shortcut_photo_global">Autoriser le raccourci photo dans les autres applications</string>
 </resources>

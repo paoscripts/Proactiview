@@ -1,0 +1,207 @@
+package pl.proactivelive.app;
+
+import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+
+import java.util.List;
+
+public final class CallService extends Service implements ActiveCall.Listener {
+    private static final String CHANNEL = "live_conversation";
+    private static final String END_ACTION = "pl.proactivelive.app.END_CONVERSATION";
+    private static final int NOTIFICATION = 1;
+
+    final class Connection extends Binder {
+        CallService service() { return CallService.this; }
+    }
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable saveTranscript = () -> {
+        saveScheduled = false;
+        persist(this.call);
+    };
+    private ActiveCall call;
+    private ActiveCall.Listener observer;
+    private ShakeGesture shake;
+    private boolean saveScheduled;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        shake = new ShakeGesture(this, () -> {
+            if (call != null) call.toggleMediaPause();
+        });
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return new Connection();
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && END_ACTION.equals(intent.getAction())) {
+            if (call == null) stopSelf(startId);
+            else endCall(R.string.call_ended);
+        }
+        return START_NOT_STICKY;
+    }
+
+    ActiveCall attach(ActiveCall.Listener listener) {
+        observer = listener;
+        return call;
+    }
+
+    void detach(ActiveCall.Listener listener) {
+        if (observer == listener) observer = null;
+    }
+
+    ActiveCall begin(String key, String instruction, String voice, boolean echoProtection,
+                     HistoryStore.Conversation conversation, List<HistoryStore.Entry> entries) {
+        if (call != null) return call;
+        boolean microphone = hasPermission(Manifest.permission.RECORD_AUDIO);
+        boolean camera = hasPermission(Manifest.permission.CAMERA);
+        try {
+            // The bound activity calls this while visible, before opening the microphone or camera.
+            startForegroundService(new Intent(this, CallService.class));
+            promote(microphone, camera);
+        } catch (IllegalStateException | SecurityException unavailable) {
+            stopSelf();
+            return null;
+        }
+        call = new ActiveCall(this, ((ProactiviewApp) getApplication()).storage, instruction, voice,
+                echoProtection, microphone, camera, conversation, entries, this);
+        call.start(key);
+        return call;
+    }
+
+    private boolean hasPermission(String permission) {
+        return checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    boolean refreshMediaTypes() {
+        if (call == null) return false;
+        try {
+            promote(hasPermission(Manifest.permission.RECORD_AUDIO), hasPermission(Manifest.permission.CAMERA));
+            return true;
+        } catch (IllegalStateException | SecurityException unavailable) {
+            return false;
+        }
+    }
+
+    private void promote(boolean microphone, boolean camera) {
+        NotificationManager notifications = getSystemService(NotificationManager.class);
+        notifications.createNotificationChannel(new NotificationChannel(CHANNEL,
+                getText(R.string.call_heading), NotificationManager.IMPORTANCE_LOW));
+        int flags = PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP), flags);
+        PendingIntent end = PendingIntent.getService(this, 0,
+                new Intent(this, CallService.class).setAction(END_ACTION), flags);
+        Notification notification = new Notification.Builder(this, CHANNEL)
+                .setSmallIcon(R.drawable.ic_call_notification)
+                .setContentTitle(getText(R.string.app_name))
+                .setContentText(getText(R.string.call_background_notification))
+                .setContentIntent(open)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setCategory(Notification.CATEGORY_SERVICE)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .addAction(new Notification.Action.Builder(null, getText(R.string.call_end), end).build())
+                .build();
+        if (Build.VERSION.SDK_INT >= 29) {
+            int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+            if (Build.VERSION.SDK_INT >= 30) {
+                if (microphone) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+                if (camera) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+            }
+            startForeground(NOTIFICATION, notification, types);
+        } else {
+            startForeground(NOTIFICATION, notification);
+        }
+    }
+
+    boolean enableShake(ShakeGesture.Sensitivity sensitivity) {
+        return shake.start(sensitivity);
+    }
+
+    @Override
+    public void onStateChanged() {
+        if (observer != null) observer.onStateChanged();
+    }
+
+    @Override
+    public void onMediaNotice(int message) {
+        if (observer != null) observer.onMediaNotice(message);
+    }
+
+    @Override
+    public void onTranscriptChanged() {
+        if (!saveScheduled) {
+            saveScheduled = true;
+            main.postDelayed(saveTranscript, 650);
+        }
+        if (observer != null) observer.onTranscriptChanged();
+    }
+
+    private void persist(ActiveCall source) {
+        if (source == null) return;
+        List<HistoryStore.Entry> changes = source.takeChanges();
+        if (changes.isEmpty()) return;
+        ProactiviewApp app = (ProactiviewApp) getApplication();
+        app.storage.execute(() -> {
+            try {
+                app.history.save(source.id, source.startedAt, changes);
+            } catch (RuntimeException error) {
+                main.post(() -> {
+                    if (observer != null && (call == null || call == source)) {
+                        observer.onMediaNotice(R.string.history_error);
+                    }
+                });
+            }
+        });
+    }
+
+    @Override
+    public void onCallEnded(int status) {
+        endCall(status);
+    }
+
+    void endCall(int status) {
+        if (closeCall()) {
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            stopSelf();
+            if (observer != null) observer.onCallEnded(status);
+        }
+    }
+
+    private boolean closeCall() {
+        if (call == null) return false;
+        shake.stop();
+        main.removeCallbacks(saveTranscript);
+        saveScheduled = false;
+        ActiveCall finished = call;
+        call = null;
+        finished.close();
+        persist(finished);
+        return true;
+    }
+
+    @Override
+    public void onDestroy() {
+        observer = null;
+        closeCall();
+        super.onDestroy();
+    }
+}

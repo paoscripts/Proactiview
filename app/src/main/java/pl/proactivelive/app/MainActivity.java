@@ -8,8 +8,10 @@ import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ShortcutManager;
@@ -23,6 +25,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
 import android.os.LocaleList;
 import android.text.InputType;
@@ -107,12 +110,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private record HistoryAction(int id, int label, Runnable handler) {}
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final ExecutorService storage = Executors.newSingleThreadExecutor();
+    private ExecutorService storage;
     private final ExecutorService voiceRequests = Executors.newSingleThreadExecutor();
-    private final Runnable saveTranscript = () -> {
-        saveScheduled = false;
-        persist(this.call);
-    };
     private final Runnable refreshTranscript = () -> {
         refreshScheduled = false;
         renderLiveTranscript();
@@ -123,7 +122,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private final Set<String> selectedConversations = new LinkedHashSet<>();
 
     private ApiKeyStore keys;
-    private ShakeGesture shakeGesture;
     private SharedPreferences preferences;
     private HistoryStore history;
     private Screen screen;
@@ -132,6 +130,29 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private LinearLayout content;
     private TextView notice;
     private ActiveCall call;
+    private CallService callService;
+    private boolean boundCallService;
+    private boolean restoreCallTranscript;
+    private final ServiceConnection callServiceConnection = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName name, IBinder binder) {
+            if (destroyed) return;
+            callService = ((CallService.Connection) binder).service();
+            call = callService.attach(MainActivity.this);
+            if (call != null) {
+                showCall();
+                if (restoreCallTranscript) toggleTranscript();
+            }
+            restoreCallTranscript = false;
+            processShortcut();
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName name) {
+            callService = null;
+            if (call != null) onCallEnded(R.string.call_closed);
+        }
+    };
     private HistoryStore.Conversation pendingConversation;
     private List<HistoryStore.Conversation> historyItems = Collections.emptyList();
     private boolean favoritesOnly;
@@ -149,8 +170,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private boolean destroyed;
     private boolean pendingShortcut;
     private boolean starting;
+    private boolean awaitingCallPermissions;
+    private boolean callPermissionsReady;
     private boolean startAfterKey;
-    private boolean saveScheduled;
     private boolean refreshScheduled;
     private int screenGeneration;
     private int homeNotice;
@@ -160,6 +182,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private TextView cameraStatus;
     private Button microphoneButton;
     private Button cameraButton;
+    private Button photoButton;
     private Button cameraLightButton;
     private Button flashlightButton;
     private RadioButton rearLens;
@@ -180,10 +203,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         voicePreview = new VoicePreview(voiceCache, voiceRequests);
         preferences = keys.preferences();
         migrateSettings();
-        history = new HistoryStore(this);
-        shakeGesture = new ShakeGesture(this, () -> {
-            if (call != null) call.toggleMediaPause();
-        });
+        ProactiviewApp app = (ProactiviewApp) getApplication();
+        history = app.history;
+        storage = app.storage;
+        restoreCallTranscript = state != null && state.getBoolean("callTranscriptExpanded");
+        boundCallService = bindService(new Intent(this, CallService.class), callServiceConnection, BIND_AUTO_CREATE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -242,11 +266,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     protected void onStart() {
         super.onStart();
         visible = true;
+        if (call != null) renderLiveTranscript();
     }
 
     @Override
     protected void onPostResume() {
         super.onPostResume();
+        if (callPermissionsReady) connect();
         processShortcut();
     }
 
@@ -266,7 +292,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void processShortcut() {
-        if (visible && pendingShortcut && !settingsSaving && !backupBusy && settingsConfirmation == null) {
+        if (visible && callService != null && pendingShortcut && !settingsSaving && !backupBusy
+                && settingsConfirmation == null) {
             pendingShortcut = false;
             if (screen == Screen.SETTINGS) leaveSettings(true);
             else requestCall();
@@ -279,6 +306,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         state.putString("screen", screen.name());
         state.putBoolean("startAfterKey", startAfterKey);
         state.putBoolean("favoritesOnly", favoritesOnly);
+        if (screen == Screen.CALL) {
+            state.putBoolean("callTranscriptExpanded", transcriptPanel.getVisibility() == View.VISIBLE);
+        }
         if (screen == Screen.SETTINGS && capturePromptDraft != null) {
             capturePromptDraft.run();
             Bundle drafts = new Bundle();
@@ -294,9 +324,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @Override
     protected void onStop() {
         visible = false;
-        starting = false;
+        if (!awaitingCallPermissions && !callPermissionsReady) starting = false;
         voicePreview.stop();
-        if (call != null) finishCall(R.string.call_left_app);
         super.onStop();
     }
 
@@ -305,11 +334,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         destroyed = true;
         if (settingsConfirmation != null) settingsConfirmation.dismiss();
         if (voicePicker != null) voicePicker.dismiss();
-        shakeGesture.stop();
+        if (callService != null) callService.detach(this);
+        if (boundCallService) unbindService(callServiceConnection);
         main.removeCallbacksAndMessages(null);
         voiceRequests.shutdownNow();
-        storage.execute(history::close);
-        storage.shutdown();
         super.onDestroy();
     }
 
@@ -917,6 +945,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private void requestCall(HistoryStore.Conversation conversation) {
         if (!visible || call != null || starting || historyBusy || backupBusy) return;
+        if (callService == null) {
+            setNotice(R.string.call_background_error);
+            return;
+        }
         pendingConversation = conversation;
         if (!keys.hasKey()) {
             if (needsWelcome()) showWelcome(true, R.string.key_missing);
@@ -931,14 +963,28 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         List<String> permissions = new ArrayList<>();
         if (!hasPermission(Manifest.permission.RECORD_AUDIO)) permissions.add(Manifest.permission.RECORD_AUDIO);
         if (!hasPermission(Manifest.permission.CAMERA)) permissions.add(Manifest.permission.CAMERA);
+        if (Build.VERSION.SDK_INT >= 33) {
+            requestOnce(permissions, Manifest.permission.POST_NOTIFICATIONS, "call_notifications_requested");
+        } else if (Build.VERSION.SDK_INT <= 28) {
+            requestOnce(permissions, Manifest.permission.WRITE_EXTERNAL_STORAGE, "photo_storage_requested");
+        }
         if (permissions.isEmpty()) {
             connect();
         } else {
+            awaitingCallPermissions = true;
             requestPermissions(permissions.toArray(new String[0]), CALL_PERMISSIONS);
         }
     }
 
+    private void requestOnce(List<String> permissions, String permission, String preference) {
+        if (!hasPermission(permission) && !preferences.getBoolean(preference, false)) {
+            permissions.add(permission);
+            preferences.edit().putBoolean(preference, true).apply();
+        }
+    }
+
     private void connect() {
+        callPermissionsReady = false;
         if (call != null || !visible || !starting) {
             starting = false;
             return;
@@ -975,10 +1021,18 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         String voiceName = preferences.getString(VOICE_PREFERENCE, "");
         boolean echoProtection = preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false);
         String instruction = preferences.getString(systemPromptKey(), getString(R.string.assistant_instruction));
-        call = new ActiveCall(this, instruction, voiceName, echoProtection, hasPermission(Manifest.permission.RECORD_AUDIO),
-                hasPermission(Manifest.permission.CAMERA), conversation, entries, this);
+        call = callService == null ? null : callService.begin(key, instruction, voiceName, echoProtection, conversation, entries);
+        if (call == null) {
+            starting = false;
+            setNotice(R.string.call_background_error);
+            return;
+        }
         showCall();
-        call.start(key);
+        if (preferences.getBoolean(SHAKE_ENABLED, true) && callService.enableShake(shakeSensitivity())
+                && !preferences.getBoolean(SHAKE_HINT_SHOWN, false)) {
+            setNotice(R.string.call_shake_hint);
+            preferences.edit().putBoolean(SHAKE_HINT_SHOWN, true).apply();
+        }
     }
 
     private boolean hasPermission(String permission) {
@@ -989,16 +1043,28 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
         if (code == CALL_PERMISSIONS) {
-            if (starting && results.length > 0) connect();
-            else starting = false;
+            awaitingCallPermissions = false;
+            callPermissionsReady = starting && results.length > 0;
+            if (callPermissionsReady && visible) connect();
+            else if (!callPermissionsReady) starting = false;
         } else if (call != null && visible) {
             if (code == MICROPHONE_PERMISSION) {
-                if (hasPermission(Manifest.permission.RECORD_AUDIO)) call.setMicrophone(true);
+                if (hasPermission(Manifest.permission.RECORD_AUDIO)) enableCallMedia(true);
                 else setNotice(R.string.permission_mic);
             } else if (code == CAMERA_PERMISSION) {
-                if (hasPermission(Manifest.permission.CAMERA)) call.setCamera(true);
+                if (hasPermission(Manifest.permission.CAMERA)) enableCallMedia(false);
                 else setNotice(R.string.permission_camera);
             }
+        }
+    }
+
+    private void enableCallMedia(boolean microphone) {
+        if (callService == null || !callService.refreshMediaTypes()) {
+            setNotice(microphone ? R.string.mic_error : R.string.camera_error);
+        } else if (microphone) {
+            call.setMicrophone(true);
+        } else {
+            call.setCamera(true);
         }
     }
 
@@ -1015,7 +1081,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         microphoneButton = button(0, ButtonStyle.SECONDARY, () -> {
             setNotice(0);
             if (call.wantsMicrophone()) call.setMicrophone(false);
-            else if (hasPermission(Manifest.permission.RECORD_AUDIO)) call.setMicrophone(true);
+            else if (hasPermission(Manifest.permission.RECORD_AUDIO)) enableCallMedia(true);
             else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE_PERMISSION);
         });
         add(content, microphoneButton, 8);
@@ -1026,13 +1092,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         cameraButton = button(0, ButtonStyle.SECONDARY, () -> {
             setNotice(0);
             if (call.wantsCamera()) call.setCamera(false);
-            else if (hasPermission(Manifest.permission.CAMERA)) call.setCamera(true);
+            else if (hasPermission(Manifest.permission.CAMERA)) enableCallMedia(false);
             else requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION);
         });
         add(content, cameraButton, 10);
         cameraStatus = label(0, 15);
         cameraStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(content, cameraStatus, 0);
+        photoButton = button(R.string.call_photo, ButtonStyle.SECONDARY, () -> call.takePhoto());
+        add(content, photoButton, 8);
 
         add(content, heading(R.string.lens_heading, 18), 14);
         RadioGroup lenses = new RadioGroup(this);
@@ -1041,7 +1109,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         frontLens = lens(R.string.lens_front);
         lenses.addView(rearLens, new RadioGroup.LayoutParams(-1, -2));
         lenses.addView(frontLens, new RadioGroup.LayoutParams(-1, -2));
-        lenses.check(rearLens.getId());
+        lenses.check(call.frontCamera ? frontLens.getId() : rearLens.getId());
         lenses.setOnCheckedChangeListener((group, id) -> call.setFrontCamera(id == frontLens.getId()));
         add(content, lenses, 0);
         cameraLightButton = button(0, ButtonStyle.SECONDARY, () -> toggleLight(false));
@@ -1057,11 +1125,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(transcriptPanel, transcriptPlaceholder, 6);
         add(content, transcriptPanel, 16);
         onStateChanged();
-        boolean shakeEnabled = preferences.getBoolean(SHAKE_ENABLED, true);
-        if (shakeEnabled && shakeGesture.start(shakeSensitivity()) && !preferences.getBoolean(SHAKE_HINT_SHOWN, false)) {
-            setNotice(R.string.call_shake_hint);
-            preferences.edit().putBoolean(SHAKE_HINT_SHOWN, true).apply();
-        }
     }
 
     private void toggleLight(boolean flashlight) {
@@ -1077,6 +1140,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         boolean controlsEnabled = !call.isMediaPaused();
         microphoneButton.setEnabled(controlsEnabled);
         cameraButton.setEnabled(controlsEnabled);
+        photoButton.setEnabled(call.canTakePhoto());
         cameraLightButton.setEnabled(controlsEnabled);
         flashlightButton.setEnabled(controlsEnabled);
         rearLens.setEnabled(controlsEnabled);
@@ -1104,16 +1168,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     @Override
     public void onMediaNotice(int message) {
-        if (call != null) setNotice(message);
+        if (call != null || (screen == Screen.HOME && homeNotice == R.string.call_ended)) setNotice(message);
     }
 
     @Override
     public void onTranscriptChanged() {
-        if (!saveScheduled) {
-            saveScheduled = true;
-            main.postDelayed(saveTranscript, 650);
-        }
-        if (transcriptPanel.isShown() && !refreshScheduled) {
+        if (visible && transcriptPanel.isShown() && !refreshScheduled) {
             refreshScheduled = true;
             main.postDelayed(refreshTranscript, 350);
         }
@@ -1144,42 +1204,17 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         }
     }
 
-    private void persist(ActiveCall source) {
-        if (source == null) return;
-        List<HistoryStore.Entry> changes = source.takeChanges();
-        if (changes.isEmpty()) return;
-        storage.execute(() -> {
-            try {
-                history.save(source.id, source.startedAt, changes);
-            } catch (RuntimeException error) {
-                main.post(() -> {
-                    if (destroyed) return;
-                    if (source == call) setNotice(R.string.history_error);
-                    else if (screen == Screen.HOME && homeNotice == R.string.call_ended) {
-                        setNotice(R.string.history_error);
-                    }
-                });
-            }
-        });
+    private void finishCall(int status) {
+        if (callService != null) callService.endCall(status);
     }
 
     @Override
     public void onCallEnded(int status) {
-        finishCall(status);
-    }
-
-    private void finishCall(int status) {
         if (call == null) return;
-        shakeGesture.stop();
-        main.removeCallbacks(saveTranscript);
         main.removeCallbacks(refreshTranscript);
-        saveScheduled = false;
         refreshScheduled = false;
-        ActiveCall finished = call;
         call = null;
-        finished.close();
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
-        persist(finished);
         liveRows.clear();
         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         showHome(status);

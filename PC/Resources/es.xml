@@ -140,4 +140,8 @@
     <string name="settings_unsaved">¿Guardar los cambios en los ajustes?</string>
     <string name="settings_discard">Descartar cambios</string>
     <string name="backup_include_api_key">Incluir la clave API</string>
+    <string name="call_photo_saved">Foto guardada en Imágenes/Proactiview.</string>
+    <string name="call_photo">Hacer foto</string>
+    <string name="call_photo_failed">No se pudo hacer la foto.</string>
+    <string name="call_shortcut_photo_global">Permitir el atajo de la cámara mientras se usa otra aplicación</string>
 </resources>

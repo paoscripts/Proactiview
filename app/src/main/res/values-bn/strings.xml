@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Gemini-এর সঙ্গে আবার যুক্ত হচ্ছে…</string>
     <string name="call_end">কথোপকথন শেষ করুন</string>
     <string name="call_ended">কথোপকথন শেষ হয়েছে।</string>
-    <string name="call_left_app">অ্যাপ থেকে বের হওয়ায় কথোপকথন শেষ হয়েছে।</string>
+    <string name="call_background_notification">কথোপকথন ব্যাকগ্রাউন্ডে চলছে</string>
+    <string name="call_background_error">কথোপকথনের পরিষেবা শুরু করা যায়নি। Proactiview খুলে আবার চেষ্টা করুন।</string>
+    <string name="call_photo_saved">ছবিটি Pictures/Proactiview ফোল্ডারে সংরক্ষিত হয়েছে।</string>
     <string name="call_closed">Gemini কথোপকথন শেষ করেছে।</string>
     <string name="call_network_error">Gemini-এর সঙ্গে সংযোগ বিচ্ছিন্ন হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="call_api_error">Gemini সংযোগ গ্রহণ করেনি। API কী এবং সেটি দিয়ে Gemini 4 Live ব্যবহার করা যায় কি না পরীক্ষা করুন।</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">API কী অন্তর্ভুক্ত করুন</string>
     <string name="shake_sensitivity_hide">ঝাঁকানোর সংবেদনশীলতা লুকান</string>
     <string name="open_conversation">কথোপকথন খুলুন</string>
+    <string name="call_photo">ছবি তুলুন</string>
+    <string name="call_photo_failed">ছবি তোলা যায়নি।</string>
 </resources>

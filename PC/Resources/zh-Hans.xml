@@ -140,4 +140,8 @@
     <string name="settings_unsaved">保存设置更改吗？</string>
     <string name="settings_discard">放弃更改</string>
     <string name="backup_include_api_key">包含 API 密钥</string>
+    <string name="call_photo_saved">照片已保存到“图片/Proactiview”。</string>
+    <string name="call_photo">拍照</string>
+    <string name="call_photo_failed">无法拍照。</string>
+    <string name="call_shortcut_photo_global">使用其他应用时也可使用拍照快捷键</string>
 </resources>

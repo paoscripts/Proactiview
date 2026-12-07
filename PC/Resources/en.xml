@@ -144,4 +144,8 @@
     <string name="settings_unsaved">Save changes to settings?</string>
     <string name="settings_discard">Discard changes</string>
     <string name="backup_include_api_key">Include the API key</string>
+    <string name="call_photo_saved">Photo saved in Pictures/Proactiview.</string>
+    <string name="call_photo">Take photo</string>
+    <string name="call_photo_failed">Could not take the photo.</string>
+    <string name="call_shortcut_photo_global">Allow the photo shortcut while another app is active</string>
 </resources>

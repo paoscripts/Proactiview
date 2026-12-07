@@ -238,13 +238,16 @@ internal sealed partial class MainWindow : Window
         actions.Children.Add(end);
         var microphone = Button("mic_mute", call.ToggleMicrophone);
         var camera = Button("camera_disable", call.ToggleCamera);
+        var photo = Button("call_photo", () => _ = call.TakePhotoAsync());
         var screen = Button("screen_share_start", call.ToggleScreenShare);
         AutomationProperties.SetAcceleratorKey(microphone, shortcuts.Microphone.Label(strings));
         AutomationProperties.SetAcceleratorKey(camera, shortcuts.Camera.Label(strings));
+        AutomationProperties.SetAcceleratorKey(photo, shortcuts.PhotoBinding.Label(strings));
         AutomationProperties.SetAcceleratorKey(end, shortcuts.HangUp.Label(strings));
         AutomationProperties.SetAcceleratorKey(screen, shortcuts.ScreenBinding.Label(strings));
         actions.Children.Add(microphone);
         actions.Children.Add(camera);
+        actions.Children.Add(photo);
         actions.Children.Add(screen);
         controls.Children.Add(actions);
         if (shortcutNotice.Length != 0)
@@ -281,6 +284,7 @@ internal sealed partial class MainWindow : Window
         var returnHome = false;
         var announceShortcutNotice = shortcutNotice.Length != 0;
         call.Changed += UpdateControls;
+        call.PhotoNotice += Announce;
         call.TranscriptChanged += () =>
         {
             if (expander.IsExpanded && !refresh.IsEnabled) refresh.Start();
@@ -314,6 +318,7 @@ internal sealed partial class MainWindow : Window
             SetButtonText(microphone, strings[call.MicrophoneEnabled ? "mic_mute" : "mic_unmute"]);
             SetButtonText(camera, strings[call.CameraEnabled ? "camera_disable" : "camera_enable"]);
             SetButtonText(screen, strings[call.SharingScreen ? "screen_share_stop" : "screen_share_start"]);
+            photo.IsEnabled = call.CanTakePhoto;
             if (!ReferenceEquals(devices.ItemsSource, call.Cameras)) devices.ItemsSource = call.Cameras;
             devices.IsEnabled = call.Cameras.Length > 0 && !call.SharingScreen;
             devices.SelectedItem = call.SelectedCamera;
@@ -355,6 +360,7 @@ internal sealed partial class MainWindow : Window
             case CallAction.Camera: call.ToggleCamera(); break;
             case CallAction.HangUp: call.End(); break;
             case CallAction.ScreenShare: call.ToggleScreenShare(); break;
+            case CallAction.TakePhoto: _ = call.TakePhotoAsync(); break;
         }
     }
 

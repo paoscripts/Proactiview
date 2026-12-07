@@ -140,4 +140,8 @@
     <string name="settings_unsaved">Änderungen an den Einstellungen speichern?</string>
     <string name="settings_discard">Änderungen verwerfen</string>
     <string name="backup_include_api_key">API-Schlüssel einschließen</string>
+    <string name="call_photo_saved">Das Foto wurde unter „Bilder/Proactiview“ gespeichert.</string>
+    <string name="call_photo">Foto aufnehmen</string>
+    <string name="call_photo_failed">Das Foto konnte nicht aufgenommen werden.</string>
+    <string name="call_shortcut_photo_global">Fototastenkürzel auch in anderen Apps erlauben</string>
 </resources>

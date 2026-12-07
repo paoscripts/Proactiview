@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Threading;
@@ -10,6 +12,12 @@ namespace Proactiview;
 internal sealed class LiveCall
 {
     private enum VideoSource { Off, Camera, Screen }
+    private sealed record CameraFrame(byte[] Jpeg, long Timestamp);
+    private sealed record PhotoResult(string? FileName, string? Error);
+    private sealed class CameraFrames
+    {
+        public volatile CameraFrame? Latest;
+    }
 
     private static readonly SemaphoreSlim CameraAccess = new(1, 1);
     private readonly Dispatcher dispatcher;
@@ -24,6 +32,7 @@ internal sealed class LiveCall
     private readonly int[] positions = [-1, -1];
     private WaveInEvent? input;
     private CancellationTokenSource? videoCapture;
+    private CameraFrames? cameraFrames;
     private VideoSource videoSource = VideoSource.Camera;
     private int microphoneToken;
     private int cameraToken;
@@ -35,11 +44,13 @@ internal sealed class LiveCall
     private bool enableMicCue;
     private bool enableVideoCue;
     private bool findingCameras;
+    private bool savingPhoto;
 
     public event Action? Changed;
     public event Action? TranscriptChanged;
     public event Action<string>? Ended;
     public event Action? SavingFailed;
+    public event Action<string>? PhotoNotice;
 
     public Conversation Conversation { get; private set; }
     public bool HasMicrophoneError { get; private set; }
@@ -47,6 +58,7 @@ internal sealed class LiveCall
     public bool MicrophoneEnabled { get; private set; } = true;
     public bool CameraEnabled => videoSource == VideoSource.Camera;
     public bool SharingScreen => videoSource == VideoSource.Screen;
+    public bool CanTakePhoto => !ended && ready && CameraEnabled && cameraFrames?.Latest is not null && !savingPhoto;
     public CameraDevice[] Cameras { get; private set; } = [];
     public CameraDevice? SelectedCamera { get; private set; }
 
@@ -77,6 +89,7 @@ internal sealed class LiveCall
         };
         live.Transcript += (gemini, text) => OnUi(() => SetTranscript(gemini, text));
         live.TurnComplete += () => OnUi(CompleteTurn);
+        live.PhotoRequested = TakePhotoForGeminiAsync;
         saveTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(800), DispatcherPriority.Background,
             (_, _) => SaveTranscript(), dispatcher);
     }
@@ -260,13 +273,19 @@ internal sealed class LiveCall
         var token = cameraToken;
         var cancellation = new CancellationTokenSource();
         videoCapture = cancellation;
+        var frames = source == VideoSource.Camera ? new CameraFrames() : null;
+        cameraFrames = frames;
         _ = CaptureAsync();
 
         async Task CaptureAsync()
         {
             try
             {
-                void Send(byte[] jpeg) => live.SendVideo(token, jpeg);
+                void Send(byte[] jpeg)
+                {
+                    if (frames is not null) frames.Latest = new CameraFrame(jpeg, Stopwatch.GetTimestamp());
+                    live.SendVideo(token, jpeg);
+                }
                 if (source == VideoSource.Screen) await DesktopVideo.CaptureAsync(Send, cancellation.Token);
                 else
                 {
@@ -295,8 +314,63 @@ internal sealed class LiveCall
     private void StopVideo()
     {
         cameraToken = live.ReplaceCamera();
+        cameraFrames = null;
         videoCapture?.Cancel();
         videoCapture = null;
+    }
+
+    public async Task TakePhotoAsync()
+    {
+        if (ended) return;
+        var result = await CapturePhotoAsync(requireMicrophone: false, lifetime.Token);
+        if (!ended && result.Error is not null) PhotoNotice?.Invoke("call_photo_failed");
+    }
+
+    private async Task<object> TakePhotoForGeminiAsync(CancellationToken cancellation)
+    {
+        var result = await dispatcher.InvokeAsync(() => CapturePhotoAsync(requireMicrophone: true, cancellation),
+            DispatcherPriority.Normal, cancellation).Task.Unwrap();
+        if (result.Error is not null) return new { error = result.Error };
+        return new { saved = true, fileName = result.FileName, location = CallPhoto.Location };
+    }
+
+    private async Task<PhotoResult> CapturePhotoAsync(bool requireMicrophone, CancellationToken cancellation)
+    {
+        if (requireMicrophone && !MicrophoneEnabled)
+            return new(null, "Live voice input is paused or unavailable");
+        if (savingPhoto) return new(null, "A photo is already being saved");
+        var frame = cameraFrames?.Latest;
+        if (!CanTakePhoto || frame is null || Stopwatch.GetElapsedTime(frame.Timestamp) > TimeSpan.FromSeconds(3))
+            return new(null, "A fresh frame from the active camera is unavailable. Screen sharing cannot take photos.");
+
+        savingPhoto = true;
+        Changed?.Invoke();
+        string? fileName = null;
+        try
+        {
+            fileName = await Task.Run(() =>
+            {
+                var pictures = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures,
+                    Environment.SpecialFolderOption.DoNotVerify);
+                return CallPhoto.SaveAsync(pictures, frame.Jpeg, cancellation);
+            }, cancellation);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            return new(null, "The device could not save the photo in Pictures/Proactiview");
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+            return new(null, "Photo capture was cancelled");
+        }
+        finally
+        {
+            savingPhoto = false;
+            if (!ended) Changed?.Invoke();
+        }
+        output.Play(Cue.Photo);
+        if (!ended) PhotoNotice?.Invoke("call_photo_saved");
+        return new(fileName, null);
     }
 
     private void VideoSent(int token)

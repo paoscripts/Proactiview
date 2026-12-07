@@ -52,7 +52,9 @@
     <string name="call_reconnecting">Reconnecting to Gemini…</string>
     <string name="call_end">End conversation</string>
     <string name="call_ended">Conversation ended.</string>
-    <string name="call_left_app">Conversation ended when you left the app.</string>
+    <string name="call_background_notification">Conversation continues in the background</string>
+    <string name="call_background_error">Could not start the conversation service. Open Proactiview and try again.</string>
+    <string name="call_photo_saved">Photo saved in Pictures/Proactiview.</string>
     <string name="call_closed">Gemini closed the conversation.</string>
     <string name="call_network_error">Could not stay connected to Gemini. Check your internet connection and try again.</string>
     <string name="call_api_error">Gemini rejected the connection. Check your API key and its access to Gemini 4 Live.</string>
@@ -129,4 +131,6 @@
     <string name="backup_include_api_key">Include the API key</string>
     <string name="shake_sensitivity_hide">Hide shake sensitivity</string>
     <string name="open_conversation">Open conversation</string>
+    <string name="call_photo">Take photo</string>
+    <string name="call_photo_failed">Could not take the photo.</string>
 </resources>

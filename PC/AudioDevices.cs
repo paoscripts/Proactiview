@@ -8,7 +8,7 @@ using NAudio.Wave.SampleProviders;
 
 namespace Proactiview;
 
-internal enum Cue { Connect, Disconnect, Enable, Disable }
+internal enum Cue { Connect, Disconnect, Enable, Disable, Photo }
 
 internal sealed class CallOutput : IWaveProvider, IDisposable
 {

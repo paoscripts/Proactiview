@@ -50,7 +50,9 @@
     <string name="call_reconnecting">正在重新连接 Gemini…</string>
     <string name="call_end">结束对话</string>
     <string name="call_ended">对话已结束。</string>
-    <string name="call_left_app">离开应用时，对话已结束。</string>
+    <string name="call_background_notification">对话在后台继续</string>
+    <string name="call_background_error">无法启动对话服务。请打开 Proactiview 后重试。</string>
+    <string name="call_photo_saved">照片已保存到“图片/Proactiview”。</string>
     <string name="call_closed">Gemini 已结束对话。</string>
     <string name="call_network_error">与 Gemini 的连接已断开。请检查网络连接，然后重试。</string>
     <string name="call_api_error">Gemini 拒绝了连接。请检查 API 密钥以及它是否有权使用 Gemini 4 Live。</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">包含 API 密钥</string>
     <string name="shake_sensitivity_hide">隐藏摇动灵敏度设置</string>
     <string name="open_conversation">打开对话</string>
+    <string name="call_photo">拍照</string>
+    <string name="call_photo_failed">无法拍照。</string>
 </resources>

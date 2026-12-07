@@ -140,4 +140,8 @@
     <string name="settings_unsaved">सेटिंग के बदलाव सेव करें?</string>
     <string name="settings_discard">बदलाव छोड़ें</string>
     <string name="backup_include_api_key">API कुंजी शामिल करें</string>
+    <string name="call_photo_saved">फ़ोटो Pictures/Proactiview फ़ोल्डर में सेव की गई।</string>
+    <string name="call_photo">फ़ोटो लें</string>
+    <string name="call_photo_failed">फ़ोटो नहीं ली जा सकी।</string>
+    <string name="call_shortcut_photo_global">दूसरा ऐप सक्रिय होने पर भी फ़ोटो का शॉर्टकट इस्तेमाल करें</string>
 </resources>

@@ -7,7 +7,7 @@ using System.Windows.Interop;
 
 namespace Proactiview;
 
-internal enum CallAction { Microphone, Camera, HangUp, ScreenShare }
+internal enum CallAction { Microphone, Camera, HangUp, ScreenShare, TakePhoto }
 
 internal readonly record struct CallShortcut(
     [property: JsonConverter(typeof(JsonStringEnumConverter<Key>))] Key Key,
@@ -84,6 +84,9 @@ internal sealed record CallShortcuts
     private static readonly CallShortcut[] ScreenDefaults =
         [new(Key.S, DefaultModifiers), new(Key.S, DefaultModifiers | ModifierKeys.Alt),
             new(Key.F8, DefaultModifiers), new(Key.F9, DefaultModifiers)];
+    private static readonly CallShortcut[] PhotoDefaults =
+        [new(Key.P, DefaultModifiers), new(Key.P, DefaultModifiers | ModifierKeys.Alt),
+            new(Key.F10, DefaultModifiers), new(Key.F11, DefaultModifiers), new(Key.F12, DefaultModifiers)];
     public static readonly CallShortcuts Defaults = new();
     public static readonly CallAction[] Actions = Enum.GetValues<CallAction>();
 
@@ -91,10 +94,15 @@ internal sealed record CallShortcuts
     public CallShortcut Camera { get; init; } = new(Key.O, DefaultModifiers);
     public CallShortcut HangUp { get; init; } = new(Key.H, DefaultModifiers);
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcut? ScreenShare { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcut? Photo { get; init; }
 
     [JsonIgnore]
     public CallShortcut ScreenBinding => ScreenShare ?? ScreenDefaults.First(candidate =>
         !SameChord(candidate, Microphone) && !SameChord(candidate, Camera) && !SameChord(candidate, HangUp));
+
+    [JsonIgnore]
+    public CallShortcut PhotoBinding => Photo ?? PhotoDefaults.First(candidate => !SameChord(candidate, Microphone)
+        && !SameChord(candidate, Camera) && !SameChord(candidate, HangUp) && !SameChord(candidate, ScreenBinding));
 
     private static bool SameChord(CallShortcut left, CallShortcut right) =>
         left.Key == right.Key && left.Modifiers == right.Modifiers;
@@ -105,6 +113,7 @@ internal sealed record CallShortcuts
         CallAction.Camera => Camera,
         CallAction.HangUp => HangUp,
         CallAction.ScreenShare => ScreenBinding,
+        CallAction.TakePhoto => PhotoBinding,
         _ => throw new ArgumentOutOfRangeException(nameof(action))
     };
 
