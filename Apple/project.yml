@@ -1,0 +1,113 @@
+name: Proactiview
+
+options:
+  minimumXcodeGenVersion: 2.38.0
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 2
+    CODE_SIGN_STYLE: Automatic
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  Proactiview-iOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Sources
+      - path: Resources
+    info:
+      path: Supporting/iOS-Info.plist
+      properties:
+        CFBundleDisplayName: Proactiview
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Proactiview używa mikrofonu do prowadzenia rozmowy głosowej z Gemini.
+        NSCameraUsageDescription: Proactiview używa kamery, aby Gemini mogło opisywać otoczenie.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app
+        PRODUCT_NAME: Proactiview
+        DEVELOPMENT_TEAM: 24746SFK95
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.debug
+    scheme:
+      testTargets:
+        - Proactiview-iOSTests
+        - Proactiview-iOSUITests
+
+  Proactiview-macOS:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - Sources
+      - path: Resources
+    info:
+      path: Supporting/macOS-Info.plist
+      properties:
+        CFBundleDisplayName: Proactiview
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Proactiview używa mikrofonu do prowadzenia rozmowy głosowej z Gemini.
+        NSCameraUsageDescription: Proactiview używa kamery, aby Gemini mogło opisywać otoczenie.
+        NSScreenCaptureUsageDescription: Proactiview udostępnia ekran Gemini, aby pomagać w obsłudze aplikacji i opisywać widoczne elementy.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app
+        PRODUCT_NAME: Proactiview
+        CODE_SIGN_ENTITLEMENTS: Supporting/Proactiview-macOS.entitlements
+    scheme: {}
+
+  Proactiview-iOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    hostApplication: Proactiview-iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Proactiview-iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        DEVELOPMENT_TEAM: 24746SFK95
+        PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Proactiview.app/Proactiview"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  Proactiview-iOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - UITests
+    dependencies:
+      - target: Proactiview-iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        DEVELOPMENT_TEAM: 24746SFK95
+        PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.uitests
+        TEST_TARGET_NAME: Proactiview-iOS

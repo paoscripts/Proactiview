@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proactiview Privacy Policy for Apple Platforms</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1.0625rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+    main { max-width: 70ch; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2 { line-height: 1.25; }
+    h2 { margin-top: 1.8rem; }
+    li + li { margin-top: 0.6em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Proactiview Privacy Policy for Apple Platforms</h1>
+    <p>Last updated <time datetime="2026-12-07">December 7, 2026</time>.</p>
+    <p>This policy applies to Proactiview for iPhone, iPad, and Mac. Proactiview connects you directly to Google’s Gemini API using an API key you provide. You do not need a Proactiview account.</p>
+
+    <h2>Data sent to Google</h2>
+    <ul>
+      <li><strong>Microphone and camera.</strong> When you start a live conversation, Proactiview requests access to the microphone and camera. Subject to your permission and device availability, it selects the rear camera by default. While the microphone is enabled, the app streams audio to Google. While the camera is enabled, it sends compressed frames from the selected camera, including when you are silent. Gemini uses this input to respond, describe what the camera sees, and produce transcripts. Audio and images may include other people and your surroundings.</li>
+      <li><strong>Mac screen sharing.</strong> On macOS, you can choose to share the primary screen instead of the camera. After you grant Apple’s screen-recording permission, the app periodically sends compressed screen images to Google while sharing is enabled. These images may contain application content, notifications, documents, or personal information visible on the screen. Proactiview does not save the captured images to conversation history.</li>
+      <li><strong>Conversation context.</strong> The app sends its system instruction and the content needed to conduct the current conversation. If session resumption is available after a connection interruption, the app may send Google a session identifier to resume the active conversation.</li>
+      <li><strong>API key and network information.</strong> The app sends your API key to Google to authenticate Gemini API sessions. The encrypted network connection also discloses standard network information, such as your IP address, to Google.</li>
+      <li><strong>Light control.</strong> On a supported device, Gemini may offer to turn on the camera light when the image is too dark. The app exposes this control to Gemini only while a camera and light are available. Gemini must receive a clear spoken request or agreement before requesting a light change. You can turn the light off in the app at any time.</li>
+    </ul>
+    <p>The app connects directly to Google over encrypted connections. The Proactiview developers do not operate an intermediary server that receives your calls, transcripts, camera frames, or API key. The app contains no advertising or built-in third-party analytics or crash reporting service. The developers do not sell personal data or share it for advertising.</p>
+
+    <h2>How Google handles Gemini data</h2>
+    <p>Google processes Gemini requests under the terms that apply to your region and API project. Where Google’s unpaid-service data terms apply, Google may use submitted content and responses to improve its services, and human reviewers may review them. Under Google’s paid-service data terms, Google does not use this content to improve its products. Google may log data for a limited time for abuse prevention, security, and legal requirements. Google may process data outside your country. Gemini API use is subject to Google’s eligibility rules, including a minimum age of 18. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Additional Terms of Service</a>, <a href="https://ai.google.dev/gemini-api/terms#data-use-unpaid-services">Gemini API data-use terms</a>, and <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
+
+    <h2>Data stored on your device</h2>
+    <ul>
+      <li><strong>API key.</strong> The app stores your saved key in Apple Keychain using device-only protection. The app does not intentionally include the key in transcripts or diagnostic logs. You can delete the saved key from <strong>Settings</strong>. To revoke the key itself, manage it in <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</li>
+      <li><strong>Conversation history.</strong> The app saves text transcripts, conversation dates, titles, and favorite status in its private application storage. It does not save call audio, camera frames, or camera recordings to the conversation history.</li>
+      <li><strong>Technical diagnostics.</strong> Development builds may create a local audio diagnostic log in the app’s cache to help diagnose connection and playback problems. It contains technical events and packet sizes, not the API key or recorded audio. Production builds do not create this log by default.</li>
+      <li><strong>Settings and voice samples.</strong> The app stores your selected language and other preferences locally. Downloaded voice samples may be cached locally for up to seven days. The app reads the cache file’s modification date only to decide when the sample should be refreshed.</li>
+    </ul>
+
+    <h2>Your controls and deletion</h2>
+    <p>You can mute the microphone, turn off the camera or light, switch cameras, stop Mac screen sharing, hide the live transcript, or end a call at any time. You can withdraw microphone, camera, screen-recording, or input-monitoring permission in Apple system settings. On Mac, optional global call shortcuts monitor keyboard events only to recognize the configured Control+Shift call commands; the app does not store or transmit other keystrokes. The operating system may suspend the app when it is no longer active.</p>
+    <p>You can delete the saved API key in the app’s <strong>Settings</strong>. Apple Keychain items may survive app deletion, so use this control before uninstalling if you want to ensure the local key is removed. You can remove locally stored conversation history by deleting the app’s data. Deleting local data does not delete data previously sent to Google. For Google-held data, see the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
+
+    <h2>Children</h2>
+    <p>Proactiview is not intended for children. Gemini API use is subject to Google’s eligibility requirements and is intended for users aged 18 or older.</p>
+
+    <h2>Contact</h2>
+    <p>For a private privacy inquiry, email <a href="mailto:kazek5p@gmail.com">kazek5p@gmail.com</a>. You can ask a general question through <a href="https://github.com/paoscripts/Proactiview/issues">Proactiview’s public issue tracker</a>. Do not include API keys, transcripts, images, or other private information in a public issue.</p>
+    <p>If you contact the developers, your contact details and message are used to respond and handle the request. They are kept for as long as needed for that purpose or to meet legal obligations.</p>
+  </main>
+</body>
+</html>
