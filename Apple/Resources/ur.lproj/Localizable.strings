@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "تصویر لیں";
+"call.photo_saved" = "تصویر محفوظ ہو گئی۔";
+"call.photo_failed" = "تصویر نہیں لی جا سکی۔";
+"call.photo_permission" = "ترتیبات میں Proactiview کو تصاویر شامل کرنے کی اجازت دیں۔";
+"settings.shortcut_photo_global" = "تصویر کا عالمی شارٹ کٹ";
 "home.start" = "گفتگو شروع کریں";
 "home.history" = "گفتگو کی سرگزشت";
 "home.settings" = "ترتیبات";

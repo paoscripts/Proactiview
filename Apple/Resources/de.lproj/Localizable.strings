@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "Foto aufnehmen";
+"call.photo_saved" = "Das Foto wurde gespeichert.";
+"call.photo_failed" = "Das Foto konnte nicht aufgenommen werden.";
+"call.photo_permission" = "Erlaube Proactiview in den Einstellungen, Fotos hinzuzufügen.";
+"settings.shortcut_photo_global" = "Globales Fotokürzel";
 "home.start" = "Gespräch starten";
 "home.history" = "Gesprächsverlauf";
 "home.settings" = "Einstellungen";

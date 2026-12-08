@@ -49,7 +49,7 @@ final class PortableArchiveTests: XCTestCase {
     }
 
     func testStanPolaczeniaMaNazweDlaVoiceOver() {
-        XCTAssertEqual(CallState.connected.accessibilityDescription, "Połączono z Gemini")
+        XCTAssertEqual(CallState.connected.accessibilityDescription, L("call.state_connected"))
         XCTAssertTrue(CallState.failed("brak sieci").accessibilityDescription.contains("brak sieci"))
     }
 
@@ -94,6 +94,26 @@ final class PortableArchiveTests: XCTestCase {
         XCTAssertEqual(
             cameraDeclarations.compactMap { $0["name"] as? String },
             ["set_device_light", "end_call"]
+        )
+
+        let photoConfiguration = GeminiLiveConfiguration(
+            instruction: "Opisuj otoczenie.",
+            voiceName: "Kore",
+            history: [],
+            videoEnabled: true,
+            photoCaptureAvailable: true
+        )
+        let photoRoot = try XCTUnwrap(
+            JSONSerialization.jsonObject(with: photoConfiguration.setupMessage()) as? [String: Any]
+        )
+        let photoSetup = try XCTUnwrap(photoRoot["setup"] as? [String: Any])
+        let photoTools = try XCTUnwrap(photoSetup["tools"] as? [[String: Any]])
+        let photoDeclarations = try XCTUnwrap(
+            photoTools.first?["functionDeclarations"] as? [[String: Any]]
+        )
+        XCTAssertEqual(
+            photoDeclarations.compactMap { $0["name"] as? String },
+            ["end_call", "take_photo"]
         )
     }
 

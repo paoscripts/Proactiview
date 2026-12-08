@@ -17,7 +17,8 @@ final class CallSounds {
         ENABLE("new-enable.ogg"),
         DISABLE("new-disable.ogg"),
         SHAKE_OFF("shakeoff.ogg"),
-        SHAKE_ON("shakeon.ogg");
+        SHAKE_ON("shakeon.ogg"),
+        PHOTO("Photo.ogg");
 
         final String asset;
 

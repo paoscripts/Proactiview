@@ -30,6 +30,9 @@ targets:
         UILaunchScreen: {}
         NSMicrophoneUsageDescription: Proactiview używa mikrofonu do prowadzenia rozmowy głosowej z Gemini.
         NSCameraUsageDescription: Proactiview używa kamery, aby Gemini mogło opisywać otoczenie.
+        NSPhotoLibraryAddUsageDescription: Proactiview zapisuje zdjęcia wykonane podczas rozmowy w albumie Proactiview.
+        UIBackgroundModes:
+          - audio
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown

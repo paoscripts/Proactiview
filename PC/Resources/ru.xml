@@ -140,4 +140,8 @@
     <string name="settings_unsaved">Сохранить изменения настроек?</string>
     <string name="settings_discard">Отменить изменения</string>
     <string name="backup_include_api_key">Включить ключ API</string>
+    <string name="call_photo_saved">Фотография сохранена в папке «Изображения/Proactiview».</string>
+    <string name="call_photo">Сделать фото</string>
+    <string name="call_photo_failed">Не удалось сделать фото.</string>
+    <string name="call_shortcut_photo_global">Разрешить сочетание клавиш для фото в других приложениях</string>
 </resources>

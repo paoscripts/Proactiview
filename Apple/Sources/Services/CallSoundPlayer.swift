@@ -4,7 +4,7 @@ import Foundation
 @MainActor
 final class CallSoundPlayer {
     enum Cue: String {
-        case connect, disconnect, enable, disable, shakeoff, shakeon
+        case connect, disconnect, enable, disable, shakeoff, shakeon, photo
     }
 
     private var queue: [Cue] = []

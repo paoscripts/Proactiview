@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Gemini से फिर कनेक्ट हो रहा है…</string>
     <string name="call_end">बातचीत समाप्त करें</string>
     <string name="call_ended">बातचीत समाप्त हो गई।</string>
-    <string name="call_left_app">ऐप से बाहर निकलने पर बातचीत समाप्त हो गई।</string>
+    <string name="call_background_notification">बातचीत बैकग्राउंड में जारी है</string>
+    <string name="call_background_error">बातचीत की सेवा शुरू नहीं हो सकी। Proactiview खोलें और फिर से कोशिश करें।</string>
+    <string name="call_photo_saved">फ़ोटो Pictures/Proactiview फ़ोल्डर में सेव की गई।</string>
     <string name="call_closed">Gemini ने बातचीत समाप्त कर दी।</string>
     <string name="call_network_error">Gemini से कनेक्शन टूट गया। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="call_api_error">Gemini ने कनेक्शन स्वीकार नहीं किया। अपनी API कुंजी और Gemini 4 Live के ऐक्सेस की जाँच करें।</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">API कुंजी शामिल करें</string>
     <string name="shake_sensitivity_hide">फ़ोन हिलाने की संवेदनशीलता छिपाएँ</string>
     <string name="open_conversation">बातचीत खोलें</string>
+    <string name="call_photo">फ़ोटो लें</string>
+    <string name="call_photo_failed">फ़ोटो नहीं ली जा सकी।</string>
 </resources>

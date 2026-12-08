@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "التقاط صورة";
+"call.photo_saved" = "تم حفظ الصورة.";
+"call.photo_failed" = "تعذّر التقاط الصورة.";
+"call.photo_permission" = "اسمح لـ Proactiview بإضافة الصور من الإعدادات.";
+"settings.shortcut_photo_global" = "اختصار عام لالتقاط صورة";
 "home.start" = "بدء محادثة";
 "home.history" = "سجل المحادثات";
 "home.settings" = "الإعدادات";

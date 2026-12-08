@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "Hacer foto";
+"call.photo_saved" = "Foto guardada.";
+"call.photo_failed" = "No se pudo hacer la foto.";
+"call.photo_permission" = "Permite que Proactiview añada fotos en Ajustes.";
+"settings.shortcut_photo_global" = "Atajo global para fotos";
 "home.start" = "Iniciar conversación";
 "home.history" = "Historial de conversaciones";
 "home.settings" = "Ajustes";

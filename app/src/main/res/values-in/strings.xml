@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Menghubungkan ulang ke Gemini…</string>
     <string name="call_end">Akhiri percakapan</string>
     <string name="call_ended">Percakapan berakhir.</string>
-    <string name="call_left_app">Percakapan berakhir saat Anda keluar dari aplikasi.</string>
+    <string name="call_background_notification">Percakapan berlanjut di latar belakang</string>
+    <string name="call_background_error">Layanan percakapan tidak dapat dimulai. Buka Proactiview dan coba lagi.</string>
+    <string name="call_photo_saved">Foto disimpan di Pictures/Proactiview.</string>
     <string name="call_closed">Gemini mengakhiri percakapan.</string>
     <string name="call_network_error">Koneksi ke Gemini terputus. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="call_api_error">Gemini menolak koneksi. Periksa kunci API Anda dan aksesnya ke Gemini 4 Live.</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">Sertakan kunci API</string>
     <string name="shake_sensitivity_hide">Sembunyikan sensitivitas guncangan</string>
     <string name="open_conversation">Buka percakapan</string>
+    <string name="call_photo">Ambil foto</string>
+    <string name="call_photo_failed">Foto tidak dapat diambil.</string>
 </resources>

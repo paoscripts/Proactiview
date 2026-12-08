@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "写真を撮る";
+"call.photo_saved" = "写真を保存しました。";
+"call.photo_failed" = "写真を撮影できませんでした。";
+"call.photo_permission" = "設定で Proactiview に写真の追加を許可してください。";
+"settings.shortcut_photo_global" = "写真のグローバルショートカット";
 "home.start" = "会話を始める";
 "home.history" = "会話履歴";
 "home.settings" = "設定";

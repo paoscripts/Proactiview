@@ -38,6 +38,10 @@
 "call.camera_switch" = "Switch camera";
 "call.camera_front" = "Front";
 "call.camera_back" = "Back";
+"call.photo" = "Take photo";
+"call.photo_saved" = "Photo saved.";
+"call.photo_failed" = "Could not take the photo.";
+"call.photo_permission" = "Allow Proactiview to add photos in Settings.";
 "call.light_disable" = "Turn off flashlight";
 "call.light_enable" = "Turn on flashlight";
 "call.transcript_hide" = "Hide transcript";
@@ -133,5 +137,6 @@
 "settings.shortcuts_info" = "Shortcuts work during a call. Enable a global shortcut to use it while another app is active.";
 "settings.shortcut_microphone_global" = "Global microphone shortcut";
 "settings.shortcut_camera_global" = "Global camera shortcut";
+"settings.shortcut_photo_global" = "Global photo shortcut";
 "settings.shortcut_screen_global" = "Global screen sharing shortcut";
 "settings.shortcut_hangup_global" = "Global end call shortcut";

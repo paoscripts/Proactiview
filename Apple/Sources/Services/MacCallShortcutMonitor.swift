@@ -3,7 +3,7 @@ import AppKit
 
 @MainActor
 final class MacCallShortcutMonitor {
-    enum Action { case microphone, camera, screen, hangUp }
+    enum Action { case microphone, camera, photo, screen, hangUp }
     private var localMonitor: Any?
     private var globalMonitor: Any?
 
@@ -34,6 +34,7 @@ final class MacCallShortcutMonitor {
         switch key {
         case "m": return .microphone
         case "o": return .camera
+        case "p": return .photo
         case "s": return .screen
         case "h": return .hangUp
         default: return nil
@@ -44,6 +45,7 @@ final class MacCallShortcutMonitor {
         switch action {
         case .microphone: settings.globalMicrophoneShortcut
         case .camera: settings.globalCameraShortcut
+        case .photo: settings.globalPhotoShortcut
         case .screen: settings.globalScreenShortcut
         case .hangUp: settings.globalHangUpShortcut
         }

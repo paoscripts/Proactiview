@@ -1,6 +1,6 @@
 # Proactiview
 
-Proactiview is an Android and Windows app for live voice conversations with Gemini 4 Live. It is designed for blind and low-vision users. With Proactive Video, Gemini can speak when it notices a useful change in the camera view. It can describe where something is and suggest how to reposition the camera when it needs a clearer view. [Gemini Live API documentation](https://aistudio.google.com/docs/live-api/capabilities#proactive-video)
+Proactiview is an Android, Windows, iPhone, iPad, and Mac app for live voice conversations with Gemini 4 Live. It is designed for blind and low-vision users. With Proactive Video, Gemini can speak when it notices a useful change in the camera view. It can describe where something is and suggest how to reposition the camera when it needs a clearer view. [Gemini Live API documentation](https://aistudio.google.com/docs/live-api/capabilities#proactive-video)
 
 ## Download
 
@@ -21,13 +21,16 @@ In Settings, **Choose voice** shows Gemini voices tagged for the app language. S
 
 On Windows, select **Share primary screen** during a call to send screen frames in place of camera frames. Select **Stop sharing screen** to stop sending screen frames, or **Turn on camera** to switch back to the camera.
 
-On Android, shake the phone during a call to turn off the microphone, camera, and lights. Shake again to restore the previous state. You can disable the gesture or open **Shake sensitivity** in Settings.
+You can switch to another app during a call. Android shows a notification that lets you reopen or end the call. On iPhone and iPad, the audio conversation continues in the background while iOS may pause camera capture. Shake the phone during the call to turn off the microphone, camera, and lights. Shake again to restore the previous state. You can disable the gesture or open **Shake sensitivity** in Settings.
+
+With the camera on, select **Take photo** during a call. With the microphone also on, you can say “Gemini, take a photo now” or “Take a photo when my whole face is in frame.” Gemini watches the live camera view and asks the app to save a recent frame when it recognizes the condition. Ask Gemini to cancel if you no longer want it. The app plays a sound after saving the JPEG. Android and iPhone save it to the photo library; Windows and Mac save it in **Pictures/Proactiview**. On Android 8 and 9, allow storage access to save photos.
 
 ## Shortcuts and keyboard controls
 
 - On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Open TalkBack's actions menu on a conversation to open, continue, rename, favorite, delete, or select it. You can also open these actions by long-pressing the conversation.
 - On Windows, create a Start menu conversation shortcut from Settings.
-- During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Keyboard shortcuts during calls** to change the combinations or let them work while another app is active.
+- During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+P** takes a photo, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Keyboard shortcuts during calls** to change the combinations or let them work while another app is active.
+- Mac uses the same call shortcuts as Windows, including **Control+Shift+P** for a photo. Each shortcut can be enabled globally in Settings.
 - In Windows conversation history, **Delete** deletes the selected conversation after confirmation. In Favorites, **Delete** removes it from Favorites. Press **Shift+F10** for more actions. In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end.
 
 ## Move data between devices

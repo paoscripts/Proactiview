@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "Сделать фото";
+"call.photo_saved" = "Фотография сохранена.";
+"call.photo_failed" = "Не удалось сделать фото.";
+"call.photo_permission" = "Разрешите Proactiview добавлять фотографии в Настройках.";
+"settings.shortcut_photo_global" = "Глобальное сочетание для фото";
 "home.start" = "Начать разговор";
 "home.history" = "История разговоров";
 "home.settings" = "Настройки";

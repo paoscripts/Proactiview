@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "फ़ोटो लें";
+"call.photo_saved" = "फ़ोटो सेव की गई।";
+"call.photo_failed" = "फ़ोटो नहीं ली जा सकी।";
+"call.photo_permission" = "सेटिंग्स में Proactiview को फ़ोटो जोड़ने की अनुमति दें।";
+"settings.shortcut_photo_global" = "फ़ोटो का ग्लोबल शॉर्टकट";
 "home.start" = "बातचीत शुरू करें";
 "home.history" = "बातचीत का इतिहास";
 "home.settings" = "सेटिंग";

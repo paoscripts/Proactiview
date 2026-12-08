@@ -43,6 +43,7 @@ struct AppSettings: Codable, Equatable, Sendable {
     var globalCameraShortcut = false
     var globalScreenShortcut = false
     var globalHangUpShortcut = false
+    var globalPhotoShortcut = false
 
     static let availableVoices = [
         "", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"
@@ -51,6 +52,7 @@ struct AppSettings: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case languageCode, systemInstruction, voiceName, echoProtection, shakeEnabled, shakeSensitivity
         case globalMicrophoneShortcut, globalCameraShortcut, globalScreenShortcut, globalHangUpShortcut
+        case globalPhotoShortcut
     }
 
     init() {
@@ -76,6 +78,7 @@ struct AppSettings: Codable, Equatable, Sendable {
         globalCameraShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalCameraShortcut) ?? false
         globalScreenShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalScreenShortcut) ?? false
         globalHangUpShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalHangUpShortcut) ?? false
+        globalPhotoShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalPhotoShortcut) ?? false
     }
 }
 

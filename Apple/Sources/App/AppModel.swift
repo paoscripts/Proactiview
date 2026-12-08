@@ -14,6 +14,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var isUsingFrontCamera = false
     @Published private(set) var isLightEnabled = false
     @Published private(set) var isScreenSharing = false
+    @Published private(set) var isSavingPhoto = false
     @Published var isTranscriptVisible = true
     @Published private(set) var settings = AppSettings()
     @Published private(set) var assistantVoices: [GeminiVoiceOption] = AppSettings.availableVoices.map {
@@ -293,7 +294,8 @@ final class AppModel: ObservableObject {
                 history: conversation?.transcript ?? [],
                 videoEnabled: shouldStartCameraForSession || Self.screenSharingIsAvailable,
                 lightControlEnabled: shouldStartCameraForSession && camera.hasTorch,
-                screenSharingAvailable: Self.screenSharingIsAvailable
+                screenSharingAvailable: Self.screenSharingIsAvailable,
+                photoCaptureAvailable: shouldStartCameraForSession
             )
             try await transport.connect(apiKey: key, configuration: configuration)
         } catch {
@@ -458,6 +460,25 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func takePhoto(announceFailure: Bool = true) async -> CallPhoto.Result? {
+        guard !isSavingPhoto, isCameraEnabled,
+              let jpeg = camera.photoFrame() else {
+            if announceFailure { presentedError = L("call.photo_failed") }
+            return nil
+        }
+        isSavingPhoto = true
+        defer { isSavingPhoto = false }
+        do {
+            let result = try await CallPhoto.save(jpeg)
+            callSounds.play(.photo)
+            AccessibilityAnnouncer.announce(L("call.photo_saved"))
+            return result
+        } catch {
+            if announceFailure { presentedError = error.localizedDescription }
+            return nil
+        }
+    }
+
     private func handle(_ event: GeminiLiveTransport.Event) async {
         switch event {
         case .connected:
@@ -535,6 +556,35 @@ final class AppModel: ObservableObject {
                         id: call.id,
                         name: call.name,
                         response: ["error": "Live voice input is paused or unavailable"]
+                    )
+                }
+                return
+            }
+            if call.name == "take_photo" {
+                guard isMicrophoneEnabled, connectionCuePlayed,
+                      (callState == .connected || callState == .reconnecting) else {
+                    try? await transport.sendToolResponse(
+                        id: call.id,
+                        name: call.name,
+                        response: ["error": "Live voice input is paused or unavailable"]
+                    )
+                    return
+                }
+                if let result = await takePhoto(announceFailure: false) {
+                    try? await transport.sendToolResponse(
+                        id: call.id,
+                        name: call.name,
+                        response: [
+                            "saved": true,
+                            "fileName": result.fileName,
+                            "location": result.location
+                        ]
+                    )
+                } else {
+                    try? await transport.sendToolResponse(
+                        id: call.id,
+                        name: call.name,
+                        response: ["error": "A fresh frame from the active camera is unavailable"]
                     )
                 }
                 return

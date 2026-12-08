@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Gemini に再接続中…</string>
     <string name="call_end">会話を終了</string>
     <string name="call_ended">会話が終了しました。</string>
-    <string name="call_left_app">アプリを離れたため、会話が終了しました。</string>
+    <string name="call_background_notification">会話はバックグラウンドで続いています</string>
+    <string name="call_background_error">会話サービスを開始できませんでした。Proactiview を開いて、もう一度お試しください。</string>
+    <string name="call_photo_saved">写真を Pictures/Proactiview に保存しました。</string>
     <string name="call_closed">Gemini が会話を終了しました。</string>
     <string name="call_network_error">Gemini との接続が切れました。インターネット接続を確認して、もう一度お試しください。</string>
     <string name="call_api_error">Gemini が接続を拒否しました。API キーと Gemini 4 Live へのアクセス権を確認してください。</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">API キーを含める</string>
     <string name="shake_sensitivity_hide">振る動作の感度を非表示</string>
     <string name="open_conversation">会話を開く</string>
+    <string name="call_photo">写真を撮る</string>
+    <string name="call_photo_failed">写真を撮影できませんでした。</string>
 </resources>

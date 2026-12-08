@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "拍照";
+"call.photo_saved" = "照片已保存。";
+"call.photo_failed" = "无法拍照。";
+"call.photo_permission" = "请在“设置”中允许 Proactiview 添加照片。";
+"settings.shortcut_photo_global" = "全局拍照快捷键";
 "home.start" = "开始对话";
 "home.history" = "对话记录";
 "home.settings" = "设置";

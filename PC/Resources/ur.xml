@@ -140,4 +140,8 @@
     <string name="settings_unsaved">ترتیبات کی تبدیلیاں محفوظ کریں؟</string>
     <string name="settings_discard">تبدیلیاں رد کریں</string>
     <string name="backup_include_api_key">API کلید شامل کریں</string>
+    <string name="call_photo_saved">تصویر Pictures/Proactiview فولڈر میں محفوظ ہو گئی۔</string>
+    <string name="call_photo">تصویر لیں</string>
+    <string name="call_photo_failed">تصویر نہیں لی جا سکی۔</string>
+    <string name="call_shortcut_photo_global">دوسری ایپ استعمال کرتے ہوئے بھی تصویر کا شارٹ کٹ فعال رکھیں</string>
 </resources>

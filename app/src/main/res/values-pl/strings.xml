@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Ponowne łączenie z Gemini…</string>
     <string name="call_end">Zakończ rozmowę</string>
     <string name="call_ended">Rozmowa zakończona.</string>
-    <string name="call_left_app">Rozmowa zakończyła się po opuszczeniu aplikacji.</string>
+    <string name="call_background_notification">Rozmowa trwa w tle</string>
+    <string name="call_background_error">Nie udało się uruchomić usługi rozmowy. Otwórz Proactiview i spróbuj ponownie.</string>
+    <string name="call_photo_saved">Zdjęcie zapisano w albumie Proactiview.</string>
     <string name="call_closed">Gemini zakończyło rozmowę.</string>
     <string name="call_network_error">Utracono połączenie z Gemini. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="call_api_error">Gemini odrzuciło połączenie. Sprawdź klucz API i jego dostęp do Gemini 4 Live.</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">Dołącz klucz API</string>
     <string name="shake_sensitivity_hide">Ukryj ustawienie czułości potrząśnięcia</string>
     <string name="open_conversation">Otwórz rozmowę</string>
+    <string name="call_photo">Zrób zdjęcie</string>
+    <string name="call_photo_failed">Nie udało się zrobić zdjęcia.</string>
 </resources>

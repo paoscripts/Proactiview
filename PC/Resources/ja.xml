@@ -140,4 +140,8 @@
     <string name="settings_unsaved">設定の変更を保存しますか？</string>
     <string name="settings_discard">変更を破棄</string>
     <string name="backup_include_api_key">API キーを含める</string>
+    <string name="call_photo_saved">写真を Pictures/Proactiview に保存しました。</string>
+    <string name="call_photo">写真を撮る</string>
+    <string name="call_photo_failed">写真を撮影できませんでした。</string>
+    <string name="call_shortcut_photo_global">他のアプリの使用中も撮影ショートカットを使う</string>
 </resources>

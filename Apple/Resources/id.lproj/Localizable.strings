@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "Ambil foto";
+"call.photo_saved" = "Foto disimpan.";
+"call.photo_failed" = "Foto tidak dapat diambil.";
+"call.photo_permission" = "Izinkan Proactiview menambahkan foto di Pengaturan.";
+"settings.shortcut_photo_global" = "Pintasan foto global";
 "home.start" = "Mulai percakapan";
 "home.history" = "Riwayat percakapan";
 "home.settings" = "Setelan";

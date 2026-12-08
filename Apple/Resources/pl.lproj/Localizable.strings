@@ -38,6 +38,10 @@
 "call.camera_switch" = "Zmień aparat";
 "call.camera_front" = "Przedni";
 "call.camera_back" = "Tylny";
+"call.photo" = "Zrób zdjęcie";
+"call.photo_saved" = "Zdjęcie zostało zapisane.";
+"call.photo_failed" = "Nie udało się zrobić zdjęcia.";
+"call.photo_permission" = "Zezwól Proactiview na dodawanie zdjęć w Ustawieniach.";
 "call.light_disable" = "Wyłącz latarkę";
 "call.light_enable" = "Włącz latarkę";
 "call.transcript_hide" = "Ukryj transkrypt";
@@ -133,5 +137,6 @@
 "settings.shortcuts_info" = "Skróty działają podczas rozmowy. Włącz opcję globalną, aby używać skrótu także w innej aplikacji.";
 "settings.shortcut_microphone_global" = "Globalny skrót mikrofonu";
 "settings.shortcut_camera_global" = "Globalny skrót kamery";
+"settings.shortcut_photo_global" = "Globalny skrót robienia zdjęcia";
 "settings.shortcut_screen_global" = "Globalny skrót udostępniania ekranu";
 "settings.shortcut_hangup_global" = "Globalny skrót zakończenia rozmowy";

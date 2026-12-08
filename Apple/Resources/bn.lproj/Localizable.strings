@@ -1,4 +1,9 @@
 "app.name" = "Proactiview";
+"call.photo" = "ছবি তুলুন";
+"call.photo_saved" = "ছবিটি সংরক্ষিত হয়েছে।";
+"call.photo_failed" = "ছবি তোলা যায়নি।";
+"call.photo_permission" = "সেটিংসে Proactiview-কে ছবি যোগ করার অনুমতি দিন।";
+"settings.shortcut_photo_global" = "ছবি তোলার গ্লোবাল শর্টকাট";
 "home.start" = "কথোপকথন শুরু করুন";
 "home.history" = "কথোপকথনের ইতিহাস";
 "home.settings" = "সেটিংস";

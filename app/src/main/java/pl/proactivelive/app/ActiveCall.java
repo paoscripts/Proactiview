@@ -1,6 +1,9 @@
 package pl.proactivelive.app;
 
 import android.content.Context;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -9,6 +12,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.function.Consumer;
 
 final class ActiveCall implements GeminiLive.Listener {
     enum MediaState { OFF, STARTING, ON, ERROR }
@@ -40,6 +45,7 @@ final class ActiveCall implements GeminiLive.Listener {
     final String id;
     final long startedAt;
     private final Context context;
+    private final ExecutorService storage;
     private final Listener listener;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final GeminiLive gemini;
@@ -74,11 +80,14 @@ final class ActiveCall implements GeminiLive.Listener {
     private MediaBeforePause paused;
     private boolean restoreCameraLight;
     private boolean restoreFlashlight;
+    private boolean savingPhoto;
 
-    ActiveCall(Context context, String instruction, String voiceName, boolean echoProtection, boolean microphoneAllowed,
+    ActiveCall(Context context, ExecutorService storage, String instruction, String voiceName,
+               boolean echoProtection, boolean microphoneAllowed,
                boolean cameraAllowed, HistoryStore.Conversation conversation,
                List<HistoryStore.Entry> history, Listener listener) {
         this.context = context;
+        this.storage = storage;
         this.listener = listener;
         this.echoProtection = echoProtection;
         id = conversation == null ? UUID.randomUUID().toString() : conversation.id();
@@ -212,6 +221,55 @@ final class ActiveCall implements GeminiLive.Listener {
     public String onLightRequested(boolean flashlight, boolean enabled) {
         if (!connected || !microphoneStreaming) return "Live voice input is paused or unavailable";
         return setLight(flashlight, enabled).error;
+    }
+
+    @Override
+    public void onPhotoRequested(Consumer<CallPhoto.Result> complete) {
+        if (!canEndByVoice()) {
+            complete.accept(CallPhoto.Result.failed("Live voice input is paused or unavailable"));
+            return;
+        }
+        capturePhoto(complete);
+    }
+
+    boolean canTakePhoto() {
+        return !closed && connected && cameraState == MediaState.ON && !savingPhoto;
+    }
+
+    void takePhoto() {
+        capturePhoto(result -> {
+            if (result.error() != null) listener.onMediaNotice(R.string.call_photo_failed);
+        });
+    }
+
+    private void capturePhoto(Consumer<CallPhoto.Result> complete) {
+        if (savingPhoto) {
+            complete.accept(CallPhoto.Result.failed("A photo is already being saved"));
+            return;
+        }
+        if (Build.VERSION.SDK_INT <= 28 && context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            complete.accept(CallPhoto.Result.failed("Storage permission is required to save photos on this device"));
+            return;
+        }
+        byte[] frame = canTakePhoto() && camera != null ? camera.photoFrame() : null;
+        if (frame == null) {
+            complete.accept(CallPhoto.Result.failed("A fresh frame from the active camera is unavailable"));
+            return;
+        }
+        savingPhoto = true;
+        listener.onStateChanged();
+        storage.execute(() -> {
+            CallPhoto.Result result = CallPhoto.save(context, frame);
+            main.post(() -> {
+                savingPhoto = false;
+                if (result.error() == null) sounds.play(CallSounds.Cue.PHOTO);
+                if (closed) return;
+                listener.onStateChanged();
+                if (result.error() == null) listener.onMediaNotice(R.string.call_photo_saved);
+                complete.accept(result);
+            });
+        });
     }
 
     void setFrontCamera(boolean front) {

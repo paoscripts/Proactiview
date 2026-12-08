@@ -259,7 +259,11 @@ internal sealed partial class MainWindow
         var camera = EditBinding("call_shortcut_camera", "call_shortcut_camera_global", shortcuts.Camera);
         var hangUp = EditBinding("call_shortcut_hangup", "call_shortcut_hangup_global", shortcuts.HangUp);
         var screen = EditBinding("call_shortcut_screen", "call_shortcut_screen_global", shortcuts.ScreenBinding);
-        return () => new CallShortcuts { Microphone = microphone(), Camera = camera(), HangUp = hangUp(), ScreenShare = screen() };
+        var photo = EditBinding("call_photo", "call_shortcut_photo_global", shortcuts.PhotoBinding);
+        return () => new CallShortcuts
+        {
+            Microphone = microphone(), Camera = camera(), HangUp = hangUp(), ScreenShare = screen(), Photo = photo()
+        };
 
         Func<CallShortcut> EditBinding(string actionName, string scopeName, CallShortcut initial)
         {

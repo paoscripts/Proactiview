@@ -13,10 +13,12 @@ Proactiview connects blind and low-vision users to Gemini 4 Live. With Proactive
 
 If a device is unavailable, check the permissions for desktop apps in Windows privacy settings. A call stays active when the window is minimized and ends when the window is closed.
 
+With the camera on, select **Take photo** or press **Ctrl+Shift+P**. With the microphone also on, you can say “Gemini, take a photo now” or “Take a photo when my whole face is in frame.” Gemini watches the live camera view for the condition and asks the app to save a recent frame in **Pictures/Proactiview**. Ask Gemini to cancel a pending request. A sound confirms the photo was saved.
+
 ## Use the keyboard
 
 - **Tab** and **Shift+Tab** move between controls. **Alt+Left Arrow** returns to the previous view.
-- During a call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** the camera, **Ctrl+Shift+S** screen sharing, and **Ctrl+Shift+H** ends the call.
+- During a call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** the camera, **Ctrl+Shift+P** takes a photo, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call.
 - In history, **Enter** opens the selected conversation and **Delete** deletes it after confirmation. In Favorites, **Delete** removes it from Favorites. **Shift+F10** opens conversation actions. When selecting multiple entries, **Delete** acts on the checked entries.
 - In a transcript, **Up/Down** moves by line. **Ctrl+Up/Down** moves between messages and announces the message to a screen reader. **Ctrl+Left/Right** moves by word. **Ctrl+Home/End** goes to the start or end. In a saved conversation, **Tab** goes directly from the transcript to **Continue conversation**. Expand **Live transcript** to read the current call.
 - Select **Continue conversation** below a saved transcript to provide Gemini with the latest portion as context. New turns appear in the same history entry.

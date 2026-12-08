@@ -15,6 +15,7 @@ import android.hardware.camera2.CameraDevice;
 import android.hardware.camera2.CameraManager;
 import android.hardware.camera2.CaptureRequest;
 import android.hardware.camera2.params.StreamConfigurationMap;
+import android.hardware.display.DisplayManager;
 import android.media.Image;
 import android.media.ImageReader;
 import android.os.Handler;
@@ -22,8 +23,8 @@ import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Size;
+import android.view.Display;
 import android.view.Surface;
-import android.view.WindowManager;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
@@ -34,15 +35,19 @@ import java.util.function.Consumer;
 
 final class CameraFeed {
     private static final long FRAME_INTERVAL_MS = 1000;
+    private static final long MAX_PHOTO_AGE_MS = 3000;
+
+    private record Frame(long capturedAt, byte[] jpeg) {}
 
     private final CameraManager manager;
-    private final WindowManager windows;
+    private final DisplayManager displays;
     private final boolean front;
     private final Consumer<byte[]> frames;
     private final Runnable started;
     private final Runnable failed;
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile boolean closed;
+    private volatile Frame latestFrame;
     private HandlerThread encoder;
     private Handler encoderHandler;
     private ImageReader images;
@@ -59,7 +64,7 @@ final class CameraFeed {
 
     CameraFeed(Context context, boolean front, Consumer<byte[]> frames, Runnable started, Runnable failed) {
         manager = context.getSystemService(CameraManager.class);
-        windows = context.getSystemService(WindowManager.class);
+        displays = context.getSystemService(DisplayManager.class);
         this.front = front;
         this.frames = frames;
         this.started = started;
@@ -206,6 +211,7 @@ final class CameraFeed {
             nextFrameAt = now + FRAME_INTERVAL_MS;
             byte[] jpeg = encode(image);
             if (!closed) {
+                latestFrame = new Frame(now, jpeg);
                 frames.accept(jpeg);
                 if (!receivedFrame) {
                     receivedFrame = true;
@@ -231,7 +237,8 @@ final class CameraFeed {
             throw new IllegalStateException("Frame conversion failed");
         }
 
-        int degrees = switch (windows.getDefaultDisplay().getRotation()) {
+        Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+        int degrees = switch (display == null ? Surface.ROTATION_0 : display.getRotation()) {
             case Surface.ROTATION_0 -> 0;
             case Surface.ROTATION_90 -> 90;
             case Surface.ROTATION_180 -> 180;
@@ -280,6 +287,7 @@ final class CameraFeed {
     void close() {
         if (closed) return;
         closed = true;
+        latestFrame = null;
         if (session != null) session.close();
         if (device != null) device.close();
         if (encoderHandler != null) {
@@ -288,6 +296,12 @@ final class CameraFeed {
                 encoder.quitSafely();
             });
         }
+    }
+
+    byte[] photoFrame() {
+        Frame frame = latestFrame;
+        return closed || frame == null || SystemClock.elapsedRealtime() - frame.capturedAt() > MAX_PHOTO_AGE_MS
+                ? null : frame.jpeg();
     }
 
     private void fail() {

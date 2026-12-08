@@ -44,7 +44,6 @@ struct RootView: View {
                             systemImage: "waveform"
                         )
                     }
-                    .accessibilityLabel(L("home.start"))
                     .accessibilityHint("Otwiera ekran rozmowy i prosi o wymagane uprawnienia dopiero po rozpoczęciu połączenia.")
 
                     NavigationLink {
@@ -55,7 +54,6 @@ struct RootView: View {
                             systemImage: "clock"
                         )
                     }
-                    .accessibilityLabel(L("home.history"))
 
                     NavigationLink {
                         HistoryView(favoritesOnly: true)
@@ -65,7 +63,6 @@ struct RootView: View {
                             systemImage: "star"
                         )
                     }
-                    .accessibilityLabel(L("home.favorites"))
 
                     NavigationLink {
                         SettingsView()
@@ -75,7 +72,6 @@ struct RootView: View {
                             systemImage: "gear"
                         )
                     }
-                    .accessibilityLabel(L("home.settings"))
                 }
             }
             .navigationTitle("")
@@ -97,7 +93,6 @@ private struct HomeNavigationLabel: View {
 
     var body: some View {
         Text(title)
-            .font(.body)
             .lineLimit(nil)
             .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -212,6 +207,7 @@ private struct CallView: View {
             switch action {
             case .microphone: model.toggleMicrophone()
             case .camera: model.toggleCamera()
+            case .photo: Task { await model.takePhoto() }
             case .screen: Task { await model.toggleScreenSharing() }
             case .hangUp: Task { await model.endConversation() }
             }
@@ -278,6 +274,14 @@ private struct CallView: View {
             .accessibilityValue(model.isUsingFrontCamera
                 ? L("call.camera_front")
                 : L("call.camera_back"))
+
+            Button {
+                Task { await model.takePhoto() }
+            } label: {
+                Label(L("call.photo"), systemImage: "camera.shutter.button")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .disabled(!model.isCameraEnabled || model.isSavingPhoto)
 
 #if os(macOS)
             Button {
@@ -604,6 +608,7 @@ private struct SettingsView: View {
                     .font(.footnote)
                 Toggle("\(L("settings.shortcut_microphone_global")), Control+Shift+M", isOn: $draft.globalMicrophoneShortcut)
                 Toggle("\(L("settings.shortcut_camera_global")), Control+Shift+O", isOn: $draft.globalCameraShortcut)
+                Toggle("\(L("settings.shortcut_photo_global")), Control+Shift+P", isOn: $draft.globalPhotoShortcut)
                 Toggle("\(L("settings.shortcut_screen_global")), Control+Shift+S", isOn: $draft.globalScreenShortcut)
                 Toggle("\(L("settings.shortcut_hangup_global")), Control+Shift+H", isOn: $draft.globalHangUpShortcut)
 #endif

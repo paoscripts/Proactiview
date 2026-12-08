@@ -50,7 +50,9 @@
     <string name="call_reconnecting">Gemini سے دوبارہ کنکشن قائم ہو رہا ہے…</string>
     <string name="call_end">گفتگو ختم کریں</string>
     <string name="call_ended">گفتگو ختم ہو گئی۔</string>
-    <string name="call_left_app">ایپ سے باہر جانے پر گفتگو ختم ہو گئی۔</string>
+    <string name="call_background_notification">گفتگو پس منظر میں جاری ہے</string>
+    <string name="call_background_error">گفتگو کی سروس شروع نہیں ہو سکی۔ Proactiview کھولیں اور دوبارہ کوشش کریں۔</string>
+    <string name="call_photo_saved">تصویر Pictures/Proactiview فولڈر میں محفوظ ہو گئی۔</string>
     <string name="call_closed">Gemini نے گفتگو ختم کر دی۔</string>
     <string name="call_network_error">Gemini سے کنکشن منقطع ہو گیا۔ انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="call_api_error">Gemini نے کنکشن قبول نہیں کیا۔ اپنی API کلید اور Gemini 4 Live تک اس کی رسائی چیک کریں۔</string>
@@ -126,4 +128,6 @@
     <string name="backup_include_api_key">API کلید شامل کریں</string>
     <string name="shake_sensitivity_hide">جھٹکے کی حساسیت چھپائیں</string>
     <string name="open_conversation">گفتگو کھولیں</string>
+    <string name="call_photo">تصویر لیں</string>
+    <string name="call_photo_failed">تصویر نہیں لی جا سکی۔</string>
 </resources>

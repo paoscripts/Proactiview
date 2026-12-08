@@ -19,6 +19,7 @@ final class LiveCameraController: NSObject, AVCaptureVideoDataOutputSampleBuffer
     private var lastFrameTime = Date.distantPast
     private var position: CameraPosition = .back
     private var isDeliveringFrames = false
+    private var latestPhotoFrame: (data: Data, date: Date)?
 
     override init() {
         #if os(iOS)
@@ -114,6 +115,7 @@ final class LiveCameraController: NSObject, AVCaptureVideoDataOutputSampleBuffer
         lock.withCameraLock {
             isDeliveringFrames = false
             frameHandler = nil
+            latestPhotoFrame = nil
         }
         sessionQueue.async { [weak self] in
             guard let self else { return }
@@ -147,7 +149,16 @@ final class LiveCameraController: NSObject, AVCaptureVideoDataOutputSampleBuffer
             ]
         ) else { return }
         let handler = lock.withCameraLock { isDeliveringFrames ? frameHandler : nil }
+        lock.withCameraLock { latestPhotoFrame = (jpeg, now) }
         handler?(jpeg)
+    }
+
+    func photoFrame(maximumAge: TimeInterval = 3) -> Data? {
+        lock.withCameraLock {
+            guard let frame = latestPhotoFrame,
+                  Date().timeIntervalSince(frame.date) <= maximumAge else { return nil }
+            return frame.data
+        }
     }
 
     private func configure(position: CameraPosition) throws {

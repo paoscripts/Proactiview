@@ -5,8 +5,9 @@ This directory contains the native SwiftUI implementation of Proactiview for iPh
 ## Highlights
 
 - Gemini Live voice conversations with immediate user interruption.
-- Camera streaming, camera switching, and flashlight control on iPhone and iPad.
-- Primary-screen sharing and configurable call shortcuts on Mac.
+- Camera streaming, camera switching, flashlight control, and photo capture on iPhone and iPad.
+- Primary-screen sharing, photo capture, and configurable call shortcuts on Mac.
+- Background audio conversations on iPhone and iPad, subject to iOS camera suspension rules.
 - Local conversation history, favorites, portable archives, and conversation continuation.
 - Assistant voice discovery and seven-day sample caching.
 - Fourteen interface languages with per-language system instructions.
