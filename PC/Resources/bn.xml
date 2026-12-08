@@ -140,8 +140,20 @@
     <string name="settings_unsaved">সেটিংসের পরিবর্তন সেভ করবেন?</string>
     <string name="settings_discard">পরিবর্তন বাতিল করুন</string>
     <string name="backup_include_api_key">API কী অন্তর্ভুক্ত করুন</string>
-    <string name="call_photo_saved">ছবিটি Pictures/Proactiview ফোল্ডারে সংরক্ষিত হয়েছে।</string>
     <string name="call_photo">ছবি তুলুন</string>
     <string name="call_photo_failed">ছবি তোলা যায়নি।</string>
     <string name="call_shortcut_photo_global">অন্য অ্যাপ ব্যবহারের সময় ছবি তোলার শর্টকাট চালু রাখুন</string>
+    <string name="capture_open">সংরক্ষিত ছবি খুলুন</string>
+    <string name="capture_change">ছবি সংরক্ষণের ফোল্ডার বদলান</string>
+    <string name="capture_default">ডিফল্ট ফোল্ডার ব্যবহার করুন</string>
+    <string name="capture_folder_selected">ফোল্ডার বাছাই করা হয়েছে। প্রয়োগ করতে সেভ করুন।</string>
+    <string name="capture_folder_error">ফোল্ডার খোলা বা বদলানো যায়নি।</string>
+    <string name="capture_photo_kind">ছবি</string>
+    <string name="capture_screen_kind">স্ক্রিনশট</string>
+    <string name="capture_saved">ছবি সেভ হয়েছে।</string>
+    <string name="capture_friendly_names">ছবি ও স্ক্রিনশটের বর্ণনামূলক নাম ব্যবহার করুন</string>
+    <string name="capture_date_name">ছবির নামে তারিখ ও সময় রাখুন</string>
+    <string name="update_open_error">ডাউনলোড করা আপডেট খোলা যায়নি।</string>
+    <string name="update_ready">{0} সংস্করণের আপডেট প্রস্তুত। আপডেট খুলুন</string>
+    <string name="update_open">আপডেট খুলুন</string>
 </resources>

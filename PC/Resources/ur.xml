@@ -140,8 +140,20 @@
     <string name="settings_unsaved">ترتیبات کی تبدیلیاں محفوظ کریں؟</string>
     <string name="settings_discard">تبدیلیاں رد کریں</string>
     <string name="backup_include_api_key">API کلید شامل کریں</string>
-    <string name="call_photo_saved">تصویر Pictures/Proactiview فولڈر میں محفوظ ہو گئی۔</string>
     <string name="call_photo">تصویر لیں</string>
     <string name="call_photo_failed">تصویر نہیں لی جا سکی۔</string>
     <string name="call_shortcut_photo_global">دوسری ایپ استعمال کرتے ہوئے بھی تصویر کا شارٹ کٹ فعال رکھیں</string>
+    <string name="capture_open">محفوظ تصاویر کھولیں</string>
+    <string name="capture_change">تصاویر کا فولڈر تبدیل کریں</string>
+    <string name="capture_default">طے شدہ فولڈر استعمال کریں</string>
+    <string name="capture_folder_selected">فولڈر منتخب ہو گیا۔ تبدیلی لاگو کرنے کے لیے ترتیبات محفوظ کریں۔</string>
+    <string name="capture_folder_error">فولڈر کھولا یا تبدیل نہیں کیا جا سکا۔</string>
+    <string name="capture_photo_kind">تصویر</string>
+    <string name="capture_screen_kind">اسکرین شاٹ</string>
+    <string name="capture_saved">تصویر محفوظ ہو گئی۔</string>
+    <string name="capture_friendly_names">تصاویر اور اسکرین شاٹس کے لیے وضاحتی نام استعمال کریں</string>
+    <string name="capture_date_name">تصاویر کے نام میں تاریخ اور وقت شامل کریں</string>
+    <string name="update_open_error">ڈاؤن لوڈ کی گئی اپ ڈیٹ نہیں کھولی جا سکی۔</string>
+    <string name="update_ready">اپ ڈیٹ {0} تیار ہے۔ اپ ڈیٹ کھولیں</string>
+    <string name="update_open">اپ ڈیٹ کھولیں</string>
 </resources>

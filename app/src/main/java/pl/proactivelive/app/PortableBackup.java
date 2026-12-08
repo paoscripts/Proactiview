@@ -20,7 +20,8 @@ import java.util.Set;
 import java.util.UUID;
 
 record PortableBackup(String apiKey, String voice, boolean echoProtection, String language,
-        String windowsCameraId, Map<String, String> prompts, List<SavedConversation> conversations) {
+        String windowsCameraId, Map<String, String> prompts, List<SavedConversation> conversations,
+        Boolean friendlyCaptureNames, Boolean captureNameDateTime) {
     private static final String FORMAT = "Proactiview";
     private static final int MAX_BYTES = 32 * 1024 * 1024;
     private static final Set<String> LANGUAGES = new HashSet<>(Arrays.asList(
@@ -35,6 +36,8 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
                 .put("language", language).put("windowsCameraId", windowsCameraId)
                 .put("prompts", new JSONObject(prompts));
         if (apiKey != null) settings.put("apiKey", apiKey);
+        if (friendlyCaptureNames != null) settings.put("friendlyCaptureNames", friendlyCaptureNames);
+        if (captureNameDateTime != null) settings.put("captureNameDateTime", captureNameDateTime);
         JSONArray items = new JSONArray();
         for (SavedConversation conversation : conversations) {
             JSONArray transcript = new JSONArray();
@@ -96,7 +99,9 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
                     bool(item, "favorite"), transcript));
         }
         return new PortableBackup(settings.has("apiKey") ? string(settings, "apiKey") : null, string(settings, "voice"),
-                bool(settings, "echoProtection"), language, string(settings, "windowsCameraId"), prompts, conversations);
+                bool(settings, "echoProtection"), language, string(settings, "windowsCameraId"), prompts, conversations,
+                settings.has("friendlyCaptureNames") ? bool(settings, "friendlyCaptureNames") : null,
+                settings.has("captureNameDateTime") ? bool(settings, "captureNameDateTime") : null);
     }
 
     static boolean supportsLanguage(String language) {

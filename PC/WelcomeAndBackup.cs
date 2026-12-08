@@ -58,6 +58,8 @@ internal sealed partial class MainWindow
             VerticalContentAlignment = VerticalAlignment.Center
         };
         AutomationProperties.SetName(includeKey, strings["backup_include_api_key"]);
+        includeKey.Checked += (_, _) => PlayToggle(true);
+        includeKey.Unchecked += (_, _) => PlayToggle(false);
         content.Children.Add(includeKey);
         var export = Button("backup_export", () =>
             _ = TransferBackupAsync(export: true, welcome: false, includeApiKey: includeKey.IsChecked == true));

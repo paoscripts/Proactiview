@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
@@ -30,7 +31,7 @@
         tools:ignore="UnusedAttribute">
         <service android:name=".CallService"
             android:exported="false"
-            android:foregroundServiceType="camera|microphone|mediaPlayback"
+            android:foregroundServiceType="camera|microphone|mediaPlayback|mediaProjection"
             android:stopWithTask="true" />
         <activity
             android:name=".ShortcutActivity"

@@ -140,8 +140,20 @@
     <string name="settings_unsaved">Enregistrer les modifications des paramètres ?</string>
     <string name="settings_discard">Ignorer les modifications</string>
     <string name="backup_include_api_key">Inclure la clé API</string>
-    <string name="call_photo_saved">Photo enregistrée dans Images/Proactiview.</string>
     <string name="call_photo">Prendre une photo</string>
     <string name="call_photo_failed">Impossible de prendre la photo.</string>
     <string name="call_shortcut_photo_global">Autoriser le raccourci photo dans les autres applications</string>
+    <string name="capture_open">Ouvrir les images enregistrées</string>
+    <string name="capture_change">Changer le dossier des captures</string>
+    <string name="capture_default">Utiliser le dossier par défaut</string>
+    <string name="capture_folder_selected">Dossier sélectionné. Enregistrez les réglages pour l’utiliser.</string>
+    <string name="capture_folder_error">Impossible d’ouvrir ou de changer le dossier.</string>
+    <string name="capture_photo_kind">photo</string>
+    <string name="capture_screen_kind">capture d’écran</string>
+    <string name="capture_saved">Image enregistrée.</string>
+    <string name="capture_friendly_names">Utiliser des noms descriptifs pour les photos et captures</string>
+    <string name="capture_date_name">Inclure la date et l’heure dans les noms des captures</string>
+    <string name="update_open_error">Impossible d’ouvrir la mise à jour téléchargée.</string>
+    <string name="update_ready">La mise à jour {0} est prête. Ouvrir la mise à jour</string>
+    <string name="update_open">Ouvrir la mise à jour</string>
 </resources>

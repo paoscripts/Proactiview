@@ -5,4 +5,8 @@
     <item type="id" name="history_favorite" />
     <item type="id" name="history_delete" />
     <item type="id" name="history_select" />
+    <item type="id" name="call_option_photo" />
+    <item type="id" name="call_option_flashlight" />
+    <item type="id" name="call_option_light" />
+    <item type="id" name="call_option_screen" />
 </resources>

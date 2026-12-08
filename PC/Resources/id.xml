@@ -140,8 +140,20 @@
     <string name="settings_unsaved">Simpan perubahan setelan?</string>
     <string name="settings_discard">Buang perubahan</string>
     <string name="backup_include_api_key">Sertakan kunci API</string>
-    <string name="call_photo_saved">Foto disimpan di Pictures/Proactiview.</string>
     <string name="call_photo">Ambil foto</string>
     <string name="call_photo_failed">Foto tidak dapat diambil.</string>
     <string name="call_shortcut_photo_global">Izinkan pintasan foto saat aplikasi lain aktif</string>
+    <string name="capture_open">Buka gambar yang disimpan</string>
+    <string name="capture_change">Ubah folder penyimpanan gambar</string>
+    <string name="capture_default">Gunakan folder bawaan</string>
+    <string name="capture_folder_selected">Folder dipilih. Simpan setelan untuk menggunakannya.</string>
+    <string name="capture_folder_error">Folder tidak dapat dibuka atau diubah.</string>
+    <string name="capture_photo_kind">foto</string>
+    <string name="capture_screen_kind">tangkapan layar</string>
+    <string name="capture_saved">Gambar disimpan.</string>
+    <string name="capture_friendly_names">Gunakan nama deskriptif untuk foto dan tangkapan layar</string>
+    <string name="capture_date_name">Cantumkan tanggal dan waktu dalam nama gambar</string>
+    <string name="update_open_error">Pembaruan yang diunduh tidak dapat dibuka.</string>
+    <string name="update_ready">Pembaruan {0} siap. Buka pembaruan</string>
+    <string name="update_open">Buka pembaruan</string>
 </resources>

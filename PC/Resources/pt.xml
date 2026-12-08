@@ -140,8 +140,20 @@
     <string name="settings_unsaved">Salvar as alterações nas configurações?</string>
     <string name="settings_discard">Descartar alterações</string>
     <string name="backup_include_api_key">Incluir a chave da API</string>
-    <string name="call_photo_saved">Foto salva em Imagens/Proactiview.</string>
     <string name="call_photo">Tirar foto</string>
     <string name="call_photo_failed">Não foi possível tirar a foto.</string>
     <string name="call_shortcut_photo_global">Permitir o atalho para tirar foto em outros aplicativos</string>
+    <string name="capture_open">Abrir imagens salvas</string>
+    <string name="capture_change">Alterar pasta de imagens</string>
+    <string name="capture_default">Usar a pasta padrão</string>
+    <string name="capture_folder_selected">Pasta selecionada. Salve as configurações para aplicar.</string>
+    <string name="capture_folder_error">Não foi possível abrir ou alterar a pasta.</string>
+    <string name="capture_photo_kind">foto</string>
+    <string name="capture_screen_kind">captura de tela</string>
+    <string name="capture_saved">Imagem salva.</string>
+    <string name="capture_friendly_names">Usar nomes descritivos para fotos e capturas de tela</string>
+    <string name="capture_date_name">Incluir a data e a hora no nome dos arquivos</string>
+    <string name="update_open_error">Não foi possível abrir a atualização baixada.</string>
+    <string name="update_ready">A atualização {0} está pronta. Abrir atualização</string>
+    <string name="update_open">Abrir atualização</string>
 </resources>

@@ -19,8 +19,10 @@ import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.media.AudioManager;
+import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -28,7 +30,9 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.LocaleList;
+import android.provider.DocumentsContract;
 import android.text.InputType;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -96,6 +100,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final int IMPORT_BACKUP = 4;
     private static final int EXPORT_BACKUP = 5;
     private static final int EXPORT_BACKUP_WITH_KEY = 6;
+    private static final int CHOOSE_CAPTURE_FOLDER = 7;
+    private static final int SCREEN_SHARE_PERMISSION = 8;
     private static final int INK = 0xff172d25;
     private static final int SECONDARY_INK = 0xff3d5148;
     private static final int PRIMARY = 0xff165b42;
@@ -108,6 +114,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private record SettingsValues(String voice, String instruction, boolean echoProtection,
                                   boolean shakeEnabled, int sensitivity) {}
     private record HistoryAction(int id, int label, Runnable handler) {}
+    private record CallOption(int id, int label, boolean enabled, Runnable action) {}
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private ExecutorService storage;
@@ -133,6 +140,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private CallService callService;
     private boolean boundCallService;
     private boolean restoreCallTranscript;
+    private String screenShareRequest;
+    private boolean screenshotRequest;
+    private Intent pendingScreenConsent;
+    private String captureFolderDraft;
+    private TextView captureFolderPath;
+    private ReleaseUpdater.Download downloadedUpdate;
+    private Button updateButton;
+    private AlertDialog callControlsMenu;
+    private final Map<Integer, Button> callMenuButtons = new LinkedHashMap<>();
     private final ServiceConnection callServiceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName name, IBinder binder) {
@@ -141,9 +157,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             call = callService.attach(MainActivity.this);
             if (call != null) {
                 showCall();
-                if (restoreCallTranscript) toggleTranscript();
+                if (restoreCallTranscript) toggleTranscript(false);
             }
             restoreCallTranscript = false;
+            applyScreenConsent();
             processShortcut();
         }
 
@@ -177,19 +194,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private int screenGeneration;
     private int homeNotice;
 
-    private TextView callStatus;
-    private TextView microphoneStatus;
-    private TextView cameraStatus;
     private Button microphoneButton;
     private Button cameraButton;
-    private Button photoButton;
-    private Button cameraLightButton;
-    private Button flashlightButton;
+    private Button callOptions;
     private RadioButton rearLens;
     private RadioButton frontLens;
     private Button transcriptButton;
     private LinearLayout transcriptPanel;
-    private TextView transcriptPlaceholder;
 
     static Intent shortcutIntent(Context context) {
         return new Intent(context, MainActivity.class).putExtra(SHORTCUT_EXTRA, SHORTCUT_TOKEN);
@@ -206,7 +217,14 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         ProactiviewApp app = (ProactiviewApp) getApplication();
         history = app.history;
         storage = app.storage;
+        ReleaseUpdater.check(this, update -> {
+            if (destroyed) return;
+            downloadedUpdate = update;
+            updateUpdateButton();
+        });
         restoreCallTranscript = state != null && state.getBoolean("callTranscriptExpanded");
+        screenShareRequest = state == null ? null : state.getString("screenShareRequest");
+        screenshotRequest = state != null && state.getBoolean("screenshotRequest");
         boundCallService = bindService(new Intent(this, CallService.class), callServiceConnection, BIND_AUTO_CREATE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
@@ -222,6 +240,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 return;
             }
             if (Screen.SETTINGS.name().equals(savedScreen)) {
+                captureFolderDraft = state.getString("captureFolderDraft");
                 Bundle drafts = state.getBundle("promptDrafts");
                 if (drafts != null) {
                     for (String language : drafts.keySet()) {
@@ -272,6 +291,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @Override
     protected void onPostResume() {
         super.onPostResume();
+        applyScreenConsent();
         if (callPermissionsReady) connect();
         processShortcut();
     }
@@ -306,10 +326,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         state.putString("screen", screen.name());
         state.putBoolean("startAfterKey", startAfterKey);
         state.putBoolean("favoritesOnly", favoritesOnly);
+        state.putString("screenShareRequest", screenShareRequest);
+        state.putBoolean("screenshotRequest", screenshotRequest);
         if (screen == Screen.CALL) {
             state.putBoolean("callTranscriptExpanded", transcriptPanel.getVisibility() == View.VISIBLE);
         }
         if (screen == Screen.SETTINGS && capturePromptDraft != null) {
+            state.putString("captureFolderDraft", captureFolderDraft);
             capturePromptDraft.run();
             Bundle drafts = new Bundle();
             promptDrafts.forEach(drafts::putString);
@@ -334,6 +357,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         destroyed = true;
         if (settingsConfirmation != null) settingsConfirmation.dismiss();
         if (voicePicker != null) voicePicker.dismiss();
+        if (callControlsMenu != null) callControlsMenu.dismiss();
         if (callService != null) callService.detach(this);
         if (boundCallService) unbindService(callServiceConnection);
         main.removeCallbacksAndMessages(null);
@@ -430,6 +454,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 action == EditorInfo.IME_ACTION_DONE && save.isEnabled() && save.performClick());
         add(content, save, 8);
         add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(IMPORT_BACKUP)), 8);
+        addUpdateButton();
     }
 
     private void showHome(int message) {
@@ -441,9 +466,45 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, button(R.string.settings, ButtonStyle.SECONDARY, () -> showSettings(false, 0)), 10);
         add(content, button(R.string.history, ButtonStyle.SECONDARY, () -> showHistory(false, 0)), 10);
         add(content, button(R.string.favorites, ButtonStyle.SECONDARY, () -> showHistory(true, 0)), 10);
+        addUpdateButton();
+    }
+
+    private void addUpdateButton() {
+        updateButton = button(0, ButtonStyle.PRIMARY, this::openDownloadedUpdate);
+        updateButton.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(content, updateButton, 12);
+        updateUpdateButton();
+    }
+
+    private void updateUpdateButton() {
+        if (updateButton == null) return;
+        updateButton.setVisibility(downloadedUpdate == null ? View.GONE : View.VISIBLE);
+        if (downloadedUpdate != null) updateButton.setText(getString(R.string.update_ready, downloadedUpdate.version()));
+    }
+
+    private void openDownloadedUpdate() {
+        if (downloadedUpdate == null) return;
+        if (!ReleaseUpdater.updateFile(this).isFile()) {
+            downloadedUpdate = null;
+            updateUpdateButton();
+            setNotice(R.string.update_open_error);
+            return;
+        }
+        try {
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                setNotice(R.string.update_install_permission);
+                startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.fromParts("package", getPackageName(), null)));
+            } else {
+                startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(ReleaseUpdater.updateUri(this), ReleaseUpdater.APK_MIME)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            }
+        } catch (ActivityNotFoundException | SecurityException error) { setNotice(R.string.update_open_error); }
     }
 
     private void showSettings(boolean continueToCall, int message) {
+        String savedCaptureFolder = preferences.getString(CallPhoto.FOLDER_PREFERENCE, "");
+        if (captureFolderDraft == null) captureFolderDraft = savedCaptureFolder;
         if (!continueToCall) pendingConversation = null;
         startAfterKey = continueToCall;
         screen(Screen.SETTINGS, R.string.settings, true);
@@ -503,6 +564,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         echoProtection.setTextSize(17);
         echoProtection.setMinHeight(dp(48));
         echoProtection.setChecked(previous.echoProtection());
+        echoProtection.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
         add(content, echoProtection, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
 
@@ -526,6 +588,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             level.setEnabled(previous.shakeEnabled());
         }
         sensitivity.check(levels.get(previous.sensitivity()).getId());
+        sensitivity.setOnCheckedChangeListener((group, selected) -> playToggle(true));
         sensitivity.setVisibility(View.GONE);
         Button sensitivityButton = button(R.string.shake_sensitivity, ButtonStyle.SECONDARY, null);
         sensitivityButton.setEnabled(previous.shakeEnabled());
@@ -533,10 +596,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             boolean expanded = sensitivity.getVisibility() == View.VISIBLE;
             sensitivity.setVisibility(expanded ? View.GONE : View.VISIBLE);
             sensitivityButton.setText(expanded ? R.string.shake_sensitivity : R.string.shake_sensitivity_hide);
+            playToggle(!expanded);
         });
         add(content, sensitivityButton, 4);
         add(content, sensitivity, 0);
         shakeEnabled.setOnCheckedChangeListener((view, enabled) -> {
+            playToggle(enabled);
             sensitivityButton.setEnabled(enabled);
             levels.forEach(level -> level.setEnabled(enabled));
             if (!enabled) {
@@ -548,6 +613,16 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, button(R.string.open_billing, ButtonStyle.SECONDARY,
                 () -> openInBrowser("https://aistudio.google.com/billing")), 20);
         add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY, this::pinConversationShortcut), 8);
+        boolean savedFriendlyNames = preferences.getBoolean(CallPhoto.FRIENDLY_PREFERENCE, true);
+        boolean savedDateInName = preferences.getBoolean(CallPhoto.DATE_PREFERENCE, true);
+        CheckBox friendlyNames = captureOption(R.string.capture_friendly_names, savedFriendlyNames, 16);
+        CheckBox dateInName = captureOption(R.string.capture_date_name, savedDateInName, 4);
+        captureFolderPath = label(0, 15);
+        add(content, captureFolderPath, 8);
+        updateCaptureFolderPath();
+        add(content, button(R.string.capture_open, ButtonStyle.SECONDARY, this::openCaptures), 16);
+        add(content, button(R.string.capture_change, ButtonStyle.SECONDARY, this::chooseCaptureFolder), 4);
+        add(content, button(R.string.capture_default, ButtonStyle.SECONDARY, () -> setCaptureFolderDraft("")), 4);
         add(content, heading(R.string.backup_heading, 20), 20);
         add(content, label(R.string.backup_notice, 15), 0);
         add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(IMPORT_BACKUP)), 8);
@@ -557,6 +632,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         includeKey.setTextSize(17);
         includeKey.setMinHeight(dp(48));
         includeKey.setChecked(true);
+        includeKey.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
         add(content, includeKey, 8);
         add(content, button(R.string.backup_export, ButtonStyle.SECONDARY,
                 () -> pickBackup(includeKey.isChecked() ? EXPORT_BACKUP_WITH_KEY : EXPORT_BACKUP)), 0);
@@ -573,7 +649,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         settingsDirty = () -> {
             capturePromptDraft.run();
             return keyChanged(normalizeKey(key.getText()), (String) key.getTag(), Boolean.TRUE.equals(remove.getTag()))
-                    || !previous.equals(edited.get()) || !promptDrafts.isEmpty();
+                    || !previous.equals(edited.get()) || !promptDrafts.isEmpty() || !savedCaptureFolder.equals(captureFolderDraft)
+                    || friendlyNames.isChecked() != savedFriendlyNames || dateInName.isChecked() != savedDateInName;
         };
         saveSettings = startFromShortcut -> {
             if (backupBusy || settingsSaving) return;
@@ -585,6 +662,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             }
             boolean updateKey = keyChanged(value, (String) key.getTag(), Boolean.TRUE.equals(remove.getTag()));
             SettingsValues next = edited.get();
+            String nextCaptureFolder = captureFolderDraft;
+            boolean nextFriendlyNames = friendlyNames.isChecked();
+            boolean nextDateInName = dateInName.isChecked();
             capturePromptDraft.run();
             Map<String, String> prompts = new LinkedHashMap<>(promptDrafts);
             boolean beginCall = continueToCall || startFromShortcut;
@@ -597,7 +677,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         .putString(VOICE_PREFERENCE, next.voice())
                         .putBoolean(ECHO_PROTECTION_PREFERENCE, next.echoProtection())
                         .putBoolean(SHAKE_ENABLED, next.shakeEnabled())
-                        .putInt(SHAKE_SENSITIVITY, next.sensitivity());
+                        .putInt(SHAKE_SENSITIVITY, next.sensitivity())
+                        .putString(CallPhoto.FOLDER_PREFERENCE, nextCaptureFolder)
+                        .putBoolean(CallPhoto.FRIENDLY_PREFERENCE, nextFriendlyNames)
+                        .putBoolean(CallPhoto.DATE_PREFERENCE, nextDateInName);
                 if (!value.isEmpty() || keys.hasKey()) editor.putBoolean(WELCOME_COMPLETE, true);
                 prompts.forEach((language, instruction) -> {
                     String preference = PROMPT_PREFERENCE_PREFIX + language;
@@ -608,6 +691,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 if (!editor.commit()) throw new IOException("Could not save settings");
                 return null;
             }, ignored -> {
+                if (!savedCaptureFolder.equals(nextCaptureFolder)) releaseCaptureFolder(savedCaptureFolder);
                 getSystemService(InputMethodManager.class).hideSoftInputFromWindow(key.getWindowToken(), 0);
                 HistoryStore.Conversation selected = pendingConversation;
                 showHome(beginCall && !keys.hasKey() ? R.string.key_missing : R.string.settings_saved);
@@ -712,6 +796,78 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     @SuppressWarnings("deprecation")
+    private void chooseCaptureFolder() {
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try { startActivityForResult(pick, CHOOSE_CAPTURE_FOLDER); }
+        catch (ActivityNotFoundException error) { setNotice(R.string.capture_folder_error); }
+    }
+
+    private void setCaptureFolderDraft(String value) {
+        discardCaptureFolderDraft();
+        captureFolderDraft = value;
+        updateCaptureFolderPath();
+        setNotice(R.string.capture_folder_selected);
+    }
+
+    private void discardCaptureFolderDraft() {
+        if (captureFolderDraft != null && !captureFolderDraft.equals(preferences.getString(CallPhoto.FOLDER_PREFERENCE, ""))) {
+            releaseCaptureFolder(captureFolderDraft);
+        }
+        captureFolderDraft = null;
+    }
+
+    private void releaseCaptureFolder(String folder) {
+        if (folder.isEmpty()) return;
+        try {
+            getContentResolver().releasePersistableUriPermission(Uri.parse(folder),
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (SecurityException ignored) { }
+    }
+
+    private CheckBox captureOption(int title, boolean initial, int top) {
+        CheckBox option = new CheckBox(this);
+        option.setText(title);
+        option.setTextColor(INK);
+        option.setTextSize(17);
+        option.setMinHeight(dp(48));
+        option.setChecked(initial);
+        option.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
+        add(content, option, top);
+        return option;
+    }
+
+    private void updateCaptureFolderPath() {
+        String folder = captureFolderDraft;
+        if (folder.isEmpty()) {
+            captureFolderPath.setText(getString(R.string.capture_path, CallPhoto.folderLabel(this, folder)));
+        } else {
+            load(() -> CallPhoto.folderLabel(this, folder), path -> {
+                if (folder.equals(captureFolderDraft)) captureFolderPath.setText(getString(R.string.capture_path, path));
+            }, () -> setNotice(R.string.capture_folder_error));
+        }
+    }
+
+    private void openCaptures() {
+        try {
+            Intent view = new Intent(Intent.ACTION_VIEW).setDataAndType(CallPhoto.folderUri(captureFolderDraft),
+                    DocumentsContract.Document.MIME_TYPE_DIR);
+            if (!captureFolderDraft.isEmpty()) view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+            startActivity(view);
+            return;
+        } catch (ActivityNotFoundException | SecurityException ignored) { }
+        // Some devices provide a file manager that can open only its home screen from an app.
+        try { startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_FILES)); }
+        catch (ActivityNotFoundException | SecurityException error) { setNotice(R.string.capture_folder_error); }
+    }
+
+    private void playToggle(boolean enabled) {
+        CallSounds.get(this).play(enabled ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
+    }
+
+    @SuppressWarnings("deprecation")
     private void pickBackup(int request) {
         if (backupBusy || settingsSaving) return;
         boolean export = request != IMPORT_BACKUP;
@@ -730,8 +886,30 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int requestCode, int resultCode, Intent result) {
         super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode == SCREEN_SHARE_PERMISSION) {
+            if (resultCode == RESULT_OK && result != null) {
+                pendingScreenConsent = result;
+                applyScreenConsent();
+            } else {
+                if (screenshotRequest && call != null && call.sessionId.equals(screenShareRequest)) {
+                    call.cancelScreenshot("Android screen capture permission was declined");
+                }
+                screenShareRequest = null;
+                screenshotRequest = false;
+            }
+            return;
+        }
         if (resultCode != RESULT_OK || result == null || result.getData() == null) return;
         Uri file = result.getData();
+        if (requestCode == CHOOSE_CAPTURE_FOLDER) {
+            if (screen != Screen.SETTINGS) return;
+            try {
+                getContentResolver().takePersistableUriPermission(file,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                if (!file.toString().equals(captureFolderDraft)) setCaptureFolderDraft(file.toString());
+            } catch (SecurityException error) { setNotice(R.string.capture_folder_error); }
+            return;
+        }
         if (requestCode == EXPORT_BACKUP || requestCode == EXPORT_BACKUP_WITH_KEY) {
             backupBusy = true;
             load(() -> {
@@ -798,7 +976,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (!PortableBackup.supportsLanguage(language)) language = getString(R.string.prompt_language);
         return new PortableBackup(includeApiKey && key == null ? "" : key, preferences.getString(VOICE_PREFERENCE, ""),
                 preferences.getBoolean(ECHO_PROTECTION_PREFERENCE, false), language,
-                preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations);
+                preferences.getString(WINDOWS_CAMERA, ""), prompts, conversations,
+                preferences.getBoolean(CallPhoto.FRIENDLY_PREFERENCE, true), preferences.getBoolean(CallPhoto.DATE_PREFERENCE, true));
     }
 
     private void importBackup(PortableBackup backup) throws Exception {
@@ -810,6 +989,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 .putBoolean(ECHO_PROTECTION_PREFERENCE, backup.echoProtection())
                 .putString(PORTABLE_LANGUAGE, backup.language())
                 .putString(WINDOWS_CAMERA, backup.windowsCameraId());
+        if (backup.friendlyCaptureNames() != null) {
+            editor.putBoolean(CallPhoto.FRIENDLY_PREFERENCE, backup.friendlyCaptureNames());
+        }
+        if (backup.captureNameDateTime() != null) editor.putBoolean(CallPhoto.DATE_PREFERENCE, backup.captureNameDateTime());
         if (keys.hasKey() || (key != null && !key.isEmpty())) editor.putBoolean(WELCOME_COMPLETE, true);
         for (String name : preferences.getAll().keySet()) {
             if (name.startsWith(PROMPT_PREFERENCE_PREFIX)) editor.remove(name);
@@ -1069,15 +1252,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void showCall() {
-        screen(Screen.CALL, R.string.call_heading, true);
+        screen(Screen.CALL, R.string.call_heading, false);
         setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         liveRows.clear();
-        callStatus = label(0, 17);
-        callStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        add(content, callStatus, 0);
-        add(content, button(R.string.call_end, ButtonStyle.DANGER,
-                () -> finishCall(R.string.call_ended)), 14);
         microphoneButton = button(0, ButtonStyle.SECONDARY, () -> {
             setNotice(0);
             if (call.wantsMicrophone()) call.setMicrophone(false);
@@ -1085,9 +1263,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MICROPHONE_PERMISSION);
         });
         add(content, microphoneButton, 8);
-        microphoneStatus = label(0, 15);
-        microphoneStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        add(content, microphoneStatus, 0);
 
         cameraButton = button(0, ButtonStyle.SECONDARY, () -> {
             setNotice(0);
@@ -1096,13 +1271,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             else requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION);
         });
         add(content, cameraButton, 10);
-        cameraStatus = label(0, 15);
-        cameraStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        add(content, cameraStatus, 0);
-        photoButton = button(R.string.call_photo, ButtonStyle.SECONDARY, () -> call.takePhoto());
-        add(content, photoButton, 8);
-
-        add(content, heading(R.string.lens_heading, 18), 14);
         RadioGroup lenses = new RadioGroup(this);
         lenses.setOrientation(RadioGroup.VERTICAL);
         rearLens = lens(R.string.lens_back);
@@ -1112,19 +1280,142 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         lenses.check(call.frontCamera ? frontLens.getId() : rearLens.getId());
         lenses.setOnCheckedChangeListener((group, id) -> call.setFrontCamera(id == frontLens.getId()));
         add(content, lenses, 0);
-        cameraLightButton = button(0, ButtonStyle.SECONDARY, () -> toggleLight(false));
-        add(content, cameraLightButton, 8);
-        flashlightButton = button(0, ButtonStyle.SECONDARY, () -> toggleLight(true));
-        add(content, flashlightButton, 4);
+        callOptions = button(R.string.call_options, ButtonStyle.SECONDARY, null);
+        callOptions.setOnClickListener(view -> showCallOptions());
+        callOptions.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                if (call == null) return;
+                for (CallOption option : callOptions()) {
+                    info.addAction(new AccessibilityNodeInfo.AccessibilityAction(option.id(), getText(option.label())));
+                }
+            }
+
+            @Override
+            public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
+                if (action == R.id.call_option_photo || action == R.id.call_option_flashlight
+                        || action == R.id.call_option_light || action == R.id.call_option_screen) {
+                    ActiveCall source = call;
+                    host.post(() -> {
+                        if (host.isAttachedToWindow()) runCallOption(source, action);
+                    });
+                    return true;
+                }
+                return super.performAccessibilityAction(host, action, arguments);
+            }
+        });
+        add(content, callOptions, 8);
         transcriptButton = button(R.string.show_transcript, ButtonStyle.SECONDARY, this::toggleTranscript);
         add(content, transcriptButton, 10);
         transcriptPanel = column();
         transcriptPanel.setVisibility(View.GONE);
-        add(transcriptPanel, heading(R.string.transcript_heading, 20), 0);
-        transcriptPlaceholder = label(R.string.transcript_empty, 16);
-        add(transcriptPanel, transcriptPlaceholder, 6);
         add(content, transcriptPanel, 16);
+        LinearLayout footer = column();
+        add(footer, button(R.string.call_end, ButtonStyle.DANGER, () -> finishCall(R.string.call_ended)), 0);
+        pinActions(footer, false);
         onStateChanged();
+    }
+
+    private List<CallOption> callOptions() {
+        boolean available = !call.isMediaPaused();
+        return List.of(
+                new CallOption(R.id.call_option_photo, R.string.call_photo, call.canTakePhoto(), call::takePhoto),
+                new CallOption(R.id.call_option_flashlight, call.flashlightOn() ? R.string.flashlight_disable
+                        : R.string.flashlight_enable, available, () -> toggleLight(true)),
+                new CallOption(R.id.call_option_light, call.cameraLightOn() ? R.string.camera_light_disable
+                        : R.string.camera_light_enable, available && call.cameraState == ActiveCall.MediaState.ON, () -> toggleLight(false)),
+                new CallOption(R.id.call_option_screen, call.isSharingScreen() ? R.string.screen_share_stop
+                        : R.string.screen_share_start, available && (call.isSharingScreen() || call.canShareScreen()), this::toggleScreenSharing));
+    }
+
+    private void showCallOptions() {
+        if (call == null || callControlsMenu != null) return;
+        ActiveCall source = call;
+        LinearLayout items = column();
+        for (CallOption option : callOptions()) {
+            Button item = button(option.label(), ButtonStyle.SECONDARY, () -> runCallOption(source, option.id()));
+            callMenuButtons.put(option.id(), item);
+            add(items, item, 4);
+        }
+        AlertDialog menu = new AlertDialog.Builder(this).setTitle(R.string.call_options)
+                .setView(dialogField(items)).setNegativeButton(R.string.close, null).create();
+        callControlsMenu = menu;
+        menu.setOnDismissListener(dialog -> {
+            callControlsMenu = null;
+            callMenuButtons.clear();
+        });
+        menu.show();
+    }
+
+    private void runCallOption(ActiveCall source, int action) {
+        if (call == null || call != source) return;
+        for (CallOption option : callOptions()) {
+            if (option.id() != action) continue;
+            if (option.enabled()) option.action().run();
+            else if (callControlsMenu != null) Toast.makeText(this, R.string.call_option_unavailable, Toast.LENGTH_SHORT).show();
+            else setNotice(R.string.call_option_unavailable);
+            return;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void toggleScreenSharing() {
+        if (call.isSharingScreen()) {
+            call.stopScreenSharing(true);
+            return;
+        }
+        if (call.canShareScreen() && !requestScreenConsent(false)) setNotice(R.string.screen_share_error);
+    }
+
+    @Override
+    public boolean requestScreenshotConsent() {
+        return requestScreenConsent(true);
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean requestScreenConsent(boolean screenshot) {
+        if (!visible || call == null || screenShareRequest != null) return false;
+        screenShareRequest = call.sessionId;
+        screenshotRequest = screenshot;
+        try {
+            MediaProjectionManager manager = getSystemService(MediaProjectionManager.class);
+            startActivityForResult(manager.createScreenCaptureIntent(), SCREEN_SHARE_PERMISSION);
+            return true;
+        } catch (RuntimeException error) {
+            screenShareRequest = null;
+            screenshotRequest = false;
+            return false;
+        }
+    }
+
+    private void applyScreenConsent() {
+        if (pendingScreenConsent == null || callService == null || !visible) return;
+        Intent consent = pendingScreenConsent;
+        String session = screenShareRequest;
+        boolean screenshot = screenshotRequest;
+        pendingScreenConsent = null;
+        screenShareRequest = null;
+        screenshotRequest = false;
+        if (call != null && call.sessionId.equals(session)) beginScreenSharing(consent, screenshot);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void beginScreenSharing(Intent consent, boolean screenshot) {
+        DisplayMetrics metrics = new DisplayMetrics();
+        if (Build.VERSION.SDK_INT >= 30) {
+            Rect bounds = getWindowManager().getMaximumWindowMetrics().getBounds();
+            metrics.widthPixels = bounds.width();
+            metrics.heightPixels = bounds.height();
+            metrics.densityDpi = getResources().getDisplayMetrics().densityDpi;
+        } else {
+            getWindowManager().getDefaultDisplay().getRealMetrics(metrics);
+        }
+        if (!callService.startProjection(RESULT_OK, consent, metrics.widthPixels,
+                metrics.heightPixels, metrics.densityDpi, screenshot)) {
+            if (screenshot) call.cancelScreenshot("The screen capture could not start");
+            else setNotice(R.string.screen_share_error);
+        }
     }
 
     private void toggleLight(boolean flashlight) {
@@ -1140,30 +1431,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         boolean controlsEnabled = !call.isMediaPaused();
         microphoneButton.setEnabled(controlsEnabled);
         cameraButton.setEnabled(controlsEnabled);
-        photoButton.setEnabled(call.canTakePhoto());
-        cameraLightButton.setEnabled(controlsEnabled);
-        flashlightButton.setEnabled(controlsEnabled);
-        rearLens.setEnabled(controlsEnabled);
-        frontLens.setEnabled(controlsEnabled);
-        textIfChanged(callStatus, call.status);
+        if (callControlsMenu != null) {
+            for (CallOption option : callOptions()) textIfChanged(callMenuButtons.get(option.id()), option.label());
+        }
+        rearLens.setEnabled(controlsEnabled && !call.isSharingScreen());
+        frontLens.setEnabled(controlsEnabled && !call.isSharingScreen());
         textIfChanged(microphoneButton, call.wantsMicrophone() ? R.string.mic_mute : R.string.mic_unmute);
-        textIfChanged(microphoneStatus, switch (call.microphoneState) {
-            case OFF -> R.string.mic_off;
-            case STARTING -> R.string.mic_starting;
-            case ON -> R.string.mic_on;
-            case ERROR -> R.string.mic_error;
-        });
         textIfChanged(cameraButton, call.wantsCamera() ? R.string.camera_disable : R.string.camera_enable);
-        textIfChanged(cameraStatus, switch (call.cameraState) {
-            case OFF -> R.string.camera_off;
-            case STARTING -> R.string.camera_starting;
-            case ON -> R.string.camera_sharing;
-            case ERROR -> R.string.camera_error;
-        });
-        textIfChanged(cameraLightButton, call.cameraLightOn()
-                ? R.string.camera_light_disable : R.string.camera_light_enable);
-        textIfChanged(flashlightButton, call.flashlightOn()
-                ? R.string.flashlight_disable : R.string.flashlight_enable);
+        if (call.microphoneState == ActiveCall.MediaState.ERROR) setNotice(R.string.mic_error);
+        else if (call.cameraState == ActiveCall.MediaState.ERROR) setNotice(R.string.camera_error);
     }
 
     @Override
@@ -1180,16 +1456,20 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void toggleTranscript() {
+        toggleTranscript(true);
+    }
+
+    private void toggleTranscript(boolean sound) {
         boolean expand = transcriptPanel.getVisibility() != View.VISIBLE;
         transcriptPanel.setVisibility(expand ? View.VISIBLE : View.GONE);
         transcriptButton.setText(expand ? R.string.hide_transcript : R.string.show_transcript);
+        if (sound) playToggle(expand);
         if (expand) renderLiveTranscript();
     }
 
     private void renderLiveTranscript() {
         if (call == null || transcriptPanel.getVisibility() != View.VISIBLE) return;
         List<HistoryStore.Entry> lines = call.transcript();
-        transcriptPlaceholder.setVisibility(lines.isEmpty() ? View.VISIBLE : View.GONE);
         for (int index = 0; index < lines.size(); index++) {
             HistoryStore.Entry line = lines.get(index);
             if (index == liveRows.size()) {
@@ -1214,6 +1494,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         main.removeCallbacks(refreshTranscript);
         refreshScheduled = false;
         call = null;
+        if (callControlsMenu != null) callControlsMenu.dismiss();
+        screenShareRequest = null;
+        pendingScreenConsent = null;
+        screenshotRequest = false;
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         liveRows.clear();
         getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -1361,6 +1645,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             item.setMinHeight(dp(56));
             item.setChecked(selectedConversations.contains(conversation.id()));
             item.setOnCheckedChangeListener((view, checked) -> {
+                playToggle(checked);
                 if (checked) selectedConversations.add(conversation.id());
                 else selectedConversations.remove(conversation.id());
                 delete.setEnabled(!selectedConversations.isEmpty());
@@ -1487,11 +1772,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         settingsSaving = false;
         settingsDirty = null;
         capturePromptDraft = null;
-        if (destination != Screen.SETTINGS) promptDrafts.clear();
+        if (destination != Screen.SETTINGS) {
+            promptDrafts.clear();
+            discardCaptureFolderDraft();
+        }
         saveSettings = null;
         starting = false;
         historyBusy = false;
         screen = destination;
+        updateButton = null;
         screenGeneration++;
         page = column();
         if (Build.VERSION.SDK_INT >= 28) page.setAccessibilityPaneTitle(getText(title));
@@ -1504,11 +1793,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
         applyInsets(page);
         setContentView(page);
-        View heading = destination == Screen.HOME ? homeHeading() : heading(title, 30);
-        LinearLayout.LayoutParams titleLayout = new LinearLayout.LayoutParams(-1, -2);
-        titleLayout.topMargin = dp(4);
-        titleLayout.bottomMargin = dp(12);
-        content.addView(heading, titleLayout);
+        if (destination != Screen.CALL) {
+            View heading = destination == Screen.HOME ? homeHeading() : heading(title, 30);
+            LinearLayout.LayoutParams titleLayout = new LinearLayout.LayoutParams(-1, -2);
+            titleLayout.topMargin = dp(4);
+            titleLayout.bottomMargin = dp(12);
+            content.addView(heading, titleLayout);
+        }
         notice = label(0, 16);
         notice.setVisibility(View.GONE);
         notice.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);

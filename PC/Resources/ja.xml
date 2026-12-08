@@ -140,8 +140,20 @@
     <string name="settings_unsaved">設定の変更を保存しますか？</string>
     <string name="settings_discard">変更を破棄</string>
     <string name="backup_include_api_key">API キーを含める</string>
-    <string name="call_photo_saved">写真を Pictures/Proactiview に保存しました。</string>
     <string name="call_photo">写真を撮る</string>
     <string name="call_photo_failed">写真を撮影できませんでした。</string>
     <string name="call_shortcut_photo_global">他のアプリの使用中も撮影ショートカットを使う</string>
+    <string name="capture_open">保存した画像を開く</string>
+    <string name="capture_change">画像の保存先を変更</string>
+    <string name="capture_default">既定の保存先を使用</string>
+    <string name="capture_folder_selected">フォルダを選択しました。適用するには設定を保存してください。</string>
+    <string name="capture_folder_error">フォルダを開くか変更することができませんでした。</string>
+    <string name="capture_photo_kind">写真</string>
+    <string name="capture_screen_kind">スクリーンショット</string>
+    <string name="capture_saved">画像を保存しました。</string>
+    <string name="capture_friendly_names">写真とスクリーンショットに内容が分かる名前を付ける</string>
+    <string name="capture_date_name">保存する画像の名前に日時を含める</string>
+    <string name="update_open_error">ダウンロードした更新を開けませんでした。</string>
+    <string name="update_ready">更新 {0} の準備ができました。更新を開く</string>
+    <string name="update_open">更新を開く</string>
 </resources>

@@ -140,8 +140,20 @@
     <string name="settings_unsaved">هل تريد حفظ تغييرات الإعدادات؟</string>
     <string name="settings_discard">تجاهل التغييرات</string>
     <string name="backup_include_api_key">تضمين مفتاح API</string>
-    <string name="call_photo_saved">تم حفظ الصورة في مجلد الصور ضمن Proactiview.</string>
     <string name="call_photo">التقاط صورة</string>
     <string name="call_photo_failed">تعذّر التقاط الصورة.</string>
     <string name="call_shortcut_photo_global">السماح باختصار التقاط الصورة أثناء استخدام تطبيق آخر</string>
+    <string name="capture_open">فتح الصور المحفوظة</string>
+    <string name="capture_change">تغيير مجلد حفظ الصور</string>
+    <string name="capture_default">استخدام مجلد الحفظ الافتراضي</string>
+    <string name="capture_folder_selected">تم اختيار المجلد. احفظ لتطبيق التغيير.</string>
+    <string name="capture_folder_error">تعذّر فتح مجلد الصور أو تغييره.</string>
+    <string name="capture_photo_kind">صورة</string>
+    <string name="capture_screen_kind">لقطة شاشة</string>
+    <string name="capture_saved">تم حفظ الصورة.</string>
+    <string name="capture_friendly_names">استخدام أسماء وصفية للصور ولقطات الشاشة</string>
+    <string name="capture_date_name">إضافة التاريخ والوقت إلى أسماء الصور</string>
+    <string name="update_open_error">تعذّر فتح التحديث الذي تم تنزيله.</string>
+    <string name="update_ready">التحديث {0} جاهز. فتح التحديث</string>
+    <string name="update_open">فتح التحديث</string>
 </resources>

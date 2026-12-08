@@ -140,8 +140,20 @@
     <string name="settings_unsaved">Änderungen an den Einstellungen speichern?</string>
     <string name="settings_discard">Änderungen verwerfen</string>
     <string name="backup_include_api_key">API-Schlüssel einschließen</string>
-    <string name="call_photo_saved">Das Foto wurde unter „Bilder/Proactiview“ gespeichert.</string>
     <string name="call_photo">Foto aufnehmen</string>
     <string name="call_photo_failed">Das Foto konnte nicht aufgenommen werden.</string>
     <string name="call_shortcut_photo_global">Fototastenkürzel auch in anderen Apps erlauben</string>
+    <string name="capture_open">Gespeicherte Bilder öffnen</string>
+    <string name="capture_change">Ordner für Aufnahmen ändern</string>
+    <string name="capture_default">Standardordner verwenden</string>
+    <string name="capture_folder_selected">Ordner ausgewählt. Zum Übernehmen speichern.</string>
+    <string name="capture_folder_error">Der Ordner konnte nicht geöffnet oder geändert werden.</string>
+    <string name="capture_photo_kind">Foto</string>
+    <string name="capture_screen_kind">Bildschirmfoto</string>
+    <string name="capture_saved">Bild gespeichert.</string>
+    <string name="capture_friendly_names">Beschreibende Namen für Fotos und Bildschirmfotos verwenden</string>
+    <string name="capture_date_name">Datum und Uhrzeit in Aufnahmenamen aufnehmen</string>
+    <string name="update_open_error">Das heruntergeladene Update konnte nicht geöffnet werden.</string>
+    <string name="update_ready">Update {0} ist bereit. Update öffnen</string>
+    <string name="update_open">Update öffnen</string>
 </resources>

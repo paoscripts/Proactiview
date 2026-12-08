@@ -12,6 +12,9 @@ internal sealed record Settings
     [JsonRequired] public string Voice { get; init; } = "";
     [JsonRequired, JsonPropertyName("windowsCameraId")] public string CameraId { get; init; } = "";
     public string ApiKey { get; init; } = "";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? CaptureFolder { get; init; }
+    public bool FriendlyCaptureNames { get; init; } = true;
+    public bool CaptureNameDateTime { get; init; } = true;
     [JsonRequired] public bool EchoProtection { get; init; }
     public bool WelcomeCompleted { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcuts? CallShortcuts { get; init; }
@@ -108,7 +111,13 @@ internal sealed class LocalStore
     {
         if (!includeApiKey && string.Equals(Path.GetFullPath(path), settingsPath, StringComparison.OrdinalIgnoreCase))
             throw new IOException("An export cannot replace the application's data file.");
-        lock (gate) PortableBackup.Write(path, Load(), includeApiKey);
+        lock (gate)
+        {
+            var data = Load();
+            if (!string.Equals(Path.GetFullPath(path), settingsPath, StringComparison.OrdinalIgnoreCase))
+                data = data with { Settings = data.Settings with { CaptureFolder = null } };
+            PortableBackup.Write(path, data, includeApiKey);
+        }
     }
 
     public Settings Import(string path)
@@ -117,12 +126,18 @@ internal sealed class LocalStore
         {
             using var document = PortableBackup.Open(path);
             var incoming = PortableBackup.Read(document.RootElement);
+            var importedSettings = document.RootElement.GetProperty("settings");
             var current = Load();
             var settings = incoming.Settings with
             {
-                ApiKey = document.RootElement.GetProperty("settings").TryGetProperty("apiKey", out _)
+                ApiKey = importedSettings.TryGetProperty("apiKey", out _)
                     ? incoming.Settings.ApiKey : current.Settings.ApiKey,
                 CallShortcuts = incoming.Settings.CallShortcuts ?? current.Settings.CallShortcuts,
+                CaptureFolder = current.Settings.CaptureFolder,
+                FriendlyCaptureNames = importedSettings.TryGetProperty("friendlyCaptureNames", out _)
+                    ? incoming.Settings.FriendlyCaptureNames : current.Settings.FriendlyCaptureNames,
+                CaptureNameDateTime = importedSettings.TryGetProperty("captureNameDateTime", out _)
+                    ? incoming.Settings.CaptureNameDateTime : current.Settings.CaptureNameDateTime,
                 WelcomeCompleted = current.Settings.WelcomeCompleted || current.Settings.ApiKey.Length != 0
                     || incoming.Settings.WelcomeCompleted || incoming.Settings.ApiKey.Length != 0
             };

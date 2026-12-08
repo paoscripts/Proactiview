@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
+using System.Text.Json;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
@@ -25,6 +27,10 @@ internal sealed partial class MainWindow : Window
         VerticalContentAlignment = VerticalAlignment.Stretch
     };
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, MinHeight = 24 };
+    private readonly Button updateButton;
+    private readonly CancellationTokenSource updateLifetime = new();
+    private ReleaseUpdater.Update? downloadedUpdate;
+    private bool updateStarted;
     private readonly VoicePreview preview = new();
     private readonly DispatcherTimer outputIdle = new() { Interval = TimeSpan.FromMilliseconds(150) };
     private Strings strings;
@@ -71,6 +77,11 @@ internal sealed partial class MainWindow : Window
         status.Margin = new Thickness(0, 12, 0, 0);
         DockPanel.SetDock(status, Dock.Bottom);
         root.Children.Add(status);
+        updateButton = Button("update_open", OpenDownloadedUpdate);
+        updateButton.Visibility = Visibility.Collapsed;
+        AutomationProperties.SetLiveSetting(updateButton, AutomationLiveSetting.Polite);
+        DockPanel.SetDock(updateButton, Dock.Top);
+        root.Children.Add(updateButton);
         root.Children.Add(page);
         Content = root;
         outputIdle.Tick += (_, _) =>
@@ -110,6 +121,8 @@ internal sealed partial class MainWindow : Window
         Closing += ClosingApp;
         Closed += (_, _) =>
         {
+            updateLifetime.Cancel();
+            updateLifetime.Dispose();
             globalCallShortcuts?.Dispose();
             preview.Dispose();
             outputIdle.Stop();
@@ -118,9 +131,48 @@ internal sealed partial class MainWindow : Window
         ShowInitialPage();
         Loaded += (_, _) =>
         {
+            if (!updateStarted)
+            {
+                updateStarted = true;
+                _ = CheckForUpdateAsync(updateLifetime.Token);
+            }
             if (readFailed) Announce("storage_error");
             else if (startCall) StartConversation();
         };
+    }
+
+    private async Task CheckForUpdateAsync(CancellationToken cancellation)
+    {
+        try
+        {
+            downloadedUpdate = await ReleaseUpdater.CheckAsync(cancellation);
+            if (cancellation.IsCancellationRequested || downloadedUpdate is null) return;
+            UpdateDownloadButton();
+            if (activeCall is null)
+                UIElementAutomationPeer.CreatePeerForElement(updateButton)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+        catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is HttpRequestException or JsonException
+            or InvalidOperationException or FormatException or KeyNotFoundException or OperationCanceledException) { }
+    }
+
+    private void UpdateDownloadButton()
+    {
+        updateButton.Visibility = downloadedUpdate is not null && activeCall is null ? Visibility.Visible : Visibility.Collapsed;
+        if (downloadedUpdate is not null) SetButtonText(updateButton, strings.Format("update_ready", downloadedUpdate.Version));
+    }
+
+    private void OpenDownloadedUpdate()
+    {
+        if (downloadedUpdate is null) return;
+        try
+        {
+            if (!File.Exists(downloadedUpdate.Path)) throw new FileNotFoundException();
+            Process.Start(new ProcessStartInfo(downloadedUpdate.Path) { UseShellExecute = true });
+        }
+        catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is Win32Exception)
+        {
+            Announce("update_open_error");
+        }
     }
 
     private Func<bool>? confirmSettingsExit;
@@ -228,14 +280,14 @@ internal sealed partial class MainWindow : Window
             ?? CallShortcuts.Actions.Where(action => shortcuts.For(action).Global).ToList();
         var shortcutNotice = unavailable.Count == 0 ? "" : strings.Format("call_shortcut_global_unavailable",
             string.Join(", ", unavailable.Select(action => shortcuts.For(action).Label(strings))));
-        var layout = new DockPanel();
+        var layout = new Grid();
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition());
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var controls = Column();
-        DockPanel.SetDock(controls, Dock.Top);
         layout.Children.Add(controls);
-        controls.Children.Add(Heading(strings["call_heading"]));
         var actions = new WrapPanel();
         var end = Button("call_end", () => call.End());
-        actions.Children.Add(end);
         var microphone = Button("mic_mute", call.ToggleMicrophone);
         var camera = Button("camera_disable", call.ToggleCamera);
         var photo = Button("call_photo", () => _ = call.TakePhotoAsync());
@@ -250,11 +302,8 @@ internal sealed partial class MainWindow : Window
         actions.Children.Add(photo);
         actions.Children.Add(screen);
         controls.Children.Add(actions);
-        if (shortcutNotice.Length != 0)
-            controls.Children.Add(new TextBlock { Text = shortcutNotice, TextWrapping = TextWrapping.Wrap });
         var devices = new ComboBox { Margin = new Thickness(0, 4, 0, 12), MinHeight = 34, MaxDropDownHeight = 300 };
         AutomationProperties.SetName(devices, strings["camera_device"]);
-        controls.Children.Add(FieldLabel(strings["camera_device"], devices));
         controls.Children.Add(devices);
         var liveTranscript = new TranscriptView(strings["transcript_heading"]);
         var expander = new Expander
@@ -266,14 +315,22 @@ internal sealed partial class MainWindow : Window
             VerticalContentAlignment = VerticalAlignment.Stretch,
             Content = liveTranscript
         };
+        Grid.SetRow(expander, 1);
         layout.Children.Add(expander);
+        Grid.SetRow(end, 2);
+        layout.Children.Add(end);
         var refresh = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(240) };
         refresh.Tick += (_, _) =>
         {
             refresh.Stop();
             if (expander.IsExpanded) liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
         };
-        expander.Expanded += (_, _) => liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
+        expander.Expanded += (_, _) =>
+        {
+            liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
+            PlayToggle(true);
+        };
+        expander.Collapsed += (_, _) => PlayToggle(false);
         devices.SelectionChanged += (_, _) =>
         {
             if (devices.SelectedItem is not CameraDevice device || device == call.SelectedCamera) return;
@@ -306,7 +363,7 @@ internal sealed partial class MainWindow : Window
                 saveFailed ? strings["history_error"] : "" }.Where(text => text.Length != 0)));
         };
 
-        Display(layout, end, null, () =>
+        Display(layout, microphone, null, () =>
         {
             returnHome = true;
             call.End();
@@ -375,11 +432,24 @@ internal sealed partial class MainWindow : Window
         page.Language = System.Windows.Markup.XmlLanguage.GetLanguage(strings.Language);
         status.Language = page.Language;
         page.Content = content;
+        UpdateDownloadButton();
         SetStatus("");
         _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, () => first.Focus());
     }
 
     private void Announce(string key) => SetStatus(strings[key]);
+
+    private void PlayToggle(bool enabled)
+    {
+        try
+        {
+            output ??= new CallOutput();
+            output.Start();
+            output.Play(enabled ? Cue.Enable : Cue.Disable);
+            if (activeCall is null) outputIdle.Start();
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException or NAudio.MmException) { }
+    }
 
     private void SetStatus(string text)
     {

@@ -1,3 +1,4 @@
+using Microsoft.Win32;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -71,6 +72,8 @@ internal sealed partial class MainWindow
             Margin = new Thickness(0, 12, 0, 4)
         };
         AutomationProperties.SetHelpText(echo, strings["echo_protection_info"]);
+        echo.Checked += (_, _) => PlayToggle(true);
+        echo.Unchecked += (_, _) => PlayToggle(false);
         content.Children.Add(echo);
         content.Children.Add(new TextBlock
         {
@@ -78,6 +81,21 @@ internal sealed partial class MainWindow
         });
         var enterActions = new HashSet<Button> { voiceButton };
         var callShortcuts = EditCallShortcuts(content, enterActions);
+        var captureFolder = settings.CaptureFolder;
+        var friendlyNames = CaptureOption("capture_friendly_names", settings.FriendlyCaptureNames);
+        var dateInName = CaptureOption("capture_date_name", settings.CaptureNameDateTime);
+        var openFolder = Button("capture_open", OpenCaptures);
+        var changeFolder = Button("capture_change", ChangeCaptures);
+        var resetFolder = Button("capture_default", () =>
+        {
+            captureFolder = null;
+            Announce("capture_folder_selected");
+        });
+        foreach (var button in new[] { openFolder, changeFolder, resetFolder })
+        {
+            content.Children.Add(button);
+            enterActions.Add(button);
+        }
         var saved = Draft();
         goBack.Click += (_, _) => Leave();
         content.Children.Add(Button("shortcut_create", CreateShortcut));
@@ -112,6 +130,44 @@ internal sealed partial class MainWindow
         Display(layout, focusKey ? key : goBack, Leave, Leave);
         confirmSettingsExit = ConfirmExit;
 
+        CheckBox CaptureOption(string keyName, bool initial)
+        {
+            var option = new CheckBox { Content = strings[keyName], IsChecked = initial, Margin = new Thickness(0, 4, 0, 4) };
+            AutomationProperties.SetName(option, strings[keyName]);
+            option.Checked += (_, _) => PlayToggle(true);
+            option.Unchecked += (_, _) => PlayToggle(false);
+            content.Children.Add(option);
+            return option;
+        }
+
+        void OpenCaptures()
+        {
+            try
+            {
+                var folder = Directory.CreateDirectory(CallPhoto.Folder(captureFolder)).FullName;
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(folder) { UseShellExecute = true });
+            }
+            catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is System.ComponentModel.Win32Exception)
+            {
+                Announce("capture_folder_error");
+            }
+        }
+
+        void ChangeCaptures()
+        {
+            try
+            {
+                var picker = new OpenFolderDialog { Title = strings["capture_change"], InitialDirectory = CallPhoto.Folder(captureFolder) };
+                if (picker.ShowDialog(this) != true) return;
+                captureFolder = picker.FolderName;
+                Announce("capture_folder_selected");
+            }
+            catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is System.ComponentModel.Win32Exception)
+            {
+                Announce("capture_folder_error");
+            }
+        }
+
         void ReadPrompt()
         {
             prompt.FlowDirection = promptStrings.Culture.TextInfo.IsRightToLeft
@@ -137,7 +193,8 @@ internal sealed partial class MainWindow
             {
                 ApiKey = value, Voice = selectedVoice,
                 Language = (string)languagePicker.SelectedValue, EchoProtection = echo.IsChecked == true,
-                Prompts = new(prompts), CallShortcuts = callShortcuts(),
+                Prompts = new(prompts), CallShortcuts = callShortcuts(), CaptureFolder = captureFolder,
+                FriendlyCaptureNames = friendlyNames.IsChecked == true, CaptureNameDateTime = dateInName.IsChecked == true,
                 WelcomeCompleted = settings.WelcomeCompleted || settings.ApiKey.Length != 0 || value.Length != 0
             };
         }
@@ -146,7 +203,8 @@ internal sealed partial class MainWindow
         {
             var oldShortcuts = saved.CallShortcuts ?? CallShortcuts.Defaults;
             return draft.ApiKey != saved.ApiKey || draft.Voice != saved.Voice || draft.Language != saved.Language
-                || draft.EchoProtection != saved.EchoProtection
+                || draft.EchoProtection != saved.EchoProtection || draft.CaptureFolder != saved.CaptureFolder
+                || draft.FriendlyCaptureNames != saved.FriendlyCaptureNames || draft.CaptureNameDateTime != saved.CaptureNameDateTime
                 || draft.Prompts.Count != saved.Prompts.Count
                 || draft.Prompts.Any(prompt => saved.Prompts.GetValueOrDefault(prompt.Key) != prompt.Value)
                 || CallShortcuts.Actions.Any(action => oldShortcuts.For(action) != draft.CallShortcuts!.For(action));
@@ -244,6 +302,7 @@ internal sealed partial class MainWindow
         var section = Button("call_shortcuts", () =>
         {
             content.Visibility = content.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+            PlayToggle(content.Visibility == Visibility.Visible);
         });
         section.Click += (_, _) => SetButtonText(section,
             strings[content.Visibility == Visibility.Visible ? "call_shortcuts_hide" : "call_shortcuts"]);
@@ -275,6 +334,8 @@ internal sealed partial class MainWindow
                 Content = strings[scopeName], IsChecked = initial.Global, Margin = new Thickness(0, 0, 0, 10)
             };
             AutomationProperties.SetName(global, strings[scopeName]);
+            global.Checked += (_, _) => PlayToggle(true);
+            global.Unchecked += (_, _) => PlayToggle(false);
             UpdateLabel();
             change.Click += (_, _) => CaptureShortcut(actionName, replacement =>
             {

@@ -7,6 +7,7 @@ import java.util.concurrent.Executors;
 
 public final class ProactiviewApp extends Application {
     final ExecutorService storage = Executors.newSingleThreadExecutor();
+    final ExecutorService captures = Executors.newSingleThreadExecutor();
     HistoryStore history;
 
     @Override

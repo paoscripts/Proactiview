@@ -140,8 +140,20 @@
     <string name="settings_unsaved">保存设置更改吗？</string>
     <string name="settings_discard">放弃更改</string>
     <string name="backup_include_api_key">包含 API 密钥</string>
-    <string name="call_photo_saved">照片已保存到“图片/Proactiview”。</string>
     <string name="call_photo">拍照</string>
     <string name="call_photo_failed">无法拍照。</string>
     <string name="call_shortcut_photo_global">使用其他应用时也可使用拍照快捷键</string>
+    <string name="capture_open">打开已保存的图片</string>
+    <string name="capture_change">更改图片保存文件夹</string>
+    <string name="capture_default">使用默认文件夹</string>
+    <string name="capture_folder_selected">已选择文件夹。保存设置后生效。</string>
+    <string name="capture_folder_error">无法打开或更改图片文件夹。</string>
+    <string name="capture_photo_kind">照片</string>
+    <string name="capture_screen_kind">屏幕截图</string>
+    <string name="capture_saved">图片已保存。</string>
+    <string name="capture_friendly_names">为照片和截图使用描述性名称</string>
+    <string name="capture_date_name">在照片和截图名称中加入日期和时间</string>
+    <string name="update_open_error">无法打开已下载的更新。</string>
+    <string name="update_ready">更新 {0} 已就绪。打开更新</string>
+    <string name="update_open">打开更新</string>
 </resources>

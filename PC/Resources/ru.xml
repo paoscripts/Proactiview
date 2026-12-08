@@ -140,8 +140,20 @@
     <string name="settings_unsaved">Сохранить изменения настроек?</string>
     <string name="settings_discard">Отменить изменения</string>
     <string name="backup_include_api_key">Включить ключ API</string>
-    <string name="call_photo_saved">Фотография сохранена в папке «Изображения/Proactiview».</string>
     <string name="call_photo">Сделать фото</string>
     <string name="call_photo_failed">Не удалось сделать фото.</string>
     <string name="call_shortcut_photo_global">Разрешить сочетание клавиш для фото в других приложениях</string>
+    <string name="capture_open">Открыть сохранённые изображения</string>
+    <string name="capture_change">Изменить папку для изображений</string>
+    <string name="capture_default">Использовать папку по умолчанию</string>
+    <string name="capture_folder_selected">Папка выбрана. Сохраните настройки, чтобы применить изменение.</string>
+    <string name="capture_folder_error">Не удалось открыть или изменить папку.</string>
+    <string name="capture_photo_kind">фото</string>
+    <string name="capture_screen_kind">снимок экрана</string>
+    <string name="capture_saved">Изображение сохранено.</string>
+    <string name="capture_friendly_names">Использовать понятные имена для фото и снимков экрана</string>
+    <string name="capture_date_name">Добавлять дату и время в имена изображений</string>
+    <string name="update_open_error">Не удалось открыть скачанное обновление.</string>
+    <string name="update_ready">Обновление {0} готово. Открыть обновление</string>
+    <string name="update_open">Открыть обновление</string>
 </resources>

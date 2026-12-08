@@ -1,6 +1,7 @@
 package pl.proactivelive.app;
 
 import android.content.Context;
+import android.media.projection.MediaProjection;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -8,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 import java.util.ArrayList;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +21,7 @@ final class ActiveCall implements GeminiLive.Listener {
     enum MediaState { OFF, STARTING, ON, ERROR }
 
     private record MediaBeforePause(boolean microphone, boolean camera, boolean cameraLight, boolean flashlight) {}
+    private record PendingScreenshot(String name, boolean userNamed, Consumer<CallPhoto.Result> complete) {}
 
     enum LightResult {
         APPLIED(0, null),
@@ -40,9 +43,12 @@ final class ActiveCall implements GeminiLive.Listener {
         void onMediaNotice(int message);
         void onTranscriptChanged();
         void onCallEnded(int status);
+        default void onScreenSharingStopped() { }
+        default boolean requestScreenshotConsent() { return false; }
     }
 
     final String id;
+    final String sessionId = UUID.randomUUID().toString();
     final long startedAt;
     private final Context context;
     private final ExecutorService storage;
@@ -77,6 +83,12 @@ final class ActiveCall implements GeminiLive.Listener {
     private CallAudio.Speaker speaker;
     private CommunicationAudio audioRoute;
     private CameraFeed camera;
+    private ScreenFeed screenFeed;
+    private ScreenFeed screenshotFeed;
+    private PendingScreenshot pendingScreenshot;
+    private volatile int screenGeneration;
+    private volatile int screenToken;
+    private String apiKey;
     private MediaBeforePause paused;
     private boolean restoreCameraLight;
     private boolean restoreFlashlight;
@@ -101,6 +113,7 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     void start(String key) {
+        apiKey = key;
         gemini.start(key);
     }
 
@@ -124,6 +137,7 @@ final class ActiveCall implements GeminiLive.Listener {
 
     void setCamera(boolean enabled) {
         if (isMediaPaused()) return;
+        if (enabled) stopScreenSharing(false);
         restoreCameraLight = false;
         stopCamera();
         cameraState = enabled ? MediaState.STARTING : MediaState.OFF;
@@ -146,8 +160,13 @@ final class ActiveCall implements GeminiLive.Listener {
         }
         paused = new MediaBeforePause(wantsMicrophone(), wantsCamera(), cameraLightOn() || restoreCameraLight,
                 restoreFlashlight || (!flashlightUsesCamera() && flashlight.isOn()));
+        cancelScreenshot("The call inputs were paused");
         restoreCameraLight = false;
         restoreFlashlight = false;
+        if (screenFeed != null) {
+            try { screenFeed.setPaused(true); }
+            catch (RuntimeException error) { stopScreenSharing(false); }
+        }
         GeminiLive.MediaTokens tokens = gemini.pauseInputs();
         microphoneToken = tokens.microphone();
         cameraToken = tokens.camera();
@@ -174,6 +193,11 @@ final class ActiveCall implements GeminiLive.Listener {
         listener.onMediaNotice(R.string.call_media_resumed);
         if (connected && wantsMicrophone()) startMicrophone();
         if (connected && wantsCamera()) startCamera();
+        if (screenFeed != null) {
+            screenToken = gemini.replaceCamera();
+            try { screenFeed.setPaused(false); }
+            catch (RuntimeException error) { stopScreenSharing(false); }
+        }
         if (!wantsCamera()) restoreLights();
         listener.onStateChanged();
     }
@@ -183,8 +207,8 @@ final class ActiveCall implements GeminiLive.Listener {
         boolean torch = restoreFlashlight;
         restoreCameraLight = false;
         restoreFlashlight = false;
-        boolean cameraRestored = !cameraLight || setLight(false, true) == LightResult.APPLIED;
-        boolean torchRestored = !torch || setLight(true, true) == LightResult.APPLIED;
+        boolean cameraRestored = !cameraLight || setLight(false, true, false) == LightResult.APPLIED;
+        boolean torchRestored = !torch || setLight(true, true, false) == LightResult.APPLIED;
         if (!cameraRestored || !torchRestored) listener.onMediaNotice(R.string.light_unavailable);
     }
 
@@ -201,7 +225,12 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     LightResult setLight(boolean useFlashlight, boolean enabled) {
+        return setLight(useFlashlight, enabled, true);
+    }
+
+    private LightResult setLight(boolean useFlashlight, boolean enabled, boolean cue) {
         if (closed || isMediaPaused()) return LightResult.UNAVAILABLE;
+        boolean previous = useFlashlight ? flashlightOn() : cameraLightOn();
         if (useFlashlight) restoreFlashlight = false;
         else restoreCameraLight = false;
         boolean applied;
@@ -213,6 +242,7 @@ final class ActiveCall implements GeminiLive.Listener {
             applied = camera.setLight(enabled);
         }
         if (!applied) return LightResult.UNAVAILABLE;
+        if (cue && previous != enabled) sounds.play(enabled ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
         listener.onStateChanged();
         return LightResult.APPLIED;
     }
@@ -224,12 +254,26 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     @Override
-    public void onPhotoRequested(Consumer<CallPhoto.Result> complete) {
+    public void onCaptureRequested(boolean screenshot, String name, boolean userNamed, Consumer<CallPhoto.Result> complete) {
         if (!canEndByVoice()) {
             complete.accept(CallPhoto.Result.failed("Live voice input is paused or unavailable"));
             return;
         }
-        capturePhoto(complete);
+        if (screenshot && screenFeed == null) {
+            if (pendingScreenshot != null || savingPhoto) {
+                complete.accept(CallPhoto.Result.failed("An image is already being captured"));
+                return;
+            }
+            pendingScreenshot = new PendingScreenshot(name, userNamed, complete);
+            if (!listener.requestScreenshotConsent()) cancelScreenshot("Open Proactiview to allow screen capture");
+            return;
+        }
+        captureImage(screenshot, name, userNamed, complete);
+    }
+
+    @Override
+    public void onCaptureCancelled() {
+        cancelScreenshot("The capture request was cancelled");
     }
 
     boolean canTakePhoto() {
@@ -237,39 +281,141 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     void takePhoto() {
-        capturePhoto(result -> {
+        captureImage(false, null, false, result -> {
             if (result.error() != null) listener.onMediaNotice(R.string.call_photo_failed);
         });
     }
 
-    private void capturePhoto(Consumer<CallPhoto.Result> complete) {
+    private void captureImage(boolean screenshot, String name, boolean userNamed, Consumer<CallPhoto.Result> complete) {
         if (savingPhoto) {
             complete.accept(CallPhoto.Result.failed("A photo is already being saved"));
             return;
         }
-        if (Build.VERSION.SDK_INT <= 28 && context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        byte[] screen = screenshot && connected && !isMediaPaused() && screenFeed != null ? screenFeed.latest() : null;
+        byte[] frame = screenshot ? screen
+                : canTakePhoto() && camera != null ? camera.photoFrame() : null;
+        if (frame == null) {
+            complete.accept(CallPhoto.Result.failed(screenshot ? "Start screen sharing before taking a screenshot"
+                    : "The active camera has no fresh frame"));
+            return;
+        }
+        saveCapture(frame, screenshot, name, userNamed, complete);
+    }
+
+    private void saveCapture(byte[] frame, boolean screenshot, String name, boolean userNamed, Consumer<CallPhoto.Result> complete) {
+        var preferences = new ApiKeyStore(context).preferences();
+        String folder = preferences.getString(CallPhoto.FOLDER_PREFERENCE, "");
+        boolean friendly = preferences.getBoolean(CallPhoto.FRIENDLY_PREFERENCE, true);
+        boolean dateInName = preferences.getBoolean(CallPhoto.DATE_PREFERENCE, true);
+        if (folder.isEmpty() && Build.VERSION.SDK_INT <= 28 && context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 != PackageManager.PERMISSION_GRANTED) {
             complete.accept(CallPhoto.Result.failed("Storage permission is required to save photos on this device"));
             return;
         }
-        byte[] frame = canTakePhoto() && camera != null ? camera.photoFrame() : null;
-        if (frame == null) {
-            complete.accept(CallPhoto.Result.failed("A fresh frame from the active camera is unavailable"));
-            return;
-        }
         savingPhoto = true;
+        Instant capturedAt = Instant.now();
+        String fallback = context.getString(screenshot ? R.string.capture_screen_kind : R.string.capture_photo_kind);
+        String language = context.getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+        String key = apiKey;
         listener.onStateChanged();
         storage.execute(() -> {
-            CallPhoto.Result result = CallPhoto.save(context, frame);
+            String title = friendly || userNamed ? name : null;
+            if (friendly && CallPhoto.cleanName(title, "").isEmpty()) {
+                title = CallPhoto.suggestName(key, language, frame);
+                if (CallPhoto.cleanName(title, "").isEmpty()) title = fallback;
+            }
+            CallPhoto.Result result = CallPhoto.save(context, folder, frame, screenshot, title, dateInName, capturedAt);
             main.post(() -> {
                 savingPhoto = false;
                 if (result.error() == null) sounds.play(CallSounds.Cue.PHOTO);
                 if (closed) return;
                 listener.onStateChanged();
-                if (result.error() == null) listener.onMediaNotice(R.string.call_photo_saved);
+                if (result.error() == null) listener.onMediaNotice(R.string.capture_saved);
                 complete.accept(result);
             });
         });
+    }
+
+    boolean canShareScreen() { return !closed && connected && !isMediaPaused() && pendingScreenshot == null; }
+
+    boolean canCaptureScreenshot() { return canEndByVoice() && pendingScreenshot != null && !isMediaPaused(); }
+
+    boolean isSharingScreen() { return screenFeed != null; }
+
+    boolean ownsProjection() { return screenFeed != null || screenshotFeed != null; }
+
+    boolean startScreenshot(MediaProjection projection, int width, int height, int density) {
+        PendingScreenshot request = pendingScreenshot;
+        if (request == null) return false;
+        ScreenFeed source = new ScreenFeed(context, projection, density,
+                jpeg -> main.post(() -> completeScreenshot(request, jpeg)),
+                () -> cancelScreenshot("Android stopped the screen capture"));
+        screenshotFeed = source;
+        try {
+            source.start(width, height);
+            main.postDelayed(() -> {
+                if (pendingScreenshot == request) cancelScreenshot("The screen did not return an image");
+            }, 6000);
+            return true;
+        } catch (RuntimeException unavailable) {
+            cancelScreenshot("The screen capture could not start");
+            return false;
+        }
+    }
+
+    private void completeScreenshot(PendingScreenshot request, byte[] jpeg) {
+        if (pendingScreenshot != request || closed) return;
+        pendingScreenshot = null;
+        releaseScreenshotFeed();
+        if (savingPhoto) request.complete().accept(CallPhoto.Result.failed("An image is already being saved"));
+        else saveCapture(jpeg, true, request.name(), request.userNamed(), request.complete());
+    }
+
+    void cancelScreenshot(String message) {
+        PendingScreenshot request = pendingScreenshot;
+        pendingScreenshot = null;
+        releaseScreenshotFeed();
+        if (request != null && !closed) request.complete().accept(CallPhoto.Result.failed(message));
+    }
+
+    private void releaseScreenshotFeed() {
+        if (screenshotFeed == null) return;
+        screenshotFeed.close();
+        screenshotFeed = null;
+        listener.onScreenSharingStopped();
+    }
+
+    boolean startScreenSharing(MediaProjection projection, int width, int height, int density) {
+        int generation = ++screenGeneration;
+        ScreenFeed source = new ScreenFeed(context, projection, density, jpeg -> {
+            if (screenGeneration == generation) gemini.video(screenToken, jpeg);
+        }, () -> stopScreenSharing(true));
+        try {
+            source.start(width, height);
+        } catch (RuntimeException unavailable) {
+            source.close();
+            return false;
+        }
+        restoreCameraLight = false;
+        stopCamera();
+        cameraState = MediaState.OFF;
+        screenToken = gemini.replaceCamera();
+        screenFeed = source;
+        sounds.play(CallSounds.Cue.ENABLE);
+        listener.onStateChanged();
+        return true;
+    }
+
+    void stopScreenSharing(boolean cue) {
+        if (screenFeed == null) return;
+        ++screenGeneration;
+        gemini.replaceCamera();
+        ScreenFeed source = screenFeed;
+        screenFeed = null;
+        source.close();
+        if (cue) sounds.play(CallSounds.Cue.DISABLE);
+        listener.onScreenSharingStopped();
+        if (!closed) listener.onStateChanged();
     }
 
     void setFrontCamera(boolean front) {
@@ -278,7 +424,10 @@ final class ActiveCall implements GeminiLive.Listener {
         if (wantsCamera() || cameraState == MediaState.ERROR) {
             stopCamera();
             cameraState = MediaState.STARTING;
+            cameraEnableCue = true;
             if (connected) startCamera();
+        } else {
+            sounds.play(CallSounds.Cue.ENABLE);
         }
         listener.onStateChanged();
     }
@@ -391,6 +540,7 @@ final class ActiveCall implements GeminiLive.Listener {
     @Override
     public void onReconnecting() {
         connected = false;
+        cancelScreenshot("The live connection was interrupted");
         status = R.string.call_reconnecting;
         if (speaker != null) speaker.interrupt();
         onTurnComplete();
@@ -468,6 +618,8 @@ final class ActiveCall implements GeminiLive.Listener {
         closed = true;
         main.removeCallbacksAndMessages(null);
         gemini.close();
+        cancelScreenshot("The call ended");
+        stopScreenSharing(false);
         stopMicrophone();
         stopCamera();
         flashlight.close();

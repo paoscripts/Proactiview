@@ -140,8 +140,20 @@
     <string name="settings_unsaved">¿Guardar los cambios en los ajustes?</string>
     <string name="settings_discard">Descartar cambios</string>
     <string name="backup_include_api_key">Incluir la clave API</string>
-    <string name="call_photo_saved">Foto guardada en Imágenes/Proactiview.</string>
     <string name="call_photo">Hacer foto</string>
     <string name="call_photo_failed">No se pudo hacer la foto.</string>
     <string name="call_shortcut_photo_global">Permitir el atajo de la cámara mientras se usa otra aplicación</string>
+    <string name="capture_open">Abrir fotos y capturas</string>
+    <string name="capture_change">Cambiar la carpeta de capturas</string>
+    <string name="capture_default">Usar la carpeta predeterminada</string>
+    <string name="capture_folder_selected">Carpeta seleccionada. Guarda los ajustes para aplicarla.</string>
+    <string name="capture_folder_error">No se pudo abrir o cambiar la carpeta.</string>
+    <string name="capture_photo_kind">foto</string>
+    <string name="capture_screen_kind">captura de pantalla</string>
+    <string name="capture_saved">Imagen guardada.</string>
+    <string name="capture_friendly_names">Usar nombres descriptivos para fotos y capturas</string>
+    <string name="capture_date_name">Incluir la fecha y la hora en los nombres de las capturas</string>
+    <string name="update_open_error">No se pudo abrir la actualización descargada.</string>
+    <string name="update_ready">La actualización {0} está lista. Abrir la actualización</string>
+    <string name="update_open">Abrir la actualización</string>
 </resources>

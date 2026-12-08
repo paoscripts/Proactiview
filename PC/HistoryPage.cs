@@ -146,6 +146,7 @@ internal sealed partial class MainWindow
 
                 void UpdateMark(bool include)
                 {
+                    PlayToggle(include);
                     if (include) marked.Add(item.Id);
                     else marked.Remove(item.Id);
                     foreach (var button in bulkActions) button.IsEnabled = marked.Count > 0;

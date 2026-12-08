@@ -13,7 +13,9 @@ Proactiview connects blind and low-vision users to Gemini 4 Live. With Proactive
 
 If a device is unavailable, check the permissions for desktop apps in Windows privacy settings. A call stays active when the window is minimized and ends when the window is closed.
 
-With the camera on, select **Take photo** or press **Ctrl+Shift+P**. With the microphone also on, you can say “Gemini, take a photo now” or “Take a photo when my whole face is in frame.” Gemini watches the live camera view for the condition and asks the app to save a recent frame in **Pictures/Proactiview**. Ask Gemini to cancel a pending request. A sound confirms the photo was saved.
+With the camera on, select **Take photo** or press **Ctrl+Shift+P**. You can also say “Gemini, take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” A sound confirms the save. Photo filenames begin with `img`, and screenshot filenames begin with `screen`. Settings lets you control automatic descriptions and date and time separately. The default folder is **Pictures/Proactiview**. Open it or choose a different folder in Settings.
+
+Proactiview checks GitHub at startup and downloads verified updates. **Open update** opens the ZIP. Close the app before replacing the executable in the same folder as your `settings.json`.
 
 ## Use the keyboard
 

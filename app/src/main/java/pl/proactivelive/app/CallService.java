@@ -9,6 +9,8 @@ import android.app.Service;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Handler;
@@ -35,6 +37,7 @@ public final class CallService extends Service implements ActiveCall.Listener {
     private ActiveCall.Listener observer;
     private ShakeGesture shake;
     private boolean saveScheduled;
+    private boolean projecting;
 
     @Override
     public void onCreate() {
@@ -80,10 +83,41 @@ public final class CallService extends Service implements ActiveCall.Listener {
             stopSelf();
             return null;
         }
-        call = new ActiveCall(this, ((ProactiviewApp) getApplication()).storage, instruction, voice,
+        call = new ActiveCall(this, ((ProactiviewApp) getApplication()).captures, instruction, voice,
                 echoProtection, microphone, camera, conversation, entries, this);
         call.start(key);
         return call;
+    }
+
+    boolean startProjection(int code, Intent consent, int width, int height, int density, boolean screenshot) {
+        if (call == null || call.ownsProjection()
+                || !(screenshot ? call.canCaptureScreenshot() : call.canShareScreen())) return false;
+        MediaProjection projection = null;
+        try {
+            projecting = true;
+            if (!refreshMediaTypes()) return false;
+            projection = getSystemService(MediaProjectionManager.class).getMediaProjection(code, consent);
+            if (projection == null) return false;
+            return screenshot ? call.startScreenshot(projection, width, height, density)
+                    : call.startScreenSharing(projection, width, height, density);
+        } catch (RuntimeException unavailable) {
+            if (projection != null) projection.stop();
+            return false;
+        } finally {
+            if (!call.ownsProjection()) onScreenSharingStopped();
+        }
+    }
+
+    @Override
+    public boolean requestScreenshotConsent() {
+        return observer != null && observer.requestScreenshotConsent();
+    }
+
+    @Override
+    public void onScreenSharingStopped() {
+        if (!projecting) return;
+        projecting = false;
+        if (call != null) refreshMediaTypes();
     }
 
     private boolean hasPermission(String permission) {
@@ -122,6 +156,7 @@ public final class CallService extends Service implements ActiveCall.Listener {
                 .build();
         if (Build.VERSION.SDK_INT >= 29) {
             int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+            if (projecting) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
             if (Build.VERSION.SDK_INT >= 30) {
                 if (microphone) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
                 if (camera) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;

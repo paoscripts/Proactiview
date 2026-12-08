@@ -144,8 +144,20 @@
     <string name="settings_unsaved">Save changes to settings?</string>
     <string name="settings_discard">Discard changes</string>
     <string name="backup_include_api_key">Include the API key</string>
-    <string name="call_photo_saved">Photo saved in Pictures/Proactiview.</string>
     <string name="call_photo">Take photo</string>
     <string name="call_photo_failed">Could not take the photo.</string>
     <string name="call_shortcut_photo_global">Allow the photo shortcut while another app is active</string>
+    <string name="capture_open">Open captured images</string>
+    <string name="capture_change">Change capture folder</string>
+    <string name="capture_default">Use the default capture folder</string>
+    <string name="capture_folder_selected">Folder selected. Save to apply.</string>
+    <string name="capture_folder_error">Could not open or change the capture folder.</string>
+    <string name="capture_photo_kind">photo</string>
+    <string name="capture_screen_kind">screenshot</string>
+    <string name="capture_saved">Image saved.</string>
+    <string name="capture_friendly_names">Use friendly names for photos and screenshots</string>
+    <string name="capture_date_name">Include the date and time in capture names</string>
+    <string name="update_open_error">Could not open the downloaded update.</string>
+    <string name="update_ready">Update {0} is ready. Open update</string>
+    <string name="update_open">Open update</string>
 </resources>

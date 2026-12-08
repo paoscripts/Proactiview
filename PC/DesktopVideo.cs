@@ -27,7 +27,7 @@ internal static class DesktopVideo
         }
     }, cancellation);
 
-    private static byte[] CapturePrimaryDisplay()
+    public static byte[] CapturePrimaryDisplay()
     {
         var width = GetSystemMetrics(PrimaryWidth);
         var height = GetSystemMetrics(PrimaryHeight);
