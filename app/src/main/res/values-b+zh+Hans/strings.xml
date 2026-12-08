@@ -91,15 +91,9 @@
     <string name="shortcut_pin">将对话快捷方式添加到主屏幕</string>
     <string name="shortcut_pin_error">启动器无法固定快捷方式。</string>
     <string name="navigate_up">向上导航</string>
-    <string name="camera_light_enable">开启相机补光灯</string>
-    <string name="camera_light_disable">关闭相机补光灯</string>
     <string name="flashlight_enable">打开手电筒</string>
     <string name="flashlight_disable">关闭手电筒</string>
-    <string name="camera_light_without_camera">请开启相机以使用补光灯。</string>
-    <string name="camera_light_missing">所选相机没有可用的补光灯。</string>
     <string name="light_unavailable">灯不可用或正在使用。</string>
-    <string name="light_on">灯已开启。</string>
-    <string name="light_off">灯已关闭。</string>
     <string name="call_media_paused">麦克风、相机和灯光已关闭。</string>
     <string name="call_media_resumed">正在恢复。</string>
     <string name="call_pause_light_error">麦克风和相机已关闭。无法关闭手电筒。</string>
@@ -140,4 +134,6 @@
     <string name="close">关闭</string>
     <string name="update_ready">更新 %1$s 已就绪。打开更新</string>
     <string name="update_install_permission">允许 Proactiview 从此来源安装应用，然后再次打开更新。</string>
+    <string name="flashlight_toggle">切换手电筒</string>
+    <string name="screen_share_toggle">切换屏幕共享</string>
 </resources>

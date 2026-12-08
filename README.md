@@ -23,6 +23,8 @@ In Settings, **Choose voice** shows Gemini voices tagged for the app language. S
 
 During a call, select **Share screen** under **More conversation controls** on Android or **Share primary screen** on Windows. The shared screen replaces camera video. Android asks which screen or app to share. Select **Stop sharing screen** or **Turn on camera** to change the source again.
 
+On Android, the **Toggle flashlight** TalkBack action uses a fixed label for both switching the light on and switching it off. Proactiview uses the active camera’s light when available or the phone’s flashlight when it can be used separately.
+
 You can switch to another app during a call. On Android, the Proactiview notification lets you reopen or end the call. On iPhone and iPad, the audio conversation continues in the background while iOS may pause camera capture. Shake the phone during the call to turn off the microphone, camera, and lights. Shake again to restore the previous state. You can disable the gesture or open **Shake sensitivity** in Settings.
 
 With the camera on, select **Take photo** during a call. On Android it is under **More conversation controls** and in the TalkBack actions for that button. The app’s menu keeps the selected control in place after a toggle. With the microphone on, try “Gemini, take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” Android asks for permission if the screen is not already shared. A name you say is kept when automatic naming is off.

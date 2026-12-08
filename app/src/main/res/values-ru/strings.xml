@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Добавить ярлык разговора на главный экран</string>
     <string name="shortcut_pin_error">Не удалось закрепить ярлык в лаунчере.</string>
     <string name="navigate_up">Перейти на уровень выше</string>
-    <string name="camera_light_enable">Включить подсветку камеры</string>
-    <string name="camera_light_disable">Выключить подсветку камеры</string>
     <string name="flashlight_enable">Включить фонарик</string>
     <string name="flashlight_disable">Выключить фонарик</string>
-    <string name="camera_light_without_camera">Включите камеру, чтобы использовать её подсветку.</string>
-    <string name="camera_light_missing">Подсветка выбранной камеры недоступна.</string>
     <string name="light_unavailable">Подсветка недоступна или уже используется.</string>
-    <string name="light_on">Свет включён.</string>
-    <string name="light_off">Свет выключен.</string>
     <string name="call_media_paused">Микрофон, камера и свет выключены.</string>
     <string name="call_media_resumed">Возобновление.</string>
     <string name="call_pause_light_error">Микрофон и камера выключены. Не удалось выключить фонарик.</string>
@@ -140,4 +134,6 @@
     <string name="close">Закрыть</string>
     <string name="update_ready">Обновление %1$s готово. Открыть обновление</string>
     <string name="update_install_permission">Разрешите Proactiview установку приложений из этого источника и снова откройте обновление.</string>
+    <string name="flashlight_toggle">Переключить фонарик</string>
+    <string name="screen_share_toggle">Переключить показ экрана</string>
 </resources>

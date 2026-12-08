@@ -94,15 +94,9 @@
     <string name="shortcut_pin">Add conversation shortcut to Home screen</string>
     <string name="shortcut_pin_error">This launcher could not pin the shortcut.</string>
     <string name="navigate_up">Navigate up</string>
-    <string name="camera_light_enable">Turn on camera light</string>
-    <string name="camera_light_disable">Turn off camera light</string>
     <string name="flashlight_enable">Turn on flashlight</string>
     <string name="flashlight_disable">Turn off flashlight</string>
-    <string name="camera_light_without_camera">Turn on the camera to use its light.</string>
-    <string name="camera_light_missing">The selected camera has no available light.</string>
     <string name="light_unavailable">The light is unavailable or in use.</string>
-    <string name="light_on">Light on.</string>
-    <string name="light_off">Light off.</string>
     <string name="call_media_paused">Microphone, camera and lights off.</string>
     <string name="call_media_resumed">Resuming.</string>
     <string name="call_pause_light_error">Microphone and camera off. Could not turn off the flashlight.</string>
@@ -143,4 +137,6 @@
     <string name="close">Close</string>
     <string name="update_ready">Update %1$s is ready. Open update</string>
     <string name="update_install_permission">Allow Proactiview to install apps from this source, then open the update again.</string>
+    <string name="flashlight_toggle">Toggle flashlight</string>
+    <string name="screen_share_toggle">Toggle screen sharing</string>
 </resources>

@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Gesprächsverknüpfung zum Startbildschirm hinzufügen</string>
     <string name="shortcut_pin_error">Der Launcher konnte die Verknüpfung nicht anheften.</string>
     <string name="navigate_up">Nach oben navigieren</string>
-    <string name="camera_light_enable">Kameralicht einschalten</string>
-    <string name="camera_light_disable">Kameralicht ausschalten</string>
     <string name="flashlight_enable">Taschenlampe einschalten</string>
     <string name="flashlight_disable">Taschenlampe ausschalten</string>
-    <string name="camera_light_without_camera">Schalten Sie die Kamera ein, um ihr Licht zu verwenden.</string>
-    <string name="camera_light_missing">Für die gewählte Kamera ist kein Licht verfügbar.</string>
     <string name="light_unavailable">Das Licht ist nicht verfügbar oder wird bereits verwendet.</string>
-    <string name="light_on">Licht eingeschaltet.</string>
-    <string name="light_off">Licht ausgeschaltet.</string>
     <string name="call_media_paused">Mikrofon, Kamera und Licht aus.</string>
     <string name="call_media_resumed">Wird fortgesetzt.</string>
     <string name="call_pause_light_error">Mikrofon und Kamera sind aus. Die Taschenlampe konnte nicht ausgeschaltet werden.</string>
@@ -140,4 +134,6 @@
     <string name="close">Schließen</string>
     <string name="update_ready">Update %1$s ist bereit. Update öffnen</string>
     <string name="update_install_permission">Erlaube Proactiview die Installation aus dieser Quelle und öffne das Update erneut.</string>
+    <string name="flashlight_toggle">Taschenlampe umschalten</string>
+    <string name="screen_share_toggle">Bildschirmfreigabe umschalten</string>
 </resources>

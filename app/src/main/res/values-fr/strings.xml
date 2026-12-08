@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Ajouter le raccourci de conversation à l’écran d’accueil</string>
     <string name="shortcut_pin_error">Le lanceur n’a pas pu épingler le raccourci.</string>
     <string name="navigate_up">Remonter d’un niveau</string>
-    <string name="camera_light_enable">Allumer la lampe de la caméra</string>
-    <string name="camera_light_disable">Éteindre la lampe de la caméra</string>
     <string name="flashlight_enable">Allumer la lampe torche</string>
     <string name="flashlight_disable">Éteindre la lampe torche</string>
-    <string name="camera_light_without_camera">Activez la caméra pour utiliser sa lampe.</string>
-    <string name="camera_light_missing">La lampe de la caméra sélectionnée est indisponible.</string>
     <string name="light_unavailable">La lampe est indisponible ou déjà utilisée.</string>
-    <string name="light_on">Lampe allumée.</string>
-    <string name="light_off">Lampe éteinte.</string>
     <string name="call_media_paused">Micro, caméra et lumières désactivés.</string>
     <string name="call_media_resumed">Reprise.</string>
     <string name="call_pause_light_error">Le micro et la caméra sont désactivés. Impossible d’éteindre la lampe torche.</string>
@@ -140,4 +134,6 @@
     <string name="close">Fermer</string>
     <string name="update_ready">La mise à jour %1$s est prête. Ouvrir la mise à jour</string>
     <string name="update_install_permission">Autorisez Proactiview à installer des applications depuis cette source, puis rouvrez la mise à jour.</string>
+    <string name="flashlight_toggle">Activer ou désactiver la lampe torche</string>
+    <string name="screen_share_toggle">Activer ou désactiver le partage d’écran</string>
 </resources>

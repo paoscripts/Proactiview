@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Dodaj skrót do rozmowy na ekranie głównym</string>
     <string name="shortcut_pin_error">Launcher nie mógł przypiąć skrótu.</string>
     <string name="navigate_up">Przejdź wyżej</string>
-    <string name="camera_light_enable">Włącz lampę aparatu</string>
-    <string name="camera_light_disable">Wyłącz lampę aparatu</string>
     <string name="flashlight_enable">Włącz latarkę</string>
     <string name="flashlight_disable">Wyłącz latarkę</string>
-    <string name="camera_light_without_camera">Włącz aparat, aby użyć jego lampy.</string>
-    <string name="camera_light_missing">Wybrany aparat nie ma dostępnej lampy.</string>
     <string name="light_unavailable">Światło jest niedostępne lub zajęte.</string>
-    <string name="light_on">Światło włączone.</string>
-    <string name="light_off">Światło wyłączone.</string>
     <string name="call_media_paused">Mikrofon, kamera i światło wyłączone.</string>
     <string name="call_media_resumed">Koniec pauzy.</string>
     <string name="call_pause_light_error">Mikrofon i aparat wyłączone. Nie udało się wyłączyć latarki.</string>
@@ -140,4 +134,6 @@
     <string name="close">Zamknij</string>
     <string name="update_ready">Aktualizacja %1$s jest gotowa. Otwórz aktualizację</string>
     <string name="update_install_permission">Zezwól Proactiview na instalowanie z tego źródła, a potem ponownie otwórz aktualizację.</string>
+    <string name="flashlight_toggle">Przełącz latarkę</string>
+    <string name="screen_share_toggle">Przełącz udostępnianie ekranu</string>
 </resources>

@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Tambahkan pintasan percakapan ke layar utama</string>
     <string name="shortcut_pin_error">Peluncur tidak dapat menyematkan pintasan.</string>
     <string name="navigate_up">Naik satu tingkat</string>
-    <string name="camera_light_enable">Nyalakan lampu kamera</string>
-    <string name="camera_light_disable">Matikan lampu kamera</string>
     <string name="flashlight_enable">Nyalakan senter</string>
     <string name="flashlight_disable">Matikan senter</string>
-    <string name="camera_light_without_camera">Aktifkan kamera untuk menggunakan lampunya.</string>
-    <string name="camera_light_missing">Kamera yang dipilih tidak memiliki lampu yang tersedia.</string>
     <string name="light_unavailable">Lampu tidak tersedia atau sedang digunakan.</string>
-    <string name="light_on">Lampu menyala.</string>
-    <string name="light_off">Lampu mati.</string>
     <string name="call_media_paused">Mikrofon, kamera, dan lampu mati.</string>
     <string name="call_media_resumed">Melanjutkan.</string>
     <string name="call_pause_light_error">Mikrofon dan kamera mati. Senter tidak dapat dimatikan.</string>
@@ -140,4 +134,6 @@
     <string name="close">Tutup</string>
     <string name="update_ready">Pembaruan %1$s siap. Buka pembaruan</string>
     <string name="update_install_permission">Izinkan Proactiview memasang aplikasi dari sumber ini, lalu buka pembaruan lagi.</string>
+    <string name="flashlight_toggle">Aktifkan atau nonaktifkan senter</string>
+    <string name="screen_share_toggle">Aktifkan atau nonaktifkan berbagi layar</string>
 </resources>

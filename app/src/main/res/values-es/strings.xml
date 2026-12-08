@@ -91,15 +91,9 @@
     <string name="shortcut_pin">Añadir acceso a la conversación a la pantalla de inicio</string>
     <string name="shortcut_pin_error">El iniciador no pudo fijar el acceso directo.</string>
     <string name="navigate_up">Subir un nivel</string>
-    <string name="camera_light_enable">Encender la luz de la cámara</string>
-    <string name="camera_light_disable">Apagar la luz de la cámara</string>
     <string name="flashlight_enable">Encender la linterna</string>
     <string name="flashlight_disable">Apagar la linterna</string>
-    <string name="camera_light_without_camera">Activa la cámara para usar su luz.</string>
-    <string name="camera_light_missing">La cámara seleccionada no tiene luz disponible.</string>
     <string name="light_unavailable">La luz no está disponible o está en uso.</string>
-    <string name="light_on">Luz encendida.</string>
-    <string name="light_off">Luz apagada.</string>
     <string name="call_media_paused">Micrófono, cámara y luces apagados.</string>
     <string name="call_media_resumed">Reanudando.</string>
     <string name="call_pause_light_error">Micrófono y cámara apagados. No se pudo apagar la linterna.</string>
@@ -140,4 +134,6 @@
     <string name="close">Cerrar</string>
     <string name="update_ready">La actualización %1$s está lista. Abrir la actualización</string>
     <string name="update_install_permission">Permite que Proactiview instale aplicaciones de esta fuente y vuelve a abrir la actualización.</string>
+    <string name="flashlight_toggle">Activar o desactivar la linterna</string>
+    <string name="screen_share_toggle">Activar o desactivar la pantalla compartida</string>
 </resources>

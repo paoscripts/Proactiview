@@ -114,7 +114,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private record SettingsValues(String voice, String instruction, boolean echoProtection,
                                   boolean shakeEnabled, int sensitivity) {}
     private record HistoryAction(int id, int label, Runnable handler) {}
-    private record CallOption(int id, int label, boolean enabled, Runnable action) {}
+    private record CallOption(int id, int actionLabel, int menuLabel, boolean enabled, Runnable action) {}
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private ExecutorService storage;
@@ -1288,14 +1288,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 if (call == null) return;
                 for (CallOption option : callOptions()) {
-                    info.addAction(new AccessibilityNodeInfo.AccessibilityAction(option.id(), getText(option.label())));
+                    // TalkBack matches the selected action by its ID and label on the next activation.
+                    info.addAction(new AccessibilityNodeInfo.AccessibilityAction(option.id(), getText(option.actionLabel())));
                 }
             }
 
             @Override
             public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
                 if (action == R.id.call_option_photo || action == R.id.call_option_flashlight
-                        || action == R.id.call_option_light || action == R.id.call_option_screen) {
+                        || action == R.id.call_option_screen) {
                     ActiveCall source = call;
                     host.post(() -> {
                         if (host.isAttachedToWindow()) runCallOption(source, action);
@@ -1320,13 +1321,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private List<CallOption> callOptions() {
         boolean available = !call.isMediaPaused();
         return List.of(
-                new CallOption(R.id.call_option_photo, R.string.call_photo, call.canTakePhoto(), call::takePhoto),
-                new CallOption(R.id.call_option_flashlight, call.flashlightOn() ? R.string.flashlight_disable
-                        : R.string.flashlight_enable, available, () -> toggleLight(true)),
-                new CallOption(R.id.call_option_light, call.cameraLightOn() ? R.string.camera_light_disable
-                        : R.string.camera_light_enable, available && call.cameraState == ActiveCall.MediaState.ON, () -> toggleLight(false)),
-                new CallOption(R.id.call_option_screen, call.isSharingScreen() ? R.string.screen_share_stop
-                        : R.string.screen_share_start, available && (call.isSharingScreen() || call.canShareScreen()), this::toggleScreenSharing));
+                new CallOption(R.id.call_option_photo, R.string.call_photo, R.string.call_photo, call.canTakePhoto(), call::takePhoto),
+                new CallOption(R.id.call_option_flashlight, R.string.flashlight_toggle,
+                        call.flashlightOn() ? R.string.flashlight_disable : R.string.flashlight_enable,
+                        available, this::toggleFlashlight),
+                new CallOption(R.id.call_option_screen, R.string.screen_share_toggle,
+                        call.isSharingScreen() ? R.string.screen_share_stop : R.string.screen_share_start,
+                        available && (call.isSharingScreen() || call.canShareScreen()), this::toggleScreenSharing));
     }
 
     private void showCallOptions() {
@@ -1334,7 +1335,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         ActiveCall source = call;
         LinearLayout items = column();
         for (CallOption option : callOptions()) {
-            Button item = button(option.label(), ButtonStyle.SECONDARY, () -> runCallOption(source, option.id()));
+            Button item = button(option.menuLabel(), ButtonStyle.SECONDARY, () -> runCallOption(source, option.id()));
             callMenuButtons.put(option.id(), item);
             add(items, item, 4);
         }
@@ -1418,11 +1419,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         }
     }
 
-    private void toggleLight(boolean flashlight) {
-        boolean enable = !(flashlight ? call.flashlightOn() : call.cameraLightOn());
-        ActiveCall.LightResult result = call.setLight(flashlight, enable);
-        setNotice(result == ActiveCall.LightResult.APPLIED
-                ? (enable ? R.string.light_on : R.string.light_off) : result.message);
+    private void toggleFlashlight() {
+        ActiveCall.LightResult result = call.setFlashlight(!call.flashlightOn());
+        if (result != ActiveCall.LightResult.APPLIED) {
+            if (callControlsMenu != null) Toast.makeText(this, result.message, Toast.LENGTH_SHORT).show();
+            else setNotice(result.message);
+        }
     }
 
     @Override
@@ -1432,7 +1434,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         microphoneButton.setEnabled(controlsEnabled);
         cameraButton.setEnabled(controlsEnabled);
         if (callControlsMenu != null) {
-            for (CallOption option : callOptions()) textIfChanged(callMenuButtons.get(option.id()), option.label());
+            for (CallOption option : callOptions()) textIfChanged(callMenuButtons.get(option.id()), option.menuLabel());
         }
         rearLens.setEnabled(controlsEnabled && !call.isSharingScreen());
         frontLens.setEnabled(controlsEnabled && !call.isSharingScreen());

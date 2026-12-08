@@ -91,15 +91,9 @@
     <string name="shortcut_pin">إضافة اختصار المحادثة إلى الشاشة الرئيسية</string>
     <string name="shortcut_pin_error">تعذر على مشغّل التطبيقات تثبيت الاختصار.</string>
     <string name="navigate_up">انتقال لأعلى</string>
-    <string name="camera_light_enable">تشغيل ضوء الكاميرا</string>
-    <string name="camera_light_disable">إطفاء ضوء الكاميرا</string>
     <string name="flashlight_enable">تشغيل المصباح</string>
     <string name="flashlight_disable">إطفاء المصباح</string>
-    <string name="camera_light_without_camera">شغّل الكاميرا لاستخدام ضوئها.</string>
-    <string name="camera_light_missing">ضوء الكاميرا المحددة غير متاح.</string>
     <string name="light_unavailable">الضوء غير متاح أو قيد الاستخدام.</string>
-    <string name="light_on">تم تشغيل الضوء.</string>
-    <string name="light_off">تم إطفاء الضوء.</string>
     <string name="call_media_paused">الميكروفون والكاميرا والإضاءة متوقفة.</string>
     <string name="call_media_resumed">جارٍ الاستئناف.</string>
     <string name="call_pause_light_error">تم إيقاف الميكروفون والكاميرا. تعذر إطفاء المصباح.</string>
@@ -140,4 +134,6 @@
     <string name="close">إغلاق</string>
     <string name="update_ready">التحديث %1$s جاهز. فتح التحديث</string>
     <string name="update_install_permission">اسمح لـ Proactiview بتثبيت التطبيقات من هذا المصدر، ثم افتح التحديث مرة أخرى.</string>
+    <string name="flashlight_toggle">تبديل تشغيل المصباح</string>
+    <string name="screen_share_toggle">تبديل مشاركة الشاشة</string>
 </resources>

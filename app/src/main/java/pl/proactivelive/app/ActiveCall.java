@@ -20,13 +20,11 @@ import java.util.function.Consumer;
 final class ActiveCall implements GeminiLive.Listener {
     enum MediaState { OFF, STARTING, ON, ERROR }
 
-    private record MediaBeforePause(boolean microphone, boolean camera, boolean cameraLight, boolean flashlight) {}
+    private record MediaBeforePause(boolean microphone, boolean camera, boolean flashlight) {}
     private record PendingScreenshot(String name, boolean userNamed, Consumer<CallPhoto.Result> complete) {}
 
     enum LightResult {
         APPLIED(0, null),
-        CAMERA_INACTIVE(R.string.camera_light_without_camera, "The camera is not sharing video"),
-        NO_CAMERA_LIGHT(R.string.camera_light_missing, "The selected camera has no available light"),
         UNAVAILABLE(R.string.light_unavailable, "The light is missing, busy, or unavailable on this device");
 
         final int message;
@@ -90,7 +88,6 @@ final class ActiveCall implements GeminiLive.Listener {
     private volatile int screenToken;
     private String apiKey;
     private MediaBeforePause paused;
-    private boolean restoreCameraLight;
     private boolean restoreFlashlight;
     private boolean savingPhoto;
 
@@ -138,12 +135,11 @@ final class ActiveCall implements GeminiLive.Listener {
     void setCamera(boolean enabled) {
         if (isMediaPaused()) return;
         if (enabled) stopScreenSharing(false);
-        restoreCameraLight = false;
         stopCamera();
         cameraState = enabled ? MediaState.STARTING : MediaState.OFF;
         cameraEnableCue = enabled;
         if (enabled && connected) startCamera();
-        if (!enabled) restoreLights();
+        if (!enabled) restoreLight();
         if (!enabled) sounds.play(CallSounds.Cue.DISABLE);
         listener.onStateChanged();
     }
@@ -158,10 +154,8 @@ final class ActiveCall implements GeminiLive.Listener {
             resumeInputs();
             return;
         }
-        paused = new MediaBeforePause(wantsMicrophone(), wantsCamera(), cameraLightOn() || restoreCameraLight,
-                restoreFlashlight || (!flashlightUsesCamera() && flashlight.isOn()));
+        paused = new MediaBeforePause(wantsMicrophone(), wantsCamera(), flashlightOn() || restoreFlashlight);
         cancelScreenshot("The call inputs were paused");
-        restoreCameraLight = false;
         restoreFlashlight = false;
         if (screenFeed != null) {
             try { screenFeed.setPaused(true); }
@@ -187,7 +181,6 @@ final class ActiveCall implements GeminiLive.Listener {
         paused = null;
         microphoneState = previous.microphone() ? MediaState.STARTING : MediaState.OFF;
         cameraState = previous.camera() ? MediaState.STARTING : MediaState.OFF;
-        restoreCameraLight = previous.cameraLight();
         restoreFlashlight = previous.flashlight();
         sounds.play(CallSounds.Cue.SHAKE_ON);
         listener.onMediaNotice(R.string.call_media_resumed);
@@ -198,59 +191,55 @@ final class ActiveCall implements GeminiLive.Listener {
             try { screenFeed.setPaused(false); }
             catch (RuntimeException error) { stopScreenSharing(false); }
         }
-        if (!wantsCamera()) restoreLights();
+        if (!wantsCamera()) restoreLight();
         listener.onStateChanged();
     }
 
-    private void restoreLights() {
-        boolean cameraLight = restoreCameraLight;
-        boolean torch = restoreFlashlight;
-        restoreCameraLight = false;
-        restoreFlashlight = false;
-        boolean cameraRestored = !cameraLight || setLight(false, true, false) == LightResult.APPLIED;
-        boolean torchRestored = !torch || setLight(true, true, false) == LightResult.APPLIED;
-        if (!cameraRestored || !torchRestored) listener.onMediaNotice(R.string.light_unavailable);
-    }
-
-    boolean cameraLightOn() {
-        return camera != null && camera.lightOn();
+    private void restoreLight() {
+        if (restoreFlashlight && setFlashlight(true, false) != LightResult.APPLIED) {
+            listener.onMediaNotice(R.string.light_unavailable);
+        }
     }
 
     boolean flashlightOn() {
-        return flashlightUsesCamera() ? cameraLightOn() : flashlight.isOn();
+        return (camera != null && camera.lightOn()) || (!flashlightUsesCamera() && flashlight.isOn());
     }
 
     private boolean flashlightUsesCamera() {
         return camera != null && camera.usesCamera(flashlight.cameraId);
     }
 
-    LightResult setLight(boolean useFlashlight, boolean enabled) {
-        return setLight(useFlashlight, enabled, true);
+    LightResult setFlashlight(boolean enabled) {
+        return setFlashlight(enabled, true);
     }
 
-    private LightResult setLight(boolean useFlashlight, boolean enabled, boolean cue) {
+    private LightResult setFlashlight(boolean enabled, boolean cue) {
         if (closed || isMediaPaused()) return LightResult.UNAVAILABLE;
-        boolean previous = useFlashlight ? flashlightOn() : cameraLightOn();
-        if (useFlashlight) restoreFlashlight = false;
-        else restoreCameraLight = false;
+        boolean previous = flashlightOn();
+        restoreFlashlight = false;
         boolean applied;
-        if (useFlashlight && !flashlightUsesCamera()) {
-            applied = flashlight.setEnabled(enabled);
+        if (!enabled) {
+            boolean cameraOff = camera == null || !camera.lightOn() || camera.setLight(false);
+            boolean flashlightOff = flashlightUsesCamera() || flashlight.turnOff();
+            applied = cameraOff && flashlightOff;
+        } else if (previous) {
+            return LightResult.APPLIED;
+        } else if (cameraState == MediaState.ON && camera != null && camera.canSetLight()) {
+            applied = camera.setLight(true);
         } else {
-            if (cameraState != MediaState.ON) return LightResult.CAMERA_INACTIVE;
-            if (camera == null || !camera.canSetLight()) return LightResult.NO_CAMERA_LIGHT;
-            applied = camera.setLight(enabled);
+            applied = !flashlightUsesCamera() && flashlight.setEnabled(true);
         }
-        if (!applied) return LightResult.UNAVAILABLE;
-        if (cue && previous != enabled) sounds.play(enabled ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
+        if (cue && previous != flashlightOn()) {
+            sounds.play(flashlightOn() ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
+        }
         listener.onStateChanged();
-        return LightResult.APPLIED;
+        return applied ? LightResult.APPLIED : LightResult.UNAVAILABLE;
     }
 
     @Override
-    public String onLightRequested(boolean flashlight, boolean enabled) {
+    public String onLightRequested(boolean enabled) {
         if (!connected || !microphoneStreaming) return "Live voice input is paused or unavailable";
-        return setLight(flashlight, enabled).error;
+        return setFlashlight(enabled).error;
     }
 
     @Override
@@ -396,9 +385,9 @@ final class ActiveCall implements GeminiLive.Listener {
             source.close();
             return false;
         }
-        restoreCameraLight = false;
         stopCamera();
         cameraState = MediaState.OFF;
+        restoreLight();
         screenToken = gemini.replaceCamera();
         screenFeed = source;
         sounds.play(CallSounds.Cue.ENABLE);
@@ -480,7 +469,7 @@ final class ActiveCall implements GeminiLive.Listener {
             stopCamera();
             cameraState = MediaState.ERROR;
             cameraEnableCue = false;
-            restoreLights();
+            restoreLight();
             listener.onStateChanged();
         };
         camera = new CameraFeed(context, frontCamera, jpeg -> gemini.video(token, jpeg), () -> {
@@ -488,7 +477,7 @@ final class ActiveCall implements GeminiLive.Listener {
             cameraState = MediaState.ON;
             if (cameraEnableCue) sounds.play(CallSounds.Cue.ENABLE);
             cameraEnableCue = false;
-            restoreLights();
+            restoreLight();
             listener.onStateChanged();
         }, unavailable);
         camera.start();

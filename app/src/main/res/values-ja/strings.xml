@@ -91,15 +91,9 @@
     <string name="shortcut_pin">ホーム画面に会話のショートカットを追加</string>
     <string name="shortcut_pin_error">ランチャーでショートカットを固定できませんでした。</string>
     <string name="navigate_up">上の階層に移動</string>
-    <string name="camera_light_enable">カメラライトをオンにする</string>
-    <string name="camera_light_disable">カメラライトをオフにする</string>
     <string name="flashlight_enable">懐中電灯をオンにする</string>
     <string name="flashlight_disable">懐中電灯をオフにする</string>
-    <string name="camera_light_without_camera">ライトを使うにはカメラをオンにしてください。</string>
-    <string name="camera_light_missing">選択したカメラには利用できるライトがありません。</string>
     <string name="light_unavailable">ライトは利用できないか、使用中です。</string>
-    <string name="light_on">ライトをオンにしました。</string>
-    <string name="light_off">ライトをオフにしました。</string>
     <string name="call_media_paused">マイク、カメラ、ライトをオフにしました。</string>
     <string name="call_media_resumed">再開します。</string>
     <string name="call_pause_light_error">マイクとカメラはオフです。懐中電灯をオフにできませんでした。</string>
@@ -140,4 +134,6 @@
     <string name="close">閉じる</string>
     <string name="update_ready">更新 %1$s の準備ができました。更新を開く</string>
     <string name="update_install_permission">Proactiview にこの提供元からのインストールを許可し、もう一度更新を開いてください。</string>
+    <string name="flashlight_toggle">懐中電灯のオンとオフを切り替える</string>
+    <string name="screen_share_toggle">画面共有のオンとオフを切り替える</string>
 </resources>

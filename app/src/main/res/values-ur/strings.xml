@@ -91,15 +91,9 @@
     <string name="shortcut_pin">ہوم اسکرین پر گفتگو کا شارٹ کٹ شامل کریں</string>
     <string name="shortcut_pin_error">لانچر شارٹ کٹ پن نہیں کر سکا۔</string>
     <string name="navigate_up">اوپر جائیں</string>
-    <string name="camera_light_enable">کیمرے کی لائٹ آن کریں</string>
-    <string name="camera_light_disable">کیمرے کی لائٹ بند کریں</string>
     <string name="flashlight_enable">ٹارچ آن کریں</string>
     <string name="flashlight_disable">ٹارچ بند کریں</string>
-    <string name="camera_light_without_camera">لائٹ استعمال کرنے کے لیے کیمرہ آن کریں۔</string>
-    <string name="camera_light_missing">منتخب کیمرے کی لائٹ دستیاب نہیں ہے۔</string>
     <string name="light_unavailable">لائٹ دستیاب نہیں ہے یا استعمال میں ہے۔</string>
-    <string name="light_on">لائٹ آن ہے۔</string>
-    <string name="light_off">لائٹ بند ہے۔</string>
     <string name="call_media_paused">مائیکروفون، کیمرہ اور لائٹس بند ہیں۔</string>
     <string name="call_media_resumed">دوبارہ شروع ہو رہا ہے۔</string>
     <string name="call_pause_light_error">مائیکروفون اور کیمرہ بند ہیں۔ ٹارچ بند نہیں ہو سکی۔</string>
@@ -140,4 +134,6 @@
     <string name="close">بند کریں</string>
     <string name="update_ready">اپ ڈیٹ %1$s تیار ہے۔ اپ ڈیٹ کھولیں</string>
     <string name="update_install_permission">Proactiview کو اس ذریعے سے ایپس انسٹال کرنے کی اجازت دیں اور اپ ڈیٹ پھر کھولیں۔</string>
+    <string name="flashlight_toggle">ٹارچ آن یا آف کریں</string>
+    <string name="screen_share_toggle">اسکرین شیئرنگ آن یا آف کریں</string>
 </resources>
