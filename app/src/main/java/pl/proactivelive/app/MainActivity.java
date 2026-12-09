@@ -564,7 +564,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         echoProtection.setTextSize(17);
         echoProtection.setMinHeight(dp(48));
         echoProtection.setChecked(previous.echoProtection());
-        echoProtection.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
         add(content, echoProtection, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
 
@@ -588,7 +587,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             level.setEnabled(previous.shakeEnabled());
         }
         sensitivity.check(levels.get(previous.sensitivity()).getId());
-        sensitivity.setOnCheckedChangeListener((group, selected) -> playToggle(true));
         sensitivity.setVisibility(View.GONE);
         Button sensitivityButton = button(R.string.shake_sensitivity, ButtonStyle.SECONDARY, null);
         sensitivityButton.setEnabled(previous.shakeEnabled());
@@ -596,12 +594,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             boolean expanded = sensitivity.getVisibility() == View.VISIBLE;
             sensitivity.setVisibility(expanded ? View.GONE : View.VISIBLE);
             sensitivityButton.setText(expanded ? R.string.shake_sensitivity : R.string.shake_sensitivity_hide);
-            playToggle(!expanded);
         });
         add(content, sensitivityButton, 4);
         add(content, sensitivity, 0);
         shakeEnabled.setOnCheckedChangeListener((view, enabled) -> {
-            playToggle(enabled);
             sensitivityButton.setEnabled(enabled);
             levels.forEach(level -> level.setEnabled(enabled));
             if (!enabled) {
@@ -632,7 +628,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         includeKey.setTextSize(17);
         includeKey.setMinHeight(dp(48));
         includeKey.setChecked(true);
-        includeKey.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
         add(content, includeKey, 8);
         add(content, button(R.string.backup_export, ButtonStyle.SECONDARY,
                 () -> pickBackup(includeKey.isChecked() ? EXPORT_BACKUP_WITH_KEY : EXPORT_BACKUP)), 0);
@@ -833,7 +828,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         option.setTextSize(17);
         option.setMinHeight(dp(48));
         option.setChecked(initial);
-        option.setOnCheckedChangeListener((view, enabled) -> playToggle(enabled));
         add(content, option, top);
         return option;
     }
@@ -861,10 +855,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         // Some devices provide a file manager that can open only its home screen from an app.
         try { startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_FILES)); }
         catch (ActivityNotFoundException | SecurityException error) { setNotice(R.string.capture_folder_error); }
-    }
-
-    private void playToggle(boolean enabled) {
-        CallSounds.get(this).play(enabled ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
     }
 
     @SuppressWarnings("deprecation")
@@ -1465,7 +1455,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         boolean expand = transcriptPanel.getVisibility() != View.VISIBLE;
         transcriptPanel.setVisibility(expand ? View.VISIBLE : View.GONE);
         transcriptButton.setText(expand ? R.string.hide_transcript : R.string.show_transcript);
-        if (sound) playToggle(expand);
+        if (sound && call != null) {
+            CallSounds.get(this).play(expand ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
+        }
         if (expand) renderLiveTranscript();
     }
 
@@ -1647,7 +1639,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             item.setMinHeight(dp(56));
             item.setChecked(selectedConversations.contains(conversation.id()));
             item.setOnCheckedChangeListener((view, checked) -> {
-                playToggle(checked);
                 if (checked) selectedConversations.add(conversation.id());
                 else selectedConversations.remove(conversation.id());
                 delete.setEnabled(!selectedConversations.isEmpty());

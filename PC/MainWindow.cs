@@ -328,9 +328,9 @@ internal sealed partial class MainWindow : Window
         expander.Expanded += (_, _) =>
         {
             liveTranscript.ShowTranscript(call.Conversation, strings, follow: true);
-            PlayToggle(true);
+            PlayTranscriptToggle(true);
         };
-        expander.Collapsed += (_, _) => PlayToggle(false);
+        expander.Collapsed += (_, _) => PlayTranscriptToggle(false);
         devices.SelectionChanged += (_, _) =>
         {
             if (devices.SelectedItem is not CameraDevice device || device == call.SelectedCamera) return;
@@ -439,14 +439,13 @@ internal sealed partial class MainWindow : Window
 
     private void Announce(string key) => SetStatus(strings[key]);
 
-    private void PlayToggle(bool enabled)
+    private void PlayTranscriptToggle(bool expanded)
     {
+        if (activeCall is null || output is null) return;
         try
         {
-            output ??= new CallOutput();
             output.Start();
-            output.Play(enabled ? Cue.Enable : Cue.Disable);
-            if (activeCall is null) outputIdle.Start();
+            output.Play(expanded ? Cue.Enable : Cue.Disable);
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException or NAudio.MmException) { }
     }

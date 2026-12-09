@@ -72,8 +72,6 @@ internal sealed partial class MainWindow
             Margin = new Thickness(0, 12, 0, 4)
         };
         AutomationProperties.SetHelpText(echo, strings["echo_protection_info"]);
-        echo.Checked += (_, _) => PlayToggle(true);
-        echo.Unchecked += (_, _) => PlayToggle(false);
         content.Children.Add(echo);
         content.Children.Add(new TextBlock
         {
@@ -134,8 +132,6 @@ internal sealed partial class MainWindow
         {
             var option = new CheckBox { Content = strings[keyName], IsChecked = initial, Margin = new Thickness(0, 4, 0, 4) };
             AutomationProperties.SetName(option, strings[keyName]);
-            option.Checked += (_, _) => PlayToggle(true);
-            option.Unchecked += (_, _) => PlayToggle(false);
             content.Children.Add(option);
             return option;
         }
@@ -302,7 +298,6 @@ internal sealed partial class MainWindow
         var section = Button("call_shortcuts", () =>
         {
             content.Visibility = content.Visibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
-            PlayToggle(content.Visibility == Visibility.Visible);
         });
         section.Click += (_, _) => SetButtonText(section,
             strings[content.Visibility == Visibility.Visible ? "call_shortcuts_hide" : "call_shortcuts"]);
@@ -334,8 +329,6 @@ internal sealed partial class MainWindow
                 Content = strings[scopeName], IsChecked = initial.Global, Margin = new Thickness(0, 0, 0, 10)
             };
             AutomationProperties.SetName(global, strings[scopeName]);
-            global.Checked += (_, _) => PlayToggle(true);
-            global.Unchecked += (_, _) => PlayToggle(false);
             UpdateLabel();
             change.Click += (_, _) => CaptureShortcut(actionName, replacement =>
             {
