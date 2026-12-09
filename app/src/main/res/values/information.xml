@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Help</string>
+    <string name="share_conversation">Share conversation</string>
+    <string name="share_error">Could not share the conversation.</string>
+    <string name="whats_new">What’s new</string>
+    <string name="whats_new_version">What’s new in %1$s</string>
+    <string name="help_mobile">Mobile tips</string>
+    <string name="help_shake">Shake during a call to pause the microphone, camera and flashlight. Shake again to restore the previous state. You can turn the gesture off or change its sensitivity in Settings.</string>
+    <string name="help_history_mobile">In History or Favorites, use the screen reader actions on a conversation or touch and hold it. You can continue, rename, share, add or remove a favorite, delete, or select several conversations.</string>
+    <string name="help_controls_mobile">More conversation controls lets you take a photo, toggle the flashlight and start or stop screen sharing. The screen reader actions on that button run these controls directly without opening the menu.</string>
+    <string name="help_voice">Voice commands during a call</string>
+    <string name="help_voice_examples">“End this call.”\n“Take a photo now.”\n“Take a photo when my whole face is in the frame.”\n“Take a screenshot.”\n“Tell me when the screen lights up.”\n“Search the web for where I can buy something like this.”</string>
+    <string name="help_voice_light">“Turn the flashlight on.”\n“Turn the flashlight off.”</string>
+    <string name="release_notes">Share conversations as plain text.\nSearch the web by voice during a call.\nHelp on the home screen lists tips and voice commands.\nGemini watches silently when you ask to be notified about an event, then speaks once it happens.\nThe flashlight turns on if the rear-camera view is very dark at the start of a call.\nHelp explains the actions on More conversation controls.</string>
+</resources>

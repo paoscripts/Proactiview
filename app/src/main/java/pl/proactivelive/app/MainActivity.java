@@ -30,6 +30,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.LocaleList;
+import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.text.InputType;
 import android.util.DisplayMetrics;
@@ -108,7 +109,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final int SUBTLE = 0xffe6efe9;
     private static final int DANGER = 0xff952c36;
 
-    private enum Screen { HOME, WELCOME, SETTINGS, CALL, HISTORY, CONVERSATION }
+    private enum Screen { HOME, WELCOME, SETTINGS, CALL, HISTORY, CONVERSATION, HELP, WHATS_NEW }
     private enum ButtonStyle { PRIMARY, SECONDARY, DANGER }
 
     private record SettingsValues(String voice, String instruction, boolean echoProtection,
@@ -146,7 +147,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private String captureFolderDraft;
     private TextView captureFolderPath;
     private ReleaseUpdater.Download downloadedUpdate;
+    private long checkedForUpdateAt = -1;
     private Button updateButton;
+    private String installedVersion = "";
+    private boolean releaseNotesPending;
+    private boolean automaticReleaseNotes;
     private AlertDialog callControlsMenu;
     private final Map<Integer, Button> callMenuButtons = new LinkedHashMap<>();
     private final ServiceConnection callServiceConnection = new ServiceConnection() {
@@ -214,14 +219,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         voicePreview = new VoicePreview(voiceCache, voiceRequests);
         preferences = keys.preferences();
         migrateSettings();
+        readInstalledVersion();
         ProactiviewApp app = (ProactiviewApp) getApplication();
         history = app.history;
         storage = app.storage;
-        ReleaseUpdater.check(this, update -> {
-            if (destroyed) return;
-            downloadedUpdate = update;
-            updateUpdateButton();
-        });
         restoreCallTranscript = state != null && state.getBoolean("callTranscriptExpanded");
         screenShareRequest = state == null ? null : state.getString("screenShareRequest");
         screenshotRequest = state != null && state.getBoolean("screenshotRequest");
@@ -262,6 +263,14 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 showHistory(state.getBoolean("favoritesOnly"), 0);
                 return;
             }
+            if (Screen.HELP.name().equals(savedScreen)) {
+                showHelp();
+                return;
+            }
+            if (Screen.WHATS_NEW.name().equals(savedScreen)) {
+                showWhatsNew(state.getBoolean("automaticReleaseNotes"));
+                return;
+            }
         }
         showInitialPage(0);
     }
@@ -281,6 +290,20 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         editor.putBoolean(SETTINGS_MIGRATED, true).apply();
     }
 
+    @SuppressWarnings("deprecation")
+    private void readInstalledVersion() {
+        try {
+            var installed = getPackageManager().getPackageInfo(getPackageName(), 0);
+            installedVersion = installed.versionName;
+            String previous = preferences.getString("last_run_version", null);
+            releaseNotesPending = previous == null ? installed.lastUpdateTime > installed.firstInstallTime
+                    : !installedVersion.equals(previous);
+            if (previous == null && !releaseNotesPending) {
+                preferences.edit().putString("last_run_version", installedVersion).apply();
+            }
+        } catch (PackageManager.NameNotFoundException ignored) { }
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -291,9 +314,21 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @Override
     protected void onPostResume() {
         super.onPostResume();
+        checkForUpdate();
         applyScreenConsent();
         if (callPermissionsReady) connect();
         processShortcut();
+    }
+
+    private void checkForUpdate() {
+        long now = SystemClock.elapsedRealtime();
+        if (checkedForUpdateAt >= 0 && now - checkedForUpdateAt < 15 * 60_000) return;
+        checkedForUpdateAt = now;
+        ReleaseUpdater.check(this, update -> {
+            if (destroyed) return;
+            downloadedUpdate = update;
+            updateUpdateButton();
+        });
     }
 
     @Override
@@ -326,6 +361,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         state.putString("screen", screen.name());
         state.putBoolean("startAfterKey", startAfterKey);
         state.putBoolean("favoritesOnly", favoritesOnly);
+        state.putBoolean("automaticReleaseNotes", automaticReleaseNotes);
         state.putString("screenShareRequest", screenShareRequest);
         state.putBoolean("screenshotRequest", screenshotRequest);
         if (screen == Screen.CALL) {
@@ -382,6 +418,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             }
             case CONVERSATION -> showHistory(favoritesOnly, 0);
             case CALL -> finishCall(R.string.call_ended);
+            case HELP -> showHome(0);
+            case WHATS_NEW -> leaveWhatsNew();
         }
     }
 
@@ -414,7 +452,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void showInitialPage(int message) {
-        if (needsWelcome()) showWelcome(false, message);
+        if (releaseNotesPending && !pendingShortcut) showWhatsNew(true);
+        else if (needsWelcome()) showWelcome(false, message);
         else showHome(message);
     }
 
@@ -457,6 +496,34 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         addUpdateButton();
     }
 
+    private void showHelp() {
+        screen(Screen.HELP, R.string.help, true);
+        add(content, heading(R.string.help, 24), 0);
+        add(content, heading(R.string.help_mobile, 20), 8);
+        add(content, label(R.string.help_shake, 16), 0);
+        add(content, label(R.string.help_history_mobile, 16), 8);
+        add(content, label(R.string.help_controls_mobile, 16), 8);
+        add(content, heading(R.string.help_voice, 20), 16);
+        add(content, label(R.string.help_voice_examples, 16), 0);
+        add(content, label(R.string.help_voice_light, 16), 8);
+        add(content, button(R.string.whats_new, ButtonStyle.SECONDARY, () -> showWhatsNew(false)), 16);
+    }
+
+    private void showWhatsNew(boolean automatic) {
+        automaticReleaseNotes = automatic;
+        screen(Screen.WHATS_NEW, R.string.whats_new, true);
+        add(content, heading(getString(R.string.whats_new_version, installedVersion), 24), 0);
+        add(content, label(R.string.release_notes, 16), 4);
+    }
+
+    private void leaveWhatsNew() {
+        if (automaticReleaseNotes) {
+            releaseNotesPending = false;
+            preferences.edit().putString("last_run_version", installedVersion).apply();
+            showInitialPage(0);
+        } else showHelp();
+    }
+
     private void showHome(int message) {
         pendingConversation = null;
         homeNotice = message;
@@ -467,6 +534,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, button(R.string.history, ButtonStyle.SECONDARY, () -> showHistory(false, 0)), 10);
         add(content, button(R.string.favorites, ButtonStyle.SECONDARY, () -> showHistory(true, 0)), 10);
         addUpdateButton();
+        add(content, button(R.string.help, ButtonStyle.SECONDARY, this::showHelp), 10);
+        if (!pendingShortcut && releaseNotesPending) showWhatsNew(true);
     }
 
     private void addUpdateButton() {
@@ -1585,6 +1654,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return List.of(
                 new HistoryAction(R.id.history_open, R.string.open_conversation, () -> showConversation(conversation)),
                 new HistoryAction(R.id.history_continue, R.string.resume_conversation, () -> requestCall(conversation)),
+                new HistoryAction(R.id.history_share, R.string.share_conversation, () ->
+                        load(() -> history.entries(conversation.id()), entries -> shareConversation(conversation, entries),
+                                () -> setNotice(R.string.history_error))),
                 new HistoryAction(R.id.history_rename, R.string.rename, () -> renameConversation(conversation)),
                 new HistoryAction(R.id.history_favorite, favoriteOption,
                         () -> updateHistory(() -> history.setFavorites(id, !conversation.favorite()))),
@@ -1708,16 +1780,36 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(actions, resume, 0);
         pinActions(actions, false);
 
+        Button share = button(R.string.share_conversation, ButtonStyle.SECONDARY, null);
+        share.setEnabled(false);
+        add(content, share, 8);
         add(content, button(R.string.delete_conversation, ButtonStyle.DANGER, () ->
                 confirmDelete(Collections.singletonList(conversation.id()),
                         getString(R.string.delete_prompt, conversationName(conversation)),
                         R.string.conversation_deleted)), 12);
         load(() -> history.entries(conversation.id()), entries -> {
             resume.setEnabled(!entries.isEmpty());
+            share.setEnabled(!entries.isEmpty());
+            share.setOnClickListener(view -> shareConversation(conversation, entries));
             for (HistoryStore.Entry entry : entries) {
                 add(content, transcriptRow(entry), 12);
             }
         }, () -> setNotice(R.string.history_error));
+    }
+
+    private void shareConversation(HistoryStore.Conversation conversation, List<HistoryStore.Entry> entries) {
+        if (entries.isEmpty()) return;
+        String title = conversationName(conversation);
+        StringBuilder text = new StringBuilder(title);
+        for (HistoryStore.Entry entry : entries) text.append("\n\n").append(formatEntry(entry));
+        Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TITLE, title).putExtra(Intent.EXTRA_SUBJECT, title)
+                .putExtra(Intent.EXTRA_TEXT, text.toString());
+        try {
+            startActivity(Intent.createChooser(share, getText(R.string.share_conversation)));
+        } catch (RuntimeException error) {
+            setNotice(R.string.share_error);
+        }
     }
 
     private String conversationDate(long startedAt) {

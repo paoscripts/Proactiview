@@ -30,7 +30,10 @@ internal sealed partial class MainWindow : Window
     private readonly Button updateButton;
     private readonly CancellationTokenSource updateLifetime = new();
     private ReleaseUpdater.Update? downloadedUpdate;
-    private bool updateStarted;
+    private bool initialized;
+    private bool checkingForUpdate;
+    private DateTimeOffset checkedForUpdateAt;
+    private bool releaseNotesPending;
     private readonly VoicePreview preview = new();
     private readonly DispatcherTimer outputIdle = new() { Interval = TimeSpan.FromMilliseconds(150) };
     private Strings strings;
@@ -124,6 +127,7 @@ internal sealed partial class MainWindow : Window
             updateLifetime.Cancel();
             updateLifetime.Dispose();
             globalCallShortcuts?.Dispose();
+            sharing?.Close();
             preview.Dispose();
             outputIdle.Stop();
             output?.Dispose();
@@ -131,28 +135,46 @@ internal sealed partial class MainWindow : Window
         ShowInitialPage();
         Loaded += (_, _) =>
         {
-            if (!updateStarted)
-            {
-                updateStarted = true;
-                _ = CheckForUpdateAsync(updateLifetime.Token);
-            }
+            if (initialized) return;
+            initialized = true;
+            CheckForUpdateIfDue();
             if (readFailed) Announce("storage_error");
-            else if (startCall) StartConversation();
+            else
+            {
+                var previous = settings.LastRunVersion;
+                releaseNotesPending = previous is null ? this.store.HasLocalData : previous != ReleaseUpdater.CurrentVersion;
+                if (previous is null && !releaseNotesPending)
+                    SaveSettings(settings with { LastRunVersion = ReleaseUpdater.CurrentVersion });
+                if (startCall) StartConversation();
+                else if (releaseNotesPending) ShowWhatsNew(true);
+            }
         };
+        Activated += (_, _) => CheckForUpdateIfDue();
+    }
+
+    private void CheckForUpdateIfDue()
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (checkingForUpdate || closingRequested || now - checkedForUpdateAt < TimeSpan.FromMinutes(15)) return;
+        checkedForUpdateAt = now;
+        _ = CheckForUpdateAsync(updateLifetime.Token);
     }
 
     private async Task CheckForUpdateAsync(CancellationToken cancellation)
     {
+        checkingForUpdate = true;
         try
         {
-            downloadedUpdate = await ReleaseUpdater.CheckAsync(cancellation);
-            if (cancellation.IsCancellationRequested || downloadedUpdate is null) return;
+            var update = await ReleaseUpdater.CheckAsync(cancellation);
+            if (cancellation.IsCancellationRequested || update is null || update == downloadedUpdate) return;
+            downloadedUpdate = update;
             UpdateDownloadButton();
             if (activeCall is null)
                 UIElementAutomationPeer.CreatePeerForElement(updateButton)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
         catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is HttpRequestException or JsonException
             or InvalidOperationException or FormatException or KeyNotFoundException or OperationCanceledException) { }
+        finally { checkingForUpdate = false; }
     }
 
     private void UpdateDownloadButton()
@@ -232,8 +254,58 @@ internal sealed partial class MainWindow : Window
         content.Children.Add(Button("history", () => ShowHistory(false)));
         content.Children.Add(Button("favorites", () => ShowHistory(true)));
         content.Children.Add(settingsButton);
+        content.Children.Add(Button("help", ShowHelp));
         Display(Scroll(content), settings.ApiKey.Length != 0 ? start : settingsButton, null);
         escape = null;
+        if (releaseNotesPending) ShowWhatsNew(true);
+    }
+
+    private void ShowHelp()
+    {
+        ShowInformation(strings["help"], strings["help_voice_examples"], ShowHome, Button("whats_new", () => ShowWhatsNew(false)));
+    }
+
+    private void ShowWhatsNew(bool automatic)
+    {
+        ShowInformation(strings.Format("whats_new_version", ReleaseUpdater.CurrentVersion), strings["release_notes"], Leave);
+
+        void Leave()
+        {
+            if (!automatic)
+            {
+                ShowHelp();
+                return;
+            }
+            releaseNotesPending = false;
+            if (SaveSettings(settings with { LastRunVersion = ReleaseUpdater.CurrentVersion })) ShowInitialPage();
+            else releaseNotesPending = true;
+        }
+    }
+
+    private void ShowInformation(string title, string text, Action goBack, params Button[] actions)
+    {
+        var layout = new Grid();
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition());
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.Children.Add(Heading(title));
+
+        var body = new TextBox
+        {
+            Text = text.ReplaceLineEndings("\r\n"), IsReadOnly = true, IsReadOnlyCaretVisible = true,
+            IsUndoEnabled = false, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Padding = new Thickness(8)
+        };
+        AutomationProperties.SetName(body, title);
+        Grid.SetRow(body, 1);
+        layout.Children.Add(body);
+
+        var footer = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+        foreach (var action in actions) footer.Children.Add(action);
+        footer.Children.Add(Button("back", goBack));
+        Grid.SetRow(footer, 2);
+        layout.Children.Add(footer);
+        Display(layout, body, goBack, goBack);
     }
 
     private bool NeedsWelcome => !settings.WelcomeCompleted && settings.ApiKey.Length == 0;

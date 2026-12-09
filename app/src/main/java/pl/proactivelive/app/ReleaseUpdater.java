@@ -15,6 +15,8 @@ import java.nio.file.StandardCopyOption;
 import java.security.DigestInputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -32,6 +34,7 @@ final class ReleaseUpdater {
     static final String APK_MIME = "application/vnd.android.package-archive";
     static final String ASSET_NAME = "Proactiview-Android.apk";
     private static final String REPOSITORY = "paoscripts/Proactiview";
+    private static final String RELEASES = "https://api.github.com/repos/" + REPOSITORY + "/releases";
     private static final long MAX_BYTES = 128L * 1024 * 1024;
     private static final Pattern VERSION = Pattern.compile("[0-9]{1,6}(\\.[0-9]{1,6}){1,2}");
     private static final OkHttpClient HTTP = new OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
@@ -62,25 +65,42 @@ final class ReleaseUpdater {
     @SuppressWarnings("deprecation")
     private static Download latest(Context app) throws Exception {
         String current = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName;
-        Request request = new Request.Builder().url("https://api.github.com/repos/" + REPOSITORY + "/releases/latest")
+        JSONObject release = releaseMetadata("/latest");
+        if (release == null) return null;
+        String version = versionFromTag(release, current);
+        if (version == null) return null;
+        Instant installedPublished = null;
+        if (!version.equals(current) && compareVersions(version, current) == 0) {
+            installedPublished = publishedAt(releaseMetadata("/tags/v" + current));
+        }
+        return readRelease(release, current, installedPublished);
+    }
+
+    private static JSONObject releaseMetadata(String path) throws IOException, JSONException {
+        Request request = new Request.Builder().url(RELEASES + path)
                 .header("User-Agent", "Proactiview-Updater").header("Accept", "application/vnd.github+json").build();
         try (Response response = HTTP.newCall(request).execute()) {
             if (!response.isSuccessful() || response.body() == null) return null;
-            return readRelease(new JSONObject(response.body().string()), current);
+            return new JSONObject(response.body().string());
         }
     }
 
     static Download readRelease(JSONObject release, String current) throws JSONException {
-        if (release.optBoolean("draft") || release.optBoolean("prerelease") || current == null) return null;
-        String tag = release.optString("tag_name");
-        if (!tag.startsWith("v") || !VERSION.matcher(tag.substring(1)).matches() || !VERSION.matcher(current).matches()) return null;
-        String version = tag.substring(1);
-        if (compareVersions(version, current) <= 0) return null;
+        return readRelease(release, current, null);
+    }
+
+    static Download readRelease(JSONObject release, String current, Instant installedPublished) throws JSONException {
+        String version = versionFromTag(release, current);
+        if (version == null || version.equals(current)) return null;
+        int order = compareVersions(version, current);
+        Instant latestPublished = publishedAt(release);
+        if (order < 0 || (order == 0 && (installedPublished == null || latestPublished == null
+                || !latestPublished.isAfter(installedPublished)))) return null;
         JSONArray assets = release.getJSONArray("assets");
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.getJSONObject(i);
             if (!ASSET_NAME.equals(asset.optString("name"))) continue;
-            String url = "https://github.com/" + REPOSITORY + "/releases/download/" + tag + "/" + ASSET_NAME;
+            String url = "https://github.com/" + REPOSITORY + "/releases/download/v" + version + "/" + ASSET_NAME;
             long size = asset.optLong("size");
             String digest = asset.optString("digest");
             if (size <= 0 || size > MAX_BYTES || !digest.matches("sha256:[0-9a-fA-F]{64}")
@@ -88,6 +108,19 @@ final class ReleaseUpdater {
             return new Download(version, url, size, digest.substring(7));
         }
         return null;
+    }
+
+    private static String versionFromTag(JSONObject release, String current) {
+        if (release.optBoolean("draft") || release.optBoolean("prerelease") || current == null
+                || !VERSION.matcher(current).matches()) return null;
+        String tag = release.optString("tag_name");
+        return tag.startsWith("v") && VERSION.matcher(tag.substring(1)).matches() ? tag.substring(1) : null;
+    }
+
+    private static Instant publishedAt(JSONObject release) {
+        if (release == null) return null;
+        try { return Instant.parse(release.optString("published_at")); }
+        catch (DateTimeParseException error) { return null; }
     }
 
     private static int compareVersions(String first, String second) {

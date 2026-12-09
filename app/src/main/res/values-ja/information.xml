@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">ヘルプ</string>
+    <string name="share_conversation">会話を共有</string>
+    <string name="share_error">会話を共有できませんでした。</string>
+    <string name="whats_new">新機能</string>
+    <string name="whats_new_version">バージョン %1$s の新機能</string>
+    <string name="help_mobile">モバイル版のヒント</string>
+    <string name="help_shake">通話中に端末を振ると、マイク、カメラ、ライトがオフになります。もう一度振ると元に戻ります。設定で感度を変更したり、この操作を無効にしたりできます。</string>
+    <string name="help_history_mobile">履歴やお気に入りでは、スクリーンリーダーのアクションを使うか、会話を長押しします。再開、名前の変更、共有、お気に入りの変更、削除、複数選択ができます。</string>
+    <string name="help_controls_mobile">「その他の会話操作」では、写真撮影、ライトの切り替え、画面共有の開始と停止ができます。 このボタンのスクリーンリーダーのアクションから、メニューを開かずに操作できます。</string>
+    <string name="help_voice">通話中の音声コマンド</string>
+    <string name="help_voice_examples">「この通話を終了して」\n「今すぐ写真を撮って」\n「私の顔全体が画面に入ったら写真を撮って」\n「スクリーンショットを撮って」\n「画面が明るくなったら教えて」\n「インターネットでこれと似たものが買える場所を調べて」</string>
+    <string name="help_voice_light">「ライトをつけて」\n「ライトを消して」</string>
+    <string name="release_notes">会話をテキストで共有できます。\n通話中に音声でウェブ検索できます。\nホーム画面からヘルプと音声コマンドを確認できます。\n通知を頼むと、Gemini は静かに見守り、指定したことが起きたときに知らせます。\n通話の開始時に背面カメラの映像が非常に暗い場合は、ライトが点灯します。\nヘルプで「その他の会話操作」のアクションを確認できます。</string>
+</resources>

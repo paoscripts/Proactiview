@@ -156,4 +156,11 @@
     <string name="update_open_error">无法打开已下载的更新。</string>
     <string name="update_ready">更新 {0} 已就绪。打开更新</string>
     <string name="update_open">打开更新</string>
+    <string name="help">帮助</string>
+    <string name="share_conversation">分享对话</string>
+    <string name="share_error">无法分享对话。</string>
+    <string name="whats_new">更新内容</string>
+    <string name="whats_new_version">{0} 版更新内容</string>
+    <string name="help_voice_examples">“结束这次通话。”&#10;“现在拍张照片。”&#10;“等我的整张脸都在画面里时拍照。”&#10;“截屏。”&#10;“屏幕亮起来时告诉我。”&#10;“在网上查一下哪里可以买到这样的东西。”</string>
+    <string name="release_notes">可以将对话作为文本分享。&#10;通话中可以通过语音命令搜索网页。&#10;主屏幕提供帮助和语音命令。&#10;当你要求在某件事发生时通知你，Gemini 会安静观察，事件发生后再开口。&#10;帮助中列出了语音指令。屏幕阅读器可以读取帮助和更新内容。</string>
 </resources>

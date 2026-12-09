@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Bantuan</string>
+    <string name="share_conversation">Bagikan percakapan</string>
+    <string name="share_error">Percakapan tidak dapat dibagikan.</string>
+    <string name="whats_new">Yang baru</string>
+    <string name="whats_new_version">Yang baru di versi %1$s</string>
+    <string name="help_mobile">Tips untuk perangkat seluler</string>
+    <string name="help_shake">Goyangkan ponsel saat panggilan untuk mematikan mikrofon, kamera, dan senter. Goyangkan lagi untuk memulihkan keadaan sebelumnya. Gestur dan sensitivitasnya dapat diatur di pengaturan.</string>
+    <string name="help_history_mobile">Di riwayat atau favorit, gunakan tindakan pembaca layar atau sentuh lama percakapan. Anda dapat melanjutkan, mengganti nama, membagikan, mengatur favorit, menghapus, atau memilih beberapa percakapan.</string>
+    <string name="help_controls_mobile">Di kontrol percakapan lainnya, Anda dapat mengambil foto, mengatur senter, serta memulai atau menghentikan berbagi layar. Gunakan tindakan pembaca layar pada tombol itu untuk menjalankan kontrol secara langsung tanpa membuka menu.</string>
+    <string name="help_voice">Perintah suara saat panggilan</string>
+    <string name="help_voice_examples">“Akhiri panggilan ini.”\n“Ambil foto sekarang.”\n“Ambil foto saat seluruh wajah saya terlihat.”\n“Ambil tangkapan layar.”\n“Beri tahu saya saat layar menyala.”\n“Cari di internet tempat membeli barang seperti ini.”</string>
+    <string name="help_voice_light">“Nyalakan senter.”\n“Matikan senter.”</string>
+    <string name="release_notes">Bagikan percakapan sebagai teks.\nCari di internet dengan suara saat panggilan.\nLayar utama berisi bantuan dan perintah suara.\nJika Anda meminta pemberitahuan, Gemini mengamati dalam diam dan bicara saat peristiwa itu terjadi.\nSenter menyala jika tampilan kamera belakang sangat gelap saat panggilan dimulai.\nBantuan menjelaskan tindakan pada kontrol percakapan lainnya.</string>
+</resources>

@@ -15,25 +15,31 @@ The Android and Windows GitHub builds check for updates at startup. They downloa
 
 1. Enter a Gemini API key on the welcome screen and select **Save**. You can also import a Proactiview data file. [Get a Gemini API key from Google AI Studio](https://aistudio.google.com/apikey)
 2. Select **Start conversation** and allow access to the microphone and camera. Both are on at the start of a call. Proactiview selects a rear camera when one is available and no other camera has been selected.
-3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens. To hang up by voice, say “Gemini, end this call.”
+3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens. To hang up by voice, say “End this call.”
 
 Open a saved conversation and select **Continue conversation** to give Gemini the latest portion of its transcript. New turns are added to the same entry. You can rename conversations, mark favorites, and select multiple entries to manage them together.
+
+On Android and Windows, **Share conversation** sends the saved transcript as plain text to the system share sheet. **Help** on the home screen lists voice commands. On Android it also includes tips for TalkBack and the shake gesture. The app shows **What’s new** after you install an update.
+
+During an Android or Windows call, say “Search the web for where I can buy something like this.” Gemini can use a description of the item in the camera view to search for it. Help shows an example in your interface language.
+
+To get a notification when something changes in the live view, say “Tell me when the screen lights up.” The system instruction asks Gemini to watch silently and speak once it sees the change.
 
 In Settings, **Choose voice** shows Gemini voices tagged for the app language. Selecting a voice plays a sample. Proactiview caches voice samples and the voice list on the device for up to seven days. Use **Save** to keep your choice. Each interface language has its own system instruction. Settings also lets you open Google AI Studio billing. The optional echo protection pauses microphone transmission while Gemini speaks. The interface is available in Arabic, Bengali, Chinese (Simplified), English, French, German, Hindi, Indonesian, Japanese, Polish, Portuguese, Russian, Spanish, and Urdu.
 
 During a call, select **Share screen** under **More conversation controls** on Android or **Share primary screen** on Windows. The shared screen replaces camera video. Android asks which screen or app to share. Select **Stop sharing screen** or **Turn on camera** to change the source again.
 
-On Android, the **Toggle flashlight** TalkBack action uses a fixed label for both switching the light on and switching it off. Proactiview uses the active camera’s light when available or the phone’s flashlight when it can be used separately.
+On Android, Proactiview can turn on the flashlight if the rear-camera view is very dark at the start of a call. The TalkBack actions on **More conversation controls** include **Toggle flashlight**. You can use those actions directly from the button.
 
 You can switch to another app during a call. On Android, the Proactiview notification lets you reopen or end the call. On iPhone and iPad, the audio conversation continues in the background while iOS may pause camera capture. Shake the phone during the call to turn off the microphone, camera, and lights. Shake again to restore the previous state. You can disable the gesture or open **Shake sensitivity** in Settings.
 
-With the camera on, select **Take photo** during a call. On Android it is under **More conversation controls** and in the TalkBack actions for that button. The app’s menu keeps the selected control in place after a toggle. With the microphone on, try “Gemini, take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” Android asks for permission if the screen is not already shared. A name you say is kept when automatic naming is off.
+With the camera on, select **Take photo** during a call. On Android it is under **More conversation controls** and in the TalkBack actions for that button. The app’s menu keeps the selected control in place after a toggle. With the microphone on, try “Take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” Android asks for permission if the screen is not already shared. A name you say is kept when automatic naming is off.
 
 A sound confirms that the image was saved. On Android and Windows, photo filenames begin with `img`, and screenshot filenames begin with `screen`. Settings has separate switches for automatic descriptions and the date and time in names. Both are on by default. Settings also lets you open the folder in the system file manager or choose a different folder. The default is **Pictures/Proactiview**. On Android, Settings displays the shared storage path, typically `/storage/emulated/0/Pictures/Proactiview`. On Android 8 and 9, allow storage access to save to the default folder. Photos use the camera feed, which is around 640 × 480 on Android and has a longest side of up to 640 pixels on Windows. Screenshots are saved as JPEGs with a longest side of up to 1280 pixels. iPhone and iPad save photos to the photo library. Mac saves them in **Pictures/Proactiview**.
 
 ## Shortcuts and keyboard controls
 
-- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Open TalkBack's actions menu on a conversation to open, continue, rename, favorite, delete, or select it. You can also open these actions by long-pressing the conversation.
+- On Android, open the launcher shortcut **Start conversation** from the app icon. You can also pin the shortcut from Settings. Open TalkBack's actions menu on a conversation to open, continue, rename, share, favorite, delete, or select it. You can also open these actions by long-pressing the conversation.
 - On Windows, create a Start menu conversation shortcut from Settings.
 - During a Windows call, **Ctrl+Shift+M** toggles the microphone, **Ctrl+Shift+O** toggles the camera, **Ctrl+Shift+P** takes a photo, **Ctrl+Shift+S** toggles screen sharing, and **Ctrl+Shift+H** ends the call. Use **Settings > Keyboard shortcuts during calls** to change the combinations or let them work while another app is active.
 - Mac uses the same call shortcuts as Windows, including **Control+Shift+P** for a photo. Each shortcut can be enabled globally in Settings.

@@ -89,6 +89,7 @@ final class ActiveCall implements GeminiLive.Listener {
     private String apiKey;
     private MediaBeforePause paused;
     private boolean restoreFlashlight;
+    private boolean startupLightAllowed = true;
     private boolean savingPhoto;
 
     ActiveCall(Context context, ExecutorService storage, String instruction, String voiceName,
@@ -210,6 +211,7 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     LightResult setFlashlight(boolean enabled) {
+        startupLightAllowed = false;
         return setFlashlight(enabled, true);
     }
 
@@ -472,6 +474,11 @@ final class ActiveCall implements GeminiLive.Listener {
             restoreLight();
             listener.onStateChanged();
         };
+        Runnable initiallyDark = startupLightAllowed && !frontCamera ? () -> {
+            if (startupLightAllowed && connected && !closed && token == cameraToken && cameraState == MediaState.ON) {
+                setFlashlight(true);
+            }
+        } : null;
         camera = new CameraFeed(context, frontCamera, jpeg -> gemini.video(token, jpeg), () -> {
             if (closed || token != cameraToken) return;
             cameraState = MediaState.ON;
@@ -479,7 +486,7 @@ final class ActiveCall implements GeminiLive.Listener {
             cameraEnableCue = false;
             restoreLight();
             listener.onStateChanged();
-        }, unavailable);
+        }, unavailable, initiallyDark);
         camera.start();
         main.postDelayed(() -> {
             if (cameraState == MediaState.STARTING) unavailable.run();
@@ -492,6 +499,7 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     private void releaseCamera() {
+        startupLightAllowed = false;
         if (camera != null) {
             camera.close();
             camera = null;
@@ -529,6 +537,7 @@ final class ActiveCall implements GeminiLive.Listener {
     @Override
     public void onReconnecting() {
         connected = false;
+        startupLightAllowed = false;
         cancelScreenshot("The live connection was interrupted");
         status = R.string.call_reconnecting;
         if (speaker != null) speaker.interrupt();

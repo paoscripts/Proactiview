@@ -17,6 +17,7 @@ internal sealed record Settings
     public bool CaptureNameDateTime { get; init; } = true;
     [JsonRequired] public bool EchoProtection { get; init; }
     public bool WelcomeCompleted { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? LastRunVersion { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public CallShortcuts? CallShortcuts { get; init; }
     [JsonRequired] public Dictionary<string, string> Prompts { get; init; } = [];
 }
@@ -72,6 +73,8 @@ internal sealed class LocalStore
         lock (gate) return Load().Settings;
     }
 
+    public bool HasLocalData => File.Exists(settingsPath);
+
     public void SaveSettings(Settings settings)
     {
         lock (gate) Save(Load() with { Settings = settings });
@@ -115,7 +118,7 @@ internal sealed class LocalStore
         {
             var data = Load();
             if (!string.Equals(Path.GetFullPath(path), settingsPath, StringComparison.OrdinalIgnoreCase))
-                data = data with { Settings = data.Settings with { CaptureFolder = null } };
+                data = data with { Settings = data.Settings with { CaptureFolder = null, LastRunVersion = null } };
             PortableBackup.Write(path, data, includeApiKey);
         }
     }
@@ -134,6 +137,7 @@ internal sealed class LocalStore
                     ? incoming.Settings.ApiKey : current.Settings.ApiKey,
                 CallShortcuts = incoming.Settings.CallShortcuts ?? current.Settings.CallShortcuts,
                 CaptureFolder = current.Settings.CaptureFolder,
+                LastRunVersion = current.Settings.LastRunVersion,
                 FriendlyCaptureNames = importedSettings.TryGetProperty("friendlyCaptureNames", out _)
                     ? incoming.Settings.FriendlyCaptureNames : current.Settings.FriendlyCaptureNames,
                 CaptureNameDateTime = importedSettings.TryGetProperty("captureNameDateTime", out _)

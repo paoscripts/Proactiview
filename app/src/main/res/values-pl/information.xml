@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Pomoc</string>
+    <string name="share_conversation">Udostępnij rozmowę</string>
+    <string name="share_error">Nie udało się udostępnić rozmowy.</string>
+    <string name="whats_new">Co nowego</string>
+    <string name="whats_new_version">Co nowego w wersji %1$s</string>
+    <string name="help_mobile">Triki w wersji mobilnej</string>
+    <string name="help_shake">Potrząśnij telefonem podczas rozmowy, aby wyłączyć mikrofon, kamerę i latarkę. Potrząśnij ponownie, aby przywrócić poprzedni stan. Gest i jego czułość możesz zmienić w ustawieniach.</string>
+    <string name="help_history_mobile">W historii lub ulubionych użyj działań czytnika ekranu na danej rozmowie albo przytrzymaj ją. Możesz ją kontynuować, zmienić nazwę, udostępnić, dodać do ulubionych lub z nich usunąć, skasować albo zaznaczyć kilka rozmów.</string>
+    <string name="help_controls_mobile">Pod przyciskiem „Więcej opcji sterowania rozmową” możesz zrobić zdjęcie, przełączyć latarkę oraz rozpocząć lub zakończyć udostępnianie ekranu. Działania czytnika ekranu na tym przycisku pozwalają użyć tych opcji bez otwierania menu.</string>
+    <string name="help_voice">Polecenia głosowe podczas rozmowy</string>
+    <string name="help_voice_examples">„Zakończ rozmowę”.\n„Zrób zdjęcie teraz”.\n„Zrób zdjęcie, gdy cała moja twarz będzie w kadrze”.\n„Zrób zrzut ekranu”.\n„Daj znać, kiedy ekran się rozjaśni”.\n„Zobacz w internecie, gdzie mogę kupić coś takiego”.</string>
+    <string name="help_voice_light">„Włącz latarkę”.\n„Wyłącz latarkę”.</string>
+    <string name="release_notes">Udostępnianie rozmów jako zwykłego tekstu.\nWyszukiwanie w internecie na polecenie głosowe w trakcie rozmowy.\nPomoc na ekranie głównym zawiera wskazówki i polecenia głosowe.\nGdy prosisz o powiadomienie, Gemini obserwuje obraz w ciszy i odzywa się po wystąpieniu zdarzenia.\nLatarka włącza się, gdy obraz z tylnej kamery jest bardzo ciemny na początku rozmowy.\nPomoc opisuje działania przycisku Więcej opcji sterowania rozmową.</string>
+</resources>

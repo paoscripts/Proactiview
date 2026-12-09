@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Aide</string>
+    <string name="share_conversation">Partager la conversation</string>
+    <string name="share_error">Impossible de partager la conversation.</string>
+    <string name="whats_new">Nouveautés</string>
+    <string name="whats_new_version">Nouveautés de la version %1$s</string>
+    <string name="help_mobile">Astuces sur mobile</string>
+    <string name="help_shake">Secouez le téléphone pendant un appel pour couper le micro, la caméra et la lampe. Secouez-le à nouveau pour rétablir leur état. Le geste et sa sensibilité sont réglables.</string>
+    <string name="help_history_mobile">Dans l’historique ou les favoris, utilisez les actions du lecteur d’écran ou appuyez longuement sur une conversation. Vous pouvez la reprendre, la renommer, la partager, gérer les favoris, la supprimer ou faire une sélection multiple.</string>
+    <string name="help_controls_mobile">Dans « Autres commandes de conversation », vous pouvez prendre une photo, régler la lampe et démarrer ou arrêter le partage d’écran. Les actions du lecteur d’écran sur ce bouton permettent d’utiliser ces commandes directement, sans ouvrir le menu.</string>
+    <string name="help_voice">Commandes vocales pendant un appel</string>
+    <string name="help_voice_examples">« Termine cet appel. »\n« Prends une photo maintenant. »\n« Prends une photo quand tout mon visage est dans le cadre. »\n« Fais une capture d’écran. »\n« Préviens-moi quand l’écran s’allume. »\n« Cherche sur Internet où je peux acheter quelque chose comme ça. »</string>
+    <string name="help_voice_light">« Allume la lampe. »\n« Éteins la lampe. »</string>
+    <string name="release_notes">Partage des conversations en texte brut.\nRecherche Internet sur commande vocale pendant un appel.\nL’écran d’accueil donne accès à l’aide et aux commandes vocales.\nSi vous demandez une notification, Gemini observe en silence et parle quand l’événement se produit.\nLa lampe s’allume si l’image de la caméra arrière est très sombre au début de l’appel.\nL’aide explique les actions du bouton des commandes supplémentaires.</string>
+</resources>

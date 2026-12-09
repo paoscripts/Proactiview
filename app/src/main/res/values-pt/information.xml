@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Ajuda</string>
+    <string name="share_conversation">Compartilhar conversa</string>
+    <string name="share_error">Não foi possível compartilhar a conversa.</string>
+    <string name="whats_new">Novidades</string>
+    <string name="whats_new_version">Novidades da versão %1$s</string>
+    <string name="help_mobile">Dicas para dispositivos móveis</string>
+    <string name="help_shake">Agite o telefone durante a chamada para desligar o microfone, a câmera e a lanterna. Agite novamente para restaurar o estado anterior. Ajuste ou desative o gesto nas configurações.</string>
+    <string name="help_history_mobile">No histórico ou nos favoritos, use as ações do leitor de tela ou toque e segure uma conversa. É possível retomar, renomear, compartilhar, gerenciar favoritos, excluir ou selecionar várias conversas.</string>
+    <string name="help_controls_mobile">Em «Mais controles de conversa» é possível tirar uma foto, controlar a lanterna e iniciar ou parar o compartilhamento de tela. As ações do leitor de tela nesse botão permitem usar os controles diretamente, sem abrir o menu.</string>
+    <string name="help_voice">Comandos de voz durante a chamada</string>
+    <string name="help_voice_examples">«Encerre esta chamada.»\n«Tire uma foto agora.»\n«Tire uma foto quando todo o meu rosto estiver no quadro.»\n«Faça uma captura de tela.»\n«Avise quando a tela se iluminar.»\n«Pesquise na internet onde posso comprar algo assim.»</string>
+    <string name="help_voice_light">«Ligue a lanterna.»\n«Desligue a lanterna.»</string>
+    <string name="release_notes">Compartilhe conversas como texto.\nPesquise na internet por voz durante a chamada.\nA tela inicial inclui ajuda e comandos de voz.\nQuando você pede um aviso, Gemini observa em silêncio e fala quando o evento acontece.\nA lanterna acende se a imagem da câmera traseira estiver muito escura no início da chamada.\nA ajuda explica as ações de Mais controles de conversa.</string>
+</resources>

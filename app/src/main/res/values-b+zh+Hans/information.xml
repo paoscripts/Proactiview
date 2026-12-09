@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">帮助</string>
+    <string name="share_conversation">分享对话</string>
+    <string name="share_error">无法分享对话。</string>
+    <string name="whats_new">更新内容</string>
+    <string name="whats_new_version">%1$s 版更新内容</string>
+    <string name="help_mobile">移动版技巧</string>
+    <string name="help_shake">通话中摇动手机可关闭麦克风、摄像头和手电筒。再次摇动可恢复原状态。可以在设置中关闭此手势或调整灵敏度。</string>
+    <string name="help_history_mobile">在历史或收藏中，使用屏幕阅读器的操作菜单或长按一段对话。可以继续、重命名、分享、管理收藏、删除或多选。</string>
+    <string name="help_controls_mobile">在“更多对话控制”中，可以拍照、切换手电筒以及开始或停止屏幕共享。 可以直接使用此按钮的屏幕阅读器操作来执行这些命令，无需打开菜单。</string>
+    <string name="help_voice">通话中的语音指令</string>
+    <string name="help_voice_examples">“结束这次通话。”\n“现在拍张照片。”\n“等我的整张脸都在画面里时拍照。”\n“截屏。”\n“屏幕亮起来时告诉我。”\n“在网上查一下哪里可以买到这样的东西。”</string>
+    <string name="help_voice_light">“打开手电筒。”\n“关闭手电筒。”</string>
+    <string name="release_notes">可以将对话作为文本分享。\n通话中可以通过语音命令搜索网页。\n主屏幕提供帮助和语音命令。\n当你要求在某件事发生时通知你，Gemini 会安静观察，事件发生后再开口。\n如果通话开始时后置摄像头的画面非常暗，手电筒会亮起。\n帮助中介绍了“更多对话控制”按钮的操作。</string>
+</resources>

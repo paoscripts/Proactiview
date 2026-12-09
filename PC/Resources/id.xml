@@ -156,4 +156,11 @@
     <string name="update_open_error">Pembaruan yang diunduh tidak dapat dibuka.</string>
     <string name="update_ready">Pembaruan {0} siap. Buka pembaruan</string>
     <string name="update_open">Buka pembaruan</string>
+    <string name="help">Bantuan</string>
+    <string name="share_conversation">Bagikan percakapan</string>
+    <string name="share_error">Percakapan tidak dapat dibagikan.</string>
+    <string name="whats_new">Yang baru</string>
+    <string name="whats_new_version">Yang baru di versi {0}</string>
+    <string name="help_voice_examples">“Akhiri panggilan ini.”&#10;“Ambil foto sekarang.”&#10;“Ambil foto saat seluruh wajah saya terlihat.”&#10;“Ambil tangkapan layar.”&#10;“Beri tahu saya saat layar menyala.”&#10;“Cari di internet tempat membeli barang seperti ini.”</string>
+    <string name="release_notes">Bagikan percakapan sebagai teks.&#10;Cari di internet dengan suara saat panggilan.&#10;Layar utama berisi bantuan dan perintah suara.&#10;Jika Anda meminta pemberitahuan, Gemini mengamati dalam diam dan bicara saat peristiwa itu terjadi.&#10;Bantuan berisi perintah suara. Pembaca layar dapat membaca bantuan dan catatan perubahan.</string>
 </resources>

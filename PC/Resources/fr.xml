@@ -156,4 +156,11 @@
     <string name="update_open_error">Impossible d’ouvrir la mise à jour téléchargée.</string>
     <string name="update_ready">La mise à jour {0} est prête. Ouvrir la mise à jour</string>
     <string name="update_open">Ouvrir la mise à jour</string>
+    <string name="help">Aide</string>
+    <string name="share_conversation">Partager la conversation</string>
+    <string name="share_error">Impossible de partager la conversation.</string>
+    <string name="whats_new">Nouveautés</string>
+    <string name="whats_new_version">Nouveautés de la version {0}</string>
+    <string name="help_voice_examples">« Termine cet appel. »&#10;« Prends une photo maintenant. »&#10;« Prends une photo quand tout mon visage est dans le cadre. »&#10;« Fais une capture d’écran. »&#10;« Préviens-moi quand l’écran s’allume. »&#10;« Cherche sur Internet où je peux acheter quelque chose comme ça. »</string>
+    <string name="release_notes">Partage des conversations en texte brut.&#10;Recherche Internet sur commande vocale pendant un appel.&#10;L’écran d’accueil donne accès à l’aide et aux commandes vocales.&#10;Si vous demandez une notification, Gemini observe en silence et parle quand l’événement se produit.&#10;L’aide contient les commandes vocales. Les lecteurs d’écran peuvent lire l’aide et les notes de version.</string>
 </resources>

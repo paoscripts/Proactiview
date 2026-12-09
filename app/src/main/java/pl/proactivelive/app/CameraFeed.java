@@ -45,6 +45,8 @@ final class CameraFeed {
     private final Consumer<byte[]> frames;
     private final Runnable started;
     private final Runnable failed;
+    private final Runnable initiallyDark;
+    private final StartupLowLight startupLowLight;
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile boolean closed;
     private volatile Frame latestFrame;
@@ -62,13 +64,16 @@ final class CameraFeed {
     private int sensorOrientation;
     private boolean continuousFocus;
 
-    CameraFeed(Context context, boolean front, Consumer<byte[]> frames, Runnable started, Runnable failed) {
+    CameraFeed(Context context, boolean front, Consumer<byte[]> frames, Runnable started, Runnable failed,
+               Runnable initiallyDark) {
         manager = context.getSystemService(CameraManager.class);
         displays = context.getSystemService(DisplayManager.class);
         this.front = front;
         this.frames = frames;
         this.started = started;
         this.failed = failed;
+        this.initiallyDark = initiallyDark;
+        startupLowLight = initiallyDark == null ? null : new StartupLowLight();
     }
 
     @SuppressLint("MissingPermission")
@@ -209,7 +214,7 @@ final class CameraFeed {
             long now = SystemClock.elapsedRealtime();
             if (image == null || now < nextFrameAt) return;
             nextFrameAt = now + FRAME_INTERVAL_MS;
-            byte[] jpeg = encode(image);
+            byte[] jpeg = encode(image, now);
             if (!closed) {
                 latestFrame = new Frame(now, jpeg);
                 frames.accept(jpeg);
@@ -223,12 +228,15 @@ final class CameraFeed {
         }
     }
 
-    private byte[] encode(Image image) {
+    private byte[] encode(Image image, long capturedAt) {
         int width = image.getWidth();
         int height = image.getHeight();
         byte[] nv21 = new byte[width * height * 3 / 2];
         Image.Plane[] planes = image.getPlanes();
         copyPlane(planes[0], width, height, nv21, 0, 1);
+        if (startupLowLight != null && startupLowLight.shouldTurnOn(nv21, width, height, capturedAt)) {
+            main.post(initiallyDark);
+        }
         copyPlane(planes[2], width / 2, height / 2, nv21, width * height, 2);
         copyPlane(planes[1], width / 2, height / 2, nv21, width * height + 1, 2);
         ByteArrayOutputStream jpeg = new ByteArrayOutputStream();

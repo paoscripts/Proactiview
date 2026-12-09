@@ -160,4 +160,11 @@
     <string name="update_open_error">Could not open the downloaded update.</string>
     <string name="update_ready">Update {0} is ready. Open update</string>
     <string name="update_open">Open update</string>
+    <string name="help">Help</string>
+    <string name="share_conversation">Share conversation</string>
+    <string name="share_error">Could not share the conversation.</string>
+    <string name="whats_new">What’s new</string>
+    <string name="whats_new_version">What’s new in {0}</string>
+    <string name="help_voice_examples">“End this call.”&#10;“Take a photo now.”&#10;“Take a photo when my whole face is in the frame.”&#10;“Take a screenshot.”&#10;“Tell me when the screen lights up.”&#10;“Search the web for where I can buy something like this.”</string>
+    <string name="release_notes">Share conversations as plain text.&#10;Search the web by voice during a call.&#10;Help on the home screen lists tips and voice commands.&#10;Gemini watches silently when you ask to be notified about an event, then speaks once it happens.&#10;Help contains the voice command list. Screen readers can read Help and the change log.</string>
 </resources>

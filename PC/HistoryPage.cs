@@ -7,6 +7,8 @@ namespace Proactiview;
 
 internal sealed partial class MainWindow
 {
+    private ShareText? sharing;
+
     private void ShowHistory(bool favorites, Guid? selection = null, bool selecting = false)
     {
         var heading = favorites ? "favorites" : "history";
@@ -63,6 +65,10 @@ internal sealed partial class MainWindow
         menu.Items.Add(MenuItem("rename", () =>
         {
             if (Selected() is { } item) Rename(item, favorites);
+        }));
+        menu.Items.Add(MenuItem("share_conversation", () =>
+        {
+            if (Selected() is { } item) ShareConversation(item);
         }));
         menu.Items.Add(MenuItem("delete_conversation", () =>
         {
@@ -196,10 +202,32 @@ internal sealed partial class MainWindow
         var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
         var resume = Button("resume_conversation", () => StartConversation(item, favorites));
         actions.Children.Add(resume);
+        var share = Button("share_conversation", () => ShareConversation(item));
+        share.IsEnabled = item.Transcript.Count != 0;
+        actions.Children.Add(share);
         actions.Children.Add(Button("back", () => ShowHistory(favorites, item.Id)));
         Grid.SetRow(actions, 2);
         layout.Children.Add(actions);
         Display(layout, transcript, () => ShowHistory(favorites, item.Id));
+    }
+
+    private void ShareConversation(Conversation item)
+    {
+        if (item.Transcript.Count == 0) return;
+        var title = item.Title(strings);
+        var lines = item.Transcript.Select(line =>
+            strings.Format("transcript_line", strings[line.Gemini ? "speaker_gemini" : "speaker_user"], line.Text));
+        var text = title + "\r\n\r\n" + string.Join("\r\n\r\n", lines);
+        try
+        {
+            sharing ??= new ShareText(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+            sharing.Open(title, text);
+        }
+        catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidCastException
+            or InvalidOperationException or NotSupportedException)
+        {
+            Announce("share_error");
+        }
     }
 
     private void Rename(Conversation item, bool favorites)

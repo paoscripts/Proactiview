@@ -1,0 +1,15 @@
+<resources>
+    <string name="help">Ayuda</string>
+    <string name="share_conversation">Compartir conversación</string>
+    <string name="share_error">No se pudo compartir la conversación.</string>
+    <string name="whats_new">Novedades</string>
+    <string name="whats_new_version">Novedades de la versión %1$s</string>
+    <string name="help_mobile">Consejos para el móvil</string>
+    <string name="help_shake">Agita el teléfono durante una llamada para apagar el micrófono, la cámara y la linterna. Agítalo otra vez para restaurar el estado anterior. Puedes desactivar el gesto o ajustar su sensibilidad.</string>
+    <string name="help_history_mobile">En Historial o Favoritos, usa las acciones del lector de pantalla o mantén pulsada una conversación. Puedes continuarla, cambiarle el nombre, compartirla, gestionar favoritos, borrarla o seleccionar varias.</string>
+    <string name="help_controls_mobile">En «Más controles de conversación» puedes tomar una foto, cambiar el estado de la linterna e iniciar o detener el uso compartido de pantalla. Las acciones del lector de pantalla en ese botón permiten usar los controles directamente sin abrir el menú.</string>
+    <string name="help_voice">Comandos de voz durante una llamada</string>
+    <string name="help_voice_examples">«Termina esta llamada».\n«Haz una foto ahora».\n«Haz una foto cuando aparezca toda mi cara».\n«Haz una captura de pantalla».\n«Avísame cuando se ilumine la pantalla».\n«Busca en Internet dónde puedo comprar algo así».</string>
+    <string name="help_voice_light">«Enciende la linterna».\n«Apaga la linterna».</string>
+    <string name="release_notes">Comparte conversaciones como texto.\nBusca en Internet por voz durante una llamada.\nLa pantalla de inicio incluye ayuda y comandos de voz.\nSi pides un aviso, Gemini observa en silencio y habla cuando ocurre el evento.\nLa linterna se enciende si la imagen de la cámara trasera es muy oscura al empezar la llamada.\nLa ayuda explica las acciones de Más controles de conversación.</string>
+</resources>

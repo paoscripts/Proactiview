@@ -9,11 +9,11 @@ Proactiview connects blind and low-vision users to Gemini 4 Live. With Proactive
 1. Extract the ZIP to a writable folder and run `Proactiview.exe`. The package includes .NET.
 2. Paste a Gemini API key with **Ctrl+V** on the welcome screen and select **Save**. You can also import a Proactiview data file. [Get a Gemini API key](https://aistudio.google.com/apikey)
 3. Select **Start conversation**. Both the microphone and the camera start on. Proactiview uses the last selected camera, or prefers a rear camera on first use.
-4. Wait for the connection sound before speaking. Separate sounds indicate when the call ends and when you turn the microphone or camera on or off. To hang up by voice, say “Gemini, end this call.”
+4. Wait for the connection sound before speaking. Separate sounds indicate when the call ends and when you turn the microphone or camera on or off. To hang up by voice, say “End this call.”
 
 If a device is unavailable, check the permissions for desktop apps in Windows privacy settings. A call stays active when the window is minimized and ends when the window is closed.
 
-With the camera on, select **Take photo** or press **Ctrl+Shift+P**. You can also say “Gemini, take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” A sound confirms the save. Photo filenames begin with `img`, and screenshot filenames begin with `screen`. Settings lets you control automatic descriptions and date and time separately. The default folder is **Pictures/Proactiview**. Open it or choose a different folder in Settings.
+With the camera on, select **Take photo** or press **Ctrl+Shift+P**. You can also say “Take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” A sound confirms the save. Photo filenames begin with `img`, and screenshot filenames begin with `screen`. Settings lets you control automatic descriptions and date and time separately. The default folder is **Pictures/Proactiview**. Open it or choose a different folder in Settings.
 
 Proactiview checks GitHub at startup and downloads verified updates. **Open update** opens the ZIP. Close the app before replacing the executable in the same folder as your `settings.json`.
 

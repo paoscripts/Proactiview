@@ -156,4 +156,11 @@
     <string name="update_open_error">تعذّر فتح التحديث الذي تم تنزيله.</string>
     <string name="update_ready">التحديث {0} جاهز. فتح التحديث</string>
     <string name="update_open">فتح التحديث</string>
+    <string name="help">المساعدة</string>
+    <string name="share_conversation">مشاركة المحادثة</string>
+    <string name="share_error">تعذرت مشاركة المحادثة.</string>
+    <string name="whats_new">ما الجديد</string>
+    <string name="whats_new_version">ما الجديد في الإصدار {0}</string>
+    <string name="help_voice_examples">«أنهِ هذه المكالمة».&#10;«التقط صورة الآن».&#10;«التقط صورة عندما يظهر وجهي بالكامل».&#10;«التقط لقطة شاشة».&#10;«أخبرني عندما تضيء الشاشة».&#10;«ابحث في الإنترنت عن مكان شراء شيء كهذا».</string>
+    <string name="release_notes">مشاركة المحادثات كنص عادي.&#10;البحث في الإنترنت بأمر صوتي أثناء المكالمة.&#10;تتضمن الشاشة الرئيسية المساعدة والأوامر الصوتية.&#10;عندما تطلب إشعارًا بحدوث أمر معين، يراقب Gemini بصمت ويتحدث عند حدوثه.&#10;تتضمن المساعدة الأوامر الصوتية. يمكن لقارئ الشاشة قراءة المساعدة وسجل التغييرات.</string>
 </resources>
