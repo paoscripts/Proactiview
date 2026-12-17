@@ -427,6 +427,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     @Override
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         goBack();

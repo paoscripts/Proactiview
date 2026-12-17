@@ -49,10 +49,19 @@ The App Store Connect key should be a team key with access to Proactiview builds
 
 ## Release flow
 
-1. Update and verify Android `versionCode` and `versionName`.
+1. Update and verify the user-facing version name when required. Test delivery assigns unique build numbers automatically.
 2. Push the completed code to `main` and wait for both quality workflows.
 3. Create a version tag such as `v4.4`.
 4. GitHub Actions uploads Android to internal testing and Apple builds to TestFlight.
-5. Verify test results before any manual production release.
+5. Apple delivery waits for processing and assigns both platform builds to `wewnetrzni` and `Testerzy zewnętrzni`.
+6. Verify test results before any manual production release.
 
 Both publishing workflows can also be started manually from the Actions page.
+
+## Recovery and maintenance
+
+- `Assign existing TestFlight build` can safely reassign an existing build number to the configured test groups. Repeated runs are idempotent.
+- Failed Android lint and Apple test reports are retained for seven days.
+- Localization validation blocks newly missing keys while allowing the existing translation backlog to be reduced gradually.
+- Dependabot proposes grouped non-major Android and GitHub Actions updates every Monday. Merge only after all quality checks pass.
+- GitHub's built-in Actions notifications report workflow failures without an external paid service.
