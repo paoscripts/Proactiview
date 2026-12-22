@@ -41,7 +41,10 @@ final class LiveMediaTests: XCTestCase {
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
             guard message.frameInfo.isMainFrame, let data = message.body as? [String: Any] else { return }
             switch data["kind"] as? String {
-            case "loaded": view?.evaluateJavaScript("window.receiveLiveMedia({kind:'open'})", completionHandler: nil)
+            case "loaded": view?.evaluateJavaScript(
+                "window.receiveLiveMedia({kind:'open', withoutDevices:true})",
+                completionHandler: nil
+            )
             case "offer":
                 offer = data["sdp"] as? String
                 offered.fulfill()

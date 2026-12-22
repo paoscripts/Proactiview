@@ -44,7 +44,7 @@ const outputProcessor = [
     "registerProcessor('proactiview-output-pcm', OutputPcm);"
 ].join("\n");
 
-async function open() {
+async function open(withoutDevices = false) {
     globalThis.liveMediaPhase = "audio context";
     const audioOptions = { sampleRate: 24000, latencyHint: "interactive" };
     if (!isWebKit) audioOptions.sinkId = { type: "none" };
@@ -56,7 +56,7 @@ async function open() {
 
     globalThis.liveMediaPhase = "peer";
     peer = new RTCPeerConnection();
-    if (isWebKit) {
+    if (isWebKit && !withoutDevices) {
         // Na urządzeniach Apple cały tor rozmowy pozostaje w WebRTC. Łączenie
         // natywnego AVAudioEngine z wyjściem WebKit powodujeło niesłyszalne audio.
         microphone = await navigator.mediaDevices.getUserMedia({
@@ -426,7 +426,7 @@ function dispose() {
 host.addEventListener("message", async ({ data: command }) => {
     try {
         switch (command.kind) {
-            case "open": await open(); break;
+            case "open": await open(command.withoutDevices === true); break;
             case "answer": await peer.setRemoteDescription({ type: "answer", sdp: command.sdp }); break;
             case "reset-audio": resetAudio(command.token); break;
             case "pause-session-audio": pauseSessionAudio(command.token); break;
