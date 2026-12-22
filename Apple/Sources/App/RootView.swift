@@ -1297,7 +1297,11 @@ private struct ModelSettingsView: View {
                 Text("Gemini 4 Live").tag("gemini")
                 Text(OpenAiLiveTransport.name).tag("openai")
             }
+            #if os(iOS)
             .pickerStyle(.navigationLink)
+            #else
+            .pickerStyle(.menu)
+            #endif
 
             Section("Gemini") {
                 ProviderKeyField(title: L("settings.api_key"), key: $geminiKey, openAi: false,

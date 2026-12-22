@@ -18,13 +18,17 @@ struct ProactiviewApp: App {
                 .environment(\.locale, locale)
                 .environment(\.layoutDirection, locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
                 .task { await model.load() }
-                .onOpenURL { url in
-                    guard url.host == "start" else { return }
-                    model.shouldOpenCallFromShortcut = true
-                }
+                .onOpenURL(perform: handleOpenURL)
         }
         #if os(macOS)
         .defaultSize(width: 720, height: 620)
+        #endif
+    }
+
+    private func handleOpenURL(_ url: URL) {
+        #if os(iOS)
+        guard url.host == "start" else { return }
+        model.shouldOpenCallFromShortcut = true
         #endif
     }
 }
