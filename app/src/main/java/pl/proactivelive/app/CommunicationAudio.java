@@ -15,17 +15,25 @@ final class CommunicationAudio extends AudioDeviceCallback {
     private boolean closed;
     private boolean routeRequested;
     private boolean previousSpeakerphone;
+    private final Runnable interrupted;
+    private final Runnable resumed;
     private final AudioManager.OnAudioFocusChangeListener focusListener;
+    private AudioManager.OnModeChangedListener modeListener;
     private AudioFocusRequest focusRequest;
+    private boolean focusInterrupted;
+    private boolean phoneModeActive;
+    private boolean interruptionReported;
 
     @SuppressWarnings("deprecation")
     CommunicationAudio(Context context, Runnable interrupted, Runnable resumed) {
         audio = context.getSystemService(AudioManager.class);
+        this.interrupted = interrupted;
+        this.resumed = resumed;
         focusListener = change -> {
-            if (change == AudioManager.AUDIOFOCUS_GAIN) resumed.run();
+            if (change == AudioManager.AUDIOFOCUS_GAIN) setFocusInterrupted(false);
             else if (change == AudioManager.AUDIOFOCUS_LOSS
                     || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
-                    || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) interrupted.run();
+                    || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) setFocusInterrupted(true);
         };
         if (Build.VERSION.SDK_INT >= 26) {
             AudioAttributes attributes = new AudioAttributes.Builder()
@@ -44,8 +52,35 @@ final class CommunicationAudio extends AudioDeviceCallback {
         }
         if (Build.VERSION.SDK_INT < 31) previousSpeakerphone = audio.isSpeakerphoneOn();
         audio.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        if (Build.VERSION.SDK_INT >= 31) {
+            modeListener = this::onAudioModeChanged;
+            audio.addOnModeChangedListener(context.getMainExecutor(), modeListener);
+        }
         updateRoute();
         audio.registerAudioDeviceCallback(this, new Handler(Looper.getMainLooper()));
+    }
+
+    private void setFocusInterrupted(boolean value) {
+        focusInterrupted = value;
+        updateInterruption();
+    }
+
+    private void onAudioModeChanged(int mode) {
+        phoneModeActive = isPhoneMode(mode);
+        updateInterruption();
+    }
+
+    private void updateInterruption() {
+        if (closed) return;
+        boolean shouldInterrupt = focusInterrupted || phoneModeActive;
+        if (shouldInterrupt == interruptionReported) return;
+        interruptionReported = shouldInterrupt;
+        if (shouldInterrupt) interrupted.run();
+        else resumed.run();
+    }
+
+    static boolean isPhoneMode(int mode) {
+        return mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL;
     }
 
     @Override
@@ -103,6 +138,9 @@ final class CommunicationAudio extends AudioDeviceCallback {
     @SuppressWarnings("deprecation")
     void close() {
         closed = true;
+        if (Build.VERSION.SDK_INT >= 31 && modeListener != null) {
+            audio.removeOnModeChangedListener(modeListener);
+        }
         if (Build.VERSION.SDK_INT >= 26 && focusRequest != null) audio.abandonAudioFocusRequest(focusRequest);
         else audio.abandonAudioFocus(focusListener);
         audio.unregisterAudioDeviceCallback(this);
