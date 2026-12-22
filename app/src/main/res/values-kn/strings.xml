@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">ಮಾದರಿಯನ್ನು ನಿಲ್ಲಿಸಿ</string>
     <string name="voice_preview_error">ಧ್ವನಿ ಮಾದರಿಯನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
     <string name="echo_protection">ಹೆಚ್ಚುವರಿ ಪ್ರತಿಧ್ವನಿ ರಕ್ಷಣೆ</string>
+    <string name="call_toggle_echo_protection">ಹೆಚ್ಚುವರಿ ಪ್ರತಿಧ್ವನಿ ರಕ್ಷಣೆ</string>
     <string name="echo_protection_info">Gemini ಸ್ವತಃ ಅಡ್ಡಿಪಡಿಸುತ್ತಿದ್ದರೆ, ಮುಂದಿನ ಕರೆಗೆ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ. Gemini ಮಾತನಾಡುವಾಗ ಅಪ್ಲಿಕೇಶನ್ ಮೈಕ್ರೊಫೋನ್ ಪ್ರಸರಣವನ್ನು ವಿರಾಮಗೊಳಿಸುತ್ತದೆ, ನಂತರ ಅದನ್ನು ಪುನರಾರಂಭಿಸುತ್ತದೆ.</string>
     <string name="allow_google_search">Google ಹುಡುಕಾಟವನ್ನು ಅನುಮತಿಸಿ</string>
     <string name="api_settings">API ಕೀ</string>

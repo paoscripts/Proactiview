@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Hentikan sampel</string>
     <string name="voice_preview_error">Sampel suara tidak dapat diputar. Periksa koneksi internet Anda.</string>
     <string name="echo_protection">Perlindungan gema tambahan</string>
+    <string name="call_toggle_echo_protection">Perlindungan gema tambahan</string>
     <string name="echo_protection_info">Jika Gemini terus memotong ucapannya sendiri, aktifkan opsi ini untuk panggilan berikutnya. Aplikasi menjeda pengiriman audio mikrofon saat Gemini berbicara dan melanjutkannya setelah selesai.</string>
     <string name="allow_google_search">Izinkan penelusuran Google</string>
     <string name="api_settings">Kunci API</string>

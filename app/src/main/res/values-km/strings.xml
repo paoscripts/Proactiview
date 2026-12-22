@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">បញ្ឈប់គំរូ</string>
     <string name="voice_preview_error">មិនអាចលេងគំរូសំឡេងបានទេ។ ពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។</string>
     <string name="echo_protection">ការការពារអេកូបន្ថែម</string>
+    <string name="call_toggle_echo_protection">ការការពារអេកូបន្ថែម</string>
     <string name="echo_protection_info">ប្រសិនបើ Gemini បន្តរំខានដោយខ្លួនវា បើកវាសម្រាប់ការហៅបន្ទាប់។ កម្មវិធីនេះផ្អាកការបញ្ជូនមីក្រូហ្វូន ខណៈពេលដែល Gemini និយាយ បន្ទាប់មកបន្តវាឡើងវិញ។</string>
     <string name="allow_google_search">អនុញ្ញាតឱ្យ Google ស្វែងរក</string>
     <string name="api_settings">គ្រាប់ចុច API</string>

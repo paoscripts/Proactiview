@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">ਨਮੂਨਾ ਬੰਦ ਕਰੋ</string>
     <string name="voice_preview_error">ਵੌਇਸ ਨਮੂਨਾ ਨਹੀਂ ਚਲਾਇਆ ਜਾ ਸਕਿਆ। ਆਪਣੇ ਇੰਟਰਨੈਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="echo_protection">ਵਾਧੂ ਈਕੋ ਸੁਰੱਖਿਆ</string>
+    <string name="call_toggle_echo_protection">ਵਾਧੂ ਈਕੋ ਸੁਰੱਖਿਆ</string>
     <string name="echo_protection_info">ਜੇਕਰ Gemini ਆਪਣੇ ਆਪ ਨੂੰ ਰੋਕਦਾ ਰਹਿੰਦਾ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਅਗਲੀ ਕਾਲ ਲਈ ਸਮਰੱਥ ਬਣਾਓ। ਐਪ ਮਾਈਕ੍ਰੋਫੋਨ ਟ੍ਰਾਂਸਮਿਸ਼ਨ ਨੂੰ ਰੋਕਦੀ ਹੈ ਜਦੋਂ Gemini ਬੋਲਦਾ ਹੈ, ਫਿਰ ਇਸਨੂੰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।</string>
     <string name="allow_google_search">Google ਖੋਜ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="api_settings">API ਕੁੰਜੀ</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stöðva sýni</string>
     <string name="voice_preview_error">Gat ekki spilað raddsýnið. Athugaðu nettenginguna þína.</string>
     <string name="echo_protection">Auka bergmálsvörn</string>
+    <string name="call_toggle_echo_protection">Auka bergmálsvörn</string>
     <string name="echo_protection_info">Ef Gemini heldur áfram að trufla sig, virkjaðu þetta fyrir næsta símtal. Forritið gerir hlé á hljóðnemasendingu á meðan Gemini talar og heldur henni síðan áfram.</string>
     <string name="allow_google_search">Leyfa Google leit</string>
     <string name="api_settings">API lykill</string>

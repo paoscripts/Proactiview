@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">ናሙና አቁም</string>
     <string name="voice_preview_error">የድምጽ ናሙናውን መጫወት አልተቻለም። የበይነመረብ ግንኙነትዎን ያረጋግጡ።</string>
     <string name="echo_protection">ተጨማሪ የማስተጋባት ጥበቃ</string>
+    <string name="call_toggle_echo_protection">ተጨማሪ የማስተጋባት ጥበቃ</string>
     <string name="echo_protection_info">Gemini እራሱን ማቋረጡን ከቀጠለ ለቀጣዩ ጥሪ ይህን ያንቁት። Gemini ሲናገር መተግበሪያው የማይክሮፎን ስርጭትን ባለበት ያቆማል፣ ከዚያ ይቀጥላል።</string>
     <string name="allow_google_search">ጉግል ፍለጋን ፍቀድ</string>
     <string name="api_settings">API ቁልፍ</string>

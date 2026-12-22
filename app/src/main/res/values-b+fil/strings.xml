@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Itigil ang sample</string>
     <string name="voice_preview_error">Hindi ma-play ang sample ng boses. Suriin ang iyong koneksyon sa internet.</string>
     <string name="echo_protection">Karagdagang proteksyon ng echo</string>
+    <string name="call_toggle_echo_protection">Karagdagang proteksyon ng echo</string>
     <string name="echo_protection_info">Kung patuloy na inaantala ng Gemini ang sarili nito, paganahin ito para sa susunod na tawag. Pino-pause ng app ang pagpapadala ng mikropono habang nagsasalita ang Gemini, pagkatapos ay ipinagpatuloy ito.</string>
     <string name="allow_google_search">Payagan ang Google Search</string>
     <string name="api_settings">API key</string>

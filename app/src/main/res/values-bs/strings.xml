@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Zaustavite uzorak</string>
     <string name="voice_preview_error">Nije moguće reproducirati uzorak glasa. Provjerite internetsku vezu.</string>
     <string name="echo_protection">Dodatna zaštita od eha</string>
+    <string name="call_toggle_echo_protection">Dodatna zaštita od eha</string>
     <string name="echo_protection_info">Ako Gemini nastavi da se prekida, omogućite ovo za sljedeći poziv. Aplikacija pauzira prijenos mikrofona dok Gemini govori, a zatim ga nastavlja.</string>
     <string name="allow_google_search">Dozvolite Google pretragu</string>
     <string name="api_settings">Ključ API</string>

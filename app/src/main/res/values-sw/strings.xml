@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Acha sampuli</string>
     <string name="voice_preview_error">Haikuweza kucheza sampuli ya sauti. Angalia muunganisho wako wa mtandao.</string>
     <string name="echo_protection">Kinga ya ziada ya mwangwi</string>
+    <string name="call_toggle_echo_protection">Kinga ya ziada ya mwangwi</string>
     <string name="echo_protection_info">Ikiwa Gemini itaendelea kujikatiza, washa hii kwa simu inayofuata. Programu husitisha utumaji maikrofoni wakati Gemini inazungumza, kisha kuirejesha.</string>
     <string name="allow_google_search">Ruhusu Utafutaji wa Google</string>
     <string name="api_settings">Kitufe cha API</string>

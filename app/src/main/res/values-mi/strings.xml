@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Kati te tauira</string>
     <string name="voice_preview_error">Kāore i taea te purei te tauira reo. Tirohia to hononga ipurangi.</string>
     <string name="echo_protection">He whakamarumaru paoro atu</string>
+    <string name="call_toggle_echo_protection">He whakamarumaru paoro atu</string>
     <string name="echo_protection_info">Mena kei te haukoti tonu a Gemini i a ia ano, whakaaheitia mo te waea e whai ake nei. Ka whakataa e te taupānga te tuku hopuoro i te wa e korero ana a Gemini, katahi ka whakaara ano.</string>
     <string name="allow_google_search">Whakaaetia a Google Rapu</string>
     <string name="api_settings">API kī</string>

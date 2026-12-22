@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Örneği durdur</string>
     <string name="voice_preview_error">Ses örneği çalınamadı. İnternet bağlantınızı kontrol edin.</string>
     <string name="echo_protection">Ekstra yankı koruması</string>
+    <string name="call_toggle_echo_protection">Ekstra yankı koruması</string>
     <string name="echo_protection_info">Gemini kendisini kesmeye devam ederse, bir sonraki çağrı için bunu etkinleştirin. Uygulama, Gemini konuşurken mikrofon aktarımını duraklatır ve ardından devam ettirir.</string>
     <string name="allow_google_search">Google Arama\'ya izin ver</string>
     <string name="api_settings">API anahtarı</string>

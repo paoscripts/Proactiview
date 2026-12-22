@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Gyae nhwɛsode</string>
     <string name="voice_preview_error">Na wontumi mmɔ nne nhwɛsode no. Hwɛ wo intanɛt nkitahodi.</string>
     <string name="echo_protection">Echo ahobammɔ foforo</string>
+    <string name="call_toggle_echo_protection">Echo ahobammɔ foforo</string>
     <string name="echo_protection_info">Sɛ Gemini kɔ so twa ne ho mu a, ma eyi nyɛ adwuma mma ɔfrɛ a edi hɔ no. App no ​​ma microphone transmission no gyina bere a Gemini rekasa, afei ɛsan fi ase bio.</string>
     <string name="allow_google_search">Ma kwan ma Google Hwehwɛ</string>
     <string name="api_settings">API safoa no</string>

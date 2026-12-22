@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Спыніць узор</string>
     <string name="voice_preview_error">Не ўдалося прайграць галасавы ўзор. Праверце падключэнне да Інтэрнэту.</string>
     <string name="echo_protection">Дадатковая абарона ад рэха</string>
+    <string name="call_toggle_echo_protection">Дадатковая абарона ад рэха</string>
     <string name="echo_protection_info">Калі Gemini працягвае перапыняць сябе, уключыце гэта для наступнага выкліку. Праграма прыпыняе перадачу праз мікрафон, пакуль Gemini гаворыць, а потым аднаўляе яе.</string>
     <string name="allow_google_search">Дазволіць пошук Google</string>
     <string name="api_settings">Ключ API</string>

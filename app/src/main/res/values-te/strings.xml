@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">నమూనాను ఆపు</string>
     <string name="voice_preview_error">వాయిస్ నమూనాను ప్లే చేయడం సాధ్యపడలేదు. మీ ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేయండి.</string>
     <string name="echo_protection">అదనపు ఎకో రక్షణ</string>
+    <string name="call_toggle_echo_protection">అదనపు ఎకో రక్షణ</string>
     <string name="echo_protection_info">Gemini దానంతట అదే అంతరాయం కలిగిస్తూ ఉంటే, తదుపరి కాల్ కోసం దీన్ని ప్రారంభించండి. Gemini మాట్లాడుతున్నప్పుడు యాప్ మైక్రోఫోన్ ట్రాన్స్‌మిషన్‌ను పాజ్ చేసి, ఆపై దాన్ని పునఃప్రారంభిస్తుంది.</string>
     <string name="allow_google_search">Google శోధనను అనుమతించండి</string>
     <string name="api_settings">API కీ</string>

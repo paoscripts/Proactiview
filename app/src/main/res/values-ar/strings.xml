@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">إيقاف العينة</string>
     <string name="voice_preview_error">تعذّر تشغيل عينة الصوت. تحقّق من الاتصال بالإنترنت.</string>
     <string name="echo_protection">حماية إضافية من الصدى</string>
+    <string name="call_toggle_echo_protection">حماية إضافية من الصدى</string>
     <string name="echo_protection_info">إذا كان Gemini يقاطع نفسه، فعّل هذا الخيار قبل المكالمة التالية. يوقف التطبيق إرسال صوت الميكروفون مؤقتًا أثناء حديث Gemini ويستأنفه بعد انتهاء الحديث.</string>
     <string name="allow_google_search">السماح بالبحث في Google</string>
     <string name="api_settings">مفتاح واجهة برمجة التطبيقات</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stopio sampl</string>
     <string name="voice_preview_error">Methu chwarae\'r sampl llais. Gwiriwch eich cysylltiad rhyngrwyd.</string>
     <string name="echo_protection">Amddiffyniad adlais ychwanegol</string>
+    <string name="call_toggle_echo_protection">Amddiffyniad adlais ychwanegol</string>
     <string name="echo_protection_info">Os yw Gemini yn torri ar draws ei hun o hyd, galluogwch hyn ar gyfer yr alwad nesaf. Mae\'r ap yn oedi trosglwyddiad meicroffon tra bod Gemini yn siarad, yna\'n ei ailddechrau.</string>
     <string name="allow_google_search">Caniatáu Google Search</string>
     <string name="api_settings">Allwedd API</string>

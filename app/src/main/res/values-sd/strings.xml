@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">نموني کي روڪيو</string>
     <string name="voice_preview_error">آواز جو نمونو کيڏي نه سگهيو. پنھنجي انٽرنيٽ ڪنيڪشن چيڪ ڪريو.</string>
     <string name="echo_protection">اضافي گونج تحفظ</string>
+    <string name="call_toggle_echo_protection">اضافي گونج تحفظ</string>
     <string name="echo_protection_info">جيڪڏهن Gemini پاڻ ۾ مداخلت ڪندو رهي، هن کي ايندڙ ڪال لاءِ فعال ڪريو. ايپ مائڪروفون ٽرانسميشن کي روڪي ٿي جڏهن Gemini ڳالهائي ٿي، پوء ان کي ٻيهر شروع ڪري ٿو.</string>
     <string name="allow_google_search">گوگل سرچ جي اجازت ڏيو</string>
     <string name="api_settings">API چاٻي</string>

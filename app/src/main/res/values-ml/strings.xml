@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">സാമ്പിൾ നിർത്തുക</string>
     <string name="voice_preview_error">വോയ്‌സ് സാമ്പിൾ പ്ലേ ചെയ്യാനായില്ല. നിങ്ങളുടെ ഇൻ്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
     <string name="echo_protection">അധിക എക്കോ സംരക്ഷണം</string>
+    <string name="call_toggle_echo_protection">അധിക എക്കോ സംരക്ഷണം</string>
     <string name="echo_protection_info">Gemini സ്വയം തടസ്സപ്പെടുത്തുന്നത് തുടരുകയാണെങ്കിൽ, അടുത്ത കോളിനായി ഇത് പ്രവർത്തനക്ഷമമാക്കുക. Gemini സംസാരിക്കുമ്പോൾ ആപ്പ് മൈക്രോഫോൺ ട്രാൻസ്മിഷൻ താൽക്കാലികമായി നിർത്തുന്നു, തുടർന്ന് അത് പുനരാരംഭിക്കുന്നു.</string>
     <string name="allow_google_search">Google തിരയൽ അനുവദിക്കുക</string>
     <string name="api_settings">API കീ</string>

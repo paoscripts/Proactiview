@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">नमूना रोक्नुहोस्</string>
     <string name="voice_preview_error">आवाज नमूना प्ले गर्न सकेन। आफ्नो इन्टरनेट जडान जाँच गर्नुहोस्।</string>
     <string name="echo_protection">अतिरिक्त इको सुरक्षा</string>
+    <string name="call_toggle_echo_protection">अतिरिक्त इको सुरक्षा</string>
     <string name="echo_protection_info">यदि Gemini ले अवरोध गरिरहन्छ भने, अर्को कलको लागि यसलाई सक्षम गर्नुहोस्। Gemini बोल्दा अनुप्रयोगले माइक्रोफोन प्रसारण रोक्छ, त्यसपछि यसलाई पुन: सुरु गर्छ।</string>
     <string name="allow_google_search">Google खोजलाई अनुमति दिनुहोस्</string>
     <string name="api_settings">API कुञ्जी</string>

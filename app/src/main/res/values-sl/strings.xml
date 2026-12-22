@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Ustavi vzorec</string>
     <string name="voice_preview_error">Glasovnega vzorca ni bilo mogoče predvajati. Preverite internetno povezavo.</string>
     <string name="echo_protection">Dodatna zaščita pred odmevom</string>
+    <string name="call_toggle_echo_protection">Dodatna zaščita pred odmevom</string>
     <string name="echo_protection_info">Če se Gemini kar naprej prekinja, to omogočite za naslednji klic. Aplikacija začasno ustavi prenos mikrofona, medtem ko Gemini govori, nato pa ga nadaljuje.</string>
     <string name="allow_google_search">Dovoli Iskanje Google</string>
     <string name="api_settings">Ključ API</string>

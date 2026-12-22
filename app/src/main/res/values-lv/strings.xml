@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Pārtraukt paraugu</string>
     <string name="voice_preview_error">Nevarēja atskaņot balss paraugu. Pārbaudiet interneta savienojumu.</string>
     <string name="echo_protection">Papildu atbalss aizsardzība</string>
+    <string name="call_toggle_echo_protection">Papildu atbalss aizsardzība</string>
     <string name="echo_protection_info">Ja Gemini nepārtraukti pārtrauc sevi, iespējojiet to nākamajam zvanam. Lietojumprogramma aptur mikrofona pārraidi, kamēr Gemini runā, un pēc tam atsāk to.</string>
     <string name="allow_google_search">Atļaut Google meklēšanu</string>
     <string name="api_settings">API atslēga</string>

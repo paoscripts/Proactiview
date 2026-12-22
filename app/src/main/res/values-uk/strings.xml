@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Зупинити зразок</string>
     <string name="voice_preview_error">Не вдалося відтворити зразок голосу. Перевірте підключення до Інтернету.</string>
     <string name="echo_protection">Додатковий захист від відлуння</string>
+    <string name="call_toggle_echo_protection">Додатковий захист від відлуння</string>
     <string name="echo_protection_info">Якщо Gemini постійно переривається, увімкніть це для наступного виклику. Програма призупиняє передачу через мікрофон, поки Gemini говорить, а потім відновлює її.</string>
     <string name="allow_google_search">Дозволити пошук Google</string>
     <string name="api_settings">Ключ API</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Намунаро қатъ кунед</string>
     <string name="voice_preview_error">Намунаи овозро навохта натавонист. Пайвасти интернети худро санҷед.</string>
     <string name="echo_protection">Муҳофизати иловагӣ</string>
+    <string name="call_toggle_echo_protection">Муҳофизати иловагӣ</string>
     <string name="echo_protection_info">Агар Gemini худро қатъ кунад, инро барои занги навбатӣ фаъол созед. Ҳангоми суханронии Gemini барнома интиқоли микрофонро таваққуф мекунад ва сипас онро дубора идома медиҳад.</string>
     <string name="allow_google_search">Ҷустуҷӯи Google-ро иҷозат диҳед</string>
     <string name="api_settings">Калиди API</string>

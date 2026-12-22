@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">নমুনা বন্ধ করুন</string>
     <string name="voice_preview_error">কণ্ঠের নমুনা চালানো গেল না। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
     <string name="echo_protection">প্রতিধ্বনি থেকে অতিরিক্ত সুরক্ষা</string>
+    <string name="call_toggle_echo_protection">প্রতিধ্বনি থেকে অতিরিক্ত সুরক্ষা</string>
     <string name="echo_protection_info">Gemini নিজের কথা বারবার থামিয়ে দিলে পরের কলের আগে এই বিকল্পটি চালু করুন। Gemini কথা বলার সময় অ্যাপ মাইক্রোফোনের শব্দ পাঠানো বন্ধ রাখবে এবং কথা শেষ হলে আবার পাঠাবে।</string>
     <string name="allow_google_search">Google সার্চের অনুমতি দিন</string>
     <string name="api_settings">API কী</string>

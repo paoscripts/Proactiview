@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Sustabdyti mėginį</string>
     <string name="voice_preview_error">Nepavyko paleisti balso pavyzdžio. Patikrinkite savo interneto ryšį.</string>
     <string name="echo_protection">Papildoma apsauga nuo aido</string>
+    <string name="call_toggle_echo_protection">Papildoma apsauga nuo aido</string>
     <string name="echo_protection_info">Jei Gemini nuolat pertraukia save, įjunkite tai kitam skambučiui. Programa pristabdo mikrofono perdavimą, kol kalba Gemini, tada atnaujina.</string>
     <string name="allow_google_search">Leisti „Google“ paiešką</string>
     <string name="api_settings">API raktas</string>

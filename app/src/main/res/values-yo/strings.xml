@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Duro apẹẹrẹ</string>
     <string name="voice_preview_error">Ko le mu ayẹwo ohun ṣiṣẹ. Ṣayẹwo asopọ intanẹẹti rẹ.</string>
     <string name="echo_protection">Idaabobo iwoyi afikun</string>
+    <string name="call_toggle_echo_protection">Idaabobo iwoyi afikun</string>
     <string name="echo_protection_info">Ti Gemini ba n fa idalọwọduro funrararẹ, mu eyi ṣiṣẹ fun ipe atẹle. Ìfilọlẹ naa daduro gbigbe gbohungbohun lakoko ti Gemini n sọrọ, lẹhinna tun bẹrẹ.</string>
     <string name="allow_google_search">Gba ìwádìí Google láàyè</string>
     <string name="api_settings">API bọtini</string>

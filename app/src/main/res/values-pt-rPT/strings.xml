@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Parar amostra</string>
     <string name="voice_preview_error">Não foi possível reproduzir a amostra de voz. Verifique a sua ligação à Internet.</string>
     <string name="echo_protection">Proteção extra contra eco</string>
+    <string name="call_toggle_echo_protection">Proteção extra contra eco</string>
     <string name="echo_protection_info">Se Gemini continuar a interromper-se, ative-o para a próxima chamada. A aplicação pausa a transmissão do microfone enquanto Gemini fala e depois retoma-a.</string>
     <string name="allow_google_search">Permitir Pesquisa Google</string>
     <string name="api_settings">Chave API</string>

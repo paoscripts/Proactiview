@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Lopeta näyte</string>
     <string name="voice_preview_error">Äänenäytettä ei voitu toistaa. Tarkista Internet-yhteytesi.</string>
     <string name="echo_protection">Ylimääräinen kaikusuojaus</string>
+    <string name="call_toggle_echo_protection">Ylimääräinen kaikusuojaus</string>
     <string name="echo_protection_info">Jos Gemini keskeyttää itsensä jatkuvasti, ota tämä käyttöön seuraavaa puhelua varten. Sovellus keskeyttää mikrofonin lähetyksen Gemini:n puhuessa ja jatkaa sitten sitä.</string>
     <string name="allow_google_search">Salli Google-haku</string>
     <string name="api_settings">API avain</string>

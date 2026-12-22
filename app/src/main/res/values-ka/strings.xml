@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Შეაჩერე ნიმუში</string>
     <string name="voice_preview_error">Ხმის ნიმუშის დაკვრა ვერ მოხერხდა. შეამოწმეთ თქვენი ინტერნეტ კავშირი.</string>
     <string name="echo_protection">Დამატებითი ექოს დაცვა</string>
+    <string name="call_toggle_echo_protection">Დამატებითი ექოს დაცვა</string>
     <string name="echo_protection_info">Თუ Gemini განაგრძობს თავის შეწყვეტას, ჩართეთ ეს შემდეგი ზარისთვის. აპი აჩერებს მიკროფონის გადაცემას, სანამ Gemini საუბრობს, შემდეგ განაახლებს მას.</string>
     <string name="allow_google_search">Google Search-ის დაშვება</string>
     <string name="api_settings">API გასაღები</string>

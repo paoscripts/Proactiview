@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Zastaviť vzorku</string>
     <string name="voice_preview_error">Nepodarilo sa prehrať ukážku hlasu. Skontrolujte svoje internetové pripojenie.</string>
     <string name="echo_protection">Extra ochrana pred ozvenou</string>
+    <string name="call_toggle_echo_protection">Extra ochrana pred ozvenou</string>
     <string name="echo_protection_info">Ak sa Gemini stále prerušuje, povoľte to pre ďalší hovor. Aplikácia pozastaví prenos mikrofónu, kým Gemini hovorí, a potom ho obnoví.</string>
     <string name="allow_google_search">Povoliť vyhľadávanie Google</string>
     <string name="api_settings">Kľúč API</string>

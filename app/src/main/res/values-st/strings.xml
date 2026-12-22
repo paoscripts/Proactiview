@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Emisa sampole</string>
     <string name="voice_preview_error">Ha e khone ho bapala mohlala oa lentsoe. Sheba khokahano ea hau ea Marang-rang.</string>
     <string name="echo_protection">Tšireletso e eketsehileng ea echo</string>
+    <string name="call_toggle_echo_protection">Tšireletso e eketsehileng ea echo</string>
     <string name="echo_protection_info">Haeba Gemini e lula e itšitisa, lumella sena bakeng sa mohala o latelang. Sesebelisoa se emisa phetiso ea maekrofono ha Gemini e bua, ebe e qala hape.</string>
     <string name="allow_google_search">Dumella Google Search</string>
     <string name="api_settings">API senotlolo</string>

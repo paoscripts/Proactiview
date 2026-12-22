@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">停止试听</string>
     <string name="voice_preview_error">无法播放语音试听。请检查网络连接。</string>
     <string name="echo_protection">额外的回声防护</string>
+    <string name="call_toggle_echo_protection">额外的回声防护</string>
     <string name="echo_protection_info">如果 Gemini 反复打断自己的话，请在下次通话前开启此选项。Gemini 说话时，应用会暂停传输麦克风音频，等它说完后再恢复。</string>
     <string name="allow_google_search">允许使用 Google 搜索</string>
     <string name="api_settings">API 密钥</string>

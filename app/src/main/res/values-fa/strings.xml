@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">توقف نمونه</string>
     <string name="voice_preview_error">نمونه صدا پخش نشد. اتصال اینترنت خود را بررسی کنید.</string>
     <string name="echo_protection">حفاظت از اکو اضافی</string>
+    <string name="call_toggle_echo_protection">حفاظت از اکو اضافی</string>
     <string name="echo_protection_info">اگر Gemini مدام خود را قطع می کند، این را برای تماس بعدی فعال کنید. برنامه انتقال میکروفون را در حالی که Gemini صحبت می کند متوقف می کند، سپس آن را از سر می گیرد.</string>
     <string name="allow_google_search">جستجوی Google مجاز است</string>
     <string name="api_settings">کلید API</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stop sampla</string>
     <string name="voice_preview_error">Níorbh fhéidir an sampla gutha a sheinm. Seiceáil do nasc idirlín.</string>
     <string name="echo_protection">Cosaint macalla breise</string>
+    <string name="call_toggle_echo_protection">Cosaint macalla breise</string>
     <string name="echo_protection_info">Má leanann Gemini ag cur isteach air féin, cumasaigh é seo don chéad ghlao eile. Cuireann an aip stop le tarchur micreafón fad is a labhraíonn Gemini, ansin athchóiríonn sé é.</string>
     <string name="allow_google_search">Ceadaigh Cuardach Google</string>
     <string name="api_settings">API eochair</string>

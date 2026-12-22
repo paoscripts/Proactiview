@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stopje sample</string>
     <string name="voice_preview_error">Koe it stimmonster net spielje. Kontrolearje jo ynternetferbining.</string>
     <string name="echo_protection">Ekstra echo beskerming</string>
+    <string name="call_toggle_echo_protection">Ekstra echo beskerming</string>
     <string name="echo_protection_info">As Gemini himsels bliuwt ûnderbrekke, ynskeakelje dit foar de folgjende oprop. De app pauzet mikrofoantransmission wylst Gemini sprekt, en ferfetsje it dan.</string>
     <string name="allow_google_search">Google Search tastean</string>
     <string name="api_settings">API kaai</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">نمونه ودروئ</string>
     <string name="voice_preview_error">د غږ نمونه نه شي لوبولی. خپل انټرنیټ پیوستون چیک کړئ.</string>
     <string name="echo_protection">د اکو اضافي محافظت</string>
+    <string name="call_toggle_echo_protection">د اکو اضافي محافظت</string>
     <string name="echo_protection_info">که Gemini خپل ځان مداخله ساتي، دا د راتلونکي کال لپاره فعال کړئ. ایپ د مایکروفون لیږد بندوي پداسې حال کې چې Gemini خبرې کوي، بیا یې بیا پیلوي.</string>
     <string name="allow_google_search">د ګوګل لټون ته اجازه ورکړئ</string>
     <string name="api_settings">API کیلي</string>

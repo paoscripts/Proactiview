@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Үлгіні тоқтату</string>
     <string name="voice_preview_error">Дауыс үлгісін ойнату мүмкін болмады. Интернет байланысын тексеріңіз.</string>
     <string name="echo_protection">Қосымша жаңғырық қорғау</string>
+    <string name="call_toggle_echo_protection">Қосымша жаңғырық қорғау</string>
     <string name="echo_protection_info">Gemini өзін-өзі үзе берсе, келесі қоңырау үшін оны қосыңыз. Gemini сөйлеген кезде қолданба микрофонды жіберуді тоқтатады, содан кейін оны жалғастырады.</string>
     <string name="allow_google_search">Google іздеуге рұқсат етіңіз</string>
     <string name="api_settings">API кілті</string>

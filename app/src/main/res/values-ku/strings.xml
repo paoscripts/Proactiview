@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Nimûne rawestînin</string>
     <string name="voice_preview_error">Nimûneya deng nehat lîstin. Pêwendiya xweya înternetê kontrol bikin.</string>
     <string name="echo_protection">Parastina echo Extra</string>
+    <string name="call_toggle_echo_protection">Parastina echo Extra</string>
     <string name="echo_protection_info">Ger Gemini xwe qut bike, vê yekê ji bo banga din çalak bike. Serlêdan dema ku Gemini diaxive veguheztina mîkrofonê rawestîne, dûv re ji nû ve dest pê dike.</string>
     <string name="allow_google_search">Destûrê bide Lêgerîna Google</string>
     <string name="api_settings">API key</string>

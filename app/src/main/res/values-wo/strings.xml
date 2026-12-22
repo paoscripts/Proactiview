@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Taxawal misaal</string>
     <string name="voice_preview_error">Mënu ñu joxe misaalu baat bi. Saytu sa koneksioŋ internet.</string>
     <string name="echo_protection">Aar echo bu gëna mag</string>
+    <string name="call_toggle_echo_protection">Aar echo bu gëna mag</string>
     <string name="echo_protection_info">Sudee Gemini wéy di dagg boppam, may lii ci woote bi ci topp. App bi dafay doggal transmisioŋu mikro bi Gemini di wax, ba noppi tàmbaliwaat ko.</string>
     <string name="allow_google_search">Nangu seetug Google</string>
     <string name="api_settings">Caabi API</string>

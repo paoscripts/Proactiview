@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">ନମୁନା ବନ୍ଦ କରନ୍ତୁ |</string>
     <string name="voice_preview_error">ଭଏସ୍ ନମୁନା ଚଲାଇ ପାରିଲା ନାହିଁ | ଆପଣଙ୍କର ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ |</string>
     <string name="echo_protection">ଅତିରିକ୍ତ ଇକୋ ସୁରକ୍ଷା |</string>
+    <string name="call_toggle_echo_protection">ଅତିରିକ୍ତ ଇକୋ ସୁରକ୍ଷା |</string>
     <string name="echo_protection_info">ଯଦି Gemini ନିଜକୁ ବାଧା ଦେଇଥାଏ, ପରବର୍ତ୍ତୀ କଲ୍ ପାଇଁ ଏହାକୁ ସକ୍ଷମ କର | Gemini କଥା ହେଉଥିବାବେଳେ ଆପ୍ ମାଇକ୍ରୋଫୋନ୍ ଟ୍ରାନ୍ସମିସନକୁ ବନ୍ଦ କରିଦିଏ, ତାପରେ ଏହାକୁ ପୁନ umes ଆରମ୍ଭ କରେ |</string>
     <string name="allow_google_search">ଗୁଗୁଲ୍ ସନ୍ଧାନକୁ ଅନୁମତି ଦିଅନ୍ତୁ |</string>
     <string name="api_settings">API କି</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Дээжийг зогсоо</string>
     <string name="voice_preview_error">Дууны жишээг тоглуулж чадсангүй. Интернет холболтоо шалгана уу.</string>
     <string name="echo_protection">Нэмэлт цуурай хамгаалалт</string>
+    <string name="call_toggle_echo_protection">Нэмэлт цуурай хамгаалалт</string>
     <string name="echo_protection_info">Хэрэв Gemini тасалдсаар байвал дараагийн дуудлагад үүнийг идэвхжүүлнэ үү. Gemini ярьж байх үед уг програм микрофон дамжуулалтыг түр зогсоож, үргэлжлүүлнэ.</string>
     <string name="allow_google_search">Google хайлтыг зөвшөөрөх</string>
     <string name="api_settings">API түлхүүр</string>

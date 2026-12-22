@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Atura la mostra</string>
     <string name="voice_preview_error">No s\'ha pogut reproduir la mostra de veu. Comproveu la vostra connexió a Internet.</string>
     <string name="echo_protection">Protecció extra d\'eco</string>
+    <string name="call_toggle_echo_protection">Protecció extra d\'eco</string>
     <string name="echo_protection_info">Si Gemini continua interrompent-se, habiliteu-ho per a la propera trucada. L\'aplicació posa en pausa la transmissió del micròfon mentre Gemini parla i després la reprèn.</string>
     <string name="allow_google_search">Permet la cerca de Google</string>
     <string name="api_settings">Clau API</string>

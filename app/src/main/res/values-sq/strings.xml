@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Ndaloni mostrën</string>
     <string name="voice_preview_error">Mostra e zërit nuk mund të luhej. Kontrolloni lidhjen tuaj të internetit.</string>
     <string name="echo_protection">Mbrojtje shtesë nga jehona</string>
+    <string name="call_toggle_echo_protection">Mbrojtje shtesë nga jehona</string>
     <string name="echo_protection_info">Nëse Gemini vazhdon të ndërpresë vetë, aktivizojeni këtë për thirrjen tjetër. Aplikacioni ndalon transmetimin e mikrofonit ndërsa Gemini flet, më pas e rifillon atë.</string>
     <string name="allow_google_search">Lejo Kërkimin në Google</string>
     <string name="api_settings">Çelësi API</string>

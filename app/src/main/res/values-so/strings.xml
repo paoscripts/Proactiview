@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Jooji muunad</string>
     <string name="voice_preview_error">Ma daari karin muunada codka Hubi xidhiidhkaaga intarneedka</string>
     <string name="echo_protection">Ilaalinta dhawaaqa dheeraadka ah</string>
+    <string name="call_toggle_echo_protection">Ilaalinta dhawaaqa dheeraadka ah</string>
     <string name="echo_protection_info">Haddii Gemini ay sii wado carqaladaynta lafteeda, awood u yeelo wicitaanka xiga. Appku waxa uu hakiyaa gudbinta makarafoonka inta Gemini uu hadlayo, ka dibna dib ayuu u bilaabayaa.</string>
     <string name="allow_google_search">Oggolow raadinta Google</string>
     <string name="api_settings">API furaha</string>

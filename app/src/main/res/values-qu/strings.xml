@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Muestra sayachiy</string>
     <string name="voice_preview_error">Mana atirqanchu kunka muestra nisqa tocayta. Internetman yaykuyniyki qhaway.</string>
     <string name="echo_protection">Yapa eco hark’ay</string>
+    <string name="call_toggle_echo_protection">Yapa eco hark’ay</string>
     <string name="echo_protection_info">Sichus Gemini kikinmanta hark\'akuchkan, kayta qatiq waqyaypaq atichiy. Kay app micrófono transmisiónta sayan Gemini rimachkaptin, chaymanta wakmanta qallarichin.</string>
     <string name="allow_google_search">Google maskanapaq saqiy</string>
     <string name="api_settings">API llave</string>

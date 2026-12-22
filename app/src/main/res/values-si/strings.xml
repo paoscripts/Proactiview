@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">නියැදිය නවත්වන්න</string>
     <string name="voice_preview_error">කටහඬ නියැදිය වාදනය කළ නොහැකි විය. ඔබගේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</string>
     <string name="echo_protection">අමතර echo ආරක්ෂාව</string>
+    <string name="call_toggle_echo_protection">අමතර echo ආරක්ෂාව</string>
     <string name="echo_protection_info">Gemini දිගින් දිගටම බාධා කරන්නේ නම්, ඊළඟ ඇමතුම සඳහා මෙය සබල කරන්න. Gemini කථා කරන අතරතුර යෙදුම මයික්‍රොෆෝන සම්ප්‍රේෂණය විරාම කර, පසුව එය නැවත ආරම්භ කරයි.</string>
     <string name="allow_google_search">Google සෙවීමට ඉඩ දෙන්න</string>
     <string name="api_settings">API යතුර</string>

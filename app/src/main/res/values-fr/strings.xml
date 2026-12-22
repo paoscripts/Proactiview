@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Arrêter l’extrait</string>
     <string name="voice_preview_error">Impossible de lire l’extrait vocal. Vérifiez votre connexion Internet.</string>
     <string name="echo_protection">Protection supplémentaire contre l’écho</string>
+    <string name="call_toggle_echo_protection">Protection supplémentaire contre l’écho</string>
     <string name="echo_protection_info">Si Gemini s’interrompt lui-même, activez cette option pour le prochain appel. L’application suspend la transmission du microphone pendant que Gemini parle, puis la reprend.</string>
     <string name="allow_google_search">Autoriser la recherche Google</string>
     <string name="api_settings">Clé API</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Hunonga ang sample</string>
     <string name="voice_preview_error">Dili ma-play ang voice sample. Susiha ang imong koneksyon sa internet.</string>
     <string name="echo_protection">Dugang nga proteksyon sa echo</string>
+    <string name="call_toggle_echo_protection">Dugang nga proteksyon sa echo</string>
     <string name="echo_protection_info">Kung ang Gemini magsigeg babag sa iyang kaugalingon, i-enable kini para sa sunod nga tawag. Gipahunong sa app ang transmission sa mikropono samtang nagsulti ang Gemini, dayon gipadayon kini.</string>
     <string name="allow_google_search">Tugoti ang Google Search</string>
     <string name="api_settings">API yawe</string>

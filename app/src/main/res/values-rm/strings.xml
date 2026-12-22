@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Terminar la prelevaziun d’emprovas</string>
     <string name="voice_preview_error">La registraziun linguistica n’ha betg pudì vegnir fatga. Examinai Vossa colliaziun cun l’internet.</string>
     <string name="echo_protection">Ulteriura protecziun da l’eco</string>
+    <string name="call_toggle_echo_protection">Ulteriura protecziun da l’eco</string>
     <string name="echo_protection_info">Sche Gemini interrumpa adina puspè l’atgna transmissiun, activescha ella questa funcziun per il proxim telefonat. L’app interrumpa la transmissiun cun microfons, entant che Gemini discurra e cuntinuescha alura cun ella.</string>
     <string name="allow_google_search">Permetter la tschertga da Google</string>
     <string name="api_settings">Clav API</string>

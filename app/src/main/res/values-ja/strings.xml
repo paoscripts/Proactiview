@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">サンプルを停止</string>
     <string name="voice_preview_error">音声サンプルを再生できませんでした。インターネット接続を確認してください。</string>
     <string name="echo_protection">追加のエコー対策</string>
+    <string name="call_toggle_echo_protection">追加のエコー対策</string>
     <string name="echo_protection_info">Gemini が自分の発話を何度も中断する場合は、次の通話の前に有効にしてください。Gemini が話している間はマイク音声の送信を一時停止し、話し終わると再開します。</string>
     <string name="allow_google_search">Google 検索を許可する</string>
     <string name="api_settings">API キー</string>

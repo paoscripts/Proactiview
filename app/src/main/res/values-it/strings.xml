@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Interrompere il campione</string>
     <string name="voice_preview_error">Impossibile riprodurre il campione vocale. Controlla la tua connessione Internet.</string>
     <string name="echo_protection">Protezione extra dall\'eco</string>
+    <string name="call_toggle_echo_protection">Protezione extra dall\'eco</string>
     <string name="echo_protection_info">Se Gemini continua a interrompersi, abilitarlo per la chiamata successiva. L\'app mette in pausa la trasmissione del microfono mentre Gemini parla, quindi la riprende.</string>
     <string name="allow_google_search">Consenti Ricerca Google</string>
     <string name="api_settings">Chiave API</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">மாதிரி நிறுத்து</string>
     <string name="voice_preview_error">குரல் மாதிரியை இயக்க முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
     <string name="echo_protection">கூடுதல் எதிரொலி பாதுகாப்பு</string>
+    <string name="call_toggle_echo_protection">கூடுதல் எதிரொலி பாதுகாப்பு</string>
     <string name="echo_protection_info">Gemini தொடர்ந்து குறுக்கீடு செய்தால், அடுத்த அழைப்பிற்கு இதை இயக்கவும். Gemini பேசும்போது ஆப்ஸ் மைக்ரோஃபோன் டிரான்ஸ்மிஷனை இடைநிறுத்தி, அதை மீண்டும் தொடங்கும்.</string>
     <string name="allow_google_search">Google தேடலை அனுமதிக்கவும்</string>
     <string name="api_settings">API விசை</string>

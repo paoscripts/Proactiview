@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Namuna to\'xtating</string>
     <string name="voice_preview_error">Ovoz namunasini ijro etib bo‘lmadi. Internet aloqangizni tekshiring.</string>
     <string name="echo_protection">Qo\'shimcha aks sado himoyasi</string>
+    <string name="call_toggle_echo_protection">Qo\'shimcha aks sado himoyasi</string>
     <string name="echo_protection_info">Agar Gemini o\'zini to\'xtatib tursa, keyingi qo\'ng\'iroq uchun buni yoqing. Gemini gapirayotganda ilova mikrofon uzatishni toʻxtatib qoʻyadi, keyin uni davom ettiradi.</string>
     <string name="allow_google_search">Google qidiruviga ruxsat bering</string>
     <string name="api_settings">API kaliti</string>

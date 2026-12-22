@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Waqqaf il-kampjun</string>
     <string name="voice_preview_error">Ma setgħetx tilgħab il-kampjun tal-vuċi. Iċċekkja l-konnessjoni tal-internet tiegħek.</string>
     <string name="echo_protection">Protezzjoni eku żejda</string>
+    <string name="call_toggle_echo_protection">Protezzjoni eku żejda</string>
     <string name="echo_protection_info">Jekk Gemini jibqa\' jinterrompi lilu nnifsu, ippermetti dan għas-sejħa li jmiss. L-app twaqqaf it-trażmissjoni tal-mikrofonu waqt li Gemini jitkellem, imbagħad jerġa\' jibda.</string>
     <string name="allow_google_search">Ħalli Google Search</string>
     <string name="api_settings">Ċavetta API</string>

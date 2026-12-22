@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">نمونہ روکیں</string>
     <string name="voice_preview_error">آواز کا نمونہ نہیں چل سکا۔ انٹرنیٹ کنکشن چیک کریں۔</string>
     <string name="echo_protection">بازگشت سے اضافی تحفظ</string>
+    <string name="call_toggle_echo_protection">بازگشت سے اضافی تحفظ</string>
     <string name="echo_protection_info">اگر Gemini بار بار اپنی ہی بات کاٹتا ہے تو اگلی کال کے لیے یہ اختیار فعال کریں۔ Gemini کے بولتے وقت ایپ مائیکروفون کی آواز بھیجنا روک دے گی اور بات ختم ہونے پر دوبارہ بھیجنا شروع کرے گی۔</string>
     <string name="allow_google_search">Google پر تلاش کی اجازت دیں</string>
     <string name="api_settings">API کلید</string>

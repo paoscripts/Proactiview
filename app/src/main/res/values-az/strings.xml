@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Nümunəni dayandırın</string>
     <string name="voice_preview_error">Səs nümunəsini oxutmaq mümkün olmadı. İnternet bağlantınızı yoxlayın.</string>
     <string name="echo_protection">Əlavə əks-səda qorunması</string>
+    <string name="call_toggle_echo_protection">Əlavə əks-səda qorunması</string>
     <string name="echo_protection_info">Gemini özünü kəsməyə davam edərsə, növbəti zəng üçün bunu aktiv edin. Gemini danışarkən proqram mikrofon ötürülməsini dayandırır, sonra onu davam etdirir.</string>
     <string name="allow_google_search">Google Axtarışa icazə verin</string>
     <string name="api_settings">API açarı</string>

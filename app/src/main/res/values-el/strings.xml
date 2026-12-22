@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Σταματήστε το δείγμα</string>
     <string name="voice_preview_error">Δεν ήταν δυνατή η αναπαραγωγή του δείγματος φωνής. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.</string>
     <string name="echo_protection">Επιπλέον προστασία ηχούς</string>
+    <string name="call_toggle_echo_protection">Επιπλέον προστασία ηχούς</string>
     <string name="echo_protection_info">Εάν το Gemini συνεχίζει να διακόπτει τον εαυτό του, ενεργοποιήστε το για την επόμενη κλήση. Η εφαρμογή διακόπτει τη μετάδοση του μικροφώνου ενώ μιλάει το Gemini και στη συνέχεια τη συνεχίζει.</string>
     <string name="allow_google_search">Να επιτρέπεται η Αναζήτηση Google</string>
     <string name="api_settings">Κλειδί API</string>

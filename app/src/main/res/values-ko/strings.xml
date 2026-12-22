@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">샘플 중지</string>
     <string name="voice_preview_error">음성 샘플을 재생할 수 없습니다. 인터넷 연결을 확인하세요.</string>
     <string name="echo_protection">추가 에코 보호</string>
+    <string name="call_toggle_echo_protection">추가 에코 보호</string>
     <string name="echo_protection_info">Gemini가 계속해서 방해를 받는 경우 다음 통화에서 이 기능을 활성화하세요. Gemini가 말하는 동안 앱은 마이크 전송을 일시 중지했다가 다시 시작합니다.</string>
     <string name="allow_google_search">Google 검색 허용</string>
     <string name="api_settings">API 키</string>

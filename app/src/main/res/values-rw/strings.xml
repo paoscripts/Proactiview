@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Hagarika icyitegererezo</string>
     <string name="voice_preview_error">Ntushobora gukina amajwi y\'icyitegererezo. Reba umurongo wa enterineti.</string>
     <string name="echo_protection">Kurinda echo birenze</string>
+    <string name="call_toggle_echo_protection">Kurinda echo birenze</string>
     <string name="echo_protection_info">Niba Gemini ikomeje kwihagarika ubwayo, kora ibi kumuhamagaro ukurikira. Porogaramu ihagarika kohereza mikoro mugihe Gemini ivuga, hanyuma ikongera.</string>
     <string name="allow_google_search">Emerera Gushakisha Google</string>
     <string name="api_settings">Urufunguzo rwa API</string>

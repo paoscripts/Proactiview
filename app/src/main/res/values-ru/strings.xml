@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Остановить образец</string>
     <string name="voice_preview_error">Не удалось воспроизвести образец голоса. Проверьте подключение к интернету.</string>
     <string name="echo_protection">Дополнительная защита от эха</string>
+    <string name="call_toggle_echo_protection">Дополнительная защита от эха</string>
     <string name="echo_protection_info">Если Gemini прерывает собственную речь, включите эту настройку перед следующим разговором. Приложение приостановит передачу звука с микрофона, пока говорит Gemini, и возобновит её после ответа.</string>
     <string name="allow_google_search">Разрешить поиск в Google</string>
     <string name="api_settings">Ключ API</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Hörprobe stoppen</string>
     <string name="voice_preview_error">Die Hörprobe konnte nicht abgespielt werden. Prüfe deine Internetverbindung.</string>
     <string name="echo_protection">Zusätzlicher Echoschutz</string>
+    <string name="call_toggle_echo_protection">Zusätzlicher Echoschutz</string>
     <string name="echo_protection_info">Wenn Gemini sich selbst unterbricht, aktiviere diese Option für den nächsten Anruf. Die App pausiert die Mikrofonübertragung, solange Gemini spricht, und setzt sie danach fort.</string>
     <string name="allow_google_search">Google-Suche erlauben</string>
     <string name="api_settings">API-Schlüssel</string>

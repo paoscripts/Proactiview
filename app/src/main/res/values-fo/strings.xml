@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Steðga sýni</string>
     <string name="voice_preview_error">Kundi ikki spæla røddarsýnið. Kanna títt internetsamband.</string>
     <string name="echo_protection">Eyka ekkoverja</string>
+    <string name="call_toggle_echo_protection">Eyka ekkoverja</string>
     <string name="echo_protection_info">Um Gemini heldur fram at avbjóða seg sjálvt, skalt tú virkja hetta til næsta samrøðuna. Appin steðgar mikrofonsendingini, meðan Gemini tosar, og tekur síðani hana uppaftur.</string>
     <string name="allow_google_search">Loyv Google leitan</string>
     <string name="api_settings">API lykil</string>

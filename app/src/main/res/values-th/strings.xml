@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">หยุดตัวอย่าง</string>
     <string name="voice_preview_error">ไม่สามารถเล่นตัวอย่างเสียงได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ</string>
     <string name="echo_protection">ป้องกันเสียงสะท้อนเพิ่มเติม</string>
+    <string name="call_toggle_echo_protection">ป้องกันเสียงสะท้อนเพิ่มเติม</string>
     <string name="echo_protection_info">หาก Gemini ยังคงขัดจังหวะตัวเองอยู่ ให้เปิดใช้งานสิ่งนี้สำหรับการโทรครั้งถัดไป แอปจะหยุดการส่งไมโครโฟนชั่วคราวในขณะที่ Gemini พูด จากนั้นจึงกลับมาทำงานต่อ</string>
     <string name="allow_google_search">อนุญาตการค้นหาของ Google</string>
     <string name="api_settings">กุญแจ API</string>

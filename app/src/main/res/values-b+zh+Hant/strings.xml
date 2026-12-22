@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">停止採樣</string>
     <string name="voice_preview_error">無法播放語音樣本。檢查您的網路連線。</string>
     <string name="echo_protection">額外的迴聲保護</string>
+    <string name="call_toggle_echo_protection">額外的迴聲保護</string>
     <string name="echo_protection_info">如果 Gemini 不斷中斷自身，請在下次呼叫時啟用此功能。當 Gemini 講話時，應用程式暫停麥克風傳輸，然後恢復。</string>
     <string name="allow_google_search">允許 Google 搜尋</string>
     <string name="api_settings">API鑰匙</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">નમૂના રોકો</string>
     <string name="voice_preview_error">વૉઇસ સેમ્પલ વગાડી શક્યાં નથી. તમારું ઇન્ટરનેટ કનેક્શન તપાસો.</string>
     <string name="echo_protection">વધારાની ઇકો પ્રોટેક્શન</string>
+    <string name="call_toggle_echo_protection">વધારાની ઇકો પ્રોટેક્શન</string>
     <string name="echo_protection_info">જો Gemini પોતે જ વિક્ષેપ પાડતું રહે છે, તો આગલા કૉલ માટે આને સક્ષમ કરો. એપ્લિકેશન માઇક્રોફોન ટ્રાન્સમિશનને થોભાવે છે જ્યારે Gemini બોલે છે, પછી તેને ફરી શરૂ કરે છે.</string>
     <string name="allow_google_search">Google શોધને મંજૂરી આપો</string>
     <string name="api_settings">API કી</string>

@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stop het monster</string>
     <string name="voice_preview_error">Kan het stemvoorbeeld niet afspelen. Controleer uw internetverbinding.</string>
     <string name="echo_protection">Extra echobescherming</string>
+    <string name="call_toggle_echo_protection">Extra echobescherming</string>
     <string name="echo_protection_info">Als Gemini zichzelf blijft onderbreken, schakel dit dan in voor het volgende gesprek. De app pauzeert de microfoonoverdracht terwijl de Gemini spreekt en hervat deze vervolgens.</string>
     <string name="allow_google_search">Sta Google Zoeken toe</string>
     <string name="api_settings">API-sleutel</string>

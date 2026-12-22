@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Sampole ya go emisa</string>
     <string name="voice_preview_error">Ga e kgone go tshameka sampole ya lentswe. Tlhola kgolagano ya gago ya inthanete.</string>
     <string name="echo_protection">Tshireletso e e oketsegileng ya modumo</string>
+    <string name="call_toggle_echo_protection">Tshireletso e e oketsegileng ya modumo</string>
     <string name="echo_protection_info">Fa Gemini e nna e ikgaotsa, kgontsha seno mo mogala o o latelang. App e emisa phetiso ya maekerofouno ha Gemini e ntse e bua, ebe e e qala hape.</string>
     <string name="allow_google_search">Letla Patlo ya Google</string>
     <string name="api_settings">Senotlolo sa API</string>

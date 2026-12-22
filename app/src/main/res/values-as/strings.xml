@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">নমুনা বন্ধ কৰক</string>
     <string name="voice_preview_error">কণ্ঠৰ নমুনা বজাব পৰা নাছিল। আপোনাৰ ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰক।</string>
     <string name="echo_protection">অতিৰিক্ত প্ৰতিধ্বনি সুৰক্ষা</string>
+    <string name="call_toggle_echo_protection">অতিৰিক্ত প্ৰতিধ্বনি সুৰক্ষা</string>
     <string name="echo_protection_info">যদি Gemini এ নিজকে বাধা দি থাকে, পৰৱৰ্তী কলৰ বাবে ইয়াক সামৰ্থবান কৰক। Gemini-এ কথা কোৱাৰ সময়ত এপটোৱে মাইক্ৰ’ফোন ট্ৰেন্সমিছন স্থগিত ৰাখে, তাৰ পিছত পুনৰ আৰম্ভ কৰে।</string>
     <string name="allow_google_search">গুগল সন্ধানৰ অনুমতি দিয়ক</string>
     <string name="api_settings">API কি\'</string>

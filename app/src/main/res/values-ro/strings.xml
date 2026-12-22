@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Opriți proba</string>
     <string name="voice_preview_error">Nu s-a putut reda eșantionul de voce. Verificați-vă conexiunea la internet.</string>
     <string name="echo_protection">Protecție suplimentară împotriva ecoului</string>
+    <string name="call_toggle_echo_protection">Protecție suplimentară împotriva ecoului</string>
     <string name="echo_protection_info">Dacă Gemini continuă să se întrerupă, activați acest lucru pentru următorul apel. Aplicația întrerupe transmisia microfonului în timp ce Gemini vorbește, apoi o reia.</string>
     <string name="allow_google_search">Permite căutarea Google</string>
     <string name="api_settings">Cheie API</string>

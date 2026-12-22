@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Gelditu lagina</string>
     <string name="voice_preview_error">Ezin izan da ahots-lagina erreproduzitu. Egiaztatu Interneteko konexioa.</string>
     <string name="echo_protection">Oihartzunaren babes gehigarria</string>
+    <string name="call_toggle_echo_protection">Oihartzunaren babes gehigarria</string>
     <string name="echo_protection_info">Geminik bere burua eteten jarraitzen badu, gaitu hau hurrengo deirako. Aplikazioak mikrofonoaren transmisioa eten egiten du Gemini hitz egiten duen bitartean, eta gero berrekin egiten du.</string>
     <string name="allow_google_search">Baimendu Google Bilaketa</string>
     <string name="api_settings">API tekla</string>

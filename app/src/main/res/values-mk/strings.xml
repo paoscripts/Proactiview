@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Стоп примерок</string>
     <string name="voice_preview_error">Не можеше да се репродуцира гласовниот примерок. Проверете ја вашата интернет конекција.</string>
     <string name="echo_protection">Дополнителна заштита од ехо</string>
+    <string name="call_toggle_echo_protection">Дополнителна заштита од ехо</string>
     <string name="echo_protection_info">Ако Gemini постојано се прекинува, овозможете го ова за следниот повик. Апликацијата го паузира преносот на микрофон додека зборува Gemini, а потоа го продолжува.</string>
     <string name="allow_google_search">Дозволи „Пребарување на Google“.</string>
     <string name="api_settings">Клучот API</string>

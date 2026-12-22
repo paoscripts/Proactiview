@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">နမူနာကို ရပ်လိုက်ပါ။</string>
     <string name="voice_preview_error">အသံနမူနာကို ဖွင့်၍မရပါ။ သင်၏အင်တာနက်ချိတ်ဆက်မှုကိုစစ်ဆေးပါ။</string>
     <string name="echo_protection">အပိုသံယောင်ကာကွယ်ရေး</string>
+    <string name="call_toggle_echo_protection">အပိုသံယောင်ကာကွယ်ရေး</string>
     <string name="echo_protection_info">Gemini သူ့အလိုလို နှောင့်ယှက်နေပါက နောက်ခေါ်ဆိုမှုအတွက် ၎င်းကို ဖွင့်ပါ။ Gemini ပြောနေစဉ် အက်ပ်သည် မိုက်ခရိုဖုန်းထုတ်လွှင့်မှုကို ခေတ္တရပ်လိုက်ပြီး ၎င်းကို ပြန်လည်စတင်သည်။</string>
     <string name="allow_google_search">Google Search ကို ခွင့်ပြုပါ။</string>
     <string name="api_settings">API သော့</string>

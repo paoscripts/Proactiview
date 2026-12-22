@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Nusgany duruzyň</string>
     <string name="voice_preview_error">Ses nusgasyny oýnap bolmady Internet birikmäňizi barlaň.</string>
     <string name="echo_protection">Goşmaça eho goragy</string>
+    <string name="call_toggle_echo_protection">Goşmaça eho goragy</string>
     <string name="echo_protection_info">Gemini öz-özüni kesmegi dowam etdirýän bolsa, indiki jaň üçin muny işlediň. Programma, Gemini gürlän mahaly mikrofonyň geçirilmegini duruzýar, soň bolsa täzeden başlaýar.</string>
     <string name="allow_google_search">Google gözlegine rugsat beriň</string>
     <string name="api_settings">API açary</string>

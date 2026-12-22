@@ -9,6 +9,7 @@
     <string name="voice_preview_stop">Stoppa provet</string>
     <string name="voice_preview_error">Det gick inte att spela upp röstprovet. Kontrollera din internetanslutning.</string>
     <string name="echo_protection">Extra ekoskydd</string>
+    <string name="call_toggle_echo_protection">Extra ekoskydd</string>
     <string name="echo_protection_info">Om Gemini fortsätter att avbryta sig själv, aktivera detta för nästa samtal. Appen pausar mikrofonöverföringen medan Gemini talar och återupptar den sedan.</string>
     <string name="allow_google_search">Tillåt Google Sök</string>
     <string name="api_settings">API nyckel</string>
