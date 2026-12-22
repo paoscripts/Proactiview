@@ -936,7 +936,9 @@ final class AppModel: ObservableObject {
         case let .audio(data):
             diagnosticAudioPacketCount += 1
             diagnostic("audio pakiet=\(diagnosticAudioPacketCount) bajty=\(data.count)")
+            #if os(iOS)
             if phoneInterruptionRestoreState != nil { return }
+            #endif
             if !connectionCuePlayed {
                 preConnectionResponseAudio.append(data)
                 return
