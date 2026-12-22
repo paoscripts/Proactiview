@@ -123,6 +123,7 @@ final class CallAudio {
         private final Runnable failed;
         private final Runnable drain = this::drain;
         private volatile boolean closed;
+        private boolean paused;
         private volatile long echoUntil;
         private AudioTrack track;
         private long framesWritten;
@@ -159,7 +160,7 @@ final class CallAudio {
                 if (track.getState() != AudioTrack.STATE_INITIALIZED) {
                     throw new IllegalStateException("Could not initialize playback");
                 }
-                track.play();
+                if (!paused) track.play();
                 started.run();
             } catch (RuntimeException error) {
                 failed.run();
@@ -179,12 +180,12 @@ final class CallAudio {
                 boolean wasEmpty = pending.isEmpty();
                 pending.add(data);
                 pendingBytes += data.length;
-                if (wasEmpty) drain();
+                if (wasEmpty && !paused) drain();
             });
         }
 
         private void drain() {
-            while (!closed && !pending.isEmpty()) {
+            while (!closed && !paused && !pending.isEmpty()) {
                 byte[] data = pending.element();
                 // Publish a hold before writing so capture cannot race the first audible frame.
                 echoUntil = Math.max(echoUntil, SystemClock.elapsedRealtime() + ECHO_TAIL_MS);
@@ -221,6 +222,24 @@ final class CallAudio {
             return SystemClock.elapsedRealtime() < echoUntil;
         }
 
+        void pause() {
+            worker.post(() -> {
+                if (closed || paused) return;
+                paused = true;
+                worker.removeCallbacks(drain);
+                if (track != null) track.pause();
+            });
+        }
+
+        void resume() {
+            worker.post(() -> {
+                if (closed || !paused) return;
+                paused = false;
+                if (track != null) track.play();
+                if (!pending.isEmpty()) drain();
+            });
+        }
+
         void interrupt() {
             worker.post(() -> {
                 clearQueue();
@@ -229,7 +248,7 @@ final class CallAudio {
                 track.flush();
                 framesWritten = 0;
                 if (mayEcho()) echoUntil = SystemClock.elapsedRealtime() + ECHO_TAIL_MS;
-                track.play();
+                if (!paused) track.play();
             });
         }
 

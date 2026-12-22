@@ -22,6 +22,7 @@ final class LiveAudioEngine: @unchecked Sendable {
     private var sessionInterrupted = false
     private var pendingPlaybackBuffers = 0
     private var playbackActivityHandler: (@Sendable (Bool) -> Void)?
+    private var playbackSuspended = false
 
     static func requestRecordPermission() async -> Bool {
         #if os(iOS)
@@ -83,7 +84,7 @@ final class LiveAudioEngine: @unchecked Sendable {
         engine.prepare()
         do {
             try engine.start()
-            player.play()
+            if !lock.withLock({ playbackSuspended }) { player.play() }
             #if os(iOS)
             let session = AVAudioSession.sharedInstance()
             let inputs = session.currentRoute.inputs.map { "\($0.portType.rawValue):\($0.portName)" }
@@ -133,7 +134,7 @@ final class LiveAudioEngine: @unchecked Sendable {
         player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in
             self?.playbackCompleted()
         }
-        if !player.isPlaying { player.play() }
+        if !lock.withLock({ playbackSuspended }), !player.isPlaying { player.play() }
         playbackPacketCount += 1
         if playbackPacketCount == 1 || playbackPacketCount.isMultiple(of: 10) {
             lock.withLock { diagnosticHandler }?(
@@ -198,11 +199,25 @@ final class LiveAudioEngine: @unchecked Sendable {
             return active
         }
         if wasActive { lock.withLock { playbackActivityHandler }?(false) }
-        if engine.isRunning { player.play() }
+        if engine.isRunning, !lock.withLock({ playbackSuspended }) { player.play() }
     }
 
     func setPlaybackActivityHandler(_ handler: @escaping @Sendable (Bool) -> Void) {
         lock.withLock { playbackActivityHandler = handler }
+    }
+
+    func setPlaybackSuspended(_ suspended: Bool) {
+        let changed = lock.withLock { () -> Bool in
+            guard playbackSuspended != suspended else { return false }
+            playbackSuspended = suspended
+            return true
+        }
+        guard changed else { return }
+        if suspended {
+            player.pause()
+        } else if engine.isRunning, !player.isPlaying {
+            player.play()
+        }
     }
 
     func setCaptureEnabled(_ enabled: Bool) {
@@ -224,6 +239,7 @@ final class LiveAudioEngine: @unchecked Sendable {
             diagnosticHandler = nil
             pendingPlaybackBuffers = 0
             playbackActivityHandler = nil
+            playbackSuspended = false
         }
         observers.forEach(NotificationCenter.default.removeObserver)
         observers.removeAll()
@@ -368,7 +384,9 @@ final class LiveAudioEngine: @unchecked Sendable {
                 try self.configurePlatformAudioSession()
                 self.engine.prepare()
                 try self.engine.start()
-                if !self.player.isPlaying { self.player.play() }
+                if !self.lock.withLock({ self.playbackSuspended }), !self.player.isPlaying {
+                    self.player.play()
+                }
                 self.lock.withLock { self.diagnosticHandler }?(
                     "audio: wznowiono silnik, próba \(attempt)"
                 )
@@ -389,7 +407,7 @@ final class LiveAudioEngine: @unchecked Sendable {
             try configurePlatformAudioSession()
             engine.prepare()
             try engine.start()
-            if !player.isPlaying { player.play() }
+            if !lock.withLock({ playbackSuspended }), !player.isPlaying { player.play() }
             lock.withLock { diagnosticHandler }?(
                 "audio: natychmiastowe wznowienie po zmianie konfiguracji running=\(engine.isRunning)"
             )

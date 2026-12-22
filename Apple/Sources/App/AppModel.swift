@@ -104,6 +104,7 @@ final class AppModel: ObservableObject {
         case .began:
             guard isCallActive, phoneInterruptionRestoreState == nil else { return }
             phoneInterruptionRestoreState = (isMicrophoneEnabled, isCameraEnabled, isLightEnabled)
+            audio.setPlaybackSuspended(true)
             audio.setCaptureEnabled(false)
             try? await transport.finishAudioStream()
             if isCameraEnabled {
@@ -116,6 +117,7 @@ final class AppModel: ObservableObject {
         case .ended:
             guard let restore = phoneInterruptionRestoreState else { return }
             phoneInterruptionRestoreState = nil
+            audio.setPlaybackSuspended(false)
             diagnostic("pauza telefoniczna: zakończona, wznawianie")
             guard isCallActive else { return }
             if restore.microphone && isMicrophoneEnabled {

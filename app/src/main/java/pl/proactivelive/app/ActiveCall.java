@@ -94,6 +94,7 @@ final class ActiveCall implements GeminiLive.Listener {
     private String apiKey;
     private MediaBeforePause paused;
     private boolean phoneInterruptionPaused;
+    private boolean phoneInterruptionPausedMedia;
     private boolean composingMessage;
     private boolean restoreFlashlight;
     private boolean automaticLightAllowed = true;
@@ -246,15 +247,21 @@ final class ActiveCall implements GeminiLive.Listener {
     }
 
     private void pauseForPhoneCall() {
-        if (closed || phoneInterruptionPaused || isMediaPaused()) return;
+        if (closed || phoneInterruptionPaused) return;
         phoneInterruptionPaused = true;
-        toggleMediaPause();
+        if (speaker != null) speaker.pause();
+        if (!isMediaPaused()) {
+            phoneInterruptionPausedMedia = true;
+            toggleMediaPause();
+        }
     }
 
     private void resumeAfterPhoneCall() {
         if (closed || !phoneInterruptionPaused) return;
         phoneInterruptionPaused = false;
-        if (isMediaPaused()) resumeInputs();
+        if (speaker != null) speaker.resume();
+        if (phoneInterruptionPausedMedia && isMediaPaused()) resumeInputs();
+        phoneInterruptionPausedMedia = false;
     }
 
     private void resumeInputs() {
