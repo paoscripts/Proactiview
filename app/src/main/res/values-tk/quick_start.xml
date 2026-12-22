@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Söhbetdeşlige çalt başlamak</string>
+    <string name="widget_pin">«Söhbetdeşlige başlaň» widjetini goşuň</string>
+    <string name="widget_manual">Baş ekran → Widjetler → %2$s → %1$s</string>
+    <string name="quick_tap">Telefonyň arka tarapyna iki gezek basyň</string>
+    <string name="quick_tap_help">«Programmany aç» saýlaň, soňra %2$s opsiýalarynda «%1$s» bar bolsa, şony saýlaň.</string>
+</resources>

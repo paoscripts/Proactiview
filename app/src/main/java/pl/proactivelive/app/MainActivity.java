@@ -14,7 +14,6 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.content.pm.ShortcutManager;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.graphics.Color;
@@ -158,7 +157,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private String screenShareRequest;
     private boolean screenshotRequest;
     private Intent pendingScreenConsent;
-    private TextView captureFolderPath;
+    private Button captureFolderPath;
+    private Button captureDefaultFolder;
     private String installedVersion = "";
     private boolean releaseNotesPending;
     private boolean automaticReleaseNotes;
@@ -637,6 +637,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, label(R.string.help_shake, 16), 0);
         add(content, label(R.string.help_history_mobile, 16), 8);
         add(content, label(R.string.help_controls_mobile, 16), 8);
+        addQuickStartOptions();
         add(content, heading(R.string.help_voice, 20), 16);
         add(content, label(R.string.help_voice_examples, 16), 0);
         add(content, label(R.string.help_voice_light, 16), 8);
@@ -681,69 +682,45 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         addProviderPicker(openAi -> {
             if (flushSettingsKey != null) flushSettingsKey.run();
             preferences.edit().putString(LIVE_PROVIDER, openAi ? "openai" : "gemini").apply();
-            showSettings(continueToCall, 0);
         });
-        boolean openAi = prefersOpenAi();
+
+        add(content, heading("Gemini", 20), 16);
         EditText key = keyEditor();
         add(content, key, 4);
         Button paste = addKeyActions(key, false);
         Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
         add(content, remove, 4);
         remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
+
+        Button geminiVoice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(geminiVoice, preferences.getString(VOICE_PREFERENCE, ""));
+        geminiVoice.setOnClickListener(view -> chooseVoice(geminiVoice, normalizeKey(key.getText())));
+        add(content, geminiVoice, 8);
+        settingsSwitch(R.string.allow_google_search, ALLOW_GOOGLE_SEARCH, true, 8);
+        addSystemPrompt(false);
+
+        add(content, heading("OpenAI", 20), 20);
         EditText openAiKey = openAiKeyEditor();
-        add(content, openAiKey, 12);
+        add(content, openAiKey, 4);
         Button openAiPaste = addKeyActions(openAiKey, true);
         Button removeOpenAi = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
         add(content, removeOpenAi, 4);
         removeOpenAi.setVisibility(openAiKeys.hasKey() ? View.VISIBLE : View.GONE);
+
+        Button openAiVoice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(openAiVoice, preferences.getString(OPEN_AI_VOICE, "marin"));
+        openAiVoice.setOnClickListener(view ->
+                showVoicePicker(openAiVoice, normalizeKey(openAiKey.getText()), List.of(), true));
+        add(content, openAiVoice, 8);
+        settingsSwitch(R.string.allow_openai_search, OPEN_AI_SEARCH, true, 8);
+        addSystemPrompt(true);
+
         if (continueToCall) {
             add(content, button(R.string.start_call, ButtonStyle.PRIMARY, () -> leaveSettings(true)), 8);
         }
 
-        String promptPreference = systemPromptKey();
-        String defaultPrompt = getString(R.string.assistant_instruction);
-        EditText prompt = new EditText(this);
-        prompt.setId(View.generateViewId());
-        prompt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        prompt.setMinLines(4);
-        prompt.setMaxLines(6);
-        prompt.setGravity(Gravity.TOP | Gravity.START);
-        prompt.setTextColor(INK);
-        prompt.setHintTextColor(SECONDARY_INK);
-        prompt.setHint(R.string.system_prompt);
-        prompt.setText(preferences.getString(promptPreference, defaultPrompt));
-        watchText(prompt, () -> {
-            String instruction = normalizePrompt(prompt.getText().toString(), defaultPrompt);
-            SharedPreferences.Editor editor = preferences.edit();
-            if (instruction.isEmpty()) editor.remove(promptPreference);
-            else editor.putString(promptPreference, instruction);
-            editor.apply();
-        });
-        TextView promptHeading = heading(R.string.system_prompt, 20);
-        promptHeading.setLabelFor(prompt.getId());
-        add(content, promptHeading, 20);
-        add(content, prompt, 4);
-        Button reset = button(R.string.reset_system_prompt, ButtonStyle.SECONDARY, () -> prompt.setText(defaultPrompt));
-        Runnable updateReset = () -> reset.setVisibility(prompt.getText().toString().trim().equals(defaultPrompt.trim())
-                ? View.GONE : View.VISIBLE);
-        watchText(prompt, updateReset);
-        updateReset.run();
-        add(content, reset, 4);
-
-        add(content, heading(R.string.voice_heading, 20), 20);
-        Button voice = button(0, ButtonStyle.SECONDARY, null);
-        setVoiceChoice(voice, preferences.getString(openAi ? OPEN_AI_VOICE : VOICE_PREFERENCE, openAi ? "marin" : ""));
-        voice.setOnClickListener(view -> {
-            if (openAi) showVoicePicker(voice, normalizeKey(openAiKey.getText()), List.of(), true);
-            else chooseVoice(voice, normalizeKey(key.getText()));
-        });
-        add(content, voice, 4);
-
         settingsSwitch(R.string.echo_protection, ECHO_PROTECTION_PREFERENCE, false, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
-        if (openAi) settingsSwitch(R.string.allow_openai_search, OPEN_AI_SEARCH, false, 12);
-        else settingsSwitch(R.string.allow_google_search, ALLOW_GOOGLE_SEARCH, true, 12);
 
         Switch shakeEnabled = settingsSwitch(R.string.shake_enabled, preferences.getBoolean(SHAKE_ENABLED, true), 20);
         shakeEnabled.setContentDescription(getString(R.string.shake_enabled) + ". " + getString(R.string.call_shake_hint));
@@ -785,14 +762,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
         addVolumeShortcutSettings(true);
         addVolumeShortcutSettings(false);
-        add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY, this::pinConversationShortcut), 8);
+        addQuickStartOptions();
         settingsSwitch(R.string.capture_friendly_names, CallPhoto.FRIENDLY_PREFERENCE, true, 16);
         settingsSwitch(R.string.capture_date_name, CallPhoto.DATE_PREFERENCE, true, 4);
-        captureFolderPath = label(0, 15);
+        captureFolderPath = button(0, ButtonStyle.SECONDARY, this::chooseCaptureFolder);
         add(content, captureFolderPath, 8);
         updateCaptureFolderPath();
-        add(content, button(R.string.capture_change, ButtonStyle.SECONDARY, this::chooseCaptureFolder), 4);
-        add(content, button(R.string.capture_default, ButtonStyle.SECONDARY, () -> setCaptureFolder("")), 4);
+        captureDefaultFolder = button(R.string.capture_default, ButtonStyle.SECONDARY, () -> setCaptureFolder(""));
+        captureDefaultFolder.setVisibility(captureFolder().isEmpty() ? View.GONE : View.VISIBLE);
+        add(content, captureDefaultFolder, 4);
         add(content, heading(R.string.backup_heading, 20), 20);
         add(content, label(R.string.backup_notice, 15), 0);
         add(content, button(R.string.backup_import, ButtonStyle.SECONDARY, () -> pickBackup(IMPORT_BACKUP)), 8);
@@ -804,8 +782,41 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         version.setText(getString(R.string.settings_version, installedVersion));
         add(content, version, 20);
         add(content, authorContact(), 4);
-        bindSettingsKey(key, paste, remove, voice, keys);
-        bindSettingsKey(openAiKey, openAiPaste, removeOpenAi, voice, openAiKeys);
+        bindSettingsKey(key, paste, remove, geminiVoice, keys);
+        bindSettingsKey(openAiKey, openAiPaste, removeOpenAi, openAiVoice, openAiKeys);
+    }
+
+    private void addSystemPrompt(boolean openAi) {
+        String promptPreference = openAi ? OPEN_AI_SYSTEM_INSTRUCTION : systemPromptKey();
+        String defaultPrompt = getString(R.string.assistant_instruction);
+        String provider = openAi ? "OpenAI" : "Gemini";
+        EditText prompt = new EditText(this);
+        prompt.setId(View.generateViewId());
+        prompt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        prompt.setMinLines(4);
+        prompt.setMaxLines(6);
+        prompt.setGravity(Gravity.TOP | Gravity.START);
+        prompt.setTextColor(INK);
+        prompt.setHintTextColor(SECONDARY_INK);
+        prompt.setHint(getString(R.string.system_prompt) + " — " + provider);
+        prompt.setContentDescription(getString(R.string.system_prompt) + " — " + provider);
+        prompt.setText(preferences.getString(promptPreference, defaultPrompt));
+        watchText(prompt, () -> {
+            String instruction = normalizePrompt(prompt.getText().toString(), defaultPrompt);
+            SharedPreferences.Editor editor = preferences.edit();
+            if (instruction.isEmpty()) editor.remove(promptPreference);
+            else editor.putString(promptPreference, instruction);
+            editor.apply();
+        });
+        add(content, prompt, 8);
+        Button reset = button(R.string.reset_system_prompt, ButtonStyle.SECONDARY,
+                () -> prompt.setText(defaultPrompt));
+        Runnable updateReset = () -> reset.setVisibility(prompt.getText().toString().trim()
+                .equals(defaultPrompt.trim()) ? View.GONE : View.VISIBLE);
+        watchText(prompt, updateReset);
+        updateReset.run();
+        add(content, reset, 4);
     }
 
     private void bindSettingsKey(EditText key, Button paste, Button remove, Button voice, ApiKeyStore store) {
@@ -1003,11 +1014,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return key;
     }
 
-    private void pinConversationShortcut() {
-        ShortcutManager manager = getSystemService(ShortcutManager.class);
-        if (manager == null || !manager.isRequestPinShortcutSupported()
-                || !manager.requestPinShortcut(ShortcutActivity.conversationShortcut(this), null)) {
-            setNotice(R.string.shortcut_pin_error);
+    private void addQuickStartOptions() {
+        add(content, heading(R.string.quick_start, 20), 20);
+        add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY,
+                () -> QuickStart.pinShortcut(this)), 8);
+        add(content, button(R.string.widget_pin, ButtonStyle.SECONDARY,
+                () -> QuickStart.pinWidget(this)), 4);
+        if (QuickStart.canConfigureTap(this)) {
+            add(content, button(R.string.quick_tap, ButtonStyle.SECONDARY,
+                    () -> QuickStart.configureTap(this)), 4);
         }
     }
 
@@ -1027,6 +1042,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             releaseCaptureFolder(previous);
         }
         updateCaptureFolderPath();
+        if (captureDefaultFolder != null) {
+            captureDefaultFolder.setVisibility(folder.isEmpty() ? View.GONE : View.VISIBLE);
+        }
         setNotice(R.string.settings_saved);
     }
 
@@ -1084,12 +1102,18 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private void updateCaptureFolderPath() {
         String folder = captureFolder();
         if (folder.isEmpty()) {
-            captureFolderPath.setText(getString(R.string.capture_path, CallPhoto.folderLabel(this, folder)));
+            setCaptureFolderLabel(CallPhoto.folderLabel(this, folder));
         } else {
             load(() -> CallPhoto.folderLabel(this, folder), path -> {
-                if (folder.equals(captureFolder())) captureFolderPath.setText(getString(R.string.capture_path, path));
+                if (folder.equals(captureFolder())) setCaptureFolderLabel(path);
             }, () -> setNotice(R.string.capture_folder_error));
         }
+    }
+
+    private void setCaptureFolderLabel(String path) {
+        String label = getString(R.string.capture_path, path);
+        captureFolderPath.setText(label);
+        captureFolderPath.setContentDescription(label + ". " + getString(R.string.capture_change));
     }
 
     private void openCaptures() {
@@ -1220,7 +1244,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 preferences.getBoolean(CallPhoto.FRIENDLY_PREFERENCE, true), preferences.getBoolean(CallPhoto.DATE_PREFERENCE, true),
                 preferences.getBoolean(ALLOW_GOOGLE_SEARCH, true), includeApiKey ? openAiKeys.read() : null,
                 prefersOpenAi() ? "openai" : "gemini", preferences.getString(OPEN_AI_VOICE, "marin"),
-                preferences.getBoolean(OPEN_AI_SEARCH, false), new PortableBackup.CallShortcuts(
+                preferences.getBoolean(OPEN_AI_SEARCH, true), new PortableBackup.CallShortcuts(
                         CallShortcut.preference(preferences, true).id, CallShortcut.preference(preferences, false).id,
                         preferences.getString(CallShortcut.messageKey(true), ""),
                         preferences.getString(CallShortcut.messageKey(false), "")),
@@ -1451,7 +1475,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             ActiveCall.Model google = gemini == null ? null : new ActiveCall.Model(false, gemini,
                     preferences.getString(VOICE_PREFERENCE, ""), preferences.getBoolean(ALLOW_GOOGLE_SEARCH, true));
             ActiveCall.Model gpt = openAi == null ? null : new ActiveCall.Model(true, openAi,
-                    preferences.getString(OPEN_AI_VOICE, "marin"), preferences.getBoolean(OPEN_AI_SEARCH, false));
+                    preferences.getString(OPEN_AI_VOICE, "marin"), preferences.getBoolean(OPEN_AI_SEARCH, true));
             return prefersOpenAi() && gpt != null || google == null
                     ? new ActiveCall.Model[]{gpt, google} : new ActiveCall.Model[]{google, gpt};
         }, models -> {
@@ -1583,7 +1607,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         || action == R.id.call_option_model || action == R.id.call_option_echo_protection) {
                     ActiveCall source = call;
                     host.post(() -> {
-                        if (host.isAttachedToWindow()) runCallOption(source, action);
+                        if (!host.isAttachedToWindow()) return;
+                        runCallOption(source, action);
                     });
                     return true;
                 }
@@ -1625,15 +1650,14 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private CharSequence callActionLabel(CallOption option) {
-        if (option.id() != R.id.call_option_echo_protection) return getText(option.actionLabel());
-        return getString(R.string.echo_protection) + ". "
-                + getString(call.echoProtection() ? R.string.call_control_on : R.string.call_control_off);
+        if (option.id() == R.id.call_option_echo_protection) {
+            return getText(R.string.call_toggle_echo_protection);
+        }
+        return getText(option.actionLabel());
     }
 
     private void toggleCallEchoProtection() {
         call.toggleEchoProtection();
-        if (callControlsMenu == null) callOptions.announceForAccessibility(getString(R.string.echo_protection) + ". "
-                + getString(call.echoProtection() ? R.string.call_control_on : R.string.call_control_off));
     }
 
     private void showCallOptions() {

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Bi lez dest bi gotûbêjê bikin</string>
+    <string name="widget_pin">Wîdjeta «Gotûbêjê dest pê bikin» zêde bikin</string>
+    <string name="widget_manual">Ekrana sereke → Wîdjet → %2$s → %1$s</string>
+    <string name="quick_tap">Du caran li pişta telefonê bidin</string>
+    <string name="quick_tap_help">«Sepanê vekin» hilbijêrin, paşê heke «%1$s» di vebijarkên %2$s de hebe, wê hilbijêrin.</string>
+</resources>

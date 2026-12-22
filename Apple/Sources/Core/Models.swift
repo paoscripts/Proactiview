@@ -64,6 +64,8 @@ struct PortableSettings: Codable, Equatable, Sendable {
     var allowGoogleSearch: Bool?
     var prompts: [String: String]?
     var callShortcutsMobile: CallShortcuts?
+    var friendlyCaptureNames: Bool?
+    var captureNameDateTime: Bool?
 
     init(
         apiKey: String? = nil,
@@ -78,7 +80,9 @@ struct PortableSettings: Codable, Equatable, Sendable {
         openAiVoice: String? = nil,
         allowOpenAiSearch: Bool? = nil,
         openAiSystemInstruction: String? = nil,
-        callShortcutsMobile: CallShortcuts? = nil
+        callShortcutsMobile: CallShortcuts? = nil,
+        friendlyCaptureNames: Bool? = nil,
+        captureNameDateTime: Bool? = nil
     ) {
         self.apiKey = apiKey
         self.openAiApiKey = openAiApiKey
@@ -93,6 +97,8 @@ struct PortableSettings: Codable, Equatable, Sendable {
         self.allowGoogleSearch = allowGoogleSearch
         self.prompts = prompts
         self.callShortcutsMobile = callShortcutsMobile
+        self.friendlyCaptureNames = friendlyCaptureNames
+        self.captureNameDateTime = captureNameDateTime
     }
 }
 

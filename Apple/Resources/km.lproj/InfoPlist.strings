@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview រក្សាទុករូបថតដែលអ្នកថតអំឡុងពេលសន្ទនាទៅកាន់អាល់ប៊ុម Proactiview ។";
 "NSScreenCaptureUsageDescription" = "Proactiview ចែករំលែកអេក្រង់របស់អ្នកជាមួយ Gemini / GPT ដើម្បីជួយអ្នកក្នុងការប្រើប្រាស់កម្មវិធី និងពណ៌នាអំពីអ្វីដែលអាចមើលឃើញ។";
 "NSPhotoLibraryUsageDescription" = "បើករូបភាពដែលបានថត";
+"START_CONVERSATION" = "ចាប់ផ្តើមការសន្ទនា";

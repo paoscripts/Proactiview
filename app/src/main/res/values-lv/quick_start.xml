@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Ātra sarunas sākšana</string>
+    <string name="widget_pin">Pievienot sarunas logrīku</string>
+    <string name="widget_manual">Sākuma ekrāns → Logrīki → %2$s → %1$s</string>
+    <string name="quick_tap">Divreiz pieskarties tālruņa aizmugurei</string>
+    <string name="quick_tap_help">Atlasiet “Atvērt lietotni” un %2$s iestatījumos izvēlieties “%1$s”, ja šī iespēja ir pieejama.</string>
+</resources>

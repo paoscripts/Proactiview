@@ -148,7 +148,6 @@ actor GeminiLiveTransport {
         let previousOpenAi = openAi
         openAi = nil
         closeSocketOnly()
-        continuation?.yield(.ended)
         continuation?.finish()
         continuation = nil
         streamID = nil

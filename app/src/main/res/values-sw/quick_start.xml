@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Anzisha mazungumzo haraka</string>
+    <string name="widget_pin">Ongeza wijeti ya “Anza mazungumzo”</string>
+    <string name="widget_manual">Skrini ya kwanza → Wijeti → %2$s → %1$s</string>
+    <string name="quick_tap">Gusa sehemu ya nyuma ya simu mara mbili</string>
+    <string name="quick_tap_help">Chagua “Fungua programu”, kisha uchague “%1$s” katika chaguo za %2$s ikiwa inapatikana.</string>
+</resources>

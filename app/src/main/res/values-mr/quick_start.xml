@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">पटकन संभाषण सुरू करा</string>
+    <string name="widget_pin">“संभाषण सुरू करा” विजेट जोडा</string>
+    <string name="widget_manual">होम स्क्रीन → विजेट → %2$s → %1$s</string>
+    <string name="quick_tap">फोनच्या मागील बाजूला दोनदा टॅप करा</string>
+    <string name="quick_tap_help">“अ‍ॅप उघडा” निवडा. त्यानंतर %2$s च्या पर्यायांमध्ये “%1$s” उपलब्ध असल्यास तो निवडा.</string>
+</resources>

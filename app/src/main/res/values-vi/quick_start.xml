@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Bắt đầu trò chuyện nhanh</string>
+    <string name="widget_pin">Thêm tiện ích “Bắt đầu cuộc trò chuyện”</string>
+    <string name="widget_manual">Màn hình chính → Tiện ích → %2$s → %1$s</string>
+    <string name="quick_tap">Nhấn đúp vào mặt sau điện thoại</string>
+    <string name="quick_tap_help">Chọn “Mở ứng dụng”, sau đó chọn “%1$s” trong các tùy chọn của %2$s nếu có.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Яриаг хурдан эхлүүлэх</string>
+    <string name="widget_pin">“Яриа эхлүүлэх” виджет нэмэх</string>
+    <string name="widget_manual">Нүүр дэлгэц → Виджетүүд → %2$s → %1$s</string>
+    <string name="quick_tap">Утасны ар талд хоёр удаа товших</string>
+    <string name="quick_tap_help">“Апп нээх” гэдгийг сонгоод %2$s-ийн сонголтуудад “%1$s” байвал сонгоно уу.</string>
+</resources>

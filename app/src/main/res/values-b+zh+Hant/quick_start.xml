@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">快速開始對話</string>
+    <string name="widget_pin">新增「開始對話」小工具</string>
+    <string name="widget_manual">主畫面 → 小工具 → %2$s → %1$s</string>
+    <string name="quick_tap">輕觸手機背面兩下</string>
+    <string name="quick_tap_help">選取「開啟應用程式」，然後在 %2$s 的選項中選取「%1$s」（如有）。</string>
+</resources>

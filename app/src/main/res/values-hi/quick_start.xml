@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">झटपट बातचीत शुरू करें</string>
+    <string name="widget_pin">“बातचीत शुरू करें” विजेट जोड़ें</string>
+    <string name="widget_manual">होम स्क्रीन → विजेट → %2$s → %1$s</string>
+    <string name="quick_tap">फ़ोन के पीछे दो बार टैप करें</string>
+    <string name="quick_tap_help">“ऐप खोलें” चुनें। फिर %2$s के विकल्पों में “%1$s” उपलब्ध हो तो उसे चुनें।</string>
+</resources>

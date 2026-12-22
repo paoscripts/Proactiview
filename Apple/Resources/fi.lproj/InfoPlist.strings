@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview tallentaa keskustelun aikana ottamasi valokuvat Proactiview-albumiin.";
 "NSScreenCaptureUsageDescription" = "Proactiview jakaa näyttösi Gemini / GPT:n kanssa auttaakseen sinua käyttämään sovelluksia ja kuvaamaan näkyvää.";
 "NSPhotoLibraryUsageDescription" = "Avaa otetut kuvat";
+"START_CONVERSATION" = "Aloita keskustelu";

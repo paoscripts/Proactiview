@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Hefja samtal fljótt</string>
+    <string name="widget_pin">Bæta við samtalsgræju</string>
+    <string name="widget_manual">Heimaskjár → Græjur → %2$s → %1$s</string>
+    <string name="quick_tap">Tvípikka á bakhlið símans</string>
+    <string name="quick_tap_help">Veldu Opna forrit og svo „%1$s“ í stillingum %2$s ef sá kostur er í boði.</string>
+</resources>

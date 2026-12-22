@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Quick conversation start</string>
+    <string name="widget_pin">Add the “Start conversation” widget</string>
+    <string name="widget_manual">Your launcher did not accept the widget request. Open Widgets on your Home screen and select “%1$s” under %2$s.</string>
+    <string name="quick_tap">Double-tap the back of your phone</string>
+    <string name="quick_tap_help">Enable Quick Tap and choose “Open app”. Open settings for that option. If additional settings are available next to %2$s, choose “%1$s”.\n\nIf your phone only lets you choose an app, the gesture opens %2$s without starting a conversation. Use the widget or shortcut to start a conversation directly.</string>
+</resources>

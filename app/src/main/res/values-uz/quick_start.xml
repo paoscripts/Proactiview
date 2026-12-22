@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Suhbatni tez boshlash</string>
+    <string name="widget_pin">“Suhbatni boshlang” vidjetini qoʻshish</string>
+    <string name="widget_manual">Bosh ekran → Vidjetlar → %2$s → %1$s</string>
+    <string name="quick_tap">Telefon orqasiga ikki marta teging</string>
+    <string name="quick_tap_help">“Ilovani ochish” bandini tanlang, soʻng %2$s parametrlarida “%1$s” boʻlsa, uni tanlang.</string>
+</resources>

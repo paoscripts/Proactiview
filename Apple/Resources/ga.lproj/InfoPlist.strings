@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Sábhálann Proactiview na grianghraif a ghlacann tú le linn comhrá ar an albam Proactiview.";
 "NSScreenCaptureUsageDescription" = "Roinneann Proactiview do scáileán le Gemini / GPT chun cabhrú leat aipeanna a úsáid agus cur síos a dhéanamh ar a bhfuil le feiceáil.";
 "NSPhotoLibraryUsageDescription" = "Oscail íomhánna gafa";
+"START_CONVERSATION" = "Tosaigh comhrá";

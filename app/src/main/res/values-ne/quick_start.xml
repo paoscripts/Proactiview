@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">छिटो कुराकानी सुरु गर्नुहोस्</string>
+    <string name="widget_pin">“कुराकानी सुरु गर्नुहोस्” विजेट थप्नुहोस्</string>
+    <string name="widget_manual">गृह स्क्रिन → विजेटहरू → %2$s → %1$s</string>
+    <string name="quick_tap">फोनको पछाडिपट्टि दुई पटक ट्याप गर्नुहोस्</string>
+    <string name="quick_tap_help">“एप खोल्नुहोस्” छान्नुहोस्। त्यसपछि %2$s का विकल्पहरूमा “%1$s” उपलब्ध भएमा त्यो छान्नुहोस्।</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Snel een gesprek starten</string>
+    <string name="widget_pin">Gesprekswidget toevoegen</string>
+    <string name="widget_manual">Startscherm → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Dubbeltikken op de achterkant van de telefoon</string>
+    <string name="quick_tap_help">Kies ‘App openen’ en selecteer ‘%1$s’ bij de opties voor %2$s als deze actie beschikbaar is.</string>
+</resources>

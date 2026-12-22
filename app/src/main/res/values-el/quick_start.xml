@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Γρήγορη έναρξη συνομιλίας</string>
+    <string name="widget_pin">Προσθήκη του γραφικού στοιχείου «Ξεκινήστε τη συνομιλία»</string>
+    <string name="widget_manual">Αρχική οθόνη → Γραφικά στοιχεία → %2$s → %1$s</string>
+    <string name="quick_tap">Διπλό πάτημα στο πίσω μέρος του τηλεφώνου</string>
+    <string name="quick_tap_help">Επιλέξτε «Άνοιγμα εφαρμογής» και έπειτα «%1$s» στις επιλογές του %2$s, αν διατίθεται.</string>
+</resources>

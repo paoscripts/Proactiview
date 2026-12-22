@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Dechrau sgwrs yn gyflym</string>
+    <string name="widget_pin">Ychwanegu’r teclyn “Dechrau sgwrs”</string>
+    <string name="widget_manual">Sgrin gartref → Teclynnau → %2$s → %1$s</string>
+    <string name="quick_tap">Tapio cefn y ffôn ddwywaith</string>
+    <string name="quick_tap_help">Dewiswch “Agor ap”, yna “%1$s” yn opsiynau %2$s os yw ar gael.</string>
+</resources>

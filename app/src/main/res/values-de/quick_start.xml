@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Schneller Gesprächsstart</string>
+    <string name="widget_pin">Gesprächs-Widget hinzufügen</string>
+    <string name="widget_manual">Startbildschirm → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Zweimal auf die Rückseite tippen</string>
+    <string name="quick_tap_help">Wähle „App öffnen“ und in den Einstellungen für %2$s „%1$s“, falls verfügbar.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Greita pokalbio pradžia</string>
+    <string name="widget_pin">Pridėti pokalbio valdiklį</string>
+    <string name="widget_manual">Pradžios ekranas → Valdikliai → %2$s → %1$s</string>
+    <string name="quick_tap">Dukart paliesti telefono nugarėlę</string>
+    <string name="quick_tap_help">Pasirinkite „Atidaryti programą“, tada „%2$s“ nustatymuose pasirinkite „%1$s“, jei įmanoma.</string>
+</resources>

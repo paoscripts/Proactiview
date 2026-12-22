@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">দ্ৰুতভাৱে কথা-বতৰা আৰম্ভ কৰা</string>
+    <string name="widget_pin">«কথা-বতৰা আৰম্ভ কৰক» ৱিজেট যোগ কৰক</string>
+    <string name="widget_manual">হোম স্ক্ৰীণ → ৱিজেটসমূহ → %2$s → %1$s</string>
+    <string name="quick_tap">ফোনৰ পিছফালে দুবাৰ টেপ কৰক</string>
+    <string name="quick_tap_help">«এপ খোলক» বাছনি কৰক। তাৰ পাছত %2$sৰ বিকল্পসমূহত «%1$s» থাকিলে বাছনি কৰক।</string>
+</resources>

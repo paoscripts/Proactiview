@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Beszélgetés gyors indítása</string>
+    <string name="widget_pin">Az „Indítsa el a beszélgetést” modul hozzáadása</string>
+    <string name="widget_manual">Kezdőképernyő → Modulok → %2$s → %1$s</string>
+    <string name="quick_tap">Koppintson duplán a telefon hátlapjára</string>
+    <string name="quick_tap_help">Válassza az „Alkalmazás megnyitása” lehetőséget, majd a %2$s beállításai között a „%1$s” lehetőséget, ha elérhető.</string>
+</resources>

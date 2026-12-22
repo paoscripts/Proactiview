@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ចាប់ផ្ដើមការសន្ទនារហ័ស</string>
+    <string name="widget_pin">បន្ថែមធាតុក្រាហ្វិក «ចាប់ផ្តើមការសន្ទនា»</string>
+    <string name="widget_manual">អេក្រង់ដើម → ធាតុក្រាហ្វិក → %2$s → %1$s</string>
+    <string name="quick_tap">ប៉ះផ្នែកខាងក្រោយទូរសព្ទពីរដង</string>
+    <string name="quick_tap_help">ជ្រើស «បើកកម្មវិធី» រួចជ្រើស «%1$s» ក្នុងជម្រើសរបស់ %2$s ប្រសិនបើមាន។</string>
+</resources>

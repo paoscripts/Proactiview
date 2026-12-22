@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Utqaylla rimayta qallariy</string>
+    <string name="widget_pin">«Rimayta qallariy» widget nisqata yapay</string>
+    <string name="widget_manual">Qallariy pantalla → Widgetkuna → %2$s → %1$s</string>
+    <string name="quick_tap">Telefonopa qipanta iskay kutita llamiy</string>
+    <string name="quick_tap_help">«Aplicacionta kichay» nisqata akllay, chaymanta %2$s nisqapi «%1$s» kaptinqa chayta akllay.</string>
+</resources>

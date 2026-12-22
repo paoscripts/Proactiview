@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Dali nga pagsugod sa panag-istoryahanay</string>
+    <string name="widget_pin">Idugang ang widget nga “Sugdi ang panag-istoryahanay”</string>
+    <string name="widget_manual">Home screen → Mga widget → %2$s → %1$s</string>
+    <string name="quick_tap">I-tap kaduha ang likod sa telepono</string>
+    <string name="quick_tap_help">Pilia ang “Ablihi ang app” ug dayon ang “%1$s” sa mga opsyon sa %2$s kon anaa.</string>
+</resources>

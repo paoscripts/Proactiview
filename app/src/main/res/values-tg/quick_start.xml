@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Оғози зуди суҳбат</string>
+    <string name="widget_pin">Илова кардани виҷети «Сӯҳбатро оғоз кунед»</string>
+    <string name="widget_manual">Экрани асосӣ → Виҷетҳо → %2$s → %1$s</string>
+    <string name="quick_tap">Ба пушти телефон ду бор зарба занед</string>
+    <string name="quick_tap_help">«Кушодани барнома»-ро интихоб кунед ва сипас аз имконоти %2$s «%1$s»-ро интихоб кунед, агар дастрас бошад.</string>
+</resources>

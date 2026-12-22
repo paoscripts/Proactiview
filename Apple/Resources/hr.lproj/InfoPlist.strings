@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview sprema fotografije koje snimite tijekom razgovora u album Proactiview.";
 "NSScreenCaptureUsageDescription" = "Proactiview dijeli vaš zaslon sa Gemini / GPT kako bi vam pomogao u korištenju aplikacija i opisao što je vidljivo.";
 "NSPhotoLibraryUsageDescription" = "Otvorite snimljene slike";
+"START_CONVERSATION" = "Započni razgovor";

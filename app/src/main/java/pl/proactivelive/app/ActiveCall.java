@@ -93,6 +93,7 @@ final class ActiveCall implements GeminiLive.Listener {
     private volatile int screenToken;
     private String apiKey;
     private MediaBeforePause paused;
+    private boolean phoneInterruptionPaused;
     private boolean composingMessage;
     private boolean restoreFlashlight;
     private boolean automaticLightAllowed = true;
@@ -137,7 +138,7 @@ final class ActiveCall implements GeminiLive.Listener {
 
     void toggleEchoProtection() {
         echoProtection = !echoProtection;
-        listener.onStateChanged();
+        sounds.play(echoProtection ? CallSounds.Cue.ENABLE : CallSounds.Cue.DISABLE);
     }
 
     void switchModel() {
@@ -242,6 +243,18 @@ final class ActiveCall implements GeminiLive.Listener {
         sounds.play(CallSounds.Cue.SHAKE_OFF);
         listener.onStateChanged();
         listener.onMediaNotice(lightsOff ? R.string.call_media_paused : R.string.call_pause_light_error);
+    }
+
+    private void pauseForPhoneCall() {
+        if (closed || phoneInterruptionPaused || isMediaPaused()) return;
+        phoneInterruptionPaused = true;
+        toggleMediaPause();
+    }
+
+    private void resumeAfterPhoneCall() {
+        if (closed || !phoneInterruptionPaused) return;
+        phoneInterruptionPaused = false;
+        if (isMediaPaused()) resumeInputs();
     }
 
     private void resumeInputs() {
@@ -618,7 +631,9 @@ final class ActiveCall implements GeminiLive.Listener {
         connected = true;
         status = R.string.call_connected;
         if (speaker == null) {
-            audioRoute = new CommunicationAudio(context);
+            audioRoute = new CommunicationAudio(context,
+                    () -> main.post(this::pauseForPhoneCall),
+                    () -> main.post(this::resumeAfterPhoneCall));
             speaker = new CallAudio.Speaker(() -> main.post(() -> {
                 if (closed) return;
                 playbackReady = true;

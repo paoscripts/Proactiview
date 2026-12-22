@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
+import Photos
 #elseif os(macOS)
 import AppKit
 #endif
@@ -130,12 +131,6 @@ struct RootView: View {
                         HelpView()
                     } label: {
                         HomeNavigationLabel(title: L("home.help"), systemImage: "questionmark.circle")
-                    }
-
-                    NavigationLink {
-                        WhatsNewView()
-                    } label: {
-                        HomeNavigationLabel(title: L("home.whats_new"), systemImage: "sparkles")
                     }
 
                     NavigationLink {
@@ -309,15 +304,10 @@ private struct HelpView: View {
             Section(L("help.privacy")) {
                 Text(L("help.search_privacy"))
             }
-        }
-        .navigationTitle(L("home.help"))
-    }
-}
-
-private struct WhatsNewView: View {
-    var body: some View {
-        List {
-            Section(String(format: L("settings.version"), installedAppVersion)) {
+            Section(
+                "\(L("home.whats_new")) — "
+                    + String(format: L("settings.version"), installedAppVersion)
+            ) {
                 ForEach(L("release_notes").components(separatedBy: "\n\n"), id: \.self) { paragraph in
                     Text(paragraph)
                 }
@@ -326,7 +316,7 @@ private struct WhatsNewView: View {
                 #endif
             }
         }
-        .navigationTitle(L("home.whats_new"))
+        .navigationTitle(L("home.help"))
     }
 }
 
@@ -371,13 +361,11 @@ private struct CallView: View {
     let startsAutomatically: Bool
     let conversationToContinue: Conversation?
     @State private var didAttemptAutomaticStart = false
-#if os(iOS)
-    @State private var showsMoreControls = false
-    @AccessibilityFocusState private var optionsButtonFocused: Bool
-    @State private var shakeDetector = ShakeDetector()
-#elseif os(macOS)
     @State private var showsMessageComposer = false
     @State private var areMoreControlsExpanded = false
+#if os(iOS)
+    @State private var shakeDetector = ShakeDetector()
+#elseif os(macOS)
     @State private var shortcutMonitor = MacCallShortcutMonitor()
 #endif
 
@@ -446,18 +434,8 @@ private struct CallView: View {
             }
         }
 #if os(iOS)
-        .sheet(isPresented: $showsMoreControls, onDismiss: { optionsButtonFocused = isActive }) {
-            NavigationStack {
-                List { moreControlItems }
-                    .buttonStyle(.borderless)
-                    .navigationTitle(L("call.options"))
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(L("common.back")) { showsMoreControls = false }
-                        }
-                    }
-            }
+        .sheet(isPresented: $showsMessageComposer) {
+            NavigationStack { MessageComposerView() }
         }
         .onAppear { configureShakeDetector() }
         .onDisappear { shakeDetector.stop() }
@@ -514,49 +492,57 @@ private struct CallView: View {
     private var controls: some View {
         VStack(spacing: 8) {
             primaryControls
-#if os(iOS)
-            Button {
-                showsMoreControls = true
-            } label: {
-                Label(L("call.options"), systemImage: "ellipsis.circle")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .accessibilityFocused($optionsButtonFocused)
-            .accessibilityActions { callControlAccessibilityActions }
-#else
-            DisclosureGroup(L("call.options"), isExpanded: $areMoreControlsExpanded) {
-                moreControls
-            }
-            .accessibilityActions { callControlAccessibilityActions }
-#endif
+            moreControlsDisclosure
         }
         .buttonStyle(.bordered)
     }
 
     @ViewBuilder
+    private var moreControlsDisclosure: some View {
+        let disclosure = DisclosureGroup(L("call.options"), isExpanded: $areMoreControlsExpanded) {
+            moreControls
+        }
+        .accessibilityActions { callControlAccessibilityActions }
+
+#if os(iOS)
+        if areMoreControlsExpanded {
+            disclosure.accessibilityAction(.escape) {
+                areMoreControlsExpanded = false
+            }
+        } else {
+            disclosure
+        }
+#else
+        disclosure
+#endif
+    }
+
+    @ViewBuilder
     private var callControlAccessibilityActions: some View {
+        Button(L("call.photo")) {
+            if model.isCameraEnabled && !model.isSavingPhoto {
+                Task { await model.takePhoto() }
+            } else {
+                AccessibilityAnnouncer.announce(L("call.camera_enable"))
+            }
+        }
+        Button(model.isLightEnabled ? L("call.light_disable") : L("call.light_enable")) {
+            Task { await model.toggleLight() }
+        }
+        Button(L("call.message_open")) { showsMessageComposer = true }
+        if model.canSwitchModel {
+            Button(L("switch_model")) { Task { await model.switchModel() } }
+        }
         Button(echoProtectionActionLabel) {
             model.toggleCallEchoProtection()
             AccessibilityAnnouncer.announce(echoProtectionActionLabel)
         }
-#if os(iOS)
-        ForEach(IOSCallShortcutSlot.allCases, id: \.self) { slot in
-            Button(callShortcutTitle(slot)) { Task { await model.runCallShortcut(slot) } }
-        }
-#endif
     }
 
     private var echoProtectionActionLabel: String {
         L("settings.echo_protection") + ". "
             + L(model.callEchoProtection ? "common.enabled" : "common.disabled")
     }
-
-    #if os(iOS)
-    private func callShortcutTitle(_ slot: IOSCallShortcutSlot) -> String {
-        let action = slot == .first ? model.settings.firstCallShortcut : model.settings.secondCallShortcut
-        return "\(L(slot.titleKey)): \(L(action.titleKey))"
-    }
-    #endif
 
     private var primaryControls: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), spacing: 8)], spacing: 8) {
@@ -662,10 +648,11 @@ private struct CallView: View {
             .disabled(!model.isCameraEnabled)
 
 #if os(iOS)
-            NavigationLink {
-                MessageComposerView()
+            Button {
+                showsMessageComposer = true
             } label: {
                 Label(L("call.message_open"), systemImage: "keyboard")
+                    .frame(maxWidth: .infinity, minHeight: 44)
             }
 #else
             Button {
@@ -688,11 +675,6 @@ private struct CallView: View {
                 get: { model.callEchoProtection },
                 set: { if $0 != model.callEchoProtection { model.toggleCallEchoProtection() } }
             ))
-            #if os(iOS)
-            ForEach(IOSCallShortcutSlot.allCases, id: \.self) { slot in
-                Button(callShortcutTitle(slot)) { Task { await model.runCallShortcut(slot) } }
-            }
-            #endif
     }
 }
 
@@ -972,9 +954,9 @@ private struct SettingsView: View {
     @State private var exportedDocument: ProactiviewArchiveDocument?
     @State private var includeAPIKeyInExport = false
     @State private var settingsSaveTask: Task<Void, Never>?
-    @State private var showsVoicePicker = false
     @State private var showsLanguagePicker = false
     @State private var showsShakeSensitivityPicker = false
+    @State private var showsCaptureAlbumPicker = false
     @State private var localizationRevision = 0
     @State private var didLoadDraft = false
 
@@ -992,20 +974,6 @@ private struct SettingsView: View {
                     Text("\(L("settings.language")): \(languageName(draft.languageCode))")
                 }
 
-                Button {
-                    showsVoicePicker = true
-                } label: {
-                    Text(String(
-                        format: L("settings.voice_button"),
-                        selectedVoiceName
-                    ))
-                }
-                .disabled(model.isLoadingVoices)
-
-                if model.isLoadingVoices {
-                    ProgressView(L("settings.voice_catalog_loading"))
-                }
-
                 Toggle(L("settings.echo_protection"), isOn: $draft.echoProtection)
                 Text(L("settings.echo_protection_info"))
                     .font(.footnote)
@@ -1021,6 +989,9 @@ private struct SettingsView: View {
                     Text("\(L("settings.shake_sensitivity")): \(shakeSensitivityName)")
                 }
                 .disabled(!draft.shakeEnabled)
+                NavigationLink(L("settings.quick_start")) {
+                    QuickStartSettingsView()
+                }
                 callShortcutSettings(slot: .first, action: $draft.firstCallShortcut, message: $draft.firstCallShortcutMessage)
                 callShortcutSettings(slot: .second, action: $draft.secondCallShortcut, message: $draft.secondCallShortcutMessage)
 #else
@@ -1032,6 +1003,28 @@ private struct SettingsView: View {
                 Toggle("\(L("settings.shortcut_screen_global")), Control+Shift+S", isOn: $draft.globalScreenShortcut)
                 Toggle("\(L("settings.shortcut_disable_media_global")), Control+Shift+A", isOn: $draft.globalDisableMediaShortcut)
                 Toggle("\(L("settings.shortcut_hangup_global")), Control+Shift+H", isOn: $draft.globalHangUpShortcut)
+#endif
+            }
+
+            Section {
+                Toggle(L("settings.capture_friendly_names"), isOn: $draft.friendlyCaptureNames)
+                Toggle(L("settings.capture_date_name"), isOn: $draft.captureNameDateTime)
+#if os(iOS)
+                Button {
+                    showsCaptureAlbumPicker = true
+                } label: {
+                    Text(String(
+                        format: L("settings.capture_path"),
+                        draft.captureAlbumName ?? L("settings.capture_default_name")
+                    ))
+                }
+                .accessibilityHint(L("settings.capture_change"))
+                if draft.captureAlbumIdentifier != nil {
+                    Button(L("settings.capture_default")) {
+                        draft.captureAlbumIdentifier = nil
+                        draft.captureAlbumName = nil
+                    }
+                }
 #endif
             }
 
@@ -1091,7 +1084,6 @@ private struct SettingsView: View {
             guard !didLoadDraft else { return }
             didLoadDraft = true
             draft = model.settings
-            await model.loadAssistantVoices(languageCode: draft.languageCode, useOpenAi: draft.liveProvider == "openai")
         }
         .onChange(of: draft) { _, newValue in
             settingsSaveTask?.cancel()
@@ -1113,10 +1105,6 @@ private struct SettingsView: View {
                 draft.openAiSystemInstruction = AppSettings.defaultSystemInstruction(for: newLanguage)
             }
             draft.voiceName = ""
-            Task { await model.loadAssistantVoices(languageCode: newLanguage, useOpenAi: draft.liveProvider == "openai") }
-        }
-        .onChange(of: draft.liveProvider) { _, value in
-            Task { await model.loadAssistantVoices(languageCode: draft.languageCode, useOpenAi: value == "openai") }
         }
         .onDisappear {
             settingsSaveTask?.cancel()
@@ -1150,29 +1138,20 @@ private struct SettingsView: View {
             }
             exportedDocument = nil
         }
-        .sheet(isPresented: $showsVoicePicker) {
-            VoicePickerView(selection: draft.liveProvider == "openai" ? $draft.openAiVoice : $draft.voiceName,
-                            useOpenAi: draft.liveProvider == "openai",
-                            apiKey: voicePreviewAPIKey)
-                .environmentObject(model)
-        }
         .sheet(isPresented: $showsLanguagePicker) {
             LanguagePickerView(selection: $draft.languageCode)
         }
         .sheet(isPresented: $showsShakeSensitivityPicker) {
             ShakeSensitivityPickerView(selection: $draft.shakeSensitivity)
         }
-    }
-
-    private var selectedVoiceName: String {
-        if draft.liveProvider == "openai" { return draft.openAiVoice.capitalized }
-        guard !draft.voiceName.isEmpty else { return L("settings.voice_auto") }
-        return model.assistantVoices.first(where: { $0.id == draft.voiceName })?.name ?? draft.voiceName
-    }
-
-    private var voicePreviewAPIKey: String {
-        let store = draft.liveProvider == "openai" ? model.openAiKeyStore : model.keyStore
-        return normalKey((try? store.read()) ?? "")
+#if os(iOS)
+        .sheet(isPresented: $showsCaptureAlbumPicker) {
+            CaptureAlbumPickerView(
+                identifier: $draft.captureAlbumIdentifier,
+                name: $draft.captureAlbumName
+            )
+        }
+#endif
     }
 
     private var shakeSensitivityName: String {
@@ -1198,6 +1177,7 @@ private struct SettingsView: View {
                 Text(L(value.titleKey)).tag(value)
             }
         }
+        .pickerStyle(.navigationLink)
         if action.wrappedValue == .message {
             TextField(L("call.send_shortcut_message"), text: Binding(get: { message.wrappedValue }, set: {
                 message.wrappedValue = String(decoding: $0.utf16.prefix(4000), as: UTF16.self)
@@ -1208,6 +1188,99 @@ private struct SettingsView: View {
     #endif
 }
 
+#if os(iOS)
+private struct CaptureAlbumPickerView: View {
+    private struct Album: Identifiable {
+        let id: String
+        let name: String
+    }
+
+    @Environment(\.dismiss) private var dismiss
+    @Binding var identifier: String?
+    @Binding var name: String?
+    @State private var albums: [Album] = []
+    @State private var denied = false
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Button {
+                    identifier = nil
+                    name = nil
+                    dismiss()
+                } label: {
+                    albumRow(name: L("settings.capture_default_name"), selected: identifier == nil)
+                }
+                ForEach(albums) { album in
+                    Button {
+                        identifier = album.id
+                        name = album.name
+                        dismiss()
+                    } label: {
+                        albumRow(name: album.name, selected: identifier == album.id)
+                    }
+                }
+                if denied {
+                    Text(L("call.photo_permission"))
+                }
+            }
+            .navigationTitle(L("settings.capture_change"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("common.back")) { dismiss() }
+                }
+            }
+            .task { await loadAlbums() }
+        }
+    }
+
+    private func albumRow(name: String, selected: Bool) -> some View {
+        HStack {
+            Text(name)
+            Spacer()
+            if selected {
+                Image(systemName: "checkmark").accessibilityHidden(true)
+            }
+        }
+        .accessibilityValue(selected ? L("settings.voice_selected") : "")
+    }
+
+    private func loadAlbums() async {
+        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        guard status == .authorized || status == .limited else {
+            denied = true
+            return
+        }
+        let result = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: nil)
+        var loaded: [Album] = []
+        result.enumerateObjects { album, _, _ in
+            guard let title = album.localizedTitle, !title.isEmpty else { return }
+            loaded.append(Album(id: album.localIdentifier, name: title))
+        }
+        albums = loaded.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+}
+#endif
+
+#if os(iOS)
+private struct QuickStartSettingsView: View {
+    var body: some View {
+        List {
+            Section(L("settings.quick_start_widget")) {
+                Text(L("settings.quick_start_widget_info"))
+            }
+            Section(L("settings.quick_start_back_tap")) {
+                Text(L("settings.quick_start_back_tap_info"))
+            }
+            Section {
+                Link(L("settings.open_shortcuts"), destination: URL(string: "shortcuts://")!)
+            }
+        }
+        .navigationTitle(L("settings.quick_start"))
+    }
+}
+#endif
+
 private struct ModelSettingsView: View {
     @EnvironmentObject private var model: AppModel
     @Binding var draft: AppSettings
@@ -1215,6 +1288,8 @@ private struct ModelSettingsView: View {
     @State private var openAiKey = ""
     @State private var deletingOpenAi: Bool?
     @State private var didLoadKeys = false
+    @State private var showsGeminiVoicePicker = false
+    @State private var showsOpenAiVoicePicker = false
 
     var body: some View {
         Form {
@@ -1222,23 +1297,25 @@ private struct ModelSettingsView: View {
                 Text("Gemini 4 Live").tag("gemini")
                 Text(OpenAiLiveTransport.name).tag("openai")
             }
-            .pickerStyle(.menu)
+            .pickerStyle(.navigationLink)
 
             Section("Gemini") {
                 ProviderKeyField(title: L("settings.api_key"), key: $geminiKey, openAi: false,
                                  didPaste: { saveKey(openAi: false) }, removeKey: { deletingOpenAi = false })
+                voiceButton(openAi: false)
+                if model.isLoadingVoices {
+                    ProgressView(L("settings.voice_catalog_loading"))
+                }
+                Toggle(L("settings.allow_google_search"), isOn: $draft.allowGoogleSearch)
+                Text(L("settings.allow_google_search_info")).font(.footnote)
+                systemInstruction($draft.systemInstruction, provider: "Gemini")
             }
 
             Section("OpenAI") {
                 ProviderKeyField(title: L("openai_api_key"), key: $openAiKey, openAi: true,
                                  didPaste: { saveKey(openAi: true) }, removeKey: { deletingOpenAi = true })
-            }
-
-            Section(L("settings.additional_model_options")) {
-                Toggle(L("settings.allow_google_search"), isOn: $draft.allowGoogleSearch)
-                Text(L("settings.allow_google_search_info")).font(.footnote)
+                voiceButton(openAi: true)
                 Toggle(L("allow_openai_search"), isOn: $draft.allowOpenAiSearch)
-                systemInstruction($draft.systemInstruction, provider: "Gemini")
                 systemInstruction($draft.openAiSystemInstruction, provider: "OpenAI")
             }
         }
@@ -1270,10 +1347,36 @@ private struct ModelSettingsView: View {
             }
             Button(L("common.cancel"), role: .cancel) {}
         }
+        .sheet(isPresented: $showsGeminiVoicePicker) {
+            VoicePickerView(selection: $draft.voiceName, useOpenAi: false, apiKey: normalKey(geminiKey))
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showsOpenAiVoicePicker) {
+            VoicePickerView(selection: $draft.openAiVoice, useOpenAi: true, apiKey: normalKey(openAiKey))
+                .environmentObject(model)
+        }
     }
 
     private var deleteKeyLabel: String {
         "\(L("settings.delete_key")) · \(deletingOpenAi == true ? "OpenAI" : "Gemini")"
+    }
+
+    @ViewBuilder
+    private func voiceButton(openAi: Bool) -> some View {
+        let provider = openAi ? "OpenAI" : "Gemini"
+        let selected = openAi
+            ? draft.openAiVoice.capitalized
+            : (draft.voiceName.isEmpty ? L("settings.voice_auto") : draft.voiceName)
+        Button {
+            Task {
+                await model.loadAssistantVoices(languageCode: draft.languageCode, useOpenAi: openAi)
+                if openAi { showsOpenAiVoicePicker = true }
+                else { showsGeminiVoicePicker = true }
+            }
+        } label: {
+            Text("\(L("settings.voice")) \(provider): \(selected)")
+        }
+        .disabled(!openAi && model.isLoadingVoices)
     }
 
     private func systemInstruction(_ instruction: Binding<String>, provider: String) -> some View {

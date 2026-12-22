@@ -38,12 +38,16 @@ struct AppSettings: Codable, Equatable, Sendable {
     var voiceName = ""
     var liveProvider = "gemini"
     var openAiVoice = "marin"
-    var allowOpenAiSearch = false
+    var allowOpenAiSearch = true
     var welcomeCompleted = false
     var echoProtection = false
     var allowGoogleSearch = true
     var shakeEnabled = true
     var shakeSensitivity = 1
+    var friendlyCaptureNames = true
+    var captureNameDateTime = true
+    var captureAlbumIdentifier: String?
+    var captureAlbumName: String?
     var globalMicrophoneShortcut = false
     var globalCameraShortcut = false
     var globalScreenShortcut = false
@@ -61,6 +65,8 @@ struct AppSettings: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case languageCode, systemInstruction, voiceName, echoProtection, allowGoogleSearch, shakeEnabled, shakeSensitivity
+        case friendlyCaptureNames, captureNameDateTime
+        case captureAlbumIdentifier, captureAlbumName
         case globalMicrophoneShortcut, globalCameraShortcut, globalScreenShortcut, globalDisableMediaShortcut
         case globalHangUpShortcut
         case globalPhotoShortcut
@@ -89,12 +95,16 @@ struct AppSettings: Codable, Equatable, Sendable {
         voiceName = try values.decodeIfPresent(String.self, forKey: .voiceName) ?? ""
         liveProvider = try values.decodeIfPresent(String.self, forKey: .liveProvider) ?? "gemini"
         openAiVoice = try values.decodeIfPresent(String.self, forKey: .openAiVoice) ?? "marin"
-        allowOpenAiSearch = try values.decodeIfPresent(Bool.self, forKey: .allowOpenAiSearch) ?? false
+        allowOpenAiSearch = try values.decodeIfPresent(Bool.self, forKey: .allowOpenAiSearch) ?? true
         welcomeCompleted = try values.decodeIfPresent(Bool.self, forKey: .welcomeCompleted) ?? false
         echoProtection = try values.decodeIfPresent(Bool.self, forKey: .echoProtection) ?? false
         allowGoogleSearch = try values.decodeIfPresent(Bool.self, forKey: .allowGoogleSearch) ?? true
         shakeEnabled = try values.decodeIfPresent(Bool.self, forKey: .shakeEnabled) ?? true
         shakeSensitivity = try values.decodeIfPresent(Int.self, forKey: .shakeSensitivity) ?? 1
+        friendlyCaptureNames = try values.decodeIfPresent(Bool.self, forKey: .friendlyCaptureNames) ?? true
+        captureNameDateTime = try values.decodeIfPresent(Bool.self, forKey: .captureNameDateTime) ?? true
+        captureAlbumIdentifier = try values.decodeIfPresent(String.self, forKey: .captureAlbumIdentifier)
+        captureAlbumName = try values.decodeIfPresent(String.self, forKey: .captureAlbumName)
         globalMicrophoneShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalMicrophoneShortcut) ?? false
         globalCameraShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalCameraShortcut) ?? false
         globalScreenShortcut = try values.decodeIfPresent(Bool.self, forKey: .globalScreenShortcut) ?? false

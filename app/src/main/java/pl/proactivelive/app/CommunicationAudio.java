@@ -4,6 +4,8 @@ import android.content.Context;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.media.AudioFocusRequest;
+import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,10 +15,33 @@ final class CommunicationAudio extends AudioDeviceCallback {
     private boolean closed;
     private boolean routeRequested;
     private boolean previousSpeakerphone;
+    private final AudioManager.OnAudioFocusChangeListener focusListener;
+    private AudioFocusRequest focusRequest;
 
     @SuppressWarnings("deprecation")
-    CommunicationAudio(Context context) {
+    CommunicationAudio(Context context, Runnable interrupted, Runnable resumed) {
         audio = context.getSystemService(AudioManager.class);
+        focusListener = change -> {
+            if (change == AudioManager.AUDIOFOCUS_GAIN) resumed.run();
+            else if (change == AudioManager.AUDIOFOCUS_LOSS
+                    || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+                    || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) interrupted.run();
+        };
+        if (Build.VERSION.SDK_INT >= 26) {
+            AudioAttributes attributes = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build();
+            focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                    .setAudioAttributes(attributes)
+                    .setOnAudioFocusChangeListener(focusListener)
+                    .setWillPauseWhenDucked(true)
+                    .build();
+            audio.requestAudioFocus(focusRequest);
+        } else {
+            audio.requestAudioFocus(focusListener, AudioManager.STREAM_VOICE_CALL,
+                    AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
+        }
         if (Build.VERSION.SDK_INT < 31) previousSpeakerphone = audio.isSpeakerphoneOn();
         audio.setMode(AudioManager.MODE_IN_COMMUNICATION);
         updateRoute();
@@ -78,6 +103,8 @@ final class CommunicationAudio extends AudioDeviceCallback {
     @SuppressWarnings("deprecation")
     void close() {
         closed = true;
+        if (Build.VERSION.SDK_INT >= 26 && focusRequest != null) audio.abandonAudioFocusRequest(focusRequest);
+        else audio.abandonAudioFocus(focusListener);
         audio.unregisterAudioDeviceCallback(this);
         if (Build.VERSION.SDK_INT >= 31) {
             if (routeRequested) audio.clearCommunicationDevice();

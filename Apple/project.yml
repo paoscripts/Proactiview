@@ -36,6 +36,14 @@ targets:
         NSPhotoLibraryUsageDescription: Proactiview odczytuje zapisane zdjęcia z rozmów, aby pokazać je w aplikacji.
         UIBackgroundModes:
           - audio
+        CFBundleURLTypes:
+          - CFBundleURLName: pl.proactivelive.app.start
+            CFBundleURLSchemes:
+              - "$(PROACTIVIEW_URL_SCHEME)"
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: pl.proactivelive.app.start-conversation
+            UIApplicationShortcutItemIconSymbolName: waveform
+            UIApplicationShortcutItemTitle: START_CONVERSATION
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
@@ -53,13 +61,44 @@ targets:
         DEVELOPMENT_TEAM: 24746SFK95
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
+        PROACTIVIEW_URL_SCHEME: proactiview
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.debug
+          PROACTIVIEW_URL_SCHEME: proactiview-debug
+    dependencies:
+      - target: ProactiviewWidget
+        embed: true
     scheme:
       testTargets:
         - Proactiview-iOSTests
         - Proactiview-iOSUITests
+
+  ProactiviewWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Widget
+      - path: WidgetResources
+    info:
+      path: Supporting/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Proactiview
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.widget
+        PRODUCT_NAME: ProactiviewWidget
+        DEVELOPMENT_TEAM: 24746SFK95
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.debug.widget
 
   Proactiview-macOS:
     type: application

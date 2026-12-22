@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview এ আপুনি এটা কথোপকথনৰ সময়ত লোৱা ফটোসমূহ Proactiview এলবামত সংৰক্ষণ কৰে।";
 "NSScreenCaptureUsageDescription" = "Proactiview এ আপোনাৰ পৰ্দা Gemini / GPT ৰ সৈতে অংশীদাৰী কৰে যাতে আপোনাক এপসমূহ ব্যৱহাৰ কৰাত সহায় কৰে আৰু কি দৃশ্যমান হয় তাক বৰ্ণনা কৰে।";
 "NSPhotoLibraryUsageDescription" = "ধৰা পৰা ছবিসমূহ খোলক";
+"START_CONVERSATION" = "কথা-বতৰা আৰম্ভ কৰক";

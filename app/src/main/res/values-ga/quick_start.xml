@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Tús tapa le comhrá</string>
+    <string name="widget_pin">Cuir an ghiuirléid “Tosaigh comhrá” leis</string>
+    <string name="widget_manual">Scáileán baile → Giuirléidí → %2$s → %1$s</string>
+    <string name="quick_tap">Tapáil ar chúl an ghutháin faoi dhó</string>
+    <string name="quick_tap_help">Roghnaigh “Oscail aip” agus ansin “%1$s” sna roghanna do %2$s má tá sé ar fáil.</string>
+</resources>

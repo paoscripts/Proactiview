@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">התחלת שיחה במהירות</string>
+    <string name="widget_pin">הוספת הווידג׳ט ״התחל שיחה״</string>
+    <string name="widget_manual">מסך הבית ← ווידג׳טים ← %2$s ← %1$s</string>
+    <string name="quick_tap">הקשה כפולה על גב הטלפון</string>
+    <string name="quick_tap_help">יש לבחור ״פתיחת אפליקציה״ ולאחר מכן ״%1$s״ באפשרויות של %2$s, אם האפשרות זמינה.</string>
+</resources>

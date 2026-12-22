@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Cumenzar svelt in discurs</string>
+    <string name="widget_pin">Agiuntar il widget «Cumenzar in discurs»</string>
+    <string name="widget_manual">Visur inizial → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Tutgar duas giadas il dies dal telefon</string>
+    <string name="quick_tap_help">Tscherna «Avrir l’app» e lura «%1$s» en las opziuns da %2$s, sche disponibel.</string>
+</resources>

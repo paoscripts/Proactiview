@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">快速开始对话</string>
+    <string name="widget_pin">添加“开始对话”小部件</string>
+    <string name="widget_manual">主屏幕 → 小部件 → %2$s → %1$s</string>
+    <string name="quick_tap">轻触手机背面两次</string>
+    <string name="quick_tap_help">选择“打开应用”，然后在 %2$s 的选项中选择“%1$s”（如果有）。</string>
+</resources>

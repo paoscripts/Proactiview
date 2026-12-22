@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Hiter začetek pogovora</string>
+    <string name="widget_pin">Dodaj pripomoček »Začni pogovor«</string>
+    <string name="widget_manual">Začetni zaslon → Pripomočki → %2$s → %1$s</string>
+    <string name="quick_tap">Dvakrat se dotaknite hrbtne strani telefona</string>
+    <string name="quick_tap_help">Izberite »Odpri aplikacijo«, nato pa v možnostih za %2$s izberite »%1$s«, če je na voljo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Бързо започване на разговор</string>
+    <string name="widget_pin">Добавяне на приспособлението „Започнете разговор“</string>
+    <string name="widget_manual">Начален екран → Приспособления → %2$s → %1$s</string>
+    <string name="quick_tap">Двукратно докосване на гърба на телефона</string>
+    <string name="quick_tap_help">Изберете „Отваряне на приложение“, а след това „%1$s“ в опциите на %2$s, ако е налично.</string>
+</resources>

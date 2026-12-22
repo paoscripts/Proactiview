@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Tīmata wawe i te korerorero</string>
+    <string name="widget_pin">Tāpirihia te widget “Tīmatahia te korerorero”</string>
+    <string name="widget_manual">Mata kāinga → Ngā widget → %2$s → %1$s</string>
+    <string name="quick_tap">Pato rua ki muri o te waea</string>
+    <string name="quick_tap_help">Kōwhiria “Whakatuwhera taupānga”, kātahi ko “%1$s” i ngā kōwhiringa o %2$s mēnā e wātea ana.</string>
+</resources>

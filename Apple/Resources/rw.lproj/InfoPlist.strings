@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview ibika amafoto wafashe mugihe cyo kuganira na alubumu Proactiview.";
 "NSScreenCaptureUsageDescription" = "Proactiview isangira ecran yawe na Gemini / GPT kugirango igufashe gukoresha porogaramu no gusobanura ibiboneka.";
 "NSPhotoLibraryUsageDescription" = "Fungura amashusho yafashwe";
+"START_CONVERSATION" = "Tangira ikiganiro";

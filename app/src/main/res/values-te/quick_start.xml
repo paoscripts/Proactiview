@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">త్వరగా సంభాషణ ప్రారంభించండి</string>
+    <string name="widget_pin">“సంభాషణను ప్రారంభించండి” విడ్జెట్‌ను జోడించండి</string>
+    <string name="widget_manual">హోమ్ స్క్రీన్ → విడ్జెట్‌లు → %2$s → %1$s</string>
+    <string name="quick_tap">ఫోన్ వెనుక రెండుసార్లు నొక్కండి</string>
+    <string name="quick_tap_help">“యాప్ తెరువు” ఎంచుకోండి. తర్వాత %2$s ఎంపికల్లో “%1$s” ఉంటే దాన్ని ఎంచుకోండి.</string>
+</resources>

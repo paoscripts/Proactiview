@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Simolola motlotlo ka bonako</string>
+    <string name="widget_pin">Tsenya widget ya “Simolola motlotlo”</string>
+    <string name="widget_manual">Sekirini sa tshimologo → Di-widget → %2$s → %1$s</string>
+    <string name="quick_tap">Tobetsa kafa morago ga founo gabedi</string>
+    <string name="quick_tap_help">Tlhopha “Bula app”, go tswa foo o tlhophe “%1$s” mo ditlhophong tsa %2$s fa e le teng.</string>
+</resources>

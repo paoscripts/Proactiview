@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Брзо покретање разговора</string>
+    <string name="widget_pin">Додај виџет „Започните разговор“</string>
+    <string name="widget_manual">Почетни екран → Виџети → %2$s → %1$s</string>
+    <string name="quick_tap">Додирните двапут полеђину телефона</string>
+    <string name="quick_tap_help">Изаберите „Отвори апликацију“, па „%1$s“ у опцијама за %2$s ако је доступно.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Rychlé zahájení hovoru</string>
+    <string name="widget_pin">Přidat widget pro hovor</string>
+    <string name="widget_manual">Plocha → Widgety → %2$s → %1$s</string>
+    <string name="quick_tap">Dvojité klepnutí na zadní stranu telefonu</string>
+    <string name="quick_tap_help">Vyberte Otevřít aplikaci a v nastavení aplikace %2$s zvolte „%1$s“, pokud je tato možnost dostupná.</string>
+</resources>

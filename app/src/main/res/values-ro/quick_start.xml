@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Pornirea rapidă a conversației</string>
+    <string name="widget_pin">Adaugă widgetul „Începe conversația”</string>
+    <string name="widget_manual">Ecran de pornire → Widgeturi → %2$s → %1$s</string>
+    <string name="quick_tap">Atinge de două ori spatele telefonului</string>
+    <string name="quick_tap_help">Alege „Deschide aplicația”, apoi „%1$s” din opțiunile %2$s, dacă este disponibilă.</string>
+</resources>

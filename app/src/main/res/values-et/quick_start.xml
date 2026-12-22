@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Vestluse kiirkäivitus</string>
+    <string name="widget_pin">Lisa vestluse vidin</string>
+    <string name="widget_manual">Avakuva → Vidinad → %2$s → %1$s</string>
+    <string name="quick_tap">Topeltpuudutus telefoni tagaküljel</string>
+    <string name="quick_tap_help">Vali „Ava rakendus“ ja siis %2$s seadetes „%1$s“, kui see on saadaval.</string>
+</resources>

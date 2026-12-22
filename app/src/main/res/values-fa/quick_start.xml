@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">شروع سریع مکالمه</string>
+    <string name="widget_pin">افزودن ابزارک «شروع مکالمه»</string>
+    <string name="widget_manual">صفحهٔ اصلی ← ابزارک‌ها ← %2$s ← %1$s</string>
+    <string name="quick_tap">دو بار ضربه زدن به پشت تلفن</string>
+    <string name="quick_tap_help">«باز کردن برنامه» را انتخاب کنید. اگر «%1$s» در گزینه‌های %2$s موجود است، آن را انتخاب کنید.</string>
+</resources>

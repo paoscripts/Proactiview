@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Begin vinnig ’n gesprek</string>
+    <string name="widget_pin">Voeg die legstuk “Begin gesprek” by</string>
+    <string name="widget_manual">Tuisskerm → Legstukke → %2$s → %1$s</string>
+    <string name="quick_tap">Tik twee keer agter op jou foon</string>
+    <string name="quick_tap_help">Kies “Maak program oop” en dan “%1$s” in die opsies vir %2$s, indien beskikbaar.</string>
+</resources>

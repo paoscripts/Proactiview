@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Hızlı konuşma başlatma</string>
+    <string name="widget_pin">“Konuşmayı başlat” widget’ını ekle</string>
+    <string name="widget_manual">Ana ekran → Widget’lar → %2$s → %1$s</string>
+    <string name="quick_tap">Telefonun arkasına iki kez dokunun</string>
+    <string name="quick_tap_help">“Uygulamayı aç” seçeneğini, ardından %2$s seçeneklerinde varsa “%1$s” seçeneğini belirleyin.</string>
+</resources>

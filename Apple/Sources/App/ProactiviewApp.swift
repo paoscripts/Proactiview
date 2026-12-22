@@ -4,6 +4,7 @@ import SwiftUI
 @MainActor
 struct ProactiviewApp: App {
     #if os(iOS)
+    @UIApplicationDelegateAdaptor(ProactiviewAppDelegate.self) private var appDelegate
     @StateObject private var model = IOSCallShortcutBridge.model
     #else
     @StateObject private var model = AppModel()
@@ -17,9 +18,43 @@ struct ProactiviewApp: App {
                 .environment(\.locale, locale)
                 .environment(\.layoutDirection, locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
                 .task { await model.load() }
+                .onOpenURL { url in
+                    guard url.host == "start" else { return }
+                    model.shouldOpenCallFromShortcut = true
+                }
         }
         #if os(macOS)
         .defaultSize(width: 720, height: 620)
         #endif
     }
 }
+
+#if os(iOS)
+final class ProactiviewAppDelegate: NSObject, UIApplicationDelegate {
+    private let shortcutType = "pl.proactivelive.app.start-conversation"
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        if let item = launchOptions?[.shortcutItem] as? UIApplicationShortcutItem,
+           item.type == shortcutType {
+            IOSCallShortcutBridge.model.shouldOpenCallFromShortcut = true
+        }
+        return true
+    }
+
+    func application(
+        _ application: UIApplication,
+        performActionFor shortcutItem: UIApplicationShortcutItem,
+        completionHandler: @escaping (Bool) -> Void
+    ) {
+        guard shortcutItem.type == shortcutType else {
+            completionHandler(false)
+            return
+        }
+        IOSCallShortcutBridge.model.shouldOpenCallFromShortcut = true
+        completionHandler(true)
+    }
+}
+#endif

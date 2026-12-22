@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Әңгімені жылдам бастау</string>
+    <string name="widget_pin">«Әңгімені бастаңыз» виджетін қосу</string>
+    <string name="widget_manual">Негізгі экран → Виджеттер → %2$s → %1$s</string>
+    <string name="quick_tap">Телефонның артқы жағын екі рет түртіңіз</string>
+    <string name="quick_tap_help">«Қолданбаны ашу» тармағын, содан соң %2$s параметрлерінде «%1$s» тармағы бар болса, оны таңдаңыз.</string>
+</resources>

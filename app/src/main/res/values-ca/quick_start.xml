@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Inici ràpid de la conversa</string>
+    <string name="widget_pin">Afegeix el giny «Inicia la conversa»</string>
+    <string name="widget_manual">Pantalla d’inici → Ginys → %2$s → %1$s</string>
+    <string name="quick_tap">Toca dues vegades la part posterior del telèfon</string>
+    <string name="quick_tap_help">Tria «Obre una aplicació» i després «%1$s» a les opcions de %2$s, si està disponible.</string>
+</resources>

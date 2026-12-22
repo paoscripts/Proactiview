@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Mulai percakapan dengan cepat</string>
+    <string name="widget_pin">Tambahkan widget “Mulai percakapan”</string>
+    <string name="widget_manual">Layar utama → Widget → %2$s → %1$s</string>
+    <string name="quick_tap">Ketuk dua kali bagian belakang ponsel</string>
+    <string name="quick_tap_help">Pilih “Buka aplikasi”, lalu pilih “%1$s” di opsi %2$s jika tersedia.</string>
+</resources>

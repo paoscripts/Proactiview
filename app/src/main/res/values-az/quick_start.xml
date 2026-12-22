@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Söhbəti tez başlatmaq</string>
+    <string name="widget_pin">“Söhbətə başlayın” vidcetini əlavə edin</string>
+    <string name="widget_manual">Əsas ekran → Vidcetlər → %2$s → %1$s</string>
+    <string name="quick_tap">Telefonun arxasına iki dəfə toxunun</string>
+    <string name="quick_tap_help">“Tətbiqi aç” seçin, sonra varsa, %2$s seçimlərindən “%1$s” seçin.</string>
+</resources>

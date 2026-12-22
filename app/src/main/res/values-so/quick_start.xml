@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Si degdeg ah u bilow wada hadalka</string>
+    <string name="widget_pin">Ku dar aaladda “Bilow wada hadalka”</string>
+    <string name="widget_manual">Shaashadda hore → Aaladaha → %2$s → %1$s</string>
+    <string name="quick_tap">Laba jeer taabo dhabarka taleefanka</string>
+    <string name="quick_tap_help">Dooro “Fur abka”, ka dibna ka dooro “%1$s” xulashooyinka %2$s haddii la heli karo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Elkarrizketa azkar hastea</string>
+    <string name="widget_pin">Gehitu «Hasi elkarrizketa» widgeta</string>
+    <string name="widget_manual">Hasierako pantaila → Widgetak → %2$s → %1$s</string>
+    <string name="quick_tap">Sakatu birritan telefonoaren atzealdea</string>
+    <string name="quick_tap_help">Hautatu «Ireki aplikazioa» eta, ondoren, «%1$s» %2$s aplikazioaren aukeretan, erabilgarri badago.</string>
+</resources>

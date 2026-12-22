@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">വേഗത്തിൽ സംഭാഷണം തുടങ്ങുക</string>
+    <string name="widget_pin">“സംഭാഷണം ആരംഭിക്കുക” വിജറ്റ് ചേർക്കുക</string>
+    <string name="widget_manual">ഹോം സ്‌ക്രീൻ → വിജറ്റുകൾ → %2$s → %1$s</string>
+    <string name="quick_tap">ഫോണിന്റെ പിൻഭാഗത്ത് രണ്ടുതവണ ടാപ്പ് ചെയ്യുക</string>
+    <string name="quick_tap_help">“ആപ്പ് തുറക്കുക” തിരഞ്ഞെടുക്കുക. തുടർന്ന് %2$s ഓപ്ഷനുകളിൽ “%1$s” ഉണ്ടെങ്കിൽ അത് തിരഞ്ഞെടുക്കുക.</string>
+</resources>

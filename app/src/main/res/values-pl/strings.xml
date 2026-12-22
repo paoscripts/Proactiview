@@ -1,5 +1,5 @@
 <resources>
-    <string name="home_description">Rozmawiaj z Gemini i słuchaj opisów istotnych zmian w obrazie z kamery.</string>
+    <string name="home_description">Rozmawiaj na żywo z Gemini 4 Live lub GPT-Live-1.2 i słuchaj opisów tego, co widzi kamera. Dzięki funkcjom analizy obrazu modele mogą samodzielnie opisywać istotne zmiany w obrazie, nawet gdy o nic nie pytasz.</string>
     <string name="start_call">Rozpocznij rozmowę</string>
     <string name="shortcut_short">Rozpocznij rozmowę</string>
     <string name="settings">Ustawienia</string>
@@ -81,7 +81,7 @@
     <string name="settings_saved">Ustawienia zapisane.</string>
     <string name="settings_save_error">Nie udało się zapisać ustawień.</string>
     <string name="welcome_title">Witaj w Proactiview</string>
-    <string name="welcome_description">Rozmawiaj na żywo z Gemini 4 Live lub GPT-Live-1.2 i słuchaj opisów tego, co widzi kamera. Dzięki Proactive Video Gemini może samodzielnie opisać istotną zmianę w obrazie, nawet gdy o nic nie pytasz.</string>
+    <string name="welcome_description">Rozmawiaj na żywo z Gemini 4 Live lub GPT-Live-1.2 i słuchaj opisów tego, co widzi kamera. Dzięki funkcjom analizy obrazu modele mogą samodzielnie opisywać istotne zmiany w obrazie, nawet gdy o nic nie pytasz.</string>
     <string name="backup_heading">Kopia danych</string>
     <string name="backup_notice">Możesz zaimportować oraz wyeksportować plik zawierający historię rozmów i ustawienia aplikacji.</string>
     <string name="backup_import">Zaimportuj historię i ustawienia</string>
@@ -165,6 +165,7 @@
     <string name="call_send_shortcut_message">Wyślij przygotowaną wiadomość</string>
     <string name="call_toggle_microphone">Przełącz mikrofon</string>
     <string name="call_toggle_camera">Przełącz kamerę</string>
+    <string name="call_toggle_echo_protection">Przełącz dodatkową ochronę przed echem</string>
     <string name="call_capture_view">Zrób zdjęcie lub zrzut ekranu</string>
     <string name="call_control_on">Włączony</string>
     <string name="call_control_off">Wyłączony</string>

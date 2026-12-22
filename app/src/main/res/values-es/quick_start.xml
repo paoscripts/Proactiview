@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Inicio rápido de conversación</string>
+    <string name="widget_pin">Añadir widget de conversación</string>
+    <string name="widget_manual">Pantalla de inicio → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Tocar dos veces la parte posterior del teléfono</string>
+    <string name="quick_tap_help">Elige «Abrir aplicación» y, si está disponible, selecciona «%1$s» en los ajustes de %2$s.</string>
+</resources>

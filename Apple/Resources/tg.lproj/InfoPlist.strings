@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview аксҳоеро, ки шумо ҳангоми сӯҳбат гирифтаед, дар албоми Proactiview захира мекунад.";
 "NSScreenCaptureUsageDescription" = "Proactiview экрани шуморо бо Gemini / GPT мубодила мекунад, то ба шумо дар истифодаи барномаҳо ва тавсифи чизҳои намоён кӯмак расонад.";
 "NSPhotoLibraryUsageDescription" = "Тасвирҳои гирифташударо кушоед";
+"START_CONVERSATION" = "Сӯҳбатро оғоз кунед";

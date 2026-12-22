@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview በውይይት ወቅት የሚያነሷቸውን ፎቶዎች ወደ Proactiview አልበም ያስቀምጣቸዋል።";
 "NSScreenCaptureUsageDescription" = "መተግበሪያዎችን እንድትጠቀም እና የሚታየውን ለመግለጽ Proactiview ስክሪንህን ከGemini / GPT ጋር ያጋራል።";
 "NSPhotoLibraryUsageDescription" = "የተቀረጹ ምስሎችን ይክፈቱ";
+"START_CONVERSATION" = "ውይይት ጀምር";

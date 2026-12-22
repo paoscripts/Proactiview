@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview elkarrizketa batean ateratzen dituzun argazkiak Proactiview albumean gordetzen ditu.";
 "NSScreenCaptureUsageDescription" = "Proactiview-k zure pantaila partekatzen du Gemini / GPT-ekin aplikazioak erabiltzen laguntzeko eta ikusgai dagoena deskribatzeko.";
 "NSPhotoLibraryUsageDescription" = "Ireki ateratako irudiak";
+"START_CONVERSATION" = "Hasi elkarrizketa";

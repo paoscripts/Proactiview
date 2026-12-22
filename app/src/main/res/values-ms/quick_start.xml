@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Mulakan perbualan dengan cepat</string>
+    <string name="widget_pin">Tambah widget “Mulakan perbualan”</string>
+    <string name="widget_manual">Skrin utama → Widget → %2$s → %1$s</string>
+    <string name="quick_tap">Ketik dua kali bahagian belakang telefon</string>
+    <string name="quick_tap_help">Pilih “Buka apl”, kemudian pilih “%1$s” dalam pilihan %2$s jika tersedia.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ਛੇਤੀ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="widget_pin">“ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ” ਵਿਜੈੱਟ ਜੋੜੋ</string>
+    <string name="widget_manual">ਹੋਮ ਸਕ੍ਰੀਨ → ਵਿਜੈੱਟ → %2$s → %1$s</string>
+    <string name="quick_tap">ਫ਼ੋਨ ਦੇ ਪਿਛਲੇ ਪਾਸੇ ਦੋ ਵਾਰ ਟੈਪ ਕਰੋ</string>
+    <string name="quick_tap_help">“ਐਪ ਖੋਲ੍ਹੋ” ਚੁਣੋ। ਫਿਰ %2$s ਦੀਆਂ ਚੋਣਾਂ ਵਿੱਚ “%1$s” ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਉਸ ਨੂੰ ਚੁਣੋ।</string>
+</resources>

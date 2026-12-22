@@ -1,7 +1,13 @@
 import Foundation
+import CryptoKit
 
 enum OpenAiVoiceSample {
     static func download(key: String, voice: String, text: String) async throws -> Data {
+        if let cached = try? cachedPreview(voice: voice, text: text) {
+            VoicePreviewDiagnostics.write("openai cache hit voice=\(voice) bytes=\(cached.count)")
+            return cached
+        }
+        VoicePreviewDiagnostics.write("openai cache miss voice=\(voice)")
         guard !key.isEmpty else { throw GeminiLiveError.missingAPIKey }
         var request = URLRequest(url: URL(string: "wss://api.openai.com/v1/live/sessions")!, timeoutInterval: 20)
         request.setValue("Bearer " + key, forHTTPHeaderField: "Authorization")
@@ -58,7 +64,9 @@ enum OpenAiVoiceSample {
                         }
                     case "session.closed":
                         guard !pcm.isEmpty else { throw GeminiLiveError.disconnected }
-                        return GeminiVoiceService.wavData(fromPCM: pcm, sampleRate: 24_000)
+                        let audio = GeminiVoiceService.wavData(fromPCM: pcm, sampleRate: 24_000)
+                        try? savePreview(audio, voice: voice, text: text)
+                        return audio
                     case "error": throw GeminiLiveError.disconnected
                     default: break
                     }
@@ -67,7 +75,9 @@ enum OpenAiVoiceSample {
                 if pcm.isEmpty || Task.isCancelled { throw error }
             }
             guard !pcm.isEmpty else { throw GeminiLiveError.disconnected }
-            return GeminiVoiceService.wavData(fromPCM: pcm, sampleRate: 24_000)
+            let audio = GeminiVoiceService.wavData(fromPCM: pcm, sampleRate: 24_000)
+            try? savePreview(audio, voice: voice, text: text)
+            return audio
         } onCancel: {
             socket.cancel(with: .goingAway, reason: nil)
         }
@@ -76,5 +86,31 @@ enum OpenAiVoiceSample {
     private static func send(_ socket: URLSessionWebSocketTask, value: [String: Any]) async throws {
         let data = try JSONSerialization.data(withJSONObject: value)
         try await socket.send(.string(String(decoding: data, as: UTF8.self)))
+    }
+
+    private static func cachedPreview(voice: String, text: String) throws -> Data? {
+        let url = try previewURL(voice: voice, text: text)
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+        guard let modified = attributes[.modificationDate] as? Date,
+              Date().timeIntervalSince(modified) < 7 * 24 * 60 * 60 else {
+            try? FileManager.default.removeItem(at: url)
+            return nil
+        }
+        return try Data(contentsOf: url)
+    }
+
+    private static func savePreview(_ data: Data, voice: String, text: String) throws {
+        try data.write(to: previewURL(voice: voice, text: text), options: .atomic)
+    }
+
+    private static func previewURL(voice: String, text: String) throws -> URL {
+        let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Proactiview", isDirectory: true)
+            .appendingPathComponent("VoicePreviews", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let identity = Data("openai-gpt-live-1.2\u{0}\(voice)\u{0}\(text)".utf8)
+        let filename = SHA256.hash(data: identity).map { String(format: "%02x", $0) }.joined() + ".audio"
+        return directory.appendingPathComponent(filename)
     }
 }

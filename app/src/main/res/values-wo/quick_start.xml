@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Tàmbali waxtaan bu gaaw</string>
+    <string name="widget_pin">Yokk widget «Tambalil waxtaan»</string>
+    <string name="widget_manual">Ekranu dalal → Widget yi → %2$s → %1$s</string>
+    <string name="quick_tap">Bës ñaari yoon ci gannaaw telefon bi</string>
+    <string name="quick_tap_help">Tànnal «Ubbi aplikasiyoŋ», ba noppi tànn «%1$s» ci tànneefi %2$s su fa amee.</string>
+</resources>

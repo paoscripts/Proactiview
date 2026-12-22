@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Keskustelun pikakäynnistys</string>
+    <string name="widget_pin">Lisää keskusteluwidget</string>
+    <string name="widget_manual">Aloitusnäyttö → Widgetit → %2$s → %1$s</string>
+    <string name="quick_tap">Kaksoisnapauta puhelimen takaosaa</string>
+    <string name="quick_tap_help">Valitse Avaa sovellus ja sitten %2$s’n asetuksista ”%1$s”, jos vaihtoehto on käytettävissä.</string>
+</resources>

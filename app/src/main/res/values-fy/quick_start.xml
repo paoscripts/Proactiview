@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Fluch in petear begjinne</string>
+    <string name="widget_pin">Foegje de widget ‘Begjin petear’ ta</string>
+    <string name="widget_manual">Begjinskerm → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Tik twa kear op de efterkant fan de telefoan</string>
+    <string name="quick_tap_help">Kies ‘App iepenje’ en dan ‘%1$s’ by de opsjes foar %2$s, as dat beskikber is.</string>
+</resources>

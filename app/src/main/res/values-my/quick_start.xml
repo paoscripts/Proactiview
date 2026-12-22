@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">စကားဝိုင်းကို အမြန်စတင်ရန်</string>
+    <string name="widget_pin">“စကားဝိုင်းကို စတင်ပါ” ဝစ်ဂျက် ထည့်ရန်</string>
+    <string name="widget_manual">ပင်မမျက်နှာပြင် → ဝစ်ဂျက်များ → %2$s → %1$s</string>
+    <string name="quick_tap">ဖုန်းကျောဘက်ကို နှစ်ချက်တို့ပါ</string>
+    <string name="quick_tap_help">“အက်ပ်ဖွင့်ရန်” ကို ရွေးပါ။ ထို့နောက် %2$s ရွေးစရာများတွင် “%1$s” ရှိပါက ရွေးပါ။</string>
+</resources>

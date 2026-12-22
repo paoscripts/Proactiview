@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Ka tiakina e Proactiview nga whakaahua ka tangohia e koe i te wa e korerorero ana ki te pukaemi Proactiview.";
 "NSScreenCaptureUsageDescription" = "Ka tiri a Proactiview i to mata ki te Gemini / GPT hei awhina i a koe ki te whakamahi taupānga me te whakaahua i nga mea ka kitea.";
 "NSPhotoLibraryUsageDescription" = "Whakatuwherahia nga whakaahua kua mau";
+"START_CONVERSATION" = "Tīmatahia te korerorero";

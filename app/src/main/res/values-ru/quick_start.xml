@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Быстрый запуск разговора</string>
+    <string name="widget_pin">Добавить виджет разговора</string>
+    <string name="widget_manual">Главный экран → Виджеты → %2$s → %1$s</string>
+    <string name="quick_tap">Дважды коснуться задней панели телефона</string>
+    <string name="quick_tap_help">Выберите «Открыть приложение», затем в настройках %2$s выберите «%1$s», если такой вариант доступен.</string>
+</resources>

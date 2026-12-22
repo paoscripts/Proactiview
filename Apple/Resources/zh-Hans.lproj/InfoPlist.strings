@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview 将通话过程中拍摄的照片保存到 Proactiview 相册中。";
 "NSScreenCaptureUsageDescription" = "Proactiview 与 Gemini / GPT 共享您的屏幕，以帮助您使用应用程序并描述可见内容。";
 "NSPhotoLibraryUsageDescription" = "打开已保存的图片";
+"START_CONVERSATION" = "开始对话";

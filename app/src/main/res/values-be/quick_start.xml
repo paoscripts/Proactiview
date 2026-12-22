@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Хуткі пачатак размовы</string>
+    <string name="widget_pin">Дадаць віджэт размовы</string>
+    <string name="widget_manual">Галоўны экран → Віджэты → %2$s → %1$s</string>
+    <string name="quick_tap">Двойчы дакрануцца да задняй панэлі тэлефона</string>
+    <string name="quick_tap_help">Выберыце «Адкрыць праграму», а потым у наладах %2$s выберыце «%1$s», калі такі варыянт даступны.</string>
+</resources>

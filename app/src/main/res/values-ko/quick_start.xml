@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">빠른 대화 시작</string>
+    <string name="widget_pin">‘대화 시작’ 위젯 추가</string>
+    <string name="widget_manual">홈 화면 → 위젯 → %2$s → %1$s</string>
+    <string name="quick_tap">휴대전화 뒷면 두 번 탭하기</string>
+    <string name="quick_tap_help">‘앱 열기’를 선택한 다음 %2$s 옵션에 ‘%1$s’이 있으면 선택하세요.</string>
+</resources>

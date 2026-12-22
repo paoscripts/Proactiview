@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Արագ սկսել խոսակցությունը</string>
+    <string name="widget_pin">Ավելացնել «Սկսել խոսակցությունը» վիջեթը</string>
+    <string name="widget_manual">Գլխավոր էկրան → Վիջեթներ → %2$s → %1$s</string>
+    <string name="quick_tap">Երկու անգամ հպեք հեռախոսի հետևի մասին</string>
+    <string name="quick_tap_help">Ընտրեք «Բացել հավելվածը», ապա %2$s-ի ընտրանքներում ընտրեք «%1$s», եթե առկա է։</string>
+</resources>

@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview нь харилцан ярианы үеэр авсан зургуудыг Proactiview цомогт хадгалдаг.";
 "NSScreenCaptureUsageDescription" = "Proactiview нь таны дэлгэцийг Gemini / GPT-тэй хуваалцаж, танд апп ашиглах, харагдахуйц зүйлийг тайлбарлахад тусална.";
 "NSPhotoLibraryUsageDescription" = "Авсан зургуудыг нээх";
+"START_CONVERSATION" = "Яриа эхлүүлэх";

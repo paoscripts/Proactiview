@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Mae Proactiview yn arbed y lluniau a gymerwch yn ystod sgwrs i albwm Proactiview.";
 "NSScreenCaptureUsageDescription" = "Mae Proactiview yn rhannu eich sgrin gyda Gemini / GPT i'ch helpu i ddefnyddio apiau a disgrifio'r hyn sy'n weladwy.";
 "NSPhotoLibraryUsageDescription" = "Agor lluniau wedi'u dal";
+"START_CONVERSATION" = "Dechrau sgwrs";

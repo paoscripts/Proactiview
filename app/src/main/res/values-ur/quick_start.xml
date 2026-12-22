@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">فوراً گفتگو شروع کریں</string>
+    <string name="widget_pin">”گفتگو شروع کریں“ ویجیٹ شامل کریں</string>
+    <string name="widget_manual">ہوم اسکرین ← ویجیٹس ← %2$s ← %1$s</string>
+    <string name="quick_tap">فون کی پشت پر دو بار تھپتھپائیں</string>
+    <string name="quick_tap_help">”ایپ کھولیں“ منتخب کریں، پھر %2$s کے اختیارات میں ”%1$s“ دستیاب ہو تو اسے منتخب کریں۔</string>
+</resources>

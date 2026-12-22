@@ -17,6 +17,12 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="com.google.android.settings.gestures.QUICK_TAP_SETTINGS" />
+        </intent>
+    </queries>
+
     <application
         android:name=".ProactiviewApp"
         android:allowBackup="false"
@@ -29,6 +35,15 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false"
         tools:ignore="UnusedAttribute">
+        <receiver
+            android:name=".ConversationWidget"
+            android:exported="false"
+            android:label="@string/start_call">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/conversation_widget" />
+        </receiver>
         <service android:name=".CallService"
             android:exported="false"
             android:foregroundServiceType="camera|microphone|mediaPlayback|mediaProjection"

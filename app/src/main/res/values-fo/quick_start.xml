@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Byrja samrøðu skjótt</string>
+    <string name="widget_pin">Legg «Byrja samrøðu» við sum smáforrit</string>
+    <string name="widget_manual">Heimaskíggi → Smáforrit → %2$s → %1$s</string>
+    <string name="quick_tap">Trýst tvær ferðir á baksíðuna á telefonini</string>
+    <string name="quick_tap_help">Vel «Lat app upp» og síðani «%1$s» í stillingunum fyri %2$s, um tað er tøkt.</string>
+</resources>

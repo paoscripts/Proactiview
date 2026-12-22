@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview stoor die foto's wat jy neem tydens 'n gesprek in die Proactiview-album.";
 "NSScreenCaptureUsageDescription" = "Proactiview deel jou skerm met Gemini / GPT om jou te help om programme te gebruik en te beskryf wat sigbaar is.";
 "NSPhotoLibraryUsageDescription" = "Maak gevange beelde oop";
+"START_CONVERSATION" = "Begin gesprek";

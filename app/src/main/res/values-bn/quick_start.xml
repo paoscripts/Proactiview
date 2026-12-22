@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">দ্রুত কথোপকথন শুরু</string>
+    <string name="widget_pin">“কথোপকথন শুরু করুন” উইজেট যোগ করুন</string>
+    <string name="widget_manual">হোম স্ক্রিন → উইজেট → %2$s → %1$s</string>
+    <string name="quick_tap">ফোনের পিছনে দুবার ট্যাপ করুন</string>
+    <string name="quick_tap_help">“অ্যাপ খুলুন” বেছে নিন। তারপর %2$s-এর বিকল্পে “%1$s” থাকলে সেটি বেছে নিন।</string>
+</resources>

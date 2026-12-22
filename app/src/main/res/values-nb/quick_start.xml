@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Start en samtale raskt</string>
+    <string name="widget_pin">Legg til samtalewidget</string>
+    <string name="widget_manual">Startskjerm → Moduler → %2$s → %1$s</string>
+    <string name="quick_tap">Dobbelttrykk på baksiden av telefonen</string>
+    <string name="quick_tap_help">Velg Åpne app og deretter «%1$s» i innstillingene for %2$s hvis valget er tilgjengelig.</string>
+</resources>

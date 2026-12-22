@@ -19,6 +19,7 @@ final class LiveAudioEngine: @unchecked Sendable {
     private var playbackPacketCount = 0
     private var observers: [NSObjectProtocol] = []
     private var restartInProgress = false
+    private var sessionInterrupted = false
     private var pendingPlaybackBuffers = 0
     private var playbackActivityHandler: (@Sendable (Bool) -> Void)?
 
@@ -104,6 +105,12 @@ final class LiveAudioEngine: @unchecked Sendable {
 
     func enqueuePlayback(_ pcm: Data) throws {
         guard !pcm.isEmpty else { return }
+        // Bufor można bezpiecznie zaplanować podczas krótkiego restartu
+        // AVAudioEngine; zostanie odtworzony po wznowieniu silnika. Brak
+        // podłączenia węzła jest natomiast błędem i wcześniej powodował SIGABRT.
+        guard player.engine != nil else {
+            throw LiveAudioError.cannotStart("Silnik odtwarzania nie jest uruchomiony")
+        }
         guard let format = AVAudioFormat(
             commonFormat: .pcmFormatInt16,
             sampleRate: Self.outputSampleRate,
@@ -304,6 +311,12 @@ final class LiveAudioEngine: @unchecked Sendable {
             guard let self else { return }
             let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt ?? UInt.max
             let options = note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            if type == AVAudioSession.InterruptionType.began.rawValue {
+                self.sessionInterrupted = true
+            } else if type == AVAudioSession.InterruptionType.ended.rawValue {
+                self.sessionInterrupted = false
+                self.restartAfterConfigurationChange()
+            }
             self.lock.withLock { self.diagnosticHandler }?(
                 "zdarzenie: przerwanie sesji typ=\(type) opcje=\(options)"
             )
@@ -369,7 +382,7 @@ final class LiveAudioEngine: @unchecked Sendable {
     }
 
     private func restartAfterConfigurationChange() {
-        guard tapInstalled, !restartInProgress, !engine.isRunning else { return }
+        guard tapInstalled, !sessionInterrupted, !restartInProgress, !engine.isRunning else { return }
         restartInProgress = true
         defer { restartInProgress = false }
         do {

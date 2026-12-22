@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Bẹ̀rẹ̀ ìjíròrò kíákíá</string>
+    <string name="widget_pin">Fi wíjẹ́ẹ̀tì “Bẹrẹ ibaraẹnisọrọ” kún un</string>
+    <string name="widget_manual">Ojú ìbẹ̀rẹ̀ → Àwọn wíjẹ́ẹ̀tì → %2$s → %1$s</string>
+    <string name="quick_tap">Fọwọ́ kàn ẹ̀yìn fóònù lẹ́ẹ̀mejì</string>
+    <string name="quick_tap_help">Yan “Ṣí ohun èlò”, lẹ́yìn náà yan “%1$s” nínú àwọn àṣàyàn %2$s bí ó bá wà.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ውይይት በፍጥነት መጀመር</string>
+    <string name="widget_pin">የ«ውይይት ጀምር» መግብር ያክሉ</string>
+    <string name="widget_manual">መነሻ ማያ ገጽ → መግብሮች → %2$s → %1$s</string>
+    <string name="quick_tap">የስልክዎን ጀርባ ሁለት ጊዜ ይንኩ</string>
+    <string name="quick_tap_help">«መተግበሪያ ክፈት»ን ይምረጡ። በ%2$s አማራጮች ውስጥ «%1$s» ካለ ይምረጡት።</string>
+</resources>

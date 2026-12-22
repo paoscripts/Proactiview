@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">جلدي گفتگو شروع ڪريو</string>
+    <string name="widget_pin">«گفتگو شروع ڪريو» وجيٽ شامل ڪريو</string>
+    <string name="widget_manual">هوم اسڪرين ← وجيٽ ← %2$s ← %1$s</string>
+    <string name="quick_tap">فون جي پٺيءَ تي ٻه ڀيرا ٽيپ ڪريو</string>
+    <string name="quick_tap_help">«ايپ کوليو» چونڊيو، پوءِ %2$s جي اختيارن مان «%1$s» چونڊيو جيڪڏهن موجود هجي.</string>
+</resources>

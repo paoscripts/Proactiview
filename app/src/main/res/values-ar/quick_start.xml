@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">بدء محادثة بسرعة</string>
+    <string name="widget_pin">إضافة أداة «بدء محادثة»</string>
+    <string name="widget_manual">الشاشة الرئيسية ← الأدوات ← %2$s ← %1$s</string>
+    <string name="quick_tap">النقر مرتين على ظهر الهاتف</string>
+    <string name="quick_tap_help">اختر «فتح تطبيق»، ثم اختر «%1$s» من خيارات %2$s إذا كان متاحًا.</string>
+</resources>

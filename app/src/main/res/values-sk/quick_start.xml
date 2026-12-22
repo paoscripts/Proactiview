@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Rýchle spustenie rozhovoru</string>
+    <string name="widget_pin">Pridať miniaplikáciu rozhovoru</string>
+    <string name="widget_manual">Plocha → Miniaplikácie → %2$s → %1$s</string>
+    <string name="quick_tap">Dvojité klepnutie na zadnú stranu telefónu</string>
+    <string name="quick_tap_help">Vyberte Otvoriť aplikáciu a v nastaveniach %2$s zvoľte „%1$s“, ak je táto možnosť dostupná.</string>
+</resources>

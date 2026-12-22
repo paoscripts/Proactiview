@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">会話のクイックスタート</string>
+    <string name="widget_pin">「会話を始める」ウィジェットを追加</string>
+    <string name="widget_manual">ホーム画面 → ウィジェット → %2$s → %1$s</string>
+    <string name="quick_tap">スマートフォンの背面をダブルタップ</string>
+    <string name="quick_tap_help">「アプリを開く」を選び、%2$s のオプションに「%1$s」があれば選択します。</string>
+</resources>

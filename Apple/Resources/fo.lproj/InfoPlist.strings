@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview goymir myndirnar, tú tekur undir samrøðu, til Proactiview fløguna.";
 "NSScreenCaptureUsageDescription" = "Proactiview deilir tín skerm við Gemini / GPT fyri at hjálpa tær at brúka appir og lýsa tað, sum er sjónligt.";
 "NSPhotoLibraryUsageDescription" = "Opna fangaðar myndir";
+"START_CONVERSATION" = "Byrja samrøðu";

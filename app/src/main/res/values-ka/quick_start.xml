@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">საუბრის სწრაფად დაწყება</string>
+    <string name="widget_pin">ვიჯეტის „დაიწყეთ საუბარი“ დამატება</string>
+    <string name="widget_manual">მთავარი ეკრანი → ვიჯეტები → %2$s → %1$s</string>
+    <string name="quick_tap">ორჯერ შეეხეთ ტელეფონის უკანა მხარეს</string>
+    <string name="quick_tap_help">აირჩიეთ „აპის გახსნა“, შემდეგ კი %2$s-ის პარამეტრებში აირჩიეთ „%1$s“, თუ ხელმისაწვდომია.</string>
+</resources>

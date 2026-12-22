@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ඉක්මනින් සංවාදයක් අරඹන්න</string>
+    <string name="widget_pin">“සංවාදය ආරම්භ කරන්න” විජට් එක එක් කරන්න</string>
+    <string name="widget_manual">මුල් තිරය → විජට් → %2$s → %1$s</string>
+    <string name="quick_tap">දුරකථනයේ පිටුපස දෙවරක් තට්ටු කරන්න</string>
+    <string name="quick_tap_help">“යෙදුම විවෘත කරන්න” තෝරන්න. ඉන්පසු %2$s විකල්පවල “%1$s” තිබේ නම් එය තෝරන්න.</string>
+</resources>

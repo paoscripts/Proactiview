@@ -8,12 +8,16 @@ import android.graphics.drawable.Icon;
 import android.os.Bundle;
 
 public final class ShortcutActivity extends Activity {
+    static Intent conversationIntent(Context context) {
+        return new Intent(Intent.ACTION_VIEW, null, context, ShortcutActivity.class);
+    }
+
     static ShortcutInfo conversationShortcut(Context context) {
         return new ShortcutInfo.Builder(context, "start_call")
                 .setShortLabel(context.getString(R.string.shortcut_short))
                 .setLongLabel(context.getString(R.string.start_call))
                 .setIcon(Icon.createWithResource(context, R.drawable.ic_app))
-                .setIntent(new Intent(Intent.ACTION_VIEW, null, context, ShortcutActivity.class))
+                .setIntent(conversationIntent(context))
                 .build();
     }
 

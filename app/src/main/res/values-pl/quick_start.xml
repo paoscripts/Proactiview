@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Szybkie rozpoczynanie rozmowy</string>
+    <string name="widget_pin">Dodaj widżet „Rozpocznij rozmowę”</string>
+    <string name="widget_manual">Ekran główny nie przyjął prośby o dodanie widżetu. Otwórz listę widżetów na ekranie głównym i w grupie %2$s wybierz „%1$s”.</string>
+    <string name="quick_tap">Dwukrotne dotknięcie tyłu telefonu</string>
+    <string name="quick_tap_help">Włącz dwukrotne dotknięcie i wybierz „Otwórz aplikację”. Otwórz ustawienia tej opcji. Jeśli przy %2$s znajdziesz dodatkowe ustawienia, wybierz „%1$s”.\n\nJeśli system pozwala wybrać tylko aplikację, gest otworzy %2$s bez rozpoczynania rozmowy. Do bezpośredniego startu użyj wtedy widżetu lub skrótu.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Fara tattaunawa da sauri</string>
+    <string name="widget_pin">Ƙara widget ɗin “Fara tattaunawa”</string>
+    <string name="widget_manual">Fuskar gida → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Taɓa bayan wayar sau biyu</string>
+    <string name="quick_tap_help">Zaɓi “Buɗe manhaja”, sannan ka zaɓi “%1$s” a zaɓuɓɓukan %2$s idan yana nan.</string>
+</resources>

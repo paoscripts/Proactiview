@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Bidu rapidu ta’ konversazzjoni</string>
+    <string name="widget_pin">Żid il-widget “Ibda konversazzjoni”</string>
+    <string name="widget_manual">Skrin ewlieni → Widgets → %2$s → %1$s</string>
+    <string name="quick_tap">Tektek darbtejn fuq wara tat-telefown</string>
+    <string name="quick_tap_help">Agħżel “Iftaħ app”, imbagħad “%1$s” mill-għażliet ta’ %2$s jekk tkun disponibbli.</string>
+</resources>

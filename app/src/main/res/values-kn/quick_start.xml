@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ಸಂಭಾಷಣೆಯನ್ನು ತ್ವರಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="widget_pin">“ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ” ವಿಜೆಟ್ ಸೇರಿಸಿ</string>
+    <string name="widget_manual">ಮುಖಪುಟ ಪರದೆ → ವಿಜೆಟ್‌ಗಳು → %2$s → %1$s</string>
+    <string name="quick_tap">ಫೋನ್‌ನ ಹಿಂಭಾಗದಲ್ಲಿ ಎರಡು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="quick_tap_help">“ಆ್ಯಪ್ ತೆರೆಯಿರಿ” ಆಯ್ಕೆಮಾಡಿ. ನಂತರ %2$s ಆಯ್ಕೆಗಳಲ್ಲಿ “%1$s” ಲಭ್ಯವಿದ್ದರೆ ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

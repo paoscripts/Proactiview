@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Fillimi i shpejtë i bisedës</string>
+    <string name="widget_pin">Shto miniaplikacionin “Filloni bisedën”</string>
+    <string name="widget_manual">Ekrani bazë → Miniaplikacionet → %2$s → %1$s</string>
+    <string name="quick_tap">Prekni dy herë pjesën e pasme të telefonit</string>
+    <string name="quick_tap_help">Zgjidhni “Hap aplikacionin”, pastaj “%1$s” te opsionet e %2$s nëse është i disponueshëm.</string>
+</resources>

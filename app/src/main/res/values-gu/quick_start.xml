@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ઝડપથી વાતચીત શરૂ કરો</string>
+    <string name="widget_pin">“વાતચીત શરૂ કરો” વિજેટ ઉમેરો</string>
+    <string name="widget_manual">હોમ સ્ક્રીન → વિજેટો → %2$s → %1$s</string>
+    <string name="quick_tap">ફોનની પાછળ બે વાર ટૅપ કરો</string>
+    <string name="quick_tap_help">“ઍપ ખોલો” પસંદ કરો. પછી %2$sના વિકલ્પોમાં “%1$s” ઉપલબ્ધ હોય તો તે પસંદ કરો.</string>
+</resources>

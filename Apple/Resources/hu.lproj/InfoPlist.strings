@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "A Proactiview a beszélgetés közben készített fényképeket a Proactiview albumba menti.";
 "NSScreenCaptureUsageDescription" = "A Proactiview megosztja az Ön képernyőjét a Gemini / GPT-vel, hogy segítsen az alkalmazások használatában és leírja, mi látható.";
 "NSPhotoLibraryUsageDescription" = "Nyissa meg a rögzített képeket";
+"START_CONVERSATION" = "Indítsa el a beszélgetést";

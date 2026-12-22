@@ -49,6 +49,9 @@ final class AppModel: ObservableObject {
     private var usesOpenAi = false
     private var fallbackUsed = false
     private var switchingModel = false
+    private var switchRollbackProvider: Bool?
+    private var switchConversation: Conversation?
+    private var restoringModelAfterFailedSwitch = false
     private var restoreScreenOnConnect = false
     private var activeTranscriptSpeaker: Bool?
     private var continuedConversationID: UUID?
@@ -61,6 +64,10 @@ final class AppModel: ObservableObject {
     private var voicePreviewGeneration = UUID()
     private var shakeRestoreState: (microphone: Bool, camera: Bool, screen: Bool, light: Bool)?
     private var textEntryVideoRestoreState: (camera: Bool, screen: Bool)?
+    #if os(iOS)
+    private var phoneInterruptionObserver: NSObjectProtocol?
+    private var phoneInterruptionRestoreState: (microphone: Bool, camera: Bool, light: Bool)?
+    #endif
 
     init(
         store: ConversationStore = ConversationStore(),
@@ -70,7 +77,60 @@ final class AppModel: ObservableObject {
         self.store = store
         self.keyStore = keyStore
         self.settingsStore = settingsStore
+        #if os(iOS)
+        phoneInterruptionObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            Task { @MainActor in await self?.handlePhoneInterruption(notification) }
+        }
+        #endif
     }
+
+    deinit {
+        #if os(iOS)
+        if let phoneInterruptionObserver {
+            NotificationCenter.default.removeObserver(phoneInterruptionObserver)
+        }
+        #endif
+    }
+
+    #if os(iOS)
+    private func handlePhoneInterruption(_ notification: Notification) async {
+        guard let rawType = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        switch type {
+        case .began:
+            guard isCallActive, phoneInterruptionRestoreState == nil else { return }
+            phoneInterruptionRestoreState = (isMicrophoneEnabled, isCameraEnabled, isLightEnabled)
+            audio.setCaptureEnabled(false)
+            try? await transport.finishAudioStream()
+            if isCameraEnabled {
+                camera.stop()
+                isCameraEnabled = false
+                isLightEnabled = false
+                await transport.stopVideo()
+            }
+            diagnostic("pauza telefoniczna: rozpoczęta")
+        case .ended:
+            guard let restore = phoneInterruptionRestoreState else { return }
+            phoneInterruptionRestoreState = nil
+            diagnostic("pauza telefoniczna: zakończona, wznawianie")
+            guard isCallActive else { return }
+            if restore.microphone && isMicrophoneEnabled {
+                if usesOpenAi { await transport.sendAudio(Data([0])) }
+                else { updateAudioCapture() }
+            }
+            if restore.camera && isCameraRequestedEnabled {
+                await applyCameraState(enabled: true)
+                if restore.light && isCameraEnabled { try? await setLight(enabled: true) }
+            }
+        @unknown default:
+            break
+        }
+    }
+    #endif
 
     func load() async {
         defer { refreshKeys(); didLoad = true }
@@ -112,7 +172,9 @@ final class AppModel: ObservableObject {
                 callShortcutsMobile: .init(firstAction: settings.firstCallShortcut.rawValue,
                                            secondAction: settings.secondCallShortcut.rawValue,
                                            firstMessage: settings.firstCallShortcutMessage,
-                                           secondMessage: settings.secondCallShortcutMessage)
+                                           secondMessage: settings.secondCallShortcutMessage),
+                friendlyCaptureNames: settings.friendlyCaptureNames,
+                captureNameDateTime: settings.captureNameDateTime
             ),
             conversations: conversations
         )
@@ -137,6 +199,8 @@ final class AppModel: ObservableObject {
             }
             importedSettings.allowOpenAiSearch = archive.settings.allowOpenAiSearch ?? importedSettings.allowOpenAiSearch
             importedSettings.echoProtection = archive.settings.echoProtection ?? false
+            importedSettings.friendlyCaptureNames = archive.settings.friendlyCaptureNames ?? importedSettings.friendlyCaptureNames
+            importedSettings.captureNameDateTime = archive.settings.captureNameDateTime ?? importedSettings.captureNameDateTime
             if let shortcuts = archive.settings.callShortcutsMobile {
                 if let action = IOSCallShortcutAction(rawValue: shortcuts.firstAction) {
                     importedSettings.firstCallShortcut = action
@@ -300,8 +364,9 @@ final class AppModel: ObservableObject {
         catch { presentedError = error.localizedDescription }
     }
 
-    func startConversation(continuing conversation: Conversation? = nil, switchTo: Bool? = nil) async {
-        guard !isCallActive || switchTo != nil else { return }
+    @discardableResult
+    func startConversation(continuing conversation: Conversation? = nil, switchTo: Bool? = nil) async -> Bool {
+        guard !isCallActive || switchTo != nil else { return false }
         let id = UUID()
         callID = id
         let previousCamera = isCameraRequestedEnabled
@@ -313,7 +378,7 @@ final class AppModel: ObservableObject {
             isTranscriptVisible = false
         }
         homeNotice = nil
-        resetDiagnostics()
+        if switchTo == nil { resetDiagnostics() }
         connectionCuePlayed = false
         preConnectionResponseAudio.removeAll(keepingCapacity: true)
         callSounds.cancelPendingConnectionCue()
@@ -327,12 +392,12 @@ final class AppModel: ObservableObject {
             let storedKey = usesOpenAi ? openAi : gemini
             guard !storedKey.isEmpty else {
                 presentedError = L("home.no_key")
-                return
+                return false
             }
             key = storedKey
         } catch {
             presentedError = error.localizedDescription
-            return
+            return false
         }
 
         liveTranscript = conversation?.transcript ?? []
@@ -344,11 +409,11 @@ final class AppModel: ObservableObject {
         guard await LiveAudioEngine.requestRecordPermission() else {
             callState = .failed(L("call.microphone_permission_error"))
             presentedError = L("call.microphone_permission_error")
-            return
+            return false
         }
 
         let cameraAuthorized = await LiveCameraController.requestPermission()
-        guard callID == id else { return }
+        guard callID == id else { return false }
         #if os(iOS)
         camera.resetAutomaticLighting()
         #endif
@@ -383,8 +448,16 @@ final class AppModel: ObservableObject {
                 useOpenAi: usesOpenAi
             )
             try await transport.connect(apiKey: key, configuration: configuration)
+            return true
         } catch {
-            if callID == id { await finishWithError(error) }
+            guard callID == id else { return false }
+            diagnostic("błąd zestawiania modelu: \(error.localizedDescription)")
+            if switchTo != nil {
+                presentedError = error.localizedDescription
+            } else {
+                await finishWithError(error)
+            }
+            return false
         }
     }
 
@@ -404,12 +477,14 @@ final class AppModel: ObservableObject {
         guard canSwitchModel, !switchingModel else { return }
         switchingModel = true
         if automatic { fallbackUsed = true }
-        defer { switchingModel = false }
         let id = UUID()
         callID = id
         let other = !usesOpenAi
         var saved = conversations.first { $0.id == continuedConversationID } ?? Conversation(name: "")
         saved.transcript = liveTranscript
+        switchRollbackProvider = usesOpenAi
+        switchConversation = saved
+        restoringModelAfterFailedSwitch = false
         callState = .connecting
         if !automatic { eventTask?.cancel() }
         eventTask = nil
@@ -423,10 +498,40 @@ final class AppModel: ObservableObject {
 #endif
         isScreenSharing = false
         await transport.close()
-        guard callID == id else { return }
+        guard callID == id else {
+            switchingModel = false
+            return
+        }
         activeTranscriptSpeaker = nil
-        await startConversation(continuing: saved, switchTo: other)
-        AccessibilityAnnouncer.announce(L("model_switched"))
+        let switched = await startConversation(continuing: saved, switchTo: other)
+        if switched {
+            return
+        }
+
+        await restoreModelAfterFailedSwitch()
+    }
+
+    private func restoreModelAfterFailedSwitch() async {
+        guard switchingModel, !restoringModelAfterFailedSwitch,
+              let previousProvider = switchRollbackProvider,
+              let conversation = switchConversation else { return }
+        restoringModelAfterFailedSwitch = true
+        diagnostic("przywracanie poprzedniego modelu po nieudanej zmianie")
+        callID = UUID()
+        eventTask = nil
+        audio.stop()
+        camera.stop()
+        isCameraEnabled = false
+        isLightEnabled = false
+        await transport.close()
+        let restored = await startConversation(continuing: conversation, switchTo: previousProvider)
+        if !restored {
+            switchingModel = false
+            restoringModelAfterFailedSwitch = false
+            switchRollbackProvider = nil
+            switchConversation = nil
+            callState = .failed(presentedError ?? L("call.disconnected"))
+        }
     }
 
     func endConversation() async {
@@ -466,6 +571,7 @@ final class AppModel: ObservableObject {
     func toggleCallEchoProtection() {
         callEchoProtection.toggle()
         updateAudioCapture()
+        callSounds.play(callEchoProtection ? .enable : .disable)
     }
 
     private func updateAudioCapture() {
@@ -711,7 +817,9 @@ final class AppModel: ObservableObject {
 
     func toggleLight() async {
         do {
-            try await setLight(enabled: !isLightEnabled)
+            let shouldEnable = !isLightEnabled
+            try await setLight(enabled: shouldEnable)
+            callSounds.play(shouldEnable ? .enable : .disable)
         } catch {
             presentedError = error.localizedDescription
         }
@@ -726,7 +834,18 @@ final class AppModel: ObservableObject {
         isSavingPhoto = true
         defer { isSavingPhoto = false }
         do {
-            let result = try await CallPhoto.save(jpeg)
+            let apiKey = settings.friendlyCaptureNames
+                ? ((try? keyStore.read()) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                : ""
+            let suggestedName = settings.friendlyCaptureNames
+                ? await CallPhoto.suggestName(jpeg, apiKey: apiKey, languageCode: settings.languageCode)
+                : nil
+            let result = try await CallPhoto.save(
+                jpeg,
+                suggestedName: suggestedName,
+                includeDate: settings.captureNameDateTime,
+                albumIdentifier: settings.captureAlbumIdentifier
+            )
             callSounds.play(.photo)
             AccessibilityAnnouncer.announce(L("call.photo_saved"))
             return result
@@ -740,12 +859,45 @@ final class AppModel: ObservableObject {
         switch event {
         case .connected:
             diagnostic("połączono")
+            if switchingModel {
+                let restored = restoringModelAfterFailedSwitch
+                switchingModel = false
+                restoringModelAfterFailedSwitch = false
+                switchRollbackProvider = nil
+                switchConversation = nil
+                if !restored { AccessibilityAnnouncer.announce(L("model_switched")) }
+            }
             geminiTechnicalState = "Połączono; klucz API zaakceptowany"
             microphoneTechnicalState = "Uruchamianie mikrofonu"
             do {
+                #if os(iOS)
+                if usesOpenAi {
+                    // Mikrofon i głośnik GPT Live obsługuje jeden tor WebRTC w WebKit.
+                    // Zapobiega to konfliktowi sesji audio z AVAudioEngine.
+                    await transport.sendAudio(Data([0]))
+                } else {
+                    try startAudioCapture()
+                    updateAudioCapture()
+                }
+                #else
                 try startAudioCapture()
                 updateAudioCapture()
-                if !isMicrophoneEnabled {
+                #endif
+                if usesOpenAi {
+                    callState = .connected
+                    connectionCuePlayed = true
+                    #if os(iOS)
+                    // Tor OpenAI na iOS należy wyłącznie do WebRTC, dlatego sygnału
+                    // nie wolno kolejkować w nieuruchomionym AVAudioPlayerNode.
+                    callSounds.play(.connect)
+                    #else
+                    do { try audio.enqueueBundledSound(named: "connect") }
+                    catch { diagnostic("dźwięk połączenia: \(error.localizedDescription)") }
+                    #endif
+                    let pending = preConnectionResponseAudio
+                    preConnectionResponseAudio.removeAll(keepingCapacity: true)
+                    for chunk in pending { await playResponseAudio(chunk) }
+                } else if !isMicrophoneEnabled {
                     try? await transport.finishAudioStream()
                     callState = .connected
                     connectionCuePlayed = true
@@ -907,6 +1059,11 @@ final class AppModel: ObservableObject {
                 )
             }
         case .ended:
+            if switchingModel && !restoringModelAfterFailedSwitch {
+                diagnostic("nowy transport zakończył sesję przed ukończeniem zmiany modelu")
+                await restoreModelAfterFailedSwitch()
+                return
+            }
             diagnostic("sesja zakończona")
             audio.stop()
             camera.stop()
@@ -962,6 +1119,12 @@ final class AppModel: ObservableObject {
     }
 
     private func finishWithError(_ error: Error) async {
+        diagnostic("błąd połączenia: \(error.localizedDescription)")
+        if switchingModel && !restoringModelAfterFailedSwitch {
+            presentedError = error.localizedDescription
+            await restoreModelAfterFailedSwitch()
+            return
+        }
         if let failure = error as? GeminiLiveError, failure.isQuotaOrBillingError,
            !fallbackUsed, canSwitchModel, !switchingModel {
             await switchModel(automatic: true)

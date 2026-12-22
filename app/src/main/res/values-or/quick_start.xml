@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">ଶୀଘ୍ର ବାର୍ତ୍ତାଳାପ ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="widget_pin">“ବାର୍ତ୍ତାଳାପ ଆରମ୍ଭ କରନ୍ତୁ” ୱିଜେଟ୍ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="widget_manual">ହୋମ୍ ସ୍କ୍ରିନ୍ → ୱିଜେଟ୍‌ଗୁଡ଼ିକ → %2$s → %1$s</string>
+    <string name="quick_tap">ଫୋନ୍‌ର ପଛପଟେ ଦୁଇଥର ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
+    <string name="quick_tap_help">“ଆପ୍ ଖୋଲନ୍ତୁ” ବାଛନ୍ତୁ। ତା’ପରେ %2$s ବିକଳ୍ପରେ “%1$s” ଉପଲବ୍ଧ ଥିଲେ ତାହା ବାଛନ୍ତୁ।</string>
+</resources>

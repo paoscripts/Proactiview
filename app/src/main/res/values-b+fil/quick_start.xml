@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Mabilis na pagsisimula ng pag-uusap</string>
+    <string name="widget_pin">Idagdag ang widget na “Simulan ang pag-uusap”</string>
+    <string name="widget_manual">Home screen → Mga widget → %2$s → %1$s</string>
+    <string name="quick_tap">I-tap nang dalawang beses ang likod ng telepono</string>
+    <string name="quick_tap_help">Piliin ang “Buksan ang app”, pagkatapos ay ang “%1$s” sa mga opsyon ng %2$s kung mayroon.</string>
+</resources>

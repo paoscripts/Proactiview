@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview သည် Proactiview အယ်လ်ဘမ်သို့ စကားစမြည်ပြောဆိုစဉ် သင်ရိုက်ထားသော ဓာတ်ပုံများကို သိမ်းဆည်းသည်။";
 "NSScreenCaptureUsageDescription" = "Proactiview သည် အက်ပ်များကို အသုံးပြုပြီး မြင်နိုင်သောအရာများကို ဖော်ပြရန် သင့်စခရင်ကို Gemini / GPT နှင့် မျှဝေပါသည်။";
 "NSPhotoLibraryUsageDescription" = "ရိုက်ကူးထားသောပုံများကိုဖွင့်ပါ။";
+"START_CONVERSATION" = "စကားဝိုင်းကို စတင်ပါ။";

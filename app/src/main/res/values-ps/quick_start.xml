@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">په چټکۍ خبرې اترې پیل کړئ</string>
+    <string name="widget_pin">د «خبرې اترې پیل کړئ» وېجټ ورزیات کړئ</string>
+    <string name="widget_manual">کور سکرین ← وېجټونه ← %2$s ← %1$s</string>
+    <string name="quick_tap">د ټیلیفون پر شا دوه ځله ټک وکړئ</string>
+    <string name="quick_tap_help">«اپلیکیشن پرانیزئ» وټاکئ، بیا د %2$s په غوراویو کې «%1$s» وټاکئ که موجود وي.</string>
+</resources>

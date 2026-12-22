@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Qala moqoqo kapele</string>
+    <string name="widget_pin">Kenya widget ea “Qala moqoqo”</string>
+    <string name="widget_manual">Skrine sa lapeng → Li-widget → %2$s → %1$s</string>
+    <string name="quick_tap">Tlanya habeli ka morao ho fono</string>
+    <string name="quick_tap_help">Khetha “Bula app”, ebe u khetha “%1$s” likhethong tsa %2$s haeba e fumaneha.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Швидкий початок розмови</string>
+    <string name="widget_pin">Додати віджет розмови</string>
+    <string name="widget_manual">Головний екран → Віджети → %2$s → %1$s</string>
+    <string name="quick_tap">Двічі торкнутися задньої панелі телефона</string>
+    <string name="quick_tap_help">Виберіть «Відкрити додаток», а в налаштуваннях %2$s виберіть «%1$s», якщо цей варіант доступний.</string>
+</resources>

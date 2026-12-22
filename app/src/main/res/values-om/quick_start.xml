@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Haasaa saffisaan jalqabi</string>
+    <string name="widget_pin">Wiijitii “Haasaa jalqabi” dabali</string>
+    <string name="widget_manual">Iskiriinii manaa → Wiijitiiwwan → %2$s → %1$s</string>
+    <string name="quick_tap">Dugda bilbilaa yeroo lama tuqi</string>
+    <string name="quick_tap_help">“Appii bani” filadhu, itti aansii filannoowwan %2$s keessaa “%1$s” yoo jiraate filadhu.</string>
+</resources>

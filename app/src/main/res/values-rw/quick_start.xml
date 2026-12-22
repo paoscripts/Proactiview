@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">Gutangira ikiganiro vuba</string>
+    <string name="widget_pin">Ongeraho wijeti ya “Tangira ikiganiro”</string>
+    <string name="widget_manual">Ekaran ibanza → Wijeti → %2$s → %1$s</string>
+    <string name="quick_tap">Kora kabiri inyuma ya telefoni</string>
+    <string name="quick_tap_help">Hitamo “Fungura porogaramu”, hanyuma uhitemo “%1$s” mu mahitamo ya %2$s niba ihari.</string>
+</resources>

@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview saglabā sarunas laikā uzņemtos fotoattēlus albumā Proactiview.";
 "NSScreenCaptureUsageDescription" = "Proactiview kopīgo jūsu ekrānu ar Gemini / GPT, lai palīdzētu jums izmantot lietotnes un aprakstīt redzamo.";
 "NSPhotoLibraryUsageDescription" = "Atveriet uzņemtos attēlus";
+"START_CONVERSATION" = "Sāciet sarunu";

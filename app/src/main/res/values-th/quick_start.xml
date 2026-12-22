@@ -1,0 +1,7 @@
+<resources>
+    <string name="quick_start">เริ่มการสนทนาอย่างรวดเร็ว</string>
+    <string name="widget_pin">เพิ่มวิดเจ็ต “เริ่มการสนทนา”</string>
+    <string name="widget_manual">หน้าจอหลัก → วิดเจ็ต → %2$s → %1$s</string>
+    <string name="quick_tap">แตะด้านหลังโทรศัพท์สองครั้ง</string>
+    <string name="quick_tap_help">เลือก “เปิดแอป” แล้วเลือก “%1$s” ในตัวเลือกของ %2$s หากมี</string>
+</resources>

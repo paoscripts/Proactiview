@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview salvestab vestluse ajal tehtud fotod albumisse Proactiview.";
 "NSScreenCaptureUsageDescription" = "Proactiview jagab teie ekraani Gemini / GPT-ga, et aidata teil rakendusi kasutada ja nähtavat kirjeldada.";
 "NSPhotoLibraryUsageDescription" = "Avage jäädvustatud pildid";
+"START_CONVERSATION" = "Alusta vestlust";

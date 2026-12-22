@@ -3,3 +3,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Proactiview pokalbio metu padarytas nuotraukas išsaugo Proactiview albume.";
 "NSScreenCaptureUsageDescription" = "Proactiview bendrina ekraną su Gemini / GPT, kad padėtų jums naudoti programas ir aprašyti, kas matoma.";
 "NSPhotoLibraryUsageDescription" = "Atidarykite užfiksuotus vaizdus";
+"START_CONVERSATION" = "Pradėkite pokalbį";
