@@ -6,7 +6,7 @@ enum CallControlCommand: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     static var platformCommands: [Self] {
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         [.photo, .flashlight, .screen, .message, .preparedMessage, .model, .echoProtection]
         #else
         [.photo, .flashlight, .message, .preparedMessage, .model, .echoProtection]
@@ -81,6 +81,7 @@ struct AppSettings: Codable, Equatable, Sendable {
     var callControlMenuCommands = CallControlCommand.defaultCommands
     var callControlActionCommands = CallControlCommand.defaultCommands
     var callControlPreparedMessage = ""
+    var iosScreenCommandMigrated = false
 
     static let availableVoices = [
         "", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"
@@ -97,6 +98,7 @@ struct AppSettings: Codable, Equatable, Sendable {
              welcomeCompleted
         case firstCallShortcut, secondCallShortcut, firstCallShortcutMessage, secondCallShortcutMessage
         case callControlListsLinked, callControlMenuCommands, callControlActionCommands, callControlPreparedMessage
+        case iosScreenCommandMigrated
     }
 
     init() {
@@ -149,6 +151,7 @@ struct AppSettings: Codable, Equatable, Sendable {
             try values.decodeIfPresent([CallControlCommand].self, forKey: .callControlActionCommands)
         )
         callControlPreparedMessage = try values.decodeIfPresent(String.self, forKey: .callControlPreparedMessage) ?? ""
+        iosScreenCommandMigrated = try values.decodeIfPresent(Bool.self, forKey: .iosScreenCommandMigrated) ?? false
     }
 
     private static func normalizedCommands(_ commands: [CallControlCommand]?) -> [CallControlCommand] {

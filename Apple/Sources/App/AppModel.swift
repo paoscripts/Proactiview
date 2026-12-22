@@ -43,6 +43,8 @@ final class AppModel: ObservableObject {
     private lazy var camera = LiveCameraController()
     #if os(macOS)
     private let screenCapture = MacScreenCaptureController()
+    #elseif os(iOS)
+    private let screenCapture = IOSScreenCaptureController()
     #endif
     private var eventTask: Task<Void, Never>?
     private var callID = UUID()
@@ -66,6 +68,7 @@ final class AppModel: ObservableObject {
     private var textEntryVideoRestoreState: (camera: Bool, screen: Bool)?
     #if os(iOS)
     private var phoneInterruptionObserver: NSObjectProtocol?
+    private var phoneCallMonitor: IOSPhoneCallMonitor?
     private var phoneInterruptionRestoreState: (microphone: Bool, camera: Bool, light: Bool)?
     #endif
 
@@ -80,10 +83,15 @@ final class AppModel: ObservableObject {
         #if os(iOS)
         phoneInterruptionObserver = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification,
-            object: AVAudioSession.sharedInstance(),
+            object: nil,
             queue: .main
         ) { [weak self] notification in
             Task { @MainActor in await self?.handlePhoneInterruption(notification) }
+        }
+        phoneCallMonitor = IOSPhoneCallMonitor { [weak self] isActive in
+            guard let self else { return }
+            if isActive { await self.beginSystemInterruption(source: "CallKit") }
+            else { await self.endSystemInterruption(source: "CallKit") }
         }
         #endif
     }
@@ -93,6 +101,7 @@ final class AppModel: ObservableObject {
         if let phoneInterruptionObserver {
             NotificationCenter.default.removeObserver(phoneInterruptionObserver)
         }
+        phoneCallMonitor?.stop()
         #endif
     }
 
@@ -102,35 +111,48 @@ final class AppModel: ObservableObject {
               let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
         switch type {
         case .began:
-            guard isCallActive, phoneInterruptionRestoreState == nil else { return }
-            phoneInterruptionRestoreState = (isMicrophoneEnabled, isCameraEnabled, isLightEnabled)
-            audio.setPlaybackSuspended(true)
-            audio.interruptPlayback()
-            audio.setCaptureEnabled(false)
-            try? await transport.finishAudioStream()
-            if isCameraEnabled {
-                camera.stop()
-                isCameraEnabled = false
-                isLightEnabled = false
-                await transport.stopVideo()
-            }
-            diagnostic("pauza telefoniczna: rozpoczęta")
+            await beginSystemInterruption(source: "AVAudioSession")
         case .ended:
-            guard let restore = phoneInterruptionRestoreState else { return }
-            phoneInterruptionRestoreState = nil
-            audio.setPlaybackSuspended(false)
-            diagnostic("pauza telefoniczna: zakończona, wznawianie")
-            guard isCallActive else { return }
-            if restore.microphone && isMicrophoneEnabled {
-                if usesOpenAi { await transport.sendAudio(Data([0])) }
-                else { updateAudioCapture() }
-            }
-            if restore.camera && isCameraRequestedEnabled {
-                await applyCameraState(enabled: true)
-                if restore.light && isCameraEnabled { try? await setLight(enabled: true) }
-            }
+            await endSystemInterruption(source: "AVAudioSession")
         @unknown default:
             break
+        }
+    }
+
+    private func beginSystemInterruption(source: String) async {
+        guard isCallActive, phoneInterruptionRestoreState == nil else { return }
+        phoneInterruptionRestoreState = (isMicrophoneEnabled, isCameraEnabled, isLightEnabled)
+        audio.setPlaybackSuspended(true)
+        audio.interruptPlayback()
+        preConnectionResponseAudio.removeAll(keepingCapacity: true)
+        responsePlaybackActive = false
+        audio.setCaptureEnabled(false)
+        try? await transport.suspendForSystemInterruption()
+        if isCameraEnabled {
+            camera.stop()
+            isCameraEnabled = false
+            isLightEnabled = false
+            await transport.stopVideo()
+        }
+        diagnostic("pauza systemowa: rozpoczęta źródło=\(source)")
+    }
+
+    private func endSystemInterruption(source: String) async {
+        guard let restore = phoneInterruptionRestoreState else { return }
+        phoneInterruptionRestoreState = nil
+        audio.setPlaybackSuspended(false)
+        diagnostic("pauza systemowa: zakończona źródło=\(source), wznawianie")
+        guard isCallActive else { return }
+        try? await Task.sleep(for: .milliseconds(500))
+        if restore.microphone && isMicrophoneEnabled {
+            if usesOpenAi { await transport.resumeAfterSystemInterruption() }
+            else { updateAudioCapture() }
+            diagnostic("pauza systemowa: mikrofon wznowiony")
+        }
+        if restore.camera && isCameraRequestedEnabled {
+            await applyCameraState(enabled: true)
+            if restore.light && isCameraEnabled { try? await setLight(enabled: true) }
+            diagnostic("pauza systemowa: kamera wznowiona=\(isCameraEnabled)")
         }
     }
     #endif
@@ -145,6 +167,18 @@ final class AppModel: ObservableObject {
                 loadedSettings.openAiSearchDefaultMigrated = true
                 try await settingsStore.save(loadedSettings)
             }
+#if os(iOS)
+            if !loadedSettings.iosScreenCommandMigrated {
+                if !loadedSettings.callControlMenuCommands.contains(.screen) {
+                    loadedSettings.callControlMenuCommands.append(.screen)
+                }
+                if !loadedSettings.callControlActionCommands.contains(.screen) {
+                    loadedSettings.callControlActionCommands.append(.screen)
+                }
+                loadedSettings.iosScreenCommandMigrated = true
+                try await settingsStore.save(loadedSettings)
+            }
+#endif
             AppLocalization.setLanguage(loadedSettings.languageCode)
             settings = loadedSettings
         } catch {
@@ -501,7 +535,7 @@ final class AppModel: ObservableObject {
         isCameraEnabled = false
         isLightEnabled = false
         restoreScreenOnConnect = isScreenSharing
-#if os(macOS)
+#if os(macOS) || os(iOS)
         await screenCapture.stop()
 #endif
         isScreenSharing = false
@@ -550,7 +584,7 @@ final class AppModel: ObservableObject {
         eventTask = nil
         audio.stop()
         camera.stop()
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         await screenCapture.stop()
         #endif
         await transport.close()
@@ -569,11 +603,11 @@ final class AppModel: ObservableObject {
         await saveLiveConversationIfNeeded()
     }
 
-    func toggleMicrophone() {
+    func toggleMicrophone(playSound: Bool = true) {
         isMicrophoneEnabled.toggle()
         updateAudioCapture()
         if !isMicrophoneEnabled { Task { try? await transport.finishAudioStream() } }
-        callSounds.play(isMicrophoneEnabled ? .enable : .disable)
+        if playSound { callSounds.play(isMicrophoneEnabled ? .enable : .disable) }
     }
 
     func toggleCallEchoProtection() {
@@ -624,7 +658,7 @@ final class AppModel: ObservableObject {
                 isCameraRequestedEnabled = false
                 isLightEnabled = false
             }
-            #if os(macOS)
+            #if os(macOS) || os(iOS)
             if isScreenSharing { await screenCapture.stop() }
             #endif
             isScreenSharing = false
@@ -634,7 +668,7 @@ final class AppModel: ObservableObject {
 
         guard let restore = textEntryVideoRestoreState else { return }
         textEntryVideoRestoreState = nil
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         if restore.screen {
             await toggleScreenSharing()
             return
@@ -661,10 +695,10 @@ final class AppModel: ObservableObject {
         guard callState == .connecting || callState == .connected || callState == .reconnecting else { return }
         if let restore = shakeRestoreState {
             shakeRestoreState = nil
-            if restore.microphone != isMicrophoneEnabled { toggleMicrophone() }
-            if restore.camera, !isCameraEnabled { toggleCamera() }
-            #if os(macOS)
-            if restore.screen, !isScreenSharing { await toggleScreenSharing() }
+            if restore.microphone != isMicrophoneEnabled { toggleMicrophone(playSound: false) }
+            if restore.camera, !isCameraEnabled { await applyCameraState(enabled: true, playSound: false) }
+            #if os(macOS) || os(iOS)
+            if restore.screen, !isScreenSharing { await toggleScreenSharing(playSound: false) }
             #endif
             if restore.light, isCameraEnabled { try? await setLight(enabled: true) }
             AccessibilityAnnouncer.announce(L("call.media_resumed"))
@@ -673,14 +707,14 @@ final class AppModel: ObservableObject {
         }
 
         shakeRestoreState = (isMicrophoneEnabled, isCameraEnabled, isScreenSharing, isLightEnabled)
-        if isMicrophoneEnabled { toggleMicrophone() }
+        if isMicrophoneEnabled { toggleMicrophone(playSound: false) }
         if isCameraEnabled {
             camera.stop()
             isCameraEnabled = false
             isCameraRequestedEnabled = false
             isLightEnabled = false
         }
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         if isScreenSharing {
             await screenCapture.stop()
             isScreenSharing = false
@@ -703,7 +737,7 @@ final class AppModel: ObservableObject {
             isCameraRequestedEnabled = false
             isLightEnabled = false
         }
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         if isScreenSharing { await screenCapture.stop() }
         #endif
         isScreenSharing = false
@@ -714,7 +748,7 @@ final class AppModel: ObservableObject {
     }
 
     func toggleCamera() {
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         if isScreenSharing {
             Task {
                 await screenCapture.stop()
@@ -729,13 +763,13 @@ final class AppModel: ObservableObject {
         Task { await applyCameraState(enabled: shouldEnable) }
     }
 
-    #if os(macOS)
-    func toggleScreenSharing() async {
+    #if os(macOS) || os(iOS)
+    func toggleScreenSharing(playSound: Bool = true) async {
         if isScreenSharing {
             await screenCapture.stop()
             isScreenSharing = false
             await transport.stopVideo()
-            callSounds.play(.disable)
+            if playSound { callSounds.play(.disable) }
             return
         }
         if isCameraEnabled {
@@ -748,25 +782,25 @@ final class AppModel: ObservableObject {
                 Task { await transport.sendVideo(jpeg) }
             }
             isScreenSharing = true
-            callSounds.play(.enable)
+            if playSound { callSounds.play(.enable) }
         } catch {
             presentedError = error.localizedDescription
         }
     }
     #endif
 
-    private func applyCameraState(enabled: Bool) async {
+    private func applyCameraState(enabled: Bool, playSound: Bool = true) async {
         if !enabled {
             camera.stop()
             await transport.stopVideo()
-            #if os(macOS)
+            #if os(macOS) || os(iOS)
             await screenCapture.stop()
             #endif
             isCameraEnabled = false
             isCameraRequestedEnabled = false
             isLightEnabled = false
             isScreenSharing = false
-            callSounds.play(.disable)
+            if playSound { callSounds.play(.disable) }
             return
         }
         guard await LiveCameraController.requestPermission() else {
@@ -779,7 +813,7 @@ final class AppModel: ObservableObject {
             try await startCameraVideo(position: position)
             isCameraEnabled = true
             isCameraRequestedEnabled = true
-            callSounds.play(.enable)
+            if playSound { callSounds.play(.enable) }
         } catch {
             isCameraRequestedEnabled = isCameraEnabled
             presentedError = error.localizedDescription
@@ -917,7 +951,7 @@ final class AppModel: ObservableObject {
             if shouldStartCameraForSession {
                 Task { [weak self] in await self?.startDefaultCamera() }
             }
-#if os(macOS)
+#if os(macOS) || os(iOS)
             if restoreScreenOnConnect {
                 restoreScreenOnConnect = false
                 await toggleScreenSharing()
@@ -1055,12 +1089,30 @@ final class AppModel: ObservableObject {
                 guard call.name == "set_device_light" else {
                     throw LiveCameraError.cannotConfigure
                 }
+                if let target = call.target,
+                   target != "flashlight", target != "camera_flash" {
+                    throw LiveCameraError.cannotConfigure
+                }
                 guard let enabled = call.enabled else { throw LiveCameraError.cannotConfigure }
-                try await setLight(enabled: enabled)
+                guard isCameraEnabled, !isUsingFrontCamera else {
+                    throw LiveCameraError.torchUnavailable
+                }
+                #if os(iOS)
+                let alreadyEnabled = enabled && camera.lightStatus.enabled
+                #else
+                let alreadyEnabled = enabled && isLightEnabled
+                #endif
+                if !alreadyEnabled {
+                    try await setLight(enabled: enabled)
+                }
                 try await transport.sendToolResponse(
                     id: call.id,
                     name: call.name,
-                    response: ["success": true, "enabled": enabled]
+                    response: [
+                        "success": true,
+                        "enabled": enabled,
+                        "alreadyEnabled": alreadyEnabled
+                    ]
                 )
             } catch {
                 try? await transport.sendToolResponse(
@@ -1078,7 +1130,7 @@ final class AppModel: ObservableObject {
             diagnostic("sesja zakończona")
             audio.stop()
             camera.stop()
-            #if os(macOS)
+            #if os(macOS) || os(iOS)
             await screenCapture.stop()
             #endif
             callState = .ended
@@ -1147,7 +1199,7 @@ final class AppModel: ObservableObject {
         eventTask = nil
         audio.stop()
         camera.stop()
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         await screenCapture.stop()
         #endif
         preConnectionResponseAudio.removeAll(keepingCapacity: true)
@@ -1239,7 +1291,7 @@ final class AppModel: ObservableObject {
     }
 
     private static var screenSharingIsAvailable: Bool {
-        #if os(macOS)
+        #if os(macOS) || os(iOS)
         true
         #else
         false

@@ -127,6 +127,13 @@ final class OpenAiLiveTransport: NSObject, WKScriptMessageHandler, WKNavigationD
             if ready, value["token"] as? Int == audioToken {
                 events(.success(.mediaSent("audio", 1)))
             }
+        case "audio-resumed":
+            if ready, value["token"] as? Int == audioToken {
+                events(.success(.mediaSent("audio-resumed", 1)))
+            }
+        case "audio-track-muted", "audio-track-unmuted", "audio-track-ended", "audio-track-recovered",
+             "audio-track-recovery-failed":
+            if ready { events(.success(.mediaMetrics(kind))) }
         case "playback-ready":
             if ready { events(.success(.mediaSent("playback", 1))) }
         case "event":
@@ -279,6 +286,15 @@ final class OpenAiLiveTransport: NSObject, WKScriptMessageHandler, WKNavigationD
     func mute() {
         audioToken += 1
         if ready { post(["kind": "reset-audio", "token": audioToken]) }
+    }
+
+    func suspendForSystemInterruption() {
+        audioToken += 1
+        if ready { post(["kind": "pause-session-audio", "token": audioToken]) }
+    }
+
+    func unmute() {
+        if ready { post(["kind": "resume-audio", "token": audioToken]) }
     }
 
     func stopVideo() {

@@ -3,6 +3,15 @@ import XCTest
 final class AccessibilityAuditTests: XCTestCase {
     private var app: XCUIApplication!
 
+    private func reveal(_ element: XCUIElement, attempts: Int = 4) -> Bool {
+        if element.exists { return true }
+        for _ in 0..<attempts {
+            app.swipeUp()
+            if element.waitForExistence(timeout: 1) { return true }
+        }
+        return false
+    }
+
     private func dismissNotificationBannerIfNeeded() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let banner = springboard.otherElements["NotificationShortLookView"]
@@ -70,9 +79,9 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(configuration.waitForExistence(timeout: 3))
         configuration.tap()
         XCTAssertTrue(app.textFields["Klucz API (Gemini)"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.textFields["Klucz API (OpenAI)"].exists)
+        XCTAssertTrue(reveal(app.textFields["Klucz API (OpenAI)"]))
         XCTAssertFalse(app.buttons["Wklej klucz ze schowka · Gemini"].exists)
-        XCTAssertTrue(app.buttons["Wklej klucz ze schowka · OpenAI"].exists)
+        XCTAssertTrue(reveal(app.buttons["Wklej klucz ze schowka · OpenAI"]))
 
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(configuration.waitForExistence(timeout: 3))

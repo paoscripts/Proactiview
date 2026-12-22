@@ -546,7 +546,7 @@ private struct CallView: View {
             Task { await model.toggleLight() }
         }
         case .screen:
-#if os(macOS)
+#if os(macOS) || os(iOS)
             Button(model.isScreenSharing ? L("call.screen_stop") : L("call.screen_start")) {
                 Task { await model.toggleScreenSharing() }
             }
@@ -658,7 +658,7 @@ private struct CallView: View {
             .disabled(!model.isCameraEnabled || model.isSavingPhoto)
 
         case .screen:
-#if os(macOS)
+#if os(macOS) || os(iOS)
             Button {
                 Task { await model.toggleScreenSharing() }
             } label: {
@@ -767,6 +767,7 @@ private struct HistoryView: View {
     @State private var renameText = ""
     @State private var selectedConversationIDs: Set<UUID> = []
     @State private var showsSelectedDeleteConfirmation = false
+    @State private var showsSelectedActions = false
     @State private var conversationToContinue: Conversation?
     @AccessibilityFocusState private var focusedConversationID: UUID?
     @AccessibilityFocusState private var isEmptyStateFocused: Bool
@@ -843,24 +844,28 @@ private struct HistoryView: View {
         .toolbar {
             if !selectedConversationIDs.isEmpty {
                 ToolbarItem(placement: .primaryAction) {
-                    Menu(L("history.selected_menu")) {
-                        Button(allSelectedAreFavorites
-                            ? L("history.favorite_remove_selected")
-                            : L("history.favorite_add_selected")) {
-                            let ids = selectedConversationIDs
-                            let newFavoriteValue = !allSelectedAreFavorites
-                            selectedConversationIDs.removeAll()
-                            Task { await model.setFavorite(ids, favorite: newFavoriteValue) }
-                        }
-                        Button(L("history.delete_selected"), role: .destructive) {
-                            showsSelectedDeleteConfirmation = true
-                        }
-                        Button(L("history.clear_selection")) {
-                            selectedConversationIDs.removeAll()
-                        }
+                    Button(L("history.selected_menu")) {
+                        showsSelectedActions = true
                     }
                 }
             }
+        }
+        .confirmationDialog(L("history.selected_menu"), isPresented: $showsSelectedActions) {
+            Button(allSelectedAreFavorites
+                ? L("history.favorite_remove_selected")
+                : L("history.favorite_add_selected")) {
+                let ids = selectedConversationIDs
+                let newFavoriteValue = !allSelectedAreFavorites
+                selectedConversationIDs.removeAll()
+                Task { await model.setFavorite(ids, favorite: newFavoriteValue) }
+            }
+            Button(L("history.delete_selected"), role: .destructive) {
+                showsSelectedDeleteConfirmation = true
+            }
+            Button(L("history.clear_selection")) {
+                selectedConversationIDs.removeAll()
+            }
+            Button(L("common.cancel"), role: .cancel) {}
         }
         .confirmationDialog(
             L("history.delete_question"),
@@ -1415,6 +1420,7 @@ private struct ModelSettingsView: View {
     @State private var didLoadKeys = false
     @State private var showsGeminiVoicePicker = false
     @State private var showsOpenAiVoicePicker = false
+    @State private var selectedSettingsProvider = "gemini"
 
     var body: some View {
         Form {
@@ -1428,25 +1434,18 @@ private struct ModelSettingsView: View {
             .pickerStyle(.menu)
             #endif
 
-            Section("Gemini") {
-                ProviderKeyField(title: L("settings.api_key"), key: $geminiKey, openAi: false,
-                                 didPaste: { saveKey(openAi: false) }, removeKey: { deletingOpenAi = false })
-                voiceButton(openAi: false)
-                if model.isLoadingVoices {
-                    ProgressView(L("settings.voice_catalog_loading"))
-                }
-                Toggle(L("settings.allow_google_search"), isOn: $draft.allowGoogleSearch)
-                Text(L("settings.allow_google_search_info")).font(.footnote)
-                systemInstruction($draft.systemInstruction, provider: "Gemini")
+#if os(macOS)
+            Picker(L("settings.model_configuration"), selection: $selectedSettingsProvider) {
+                Text("Gemini").tag("gemini")
+                Text("OpenAI").tag("openai")
             }
-
-            Section("OpenAI") {
-                ProviderKeyField(title: L("openai_api_key"), key: $openAiKey, openAi: true,
-                                 didPaste: { saveKey(openAi: true) }, removeKey: { deletingOpenAi = true })
-                voiceButton(openAi: true)
-                Toggle(L("allow_openai_search"), isOn: $draft.allowOpenAiSearch)
-                systemInstruction($draft.openAiSystemInstruction, provider: "OpenAI")
-            }
+            .pickerStyle(.segmented)
+            if selectedSettingsProvider == "openai" { openAiSettings }
+            else { geminiSettings }
+#else
+            geminiSettings
+            openAiSettings
+#endif
         }
 #if os(iOS)
         .toggleStyle(.switch)
@@ -1456,6 +1455,7 @@ private struct ModelSettingsView: View {
             guard !didLoadKeys else { return }
             geminiKey = (try? model.keyStore.read()) ?? ""
             openAiKey = (try? model.openAiKeyStore.read()) ?? ""
+            selectedSettingsProvider = draft.liveProvider
             didLoadKeys = true
         }
         .onDisappear {
@@ -1483,6 +1483,28 @@ private struct ModelSettingsView: View {
         .sheet(isPresented: $showsOpenAiVoicePicker) {
             VoicePickerView(selection: $draft.openAiVoice, useOpenAi: true, apiKey: normalKey(openAiKey))
                 .environmentObject(model)
+        }
+    }
+
+    private var geminiSettings: some View {
+        Section("Gemini") {
+            ProviderKeyField(title: L("settings.api_key"), key: $geminiKey, openAi: false,
+                             didPaste: { saveKey(openAi: false) }, removeKey: { deletingOpenAi = false })
+            voiceButton(openAi: false)
+            if model.isLoadingVoices { ProgressView(L("settings.voice_catalog_loading")) }
+            Toggle(L("settings.allow_google_search"), isOn: $draft.allowGoogleSearch)
+            Text(L("settings.allow_google_search_info")).font(.footnote)
+            systemInstruction($draft.systemInstruction, provider: "Gemini")
+        }
+    }
+
+    private var openAiSettings: some View {
+        Section("OpenAI") {
+            ProviderKeyField(title: L("openai_api_key"), key: $openAiKey, openAi: true,
+                             didPaste: { saveKey(openAi: true) }, removeKey: { deletingOpenAi = true })
+            voiceButton(openAi: true)
+            Toggle(L("allow_openai_search"), isOn: $draft.allowOpenAiSearch)
+            systemInstruction($draft.openAiSystemInstruction, provider: "OpenAI")
         }
     }
 

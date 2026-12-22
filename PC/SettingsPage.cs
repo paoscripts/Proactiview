@@ -88,20 +88,45 @@ internal sealed partial class MainWindow
         content.Children.Add(Heading(strings["settings"]));
         var goBack = Button("back");
         content.Children.Add(goBack);
-        var provider = ProviderPicker();
-        content.Children.Add(FieldLabel(strings["live_model"], provider));
-        content.Children.Add(provider);
         var openAi = settings.UsesOpenAi;
         var originalOpenAiKey = OpenAiCredential.Read(settings.ProtectedOpenAiKey);
-        var geminiEditor = AddProviderKey(content, false, settings.ApiKey);
-        var openAiEditor = AddProviderKey(content, true, originalOpenAiKey);
+        var providerTabs = new TabControl { Margin = new Thickness(0, 8, 0, 12) };
+        AutomationProperties.SetName(providerTabs, strings["live_model"]);
+        var geminiPanel = Column();
+        var openAiPanel = Column();
+        var geminiTab = new TabItem { Header = strings["model_name"], Content = geminiPanel };
+        var openAiTab = new TabItem { Header = OpenAiLiveProtocol.Name, Content = openAiPanel };
+        providerTabs.Items.Add(geminiTab);
+        providerTabs.Items.Add(openAiTab);
+        providerTabs.SelectedIndex = openAi ? 1 : 0;
+        content.Children.Add(providerTabs);
+        var geminiEditor = AddProviderKey(geminiPanel, false, settings.ApiKey);
+        var openAiEditor = AddProviderKey(openAiPanel, true, originalOpenAiKey);
         TextBox SelectedKeyEditor() => openAi ? openAiEditor : geminiEditor;
         string OpenAiKey() => NormalizeKey(openAiEditor.Text);
-        content.Children.Add(Heading(strings["voice_heading"], false));
         var geminiVoice = settings.Voice;
         var openAiVoice = settings.OpenAiVoice ?? "";
-        var voiceButton = Button("voice_heading");
-        content.Children.Add(voiceButton);
+        var promptStrings = strings;
+        Button geminiVoiceButton = null!;
+        Button openAiVoiceButton = null!;
+        geminiVoiceButton = Button("voice_heading", () => ChooseVoice(false, geminiVoiceButton));
+        openAiVoiceButton = Button("voice_heading", () => ChooseVoice(true, openAiVoiceButton));
+        geminiPanel.Children.Add(geminiVoiceButton);
+        openAiPanel.Children.Add(openAiVoiceButton);
+        var googleSearch = new CheckBox
+        {
+            Content = strings["allow_google_search"], IsChecked = settings.AllowGoogleSearch,
+            Margin = new Thickness(0, 4, 0, 4)
+        };
+        AutomationProperties.SetName(googleSearch, (string)googleSearch.Content);
+        geminiPanel.Children.Add(googleSearch);
+        var openAiSearch = new CheckBox
+        {
+            Content = strings.ForProvider("allow_google_search", true), IsChecked = settings.AllowOpenAiSearch,
+            Margin = new Thickness(0, 4, 0, 4)
+        };
+        AutomationProperties.SetName(openAiSearch, (string)openAiSearch.Content);
+        openAiPanel.Children.Add(openAiSearch);
         var languages = new[] { new Choice("", strings["system_language"]) }.Concat(Strings.Languages.Select(language =>
             new Choice(language, Strings.LanguageCulture(language).NativeName))
             .OrderBy(choice => choice.Label, StringComparer.Create(strings.Culture, ignoreCase: true)));
@@ -110,8 +135,7 @@ internal sealed partial class MainWindow
         content.Children.Add(languagePicker);
 
         var prompts = new Dictionary<string, string>(settings.Prompts);
-        var promptStrings = strings;
-        voiceButton.Click += (_, _) => ChooseVoice();
+        var openAiInstruction = settings.OpenAiSystemInstruction ?? strings["assistant_instruction"];
         var prompt = new TextBox
         {
             AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -143,14 +167,14 @@ internal sealed partial class MainWindow
         {
             Text = strings["echo_protection_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10)
         });
-        var googleSearch = SettingsCheckBox("allow_google_search", settings.AllowGoogleSearch);
-        var openAiSearch = SettingsCheckBox("allow_google_search", settings.AllowOpenAiSearch);
-        openAiSearch.Content = strings.ForProvider("allow_google_search", true);
-        AutomationProperties.SetName(openAiSearch, (string)openAiSearch.Content);
         ShowProvider();
-        provider.SelectionChanged += (_, _) =>
+        providerTabs.SelectionChanged += (_, _) =>
         {
-            openAi = (string)provider.SelectedValue == OpenAiLiveProtocol.Provider;
+            if (!ReferenceEquals(providerTabs.SelectedItem, geminiTab)
+                && !ReferenceEquals(providerTabs.SelectedItem, openAiTab)) return;
+            CapturePrompt();
+            openAi = ReferenceEquals(providerTabs.SelectedItem, openAiTab);
+            ReadPrompt();
             ShowProvider();
         };
         var callShortcuts = EditCallShortcuts(content);
@@ -216,7 +240,6 @@ internal sealed partial class MainWindow
                 if (!args.IsRepeat) button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                 return;
             }
-            if (provider.IsDropDownOpen) return;
             if (languagePicker.IsDropDownOpen)
             {
                 if (!args.IsRepeat) _ = Dispatcher.BeginInvoke(DispatcherPriority.Input, SaveAll);
@@ -256,7 +279,9 @@ internal sealed partial class MainWindow
             prompt.FlowDirection = promptStrings.Culture.TextInfo.IsRightToLeft
                 ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             prompt.Language = System.Windows.Markup.XmlLanguage.GetLanguage(promptStrings.Language);
-            prompt.Text = prompts.GetValueOrDefault(promptStrings.Language) ?? promptStrings["assistant_instruction"];
+            prompt.Text = openAi
+                ? openAiInstruction
+                : prompts.GetValueOrDefault(promptStrings.Language) ?? promptStrings["assistant_instruction"];
             UpdateReset();
         }
 
@@ -266,6 +291,11 @@ internal sealed partial class MainWindow
         void CapturePrompt()
         {
             var value = prompt.Text.Trim();
+            if (openAi)
+            {
+                openAiInstruction = value.Length == 0 ? promptStrings["assistant_instruction"] : value;
+                return;
+            }
             if (value.Length == 0 || value == promptStrings["assistant_instruction"])
                 prompts.Remove(promptStrings.Language);
             else
@@ -281,6 +311,8 @@ internal sealed partial class MainWindow
                 ApiKey = geminiKey, Voice = geminiVoice,
                 WindowsLiveProvider = openAi ? OpenAiLiveProtocol.Provider : null,
                 OpenAiVoice = openAiVoice.Length == 0 ? null : openAiVoice,
+                OpenAiSystemInstruction = openAiInstruction.Trim() == promptStrings["assistant_instruction"].Trim()
+                    ? null : openAiInstruction.Trim(),
                 Language = (string)languagePicker.SelectedValue, EchoProtection = echo.IsChecked == true,
                 AllowGoogleSearch = googleSearch.IsChecked == true,
                 AllowOpenAiSearch = openAiSearch.IsChecked == true,
@@ -295,6 +327,7 @@ internal sealed partial class MainWindow
             var oldShortcuts = saved.CallShortcuts ?? CallShortcuts.Defaults;
             return draft.ApiKey != saved.ApiKey || draft.Voice != saved.Voice || draft.Language != saved.Language
                 || draft.WindowsLiveProvider != saved.WindowsLiveProvider || draft.OpenAiVoice != saved.OpenAiVoice
+                || draft.OpenAiSystemInstruction != saved.OpenAiSystemInstruction
                 || OpenAiKey() != originalOpenAiKey || draft.AllowOpenAiSearch != saved.AllowOpenAiSearch
                 || draft.EchoProtection != saved.EchoProtection || draft.CaptureFolder != saved.CaptureFolder
                 || draft.AllowGoogleSearch != saved.AllowGoogleSearch
@@ -355,18 +388,19 @@ internal sealed partial class MainWindow
 
         void ShowProvider()
         {
-            var voice = openAi ? OpenAiLiveProtocol.VoiceLabel(OpenAiLiveProtocol.Voice(openAiVoice)) : VoiceLabel(geminiVoice);
-            SetButtonText(voiceButton, strings.Format("voice_button", voice));
-            googleSearch.Visibility = openAi ? Visibility.Collapsed : Visibility.Visible;
-            openAiSearch.Visibility = openAi ? Visibility.Visible : Visibility.Collapsed;
+            SetButtonText(geminiVoiceButton, strings.Format("voice_button", VoiceLabel(geminiVoice)));
+            SetButtonText(openAiVoiceButton, strings.Format("voice_button",
+                OpenAiLiveProtocol.VoiceLabel(OpenAiLiveProtocol.Voice(openAiVoice))));
+            AutomationProperties.SetName(prompt, strings.ForProvider("system_prompt", openAi));
         }
 
-        void ChooseVoice() => ShowVoiceList(NormalizeKey(SelectedKeyEditor().Text), promptStrings,
-            openAi ? OpenAiLiveProtocol.Voice(openAiVoice) : geminiVoice, openAi, choice =>
+        void ChooseVoice(bool useOpenAi, Button button) => ShowVoiceList(
+            NormalizeKey((useOpenAi ? openAiEditor : geminiEditor).Text), promptStrings,
+            useOpenAi ? OpenAiLiveProtocol.Voice(openAiVoice) : geminiVoice, useOpenAi, choice =>
             {
-                if (openAi) openAiVoice = choice.Value;
+                if (useOpenAi) openAiVoice = choice.Value;
                 else geminiVoice = choice.Value;
-                SetButtonText(voiceButton, strings.Format("voice_button", choice.Label));
+                SetButtonText(button, strings.Format("voice_button", choice.Label));
             });
     }
 

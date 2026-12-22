@@ -109,6 +109,18 @@ actor GeminiLiveTransport {
         try await send(GeminiLiveConfiguration.audioStreamEndMessage())
     }
 
+    func suspendForSystemInterruption() async throws {
+        if let openAi {
+            await openAi.suspendForSystemInterruption()
+            return
+        }
+        try await send(GeminiLiveConfiguration.audioStreamEndMessage())
+    }
+
+    func resumeAfterSystemInterruption() async {
+        if let openAi { await openAi.unmute() }
+    }
+
     func sendText(_ text: String) async throws {
         guard ready else { throw GeminiLiveError.disconnected }
         if let openAi { try await openAi.sendText(text); return }

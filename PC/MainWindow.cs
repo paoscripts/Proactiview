@@ -347,7 +347,9 @@ internal sealed partial class MainWindow : Window
         }
         preview.Stop();
         outputIdle.Stop();
-        var instruction = settings.Prompts.GetValueOrDefault(strings.Language) ?? strings["assistant_instruction"];
+        var instruction = settings.UsesOpenAi
+            ? settings.OpenAiSystemInstruction ?? strings["assistant_instruction"]
+            : settings.Prompts.GetValueOrDefault(strings.Language) ?? strings["assistant_instruction"];
         var call = new LiveCall(Dispatcher, store, callSettings, output, key, instruction, previous,
             new WindowInteropHelper(this).Handle, media);
         activeCall = call;

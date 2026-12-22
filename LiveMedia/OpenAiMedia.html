@@ -21,6 +21,7 @@ let outputModule;
 let audioToken = 0, videoToken = 0;
 let nextAudioAt = 0, microphoneAttached = true, videoAttached = false;
 let ready = false, closing = false, disposed = false, painting = false, pendingFrame = null;
+let recoveringMicrophone = false;
 const scheduledAudio = new Set();
 
 const outputProcessor = [
@@ -62,7 +63,9 @@ async function open() {
             audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
             video: false
         });
-        micSender = peer.addTrack(microphone.getAudioTracks()[0], microphone);
+        const track = microphone.getAudioTracks()[0];
+        observeMicrophoneTrack(track);
+        micSender = peer.addTrack(track, microphone);
     } else {
         microphone = context.createMediaStreamDestination();
         micBus = context.createGain();
@@ -236,6 +239,74 @@ function resetAudio(token) {
     }
 }
 
+async function resumeAudio(token) {
+    audioToken = token;
+    if (!isWebKit || !ready || closing) return;
+    let track = microphone?.getAudioTracks?.()[0];
+    if (!track || track.readyState !== "live" || track.muted) {
+        (microphone?.getTracks?.() ?? []).forEach(item => item.stop());
+        microphone = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: false
+        });
+        track = microphone.getAudioTracks()[0];
+        observeMicrophoneTrack(track);
+        await micSender.replaceTrack(track);
+    }
+    track.enabled = true;
+    microphoneAttached = true;
+    if (remotePlayback) {
+        remotePlayback.muted = false;
+        await remotePlayback.play().catch(() => {});
+    }
+    sendEvent({ type: "session.input_audio.unmute" });
+    tell("audio-resumed", { token });
+}
+
+function observeMicrophoneTrack(track) {
+    if (!isWebKit || !track) return;
+    track.addEventListener("mute", () => tell("audio-track-muted"));
+    track.addEventListener("unmute", () => {
+        tell("audio-track-unmuted");
+        recoverMicrophone();
+    });
+    track.addEventListener("ended", () => {
+        tell("audio-track-ended");
+        recoverMicrophone();
+    });
+}
+
+async function recoverMicrophone() {
+    if (!isWebKit || !ready || closing || recoveringMicrophone) return;
+    recoveringMicrophone = true;
+    try {
+        (microphone?.getTracks?.() ?? []).forEach(item => item.stop());
+        microphone = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            video: false
+        });
+        const track = microphone.getAudioTracks()[0];
+        observeMicrophoneTrack(track);
+        await micSender.replaceTrack(track);
+        track.enabled = microphoneAttached;
+        if (microphoneAttached) sendEvent({ type: "session.input_audio.unmute" });
+        tell("audio-track-recovered");
+    } catch (error) {
+        tell("audio-track-recovery-failed", { errorName: error?.name ?? "Error" });
+    } finally {
+        recoveringMicrophone = false;
+    }
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") recoverMicrophone();
+});
+
+function pauseSessionAudio(token) {
+    resetAudio(token);
+    if (remotePlayback) remotePlayback.muted = true;
+}
+
 function pushAudio(token, data) {
     if (isWebKit) {
         if (token !== audioToken || !ready || closing) return;
@@ -358,6 +429,8 @@ host.addEventListener("message", async ({ data: command }) => {
             case "open": await open(); break;
             case "answer": await peer.setRemoteDescription({ type: "answer", sdp: command.sdp }); break;
             case "reset-audio": resetAudio(command.token); break;
+            case "pause-session-audio": pauseSessionAudio(command.token); break;
+            case "resume-audio": await resumeAudio(command.token); break;
             case "reset-video": resetVideo(command.token); break;
             case "audio": pushAudio(command.token, command.data); break;
             case "video": await drawVideo(command.token, command.data); break;

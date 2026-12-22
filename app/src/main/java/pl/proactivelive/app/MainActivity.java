@@ -1073,8 +1073,6 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         add(content, heading(R.string.quick_start, 20), 20);
         add(content, button(R.string.shortcut_pin, ButtonStyle.SECONDARY,
                 () -> QuickStart.pinShortcut(this)), 8);
-        add(content, button(R.string.widget_pin, ButtonStyle.SECONDARY,
-                () -> QuickStart.pinWidget(this)), 4);
         if (QuickStart.canConfigureTap(this)) {
             add(content, button(R.string.quick_tap, ButtonStyle.SECONDARY,
                     () -> QuickStart.configureTap(this)), 4);
@@ -1820,9 +1818,46 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                     EditText message = new EditText(this);
                     message.setHint(R.string.call_prepared_message);
                     message.setText(preferences.getString(CALL_PREPARED_MESSAGE, ""));
-                    message.setSingleLine(false);
-                    message.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-                            | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+                    message.setSingleLine(true);
+                    message.setFocusable(true);
+                    message.setFocusableInTouchMode(true);
+                    message.setShowSoftInputOnFocus(true);
+                    message.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+                    message.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+                    message.setOnEditorActionListener((view, actionId, event) -> {
+                        boolean done = actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE;
+                        boolean enter = event != null
+                                && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER;
+                        if (!done && !enter) return false;
+                        android.view.inputmethod.InputMethodManager keyboard =
+                                (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                        keyboard.hideSoftInputFromWindow(message.getWindowToken(), 0);
+                        message.clearFocus();
+                        return true;
+                    });
+                    message.setOnKeyListener((view, keyCode, event) -> {
+                        if (keyCode != android.view.KeyEvent.KEYCODE_ENTER) return false;
+                        if (event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                            android.view.inputmethod.InputMethodManager keyboard =
+                                    (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                            keyboard.hideSoftInputFromWindow(message.getWindowToken(), 0);
+                            message.clearFocus();
+                        }
+                        return true;
+                    });
+                    message.setOnClickListener(view -> {
+                        message.requestFocus();
+                        message.postDelayed(() -> {
+                            android.view.inputmethod.InputMethodManager keyboard =
+                                    (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                            keyboard.showSoftInput(message, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R
+                                    && editor.getWindow() != null) {
+                                editor.getWindow().getInsetsController().show(
+                                        android.view.WindowInsets.Type.ime());
+                            }
+                        }, 150);
+                    });
                     message.addTextChangedListener(new TextWatcher() {
                         @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
                         @Override public void onTextChanged(CharSequence value, int start, int before, int count) {
@@ -1850,6 +1885,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         };
         render[0].run();
         editor.show();
+        if (editor.getWindow() != null) {
+            editor.getWindow().clearFlags(
+                    android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+            editor.getWindow().setSoftInputMode(
+                    android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED
+                            | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
     }
 
     private void showCallOptions() {

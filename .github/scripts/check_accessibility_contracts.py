@@ -30,6 +30,19 @@ if hint_count < edit_text_count:
         f"Android has {edit_text_count} editable fields but only {hint_count} accessible hints."
     )
 
+apple_path = ROOT / "Apple/Sources/App/RootView.swift"
+apple = apple_path.read_text(encoding="utf-8")
+for marker, description in (
+    (".accessibilityLabel(", "Apple controls must expose explicit accessibility labels where needed."),
+    (".accessibilityAction(named:", "Apple conversation rows must keep named VoiceOver actions."),
+):
+    require(apple, marker, description)
+
+if 'Menu(L("history.selected_menu"))' in apple:
+    errors.append(
+        "The selected-conversations toolbar control must not use a nested Menu that VoiceOver announces as button twice."
+    )
+
 windows_files = sorted((ROOT / "PC").glob("*.cs"))
 windows = "\n".join(path.read_text(encoding="utf-8-sig") for path in windows_files)
 for marker, description in (
