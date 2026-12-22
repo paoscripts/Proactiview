@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Proactiview</string>
     <string name="model_name" translatable="false">Gemini 4 Live</string>
     <string name="home_description">Talk to Gemini and let it describe useful changes in the camera view.</string>
@@ -168,7 +168,7 @@
     <string name="call_send_shortcut_message">Send a preset message</string>
     <string name="call_toggle_microphone">Toggle microphone</string>
     <string name="call_toggle_camera">Toggle camera</string>
-    <string name="call_toggle_echo_protection">Toggle additional echo protection</string>
+    <string name="call_toggle_echo_protection" tools:ignore="MissingTranslation">Toggle additional echo protection</string>
     <string name="call_capture_view">Take a photo or screenshot</string>
     <string name="call_control_on">On</string>
     <string name="call_control_off">Off</string>
