@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fotografias. / Maletg dal visur</string>
     <string name="call_control_on">An</string>
     <string name="call_control_off">Messa ord funcziun.</string>
+    <string name="model_configuration">Configuraziun dals models e da las clavs API</string>
 </resources>

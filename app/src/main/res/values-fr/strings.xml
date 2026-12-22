@@ -169,4 +169,5 @@
     <string name="call_capture_view">Prendre une photo / capture d’écran</string>
     <string name="call_control_on">Lampe allumée.</string>
     <string name="call_control_off">Lampe éteinte.</string>
+    <string name="model_configuration">Modèles et configuration des clés API</string>
 </resources>

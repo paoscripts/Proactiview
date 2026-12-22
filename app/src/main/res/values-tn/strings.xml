@@ -169,4 +169,5 @@
     <string name="call_capture_view">Tsaya senepe / setshwantsho sa sekerini</string>
     <string name="call_control_on">Mo</string>
     <string name="call_control_off">Tswa go</string>
+    <string name="model_configuration">Dimotlolo le thulaganyo ya senotlolo sa API</string>
 </resources>

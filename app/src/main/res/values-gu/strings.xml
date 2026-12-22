@@ -169,4 +169,5 @@
     <string name="call_capture_view">ફોટો લો / સ્ક્રીનશોટ</string>
     <string name="call_control_on">ચાલુ</string>
     <string name="call_control_off">બંધ</string>
+    <string name="model_configuration">મોડલ્સ અને API કી રૂપરેખાંકન</string>
 </resources>

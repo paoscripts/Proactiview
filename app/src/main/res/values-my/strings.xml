@@ -169,4 +169,5 @@
     <string name="call_capture_view">ဓာတ်ပုံရိုက်ပါ။ / စခရင်ရှော့</string>
     <string name="call_control_on">ဂရန်</string>
     <string name="call_control_off">ပိတ်သည်။</string>
+    <string name="model_configuration">မော်ဒယ်များနှင့် API သော့ပုံစံဖွဲ့စည်းမှု</string>
 </resources>

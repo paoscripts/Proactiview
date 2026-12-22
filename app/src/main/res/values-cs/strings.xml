@@ -169,4 +169,5 @@
     <string name="call_capture_view">Vyfotit / snímek obrazovky</string>
     <string name="call_control_on">Na</string>
     <string name="call_control_off">Vypnuto</string>
+    <string name="model_configuration">Modely a konfigurace klíče API</string>
 </resources>

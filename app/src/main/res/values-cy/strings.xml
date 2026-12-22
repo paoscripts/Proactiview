@@ -169,4 +169,5 @@
     <string name="call_capture_view">Tynnwch lun / sgrinlun</string>
     <string name="call_control_on">Ar</string>
     <string name="call_control_off">I ffwrdd</string>
+    <string name="model_configuration">Modelau a chyfluniad allwedd API</string>
 </resources>

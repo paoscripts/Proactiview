@@ -169,4 +169,5 @@
     <string name="call_capture_view">Tango whakaahua / whakaahua mata</string>
     <string name="call_control_on">Kei runga</string>
     <string name="call_control_off">Wehe</string>
+    <string name="model_configuration">Tauira me te whirihoranga matua API</string>
 </resources>

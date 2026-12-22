@@ -169,4 +169,5 @@
     <string name="call_capture_view">फोटो खिच्नुहोस् / स्क्रिनसट</string>
     <string name="call_control_on">अन</string>
     <string name="call_control_off">बन्द</string>
+    <string name="model_configuration">मोडेल र API कुञ्जी कन्फिगरेसन</string>
 </resources>

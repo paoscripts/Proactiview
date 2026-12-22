@@ -169,4 +169,5 @@
     <string name="call_capture_view">Chụp ảnh / ảnh chụp màn hình</string>
     <string name="call_control_on">TRÊN</string>
     <string name="call_control_off">Tắt</string>
+    <string name="model_configuration">Cấu hình mô hình và khóa API</string>
 </resources>

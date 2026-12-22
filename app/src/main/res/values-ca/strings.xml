@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fes una foto / captura de pantalla</string>
     <string name="call_control_on">Encès</string>
     <string name="call_control_off">Apagat</string>
+    <string name="model_configuration">Models i configuració de claus API</string>
 </resources>

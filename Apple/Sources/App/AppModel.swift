@@ -136,7 +136,12 @@ final class AppModel: ObservableObject {
         defer { refreshKeys(); didLoad = true }
         do {
             conversations = try await store.load().sorted { $0.updatedAt > $1.updatedAt }
-            let loadedSettings = try await settingsStore.load()
+            var loadedSettings = try await settingsStore.load()
+            if !loadedSettings.openAiSearchDefaultMigrated {
+                loadedSettings.allowOpenAiSearch = true
+                loadedSettings.openAiSearchDefaultMigrated = true
+                try await settingsStore.save(loadedSettings)
+            }
             AppLocalization.setLanguage(loadedSettings.languageCode)
             settings = loadedSettings
         } catch {

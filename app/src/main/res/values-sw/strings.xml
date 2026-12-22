@@ -169,4 +169,5 @@
     <string name="call_capture_view">Piga picha / picha ya skrini</string>
     <string name="call_control_on">Washa</string>
     <string name="call_control_off">Imezimwa</string>
+    <string name="model_configuration">Miundo na usanidi wa ufunguo wa API</string>
 </resources>

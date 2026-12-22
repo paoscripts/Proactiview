@@ -169,4 +169,5 @@
     <string name="call_capture_view">Suratga olish / skrinshot</string>
     <string name="call_control_on">Yoniq</string>
     <string name="call_control_off">Oʻchirilgan</string>
+    <string name="model_configuration">Modellar va API kalit konfiguratsiyasi</string>
 </resources>

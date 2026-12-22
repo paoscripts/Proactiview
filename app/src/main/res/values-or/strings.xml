@@ -169,4 +169,5 @@
     <string name="call_capture_view">ଫଟୋ ନିଅନ୍ତୁ | / ସ୍କ୍ରିନ୍ ସଟ୍</string>
     <string name="call_control_on">ଅନ୍</string>
     <string name="call_control_off">ବନ୍ଦ</string>
+    <string name="model_configuration">ମଡେଲ ଏବଂ API କି ସଂରଚନା</string>
 </resources>

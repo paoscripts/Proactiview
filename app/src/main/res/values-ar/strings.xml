@@ -169,4 +169,5 @@
     <string name="call_capture_view">التقاط صورة / لقطة شاشة</string>
     <string name="call_control_on">تم تشغيل الضوء.</string>
     <string name="call_control_off">تم إطفاء الضوء.</string>
+    <string name="model_configuration">النماذج وتكوين مفتاح API</string>
 </resources>

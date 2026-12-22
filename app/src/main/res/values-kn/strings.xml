@@ -169,4 +169,5 @@
     <string name="call_capture_view">ಫೋಟೋ ತೆಗೆಯಿರಿ / ಸ್ಕ್ರೀನ್ಶಾಟ್</string>
     <string name="call_control_on">ಆನ್</string>
     <string name="call_control_off">ಆಫ್</string>
+    <string name="model_configuration">ಮಾದರಿಗಳು ಮತ್ತು API ಕೀ ಕಾನ್ಫಿಗರೇಶನ್</string>
 </resources>

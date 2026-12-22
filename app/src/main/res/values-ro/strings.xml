@@ -169,4 +169,5 @@
     <string name="call_capture_view">Faceți o fotografie / captură de ecran</string>
     <string name="call_control_on">Pe</string>
     <string name="call_control_off">Oprit</string>
+    <string name="model_configuration">Modele și configurație cheie API</string>
 </resources>

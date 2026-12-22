@@ -169,4 +169,5 @@
     <string name="call_capture_view">ਫੋਟੋ ਖਿੱਚੋ / ਸਕਰੀਨਸ਼ਾਟ</string>
     <string name="call_control_on">\'ਤੇ</string>
     <string name="call_control_off">ਬੰਦ</string>
+    <string name="model_configuration">ਮਾਡਲ ਅਤੇ API ਕੁੰਜੀ ਸੰਰਚਨਾ</string>
 </resources>

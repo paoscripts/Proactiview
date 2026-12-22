@@ -169,4 +169,5 @@
     <string name="call_capture_view">Kumuha ng larawan / screenshot</string>
     <string name="call_control_on">Naka-on</string>
     <string name="call_control_off">Naka-off</string>
+    <string name="model_configuration">Mga modelo at configuration ng API key</string>
 </resources>

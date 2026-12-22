@@ -169,4 +169,5 @@
     <string name="call_capture_view">Maak een foto / schermafdruk</string>
     <string name="call_control_on">Op</string>
     <string name="call_control_off">Uit</string>
+    <string name="model_configuration">Modellen en API-sleutelconfiguratie</string>
 </resources>

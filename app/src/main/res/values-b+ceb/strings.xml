@@ -169,4 +169,5 @@
     <string name="call_capture_view">Pagkuha og litrato / screenshot</string>
     <string name="call_control_on">Sa</string>
     <string name="call_control_off">Off</string>
+    <string name="model_configuration">Mga modelo ug pag-configure sa yawe sa API</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">Сфатаграфаваць / скрыншот</string>
     <string name="call_control_on">Укл</string>
     <string name="call_control_off">Выкл</string>
+    <string name="model_configuration">Мадэлі і канфігурацыя ключа API</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">ថតរូប / រូបថតអេក្រង់</string>
     <string name="call_control_on">បើក</string>
     <string name="call_control_off">បិទ</string>
+    <string name="model_configuration">ម៉ូដែល និងការកំណត់រចនាសម្ព័ន្ធគន្លឹះ API</string>
 </resources>

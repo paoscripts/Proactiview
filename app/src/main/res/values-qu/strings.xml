@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fotota hurquy / pantalla hap’iy</string>
     <string name="call_control_on">On</string>
     <string name="call_control_off">Wañuchisqa</string>
+    <string name="model_configuration">Modelokuna chaymanta API llave ruway</string>
 </resources>

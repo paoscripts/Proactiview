@@ -169,4 +169,5 @@
     <string name="call_capture_view">Pildistage / ekraanipilt</string>
     <string name="call_control_on">Sees</string>
     <string name="call_control_off">Väljas</string>
+    <string name="model_configuration">Mudelid ja API võtme konfiguratsioon</string>
 </resources>

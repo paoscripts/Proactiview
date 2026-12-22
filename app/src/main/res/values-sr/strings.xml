@@ -169,4 +169,5 @@
     <string name="call_capture_view">Снимите фотографију / снимак екрана</string>
     <string name="call_control_on">Он</string>
     <string name="call_control_off">Офф</string>
+    <string name="model_configuration">Модели и конфигурација АПИ кључева</string>
 </resources>

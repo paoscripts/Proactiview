@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fotografiraj / screenshot</string>
     <string name="call_control_on">On</string>
     <string name="call_control_off">Isključeno</string>
+    <string name="model_configuration">Modeli i konfiguracija API ključeva</string>
 </resources>

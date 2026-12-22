@@ -169,4 +169,5 @@
     <string name="call_capture_view">عکس واخلئ / سکرین شاټ</string>
     <string name="call_control_on">پر</string>
     <string name="call_control_off">بند</string>
+    <string name="model_configuration">ماډلونه او د API کلیدي ترتیب</string>
 </resources>

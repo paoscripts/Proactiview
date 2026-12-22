@@ -169,4 +169,5 @@
     <string name="call_capture_view">Tóg grianghraf / scléip</string>
     <string name="call_control_on">Ar</string>
     <string name="call_control_off">As</string>
+    <string name="model_configuration">Múnlaí agus cumraíocht eochair API</string>
 </resources>

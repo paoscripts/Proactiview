@@ -169,4 +169,5 @@
     <string name="call_capture_view">Atera argazkia / pantaila-argazkia</string>
     <string name="call_control_on">On</string>
     <string name="call_control_off">Desaktibatuta</string>
+    <string name="model_configuration">Ereduak eta API gakoen konfigurazioa</string>
 </resources>

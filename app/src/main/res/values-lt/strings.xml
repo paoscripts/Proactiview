@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fotografuoti / ekrano kopija</string>
     <string name="call_control_on">Įjungta</string>
     <string name="call_control_off">Išjungta</string>
+    <string name="model_configuration">Modeliai ir API rakto konfigūracija</string>
 </resources>

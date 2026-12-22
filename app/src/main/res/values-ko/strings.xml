@@ -169,4 +169,5 @@
     <string name="call_capture_view">사진 찍기 / 스크린샷</string>
     <string name="call_control_on">~에</string>
     <string name="call_control_off">끄다</string>
+    <string name="model_configuration">모델 및 API 키 구성</string>
 </resources>

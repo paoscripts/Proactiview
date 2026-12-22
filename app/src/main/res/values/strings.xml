@@ -160,6 +160,7 @@
     <string name="report_unavailable">Reporting is temporarily unavailable in this build.</string>
     <string name="report_reason_required">Choose a reason.</string>
     <string name="live_model">Live conversation model</string>
+    <string name="model_configuration">Models and API key configuration</string>
     <string name="switch_model">Switch model</string>
     <string name="model_switched">Model switched</string>
     <string name="allow_openai_search">Allow OpenAI web search</string>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">拍照 / 螢幕截圖</string>
     <string name="call_control_on">在</string>
     <string name="call_control_off">離開</string>
+    <string name="model_configuration">型號和 API 金鑰配置</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">Bëj foto / pamje nga ekrani</string>
     <string name="call_control_on">Aktiv</string>
     <string name="call_control_off">Joaktiv</string>
+    <string name="model_configuration">Modelet dhe konfigurimi i çelësit API</string>
 </resources>

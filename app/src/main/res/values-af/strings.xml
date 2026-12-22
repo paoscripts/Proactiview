@@ -169,4 +169,5 @@
     <string name="call_capture_view">Neem foto / skermkiekie</string>
     <string name="call_control_on">Aan</string>
     <string name="call_control_off">Af</string>
+    <string name="model_configuration">Modelle en API-sleutelkonfigurasie</string>
 </resources>

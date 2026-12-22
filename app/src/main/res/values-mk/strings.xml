@@ -169,4 +169,5 @@
     <string name="call_capture_view">Фотографирајте / скриншот</string>
     <string name="call_control_on">Вклучено</string>
     <string name="call_control_off">Исклучено</string>
+    <string name="model_configuration">Модели и конфигурација на клучеви на API</string>
 </resources>

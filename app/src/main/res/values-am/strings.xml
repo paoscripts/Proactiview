@@ -169,4 +169,5 @@
     <string name="call_capture_view">ፎቶ አንሳ / ቅጽበታዊ ገጽ እይታ</string>
     <string name="call_control_on">በርቷል</string>
     <string name="call_control_off">ጠፍቷል</string>
+    <string name="model_configuration">ሞዴሎች እና የኤፒአይ ቁልፍ ውቅር</string>
 </resources>

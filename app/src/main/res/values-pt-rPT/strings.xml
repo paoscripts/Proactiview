@@ -169,4 +169,5 @@
     <string name="call_capture_view">Tirar foto / captura de ecrã</string>
     <string name="call_control_on">Em</string>
     <string name="call_control_off">Desligado</string>
+    <string name="model_configuration">Configuração de modelos e chave API</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">फोटो काढा / स्क्रीनशॉट</string>
     <string name="call_control_on">चालू</string>
     <string name="call_control_off">बंद</string>
+    <string name="model_configuration">मॉडेल आणि API की कॉन्फिगरेशन</string>
 </resources>

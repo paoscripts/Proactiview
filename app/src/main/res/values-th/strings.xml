@@ -169,4 +169,5 @@
     <string name="call_capture_view">ถ่ายรูป / ภาพหน้าจอ</string>
     <string name="call_control_on">บน</string>
     <string name="call_control_off">ปิด</string>
+    <string name="model_configuration">โมเดลและการกำหนดค่าคีย์ API</string>
 </resources>

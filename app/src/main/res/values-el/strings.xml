@@ -169,4 +169,5 @@
     <string name="call_capture_view">Τραβήξτε φωτογραφία / στιγμιότυπο οθόνης</string>
     <string name="call_control_on">Επί</string>
     <string name="call_control_off">Μακριά από</string>
+    <string name="model_configuration">Μοντέλα και διαμόρφωση κλειδιού API</string>
 </resources>

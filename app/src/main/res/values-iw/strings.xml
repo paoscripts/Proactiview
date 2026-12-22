@@ -169,4 +169,5 @@
     <string name="call_capture_view">צלם תמונה / צילום מסך</string>
     <string name="call_control_on">עַל</string>
     <string name="call_control_off">כבוי</string>
+    <string name="model_configuration">מודלים ותצורת מפתח API</string>
 </resources>

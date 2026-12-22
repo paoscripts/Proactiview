@@ -169,4 +169,5 @@
     <string name="call_capture_view">Nim foto / skermprint</string>
     <string name="call_control_on">Op</string>
     <string name="call_control_off">Út</string>
+    <string name="model_configuration">Modellen en API kaai konfiguraasje</string>
 </resources>

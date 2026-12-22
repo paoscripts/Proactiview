@@ -39,6 +39,7 @@ struct AppSettings: Codable, Equatable, Sendable {
     var liveProvider = "gemini"
     var openAiVoice = "marin"
     var allowOpenAiSearch = true
+    var openAiSearchDefaultMigrated = false
     var welcomeCompleted = false
     var echoProtection = false
     var allowGoogleSearch = true
@@ -70,7 +71,8 @@ struct AppSettings: Codable, Equatable, Sendable {
         case globalMicrophoneShortcut, globalCameraShortcut, globalScreenShortcut, globalDisableMediaShortcut
         case globalHangUpShortcut
         case globalPhotoShortcut
-        case liveProvider, openAiVoice, openAiSystemInstruction, allowOpenAiSearch, welcomeCompleted
+        case liveProvider, openAiVoice, openAiSystemInstruction, allowOpenAiSearch, openAiSearchDefaultMigrated,
+             welcomeCompleted
         case firstCallShortcut, secondCallShortcut, firstCallShortcutMessage, secondCallShortcutMessage
     }
 
@@ -96,6 +98,7 @@ struct AppSettings: Codable, Equatable, Sendable {
         liveProvider = try values.decodeIfPresent(String.self, forKey: .liveProvider) ?? "gemini"
         openAiVoice = try values.decodeIfPresent(String.self, forKey: .openAiVoice) ?? "marin"
         allowOpenAiSearch = try values.decodeIfPresent(Bool.self, forKey: .allowOpenAiSearch) ?? true
+        openAiSearchDefaultMigrated = try values.decodeIfPresent(Bool.self, forKey: .openAiSearchDefaultMigrated) ?? false
         welcomeCompleted = try values.decodeIfPresent(Bool.self, forKey: .welcomeCompleted) ?? false
         echoProtection = try values.decodeIfPresent(Bool.self, forKey: .echoProtection) ?? false
         allowGoogleSearch = try values.decodeIfPresent(Bool.self, forKey: .allowGoogleSearch) ?? true

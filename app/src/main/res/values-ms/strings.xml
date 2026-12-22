@@ -169,4 +169,5 @@
     <string name="call_capture_view">Ambil gambar / tangkapan skrin</string>
     <string name="call_control_on">Hidup</string>
     <string name="call_control_off">Mati</string>
+    <string name="model_configuration">Model dan konfigurasi kunci API</string>
 </resources>

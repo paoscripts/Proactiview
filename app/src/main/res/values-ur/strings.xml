@@ -169,4 +169,5 @@
     <string name="call_capture_view">تصویر لیں / اسکرین شاٹ</string>
     <string name="call_control_on">لائٹ آن ہے۔</string>
     <string name="call_control_off">لائٹ بند ہے۔</string>
+    <string name="model_configuration">ماڈلز اور API کلیدی ترتیب</string>
 </resources>

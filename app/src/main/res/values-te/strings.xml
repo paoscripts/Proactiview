@@ -169,4 +169,5 @@
     <string name="call_capture_view">ఫోటో తీయండి / స్క్రీన్షాట్</string>
     <string name="call_control_on">ఆన్</string>
     <string name="call_control_off">ఆఫ్</string>
+    <string name="model_configuration">మోడల్స్ మరియు API కీ కాన్ఫిగరేషన్</string>
 </resources>

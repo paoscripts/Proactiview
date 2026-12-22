@@ -169,4 +169,5 @@
     <string name="call_capture_view">ඡායාරූපය ගන්න / තිර රුවක්</string>
     <string name="call_control_on">ක්‍රියාත්මකයි</string>
     <string name="call_control_off">අක්රියයි</string>
+    <string name="model_configuration">ආකෘති සහ API යතුරු වින්‍යාසය</string>
 </resources>

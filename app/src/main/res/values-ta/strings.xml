@@ -169,4 +169,5 @@
     <string name="call_capture_view">புகைப்படம் எடு / ஸ்கிரீன்ஷாட்</string>
     <string name="call_control_on">அன்று</string>
     <string name="call_control_off">ஆஃப்</string>
+    <string name="model_configuration">மாதிரிகள் மற்றும் API முக்கிய கட்டமைப்பு</string>
 </resources>

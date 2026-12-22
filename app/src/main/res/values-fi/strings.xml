@@ -169,4 +169,5 @@
     <string name="call_capture_view">Ota valokuva / kuvakaappaus</string>
     <string name="call_control_on">Päällä</string>
     <string name="call_control_off">Pois</string>
+    <string name="model_configuration">Mallit ja API-avaimen kokoonpano</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="call_capture_view">Ɗauki hoto / hoton allo</string>
     <string name="call_control_on">Kunna</string>
     <string name="call_control_off">Kashe</string>
+    <string name="model_configuration">Samfura da saitin maɓallin API</string>
 </resources>

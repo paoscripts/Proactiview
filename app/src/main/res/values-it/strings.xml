@@ -169,4 +169,5 @@
     <string name="call_capture_view">Scatta una foto / schermata</string>
     <string name="call_control_on">SU</string>
     <string name="call_control_off">Spento</string>
+    <string name="model_configuration">Modelli e configurazione della chiave API</string>
 </resources>

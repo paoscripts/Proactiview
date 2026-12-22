@@ -169,4 +169,5 @@
     <string name="call_capture_view">拍照 / 屏幕截图</string>
     <string name="call_control_on">灯已开启。</string>
     <string name="call_control_off">灯已关闭。</string>
+    <string name="model_configuration">型号和 API 密钥配置</string>
 </resources>

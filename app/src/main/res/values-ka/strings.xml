@@ -169,4 +169,5 @@
     <string name="call_capture_view">Ფოტოს გადაღება / ეკრანის ანაბეჭდი</string>
     <string name="call_control_on">Ჩართულია</string>
     <string name="call_control_off">Გამორთულია</string>
+    <string name="model_configuration">მოდელები და API გასაღების კონფიგურაცია</string>
 </resources>

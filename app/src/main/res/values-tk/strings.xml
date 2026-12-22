@@ -169,4 +169,5 @@
     <string name="call_capture_view">Surata alyň / skrinshot</string>
     <string name="call_control_on">Işlediň</string>
     <string name="call_control_off">Öçürilen</string>
+    <string name="model_configuration">Modeller we API açar konfigurasiýasy</string>
 </resources>

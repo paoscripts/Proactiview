@@ -169,4 +169,5 @@
     <string name="call_capture_view">Fotografujte / snímka obrazovky</string>
     <string name="call_control_on">Zapnuté</string>
     <string name="call_control_off">Vypnuté</string>
+    <string name="model_configuration">Modely a konfigurácia kľúča API</string>
 </resources>

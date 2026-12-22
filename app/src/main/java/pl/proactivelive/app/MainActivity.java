@@ -96,6 +96,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final String ECHO_PROTECTION_PREFERENCE = "echo_protection";
     private static final String ALLOW_GOOGLE_SEARCH = "allow_google_search";
     private static final String SETTINGS_MIGRATED = "app_settings_migrated";
+    private static final String OPEN_AI_SEARCH_DEFAULT_MIGRATED = "open_ai_search_default_enabled_v1";
     private static final String WELCOME_COMPLETE = "welcome_complete";
     private static final String SHAKE_HINT_SHOWN = "shake_hint_shown";
     private static final String SHAKE_ENABLED = "shake_enabled";
@@ -121,7 +122,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final int SUBTLE = 0xffe6efe9;
     private static final int DANGER = 0xff952c36;
 
-    private enum Screen { HOME, WELCOME, SETTINGS, CALL, HISTORY, CONVERSATION, HELP, WHATS_NEW }
+    private enum Screen { HOME, WELCOME, SETTINGS, MODEL_SETTINGS, CALL, HISTORY, CONVERSATION, HELP, WHATS_NEW }
     private enum ButtonStyle { PRIMARY, SECONDARY, DANGER }
 
     private record HistoryAction(int id, int label, Runnable handler) {}
@@ -273,6 +274,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 showSettings(state.getBoolean("startAfterKey"), 0);
                 return;
             }
+            if (Screen.MODEL_SETTINGS.name().equals(savedScreen)) {
+                startAfterKey = state.getBoolean("startAfterKey");
+                showModelSettings();
+                return;
+            }
             if (Screen.HISTORY.name().equals(savedScreen) || Screen.CONVERSATION.name().equals(savedScreen)) {
                 showHistory(state.getBoolean("favoritesOnly"), 0);
                 return;
@@ -290,6 +296,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void migrateSettings() {
+        if (!preferences.getBoolean(OPEN_AI_SEARCH_DEFAULT_MIGRATED, false)) {
+            preferences.edit()
+                    .putBoolean(OPEN_AI_SEARCH, true)
+                    .putBoolean(OPEN_AI_SEARCH_DEFAULT_MIGRATED, true)
+                    .apply();
+        }
         if (preferences.getBoolean(SETTINGS_MIGRATED, false)) return;
         SharedPreferences previous = getSharedPreferences("app_settings", MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
@@ -510,6 +522,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         switch (screen) {
             case HOME, WELCOME -> finish();
             case SETTINGS -> leaveSettings(false);
+            case MODEL_SETTINGS -> leaveModelSettings();
             case HISTORY -> {
                 if (selectingHistory) showHistory(favoritesOnly, 0);
                 else showHome(0);
@@ -539,6 +552,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             if (beginCall && hasKey && !failed) requestCall(selected);
             processShortcut();
         }, () -> showHome(R.string.key_error));
+    }
+
+    private void leaveModelSettings() {
+        if (flushSettingsKey != null) flushSettingsKey.run();
+        showSettings(startAfterKey, 0);
     }
 
     private boolean needsWelcome() {
@@ -679,41 +697,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         screen(Screen.SETTINGS, R.string.settings, true);
         if (message != 0) setNotice(message);
 
-        addProviderPicker(openAi -> {
-            if (flushSettingsKey != null) flushSettingsKey.run();
-            preferences.edit().putString(LIVE_PROVIDER, openAi ? "openai" : "gemini").apply();
-        });
-
-        add(content, heading("Gemini", 20), 16);
-        EditText key = keyEditor();
-        add(content, key, 4);
-        Button paste = addKeyActions(key, false);
-        Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
-        add(content, remove, 4);
-        remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
-
-        Button geminiVoice = button(0, ButtonStyle.SECONDARY, null);
-        setVoiceChoice(geminiVoice, preferences.getString(VOICE_PREFERENCE, ""));
-        geminiVoice.setOnClickListener(view -> chooseVoice(geminiVoice, normalizeKey(key.getText())));
-        add(content, geminiVoice, 8);
-        settingsSwitch(R.string.allow_google_search, ALLOW_GOOGLE_SEARCH, true, 8);
-        addSystemPrompt(false);
-
-        add(content, heading("OpenAI", 20), 20);
-        EditText openAiKey = openAiKeyEditor();
-        add(content, openAiKey, 4);
-        Button openAiPaste = addKeyActions(openAiKey, true);
-        Button removeOpenAi = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
-        add(content, removeOpenAi, 4);
-        removeOpenAi.setVisibility(openAiKeys.hasKey() ? View.VISIBLE : View.GONE);
-
-        Button openAiVoice = button(0, ButtonStyle.SECONDARY, null);
-        setVoiceChoice(openAiVoice, preferences.getString(OPEN_AI_VOICE, "marin"));
-        openAiVoice.setOnClickListener(view ->
-                showVoicePicker(openAiVoice, normalizeKey(openAiKey.getText()), List.of(), true));
-        add(content, openAiVoice, 8);
-        settingsSwitch(R.string.allow_openai_search, OPEN_AI_SEARCH, true, 8);
-        addSystemPrompt(true);
+        add(content, button(R.string.model_configuration, ButtonStyle.SECONDARY,
+                this::showModelSettings), 8);
 
         if (continueToCall) {
             add(content, button(R.string.start_call, ButtonStyle.PRIMARY, () -> leaveSettings(true)), 8);
@@ -782,6 +767,46 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         version.setText(getString(R.string.settings_version, installedVersion));
         add(content, version, 20);
         add(content, authorContact(), 4);
+    }
+
+    private void showModelSettings() {
+        screen(Screen.MODEL_SETTINGS, R.string.model_configuration, true);
+        addProviderPicker(openAi -> {
+            if (flushSettingsKey != null) flushSettingsKey.run();
+            preferences.edit().putString(LIVE_PROVIDER, openAi ? "openai" : "gemini").apply();
+        });
+
+        add(content, heading("Gemini", 20), 16);
+        EditText key = keyEditor();
+        add(content, key, 4);
+        Button paste = addKeyActions(key, false);
+        Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
+        add(content, remove, 4);
+        remove.setVisibility(keys.hasKey() ? View.VISIBLE : View.GONE);
+
+        Button geminiVoice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(geminiVoice, preferences.getString(VOICE_PREFERENCE, ""));
+        geminiVoice.setOnClickListener(view -> chooseVoice(geminiVoice, normalizeKey(key.getText())));
+        add(content, geminiVoice, 8);
+        settingsSwitch(R.string.allow_google_search, ALLOW_GOOGLE_SEARCH, true, 8);
+        addSystemPrompt(false);
+
+        add(content, heading("OpenAI", 20), 20);
+        EditText openAiKey = openAiKeyEditor();
+        add(content, openAiKey, 4);
+        Button openAiPaste = addKeyActions(openAiKey, true);
+        Button removeOpenAi = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
+        add(content, removeOpenAi, 4);
+        removeOpenAi.setVisibility(openAiKeys.hasKey() ? View.VISIBLE : View.GONE);
+
+        Button openAiVoice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(openAiVoice, preferences.getString(OPEN_AI_VOICE, "marin"));
+        openAiVoice.setOnClickListener(view ->
+                showVoicePicker(openAiVoice, normalizeKey(openAiKey.getText()), List.of(), true));
+        add(content, openAiVoice, 8);
+        settingsSwitch(R.string.allow_openai_search, OPEN_AI_SEARCH, true, 8);
+        addSystemPrompt(true);
+
         bindSettingsKey(key, paste, remove, geminiVoice, keys);
         bindSettingsKey(openAiKey, openAiPaste, removeOpenAi, openAiVoice, openAiKeys);
     }

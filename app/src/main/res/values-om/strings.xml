@@ -169,4 +169,5 @@
     <string name="call_capture_view">Suuraa ka\'aa / suuraa iskiriinii</string>
     <string name="call_control_on">Irra</string>
     <string name="call_control_off">Dhaamsuu</string>
+    <string name="model_configuration">Moodeelotaa fi qindeessaa furtuu API</string>
 </resources>

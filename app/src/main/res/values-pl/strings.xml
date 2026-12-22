@@ -169,4 +169,5 @@
     <string name="call_capture_view">Zrób zdjęcie lub zrzut ekranu</string>
     <string name="call_control_on">Włączony</string>
     <string name="call_control_off">Wyłączony</string>
+    <string name="model_configuration">Konfiguracja modeli i kluczy API</string>
 </resources>
