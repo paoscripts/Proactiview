@@ -170,4 +170,15 @@
     <string name="call_control_on">Sa</string>
     <string name="call_control_off">Off</string>
     <string name="model_configuration">Mga modelo ug pag-configure sa yawe sa API</string>
+    <string name="call_controls_linked">Ang mga aksyon sa screen reader sa More call controls button motakdo sa menu nga giablihan sa button</string>
+    <string name="call_controls_edit">I-edit ang mga kontrol sa tawag</string>
+    <string name="call_actions_edit">I-edit ang mga aksyon sa screen reader</string>
+    <string name="call_menu_edit">I-edit ang menu nga giablihan sa buton</string>
+    <string name="call_command_add">Idugang ang sugo</string>
+    <string name="call_command_up">Pagtaas</string>
+    <string name="call_command_down">Lihok paubos</string>
+    <string name="call_prepared_message">Giandam nga mensahe</string>
+    <string name="call_prepared_message_send">Ipadala ang andam nga mensahe</string>
+
+
 </resources>

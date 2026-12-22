@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI սխալ %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live-ն անջատված է:";
 "call.openai_invalid_response" = "GPT-Live-ը վերադարձրեց անվավեր պատասխան:";
+"call.screen_toggle" = "Միացնել էկրանի համօգտագործումը";
+"call.echo_toggle" = "Միացնել լրացուցիչ արձագանքային պաշտպանությունը";
+"call.prepared_message" = "Պատրաստված հաղորդագրություն";
+"call.prepared_message_send" = "Ուղարկեք պատրաստված հաղորդագրություն";
+"settings.call_controls" = "Զանգի վերահսկում";
+"settings.call_controls_linked" = "Էկրանի ընթերցիչի գործողությունները «Լրացուցիչ զանգերի կառավարում» կոճակի վրա համընկնում են կոճակով բացված ընտրացանկի հետ";
+"settings.call_controls_edit" = "Խմբագրել զանգերի կառավարումը";
+"settings.call_actions_edit" = "Խմբագրել էկրանի ընթերցողի գործողությունները";
+"settings.call_menu_edit" = "Խմբագրել կոճակով բացված ընտրացանկը";
+"settings.call_command_edit" = "Խմբագրել հրամանը";
+"settings.call_command_add" = "Ավելացնել հրաման";
+"settings.call_command_up" = "Շարժվեք վերև";
+"settings.call_command_down" = "Տեղափոխեք ներքև";

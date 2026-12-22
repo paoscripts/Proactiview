@@ -170,4 +170,15 @@
     <string name="call_control_on">Միացված է</string>
     <string name="call_control_off">Անջատված</string>
     <string name="model_configuration">Մոդելներ և API բանալիների կազմաձևում</string>
+    <string name="call_controls_linked">Էկրանի ընթերցիչի գործողությունները «Լրացուցիչ զանգերի կառավարում» կոճակի վրա համընկնում են կոճակով բացված ընտրացանկի հետ</string>
+    <string name="call_controls_edit">Խմբագրել զանգերի կառավարումը</string>
+    <string name="call_actions_edit">Խմբագրել էկրանի ընթերցողի գործողությունները</string>
+    <string name="call_menu_edit">Խմբագրել կոճակով բացված ընտրացանկը</string>
+    <string name="call_command_add">Ավելացնել հրաման</string>
+    <string name="call_command_up">Շարժվեք վերև</string>
+    <string name="call_command_down">Տեղափոխեք ներքև</string>
+    <string name="call_prepared_message">Պատրաստված հաղորդագրություն</string>
+    <string name="call_prepared_message_send">Ուղարկեք պատրաստված հաղորդագրություն</string>
+
+
 </resources>

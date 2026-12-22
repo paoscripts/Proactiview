@@ -94,6 +94,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private static final String OPEN_AI_SEARCH = "allowOpenAiSearch";
     private static final String OPEN_AI_SYSTEM_INSTRUCTION = "openAiSystemInstruction";
     private static final String ECHO_PROTECTION_PREFERENCE = "echo_protection";
+    private static final String CALL_CONTROLS_LINKED = "call_controls_linked";
+    private static final String CALL_MENU_COMMANDS = "call_menu_commands";
+    private static final String CALL_ACTION_COMMANDS = "call_action_commands";
+    private static final String CALL_PREPARED_MESSAGE = "call_prepared_message";
+    private static final String DEFAULT_CALL_COMMANDS = "photo,flashlight,screen,message,model,echo";
+    private static final List<String> ALL_CALL_COMMANDS = List.of(
+            "photo", "flashlight", "screen", "message", "prepared", "model", "echo");
     private static final String ALLOW_GOOGLE_SEARCH = "allow_google_search";
     private static final String SETTINGS_MIGRATED = "app_settings_migrated";
     private static final String OPEN_AI_SEARCH_DEFAULT_MIGRATED = "open_ai_search_default_enabled_v1";
@@ -706,6 +713,29 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
         settingsSwitch(R.string.echo_protection, ECHO_PROTECTION_PREFERENCE, false, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
+
+        Switch linkedCallControls = settingsSwitch(R.string.call_controls_linked,
+                preferences.getBoolean(CALL_CONTROLS_LINKED, true), 20);
+        Button editLinkedControls = button(R.string.call_controls_edit, ButtonStyle.SECONDARY,
+                () -> showCallCommandEditor(false));
+        Button editActions = button(R.string.call_actions_edit, ButtonStyle.SECONDARY,
+                () -> showCallCommandEditor(true));
+        Button editMenu = button(R.string.call_menu_edit, ButtonStyle.SECONDARY,
+                () -> showCallCommandEditor(false));
+        add(content, editLinkedControls, 4);
+        add(content, editActions, 4);
+        add(content, editMenu, 4);
+        Runnable updateCallControlEditors = () -> {
+            boolean linked = linkedCallControls.isChecked();
+            editLinkedControls.setVisibility(linked ? View.VISIBLE : View.GONE);
+            editActions.setVisibility(linked ? View.GONE : View.VISIBLE);
+            editMenu.setVisibility(linked ? View.GONE : View.VISIBLE);
+        };
+        linkedCallControls.setOnCheckedChangeListener((view, linked) -> {
+            preferences.edit().putBoolean(CALL_CONTROLS_LINKED, linked).apply();
+            updateCallControlEditors.run();
+        });
+        updateCallControlEditors.run();
 
         Switch shakeEnabled = settingsSwitch(R.string.shake_enabled, preferences.getBoolean(SHAKE_ENABLED, true), 20);
         shakeEnabled.setContentDescription(getString(R.string.shake_enabled) + ". " + getString(R.string.call_shake_hint));
@@ -1618,7 +1648,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 if (call == null) return;
-                for (CallOption option : callOptions()) {
+                for (CallOption option : callOptions(true)) {
                     // TalkBack matches the selected action by its ID and label on the next activation.
                     if (option.enabled()) info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
                             option.id(), callActionLabel(option)));
@@ -1629,6 +1659,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
                 if (action == R.id.call_option_photo || action == R.id.call_option_flashlight
                         || action == R.id.call_option_screen || action == R.id.call_option_message
+                        || action == R.id.call_option_prepared_message
                         || action == R.id.call_option_model || action == R.id.call_option_echo_protection) {
                     ActiveCall source = call;
                     host.post(() -> {
@@ -1652,7 +1683,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         onStateChanged();
     }
 
-    private List<CallOption> callOptions() {
+    private List<CallOption> allCallOptions() {
         boolean available = !call.isMediaPaused();
         List<CallOption> options = new ArrayList<>(List.of(
                 new CallOption(R.id.call_option_photo, R.string.call_photo, R.string.call_photo, call.canTakePhoto(), call::takePhoto),
@@ -1664,6 +1695,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         available && (call.isSharingScreen() || call.canShareScreen()), this::toggleScreenSharing),
                 new CallOption(R.id.call_option_message, R.string.call_message_open, R.string.call_message_open,
                         true, () -> showMessageComposer(null)),
+                new CallOption(R.id.call_option_prepared_message, R.string.call_prepared_message_send,
+                        R.string.call_prepared_message_send,
+                        !preferences.getString(CALL_PREPARED_MESSAGE, "").trim().isEmpty(), () -> {
+                    String message = preferences.getString(CALL_PREPARED_MESSAGE, "").trim();
+                    if (!message.isEmpty() && !call.sendText(message)) setNotice(R.string.call_message_error);
+                }),
                 new CallOption(R.id.call_option_echo_protection, R.string.echo_protection, R.string.echo_protection,
                         true, this::toggleCallEchoProtection)));
         if (call.canSwitchModel()) options.add(new CallOption(R.id.call_option_model, R.string.switch_model,
@@ -1672,6 +1709,53 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                     call.switchModel();
                 }));
         return options;
+    }
+
+    private List<CallOption> callOptions(boolean actions) {
+        String preference = actions && !preferences.getBoolean(CALL_CONTROLS_LINKED, true)
+                ? CALL_ACTION_COMMANDS : CALL_MENU_COMMANDS;
+        Map<String, CallOption> available = new LinkedHashMap<>();
+        for (CallOption option : allCallOptions()) available.put(callCommandName(option.id()), option);
+        List<CallOption> result = new ArrayList<>();
+        for (String command : callCommands(preference)) {
+            CallOption option = available.get(command);
+            if (option != null) result.add(option);
+        }
+        return result;
+    }
+
+    private List<String> callCommands(String preference) {
+        List<String> result = new ArrayList<>();
+        for (String value : preferences.getString(preference, DEFAULT_CALL_COMMANDS).split(",")) {
+            if (ALL_CALL_COMMANDS.contains(value) && !result.contains(value)) result.add(value);
+        }
+        return result;
+    }
+
+    private void saveCallCommands(String preference, List<String> commands) {
+        preferences.edit().putString(preference, String.join(",", commands)).apply();
+    }
+
+    private String callCommandName(int id) {
+        if (id == R.id.call_option_photo) return "photo";
+        if (id == R.id.call_option_flashlight) return "flashlight";
+        if (id == R.id.call_option_screen) return "screen";
+        if (id == R.id.call_option_message) return "message";
+        if (id == R.id.call_option_prepared_message) return "prepared";
+        if (id == R.id.call_option_model) return "model";
+        return "echo";
+    }
+
+    private int callCommandLabel(String command) {
+        return switch (command) {
+            case "photo" -> R.string.call_photo;
+            case "flashlight" -> R.string.flashlight_toggle;
+            case "screen" -> R.string.screen_share_toggle;
+            case "message" -> R.string.call_message_open;
+            case "prepared" -> R.string.call_prepared_message_send;
+            case "model" -> R.string.switch_model;
+            default -> R.string.call_toggle_echo_protection;
+        };
     }
 
     private CharSequence callActionLabel(CallOption option) {
@@ -1685,11 +1769,94 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         call.toggleEchoProtection();
     }
 
+    private void showCallCommandEditor(boolean actions) {
+        String preference = actions ? CALL_ACTION_COMMANDS : CALL_MENU_COMMANDS;
+        List<String> commands = callCommands(preference);
+        LinearLayout items = column();
+        AlertDialog editor = new AlertDialog.Builder(this)
+                .setTitle(actions ? R.string.call_actions_edit : R.string.call_menu_edit)
+                .setView(dialogField(items)).setNegativeButton(R.string.close, null).create();
+        Runnable[] render = new Runnable[1];
+        render[0] = () -> {
+            items.removeAllViews();
+            for (String command : new ArrayList<>(commands)) {
+                Button item = button(callCommandLabel(command), ButtonStyle.SECONDARY, null);
+                item.setOnClickListener(view -> {
+                    int index = commands.indexOf(command);
+                    if (index < 0) return;
+                    LinearLayout operations = column();
+                    AlertDialog[] operationDialog = new AlertDialog[1];
+                    Button remove = button(R.string.delete, ButtonStyle.DANGER, () -> {
+                        commands.remove(command);
+                        saveCallCommands(preference, commands);
+                        operationDialog[0].dismiss();
+                        render[0].run();
+                    });
+                    Button up = button(R.string.call_command_up, ButtonStyle.SECONDARY, () -> {
+                        int current = commands.indexOf(command);
+                        if (current > 0) Collections.swap(commands, current, current - 1);
+                        saveCallCommands(preference, commands);
+                        operationDialog[0].dismiss();
+                        render[0].run();
+                    });
+                    Button down = button(R.string.call_command_down, ButtonStyle.SECONDARY, () -> {
+                        int current = commands.indexOf(command);
+                        if (current >= 0 && current + 1 < commands.size()) Collections.swap(commands, current, current + 1);
+                        saveCallCommands(preference, commands);
+                        operationDialog[0].dismiss();
+                        render[0].run();
+                    });
+                    up.setEnabled(index > 0);
+                    down.setEnabled(index + 1 < commands.size());
+                    add(operations, remove, 0);
+                    add(operations, up, 4);
+                    add(operations, down, 4);
+                    operationDialog[0] = new AlertDialog.Builder(this).setTitle(callCommandLabel(command))
+                            .setView(dialogField(operations)).setNegativeButton(R.string.cancel, null).create();
+                    operationDialog[0].show();
+                });
+                add(items, item, 4);
+                if (command.equals("prepared")) {
+                    EditText message = new EditText(this);
+                    message.setHint(R.string.call_prepared_message);
+                    message.setText(preferences.getString(CALL_PREPARED_MESSAGE, ""));
+                    message.setSingleLine(false);
+                    message.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                            | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+                    message.addTextChangedListener(new TextWatcher() {
+                        @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
+                        @Override public void onTextChanged(CharSequence value, int start, int before, int count) {
+                            preferences.edit().putString(CALL_PREPARED_MESSAGE, value.toString()).apply();
+                        }
+                        @Override public void afterTextChanged(Editable value) {}
+                    });
+                    add(items, message, 2);
+                }
+            }
+            Button addCommand = button(R.string.call_command_add, ButtonStyle.SECONDARY, null);
+            List<String> missing = new ArrayList<>();
+            for (String command : ALL_CALL_COMMANDS) if (!commands.contains(command)) missing.add(command);
+            addCommand.setEnabled(!missing.isEmpty());
+            addCommand.setOnClickListener(view -> {
+                CharSequence[] labels = missing.stream().map(command -> getText(callCommandLabel(command)))
+                        .toArray(CharSequence[]::new);
+                new AlertDialog.Builder(this).setTitle(R.string.call_command_add).setItems(labels, (dialog, index) -> {
+                    commands.add(missing.get(index));
+                    saveCallCommands(preference, commands);
+                    render[0].run();
+                }).setNegativeButton(R.string.cancel, null).show();
+            });
+            add(items, addCommand, 8);
+        };
+        render[0].run();
+        editor.show();
+    }
+
     private void showCallOptions() {
         if (call == null || callControlsMenu != null) return;
         ActiveCall source = call;
         LinearLayout items = column();
-        for (CallOption option : callOptions()) {
+        for (CallOption option : callOptions(false)) {
             Button item;
             if (option.id() == R.id.call_option_echo_protection) {
                 Switch toggle = new Switch(this);
@@ -1719,7 +1886,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private void runCallOption(ActiveCall source, int action) {
         if (call == null || call != source) return;
-        for (CallOption option : callOptions()) {
+        for (CallOption option : allCallOptions()) {
             if (option.id() != action) continue;
             if (option.enabled()) option.action().run();
             else if (callControlsMenu != null) Toast.makeText(this, R.string.call_option_unavailable, Toast.LENGTH_SHORT).show();
@@ -1847,7 +2014,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         microphoneButton.setEnabled(controlsEnabled);
         cameraButton.setEnabled(controlsEnabled);
         if (callControlsMenu != null) {
-            for (CallOption option : callOptions()) {
+            for (CallOption option : callOptions(false)) {
                 Button item = callMenuButtons.get(option.id());
                 if (item == null) continue;
                 item.setEnabled(option.enabled());

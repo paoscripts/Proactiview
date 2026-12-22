@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI 錯誤 %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live 已斷開。";
 "call.openai_invalid_response" = "GPT-Live 傳回無效回應。";
+"call.screen_toggle" = "切換螢幕分享";
+"call.echo_toggle" = "切換附加迴聲保護";
+"call.prepared_message" = "準備好的消息";
+"call.prepared_message_send" = "發送準備好的訊息";
+"settings.call_controls" = "呼叫控制";
+"settings.call_controls_linked" = "「更多呼叫控制」按鈕上的螢幕閱讀器操作與該按鈕開啟的選單相符";
+"settings.call_controls_edit" = "編輯通話控制";
+"settings.call_actions_edit" = "編輯螢幕閱讀器操作";
+"settings.call_menu_edit" = "編輯按鈕打開的選單";
+"settings.call_command_edit" = "編輯命令";
+"settings.call_command_add" = "新增命令";
+"settings.call_command_up" = "向上移動";
+"settings.call_command_down" = "下移";

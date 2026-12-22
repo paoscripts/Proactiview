@@ -223,3 +223,16 @@
 "call.openai_error" = "OpenAI エラー %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Liveが切断されました。";
 "call.openai_invalid_response" = "GPT-Live が無効な応答を返しました。";
+"call.screen_toggle" = "画面共有を切り替える";
+"call.echo_toggle" = "追加のエコー保護を切り替えます";
+"call.prepared_message" = "準備されたメッセージ";
+"call.prepared_message_send" = "準備したメッセージを送信する";
+"settings.call_controls" = "通話制御";
+"settings.call_controls_linked" = "[その他の通話コントロール] ボタンのスクリーン リーダーのアクションは、ボタンで開かれたメニューと一致します。";
+"settings.call_controls_edit" = "通話制御の編集";
+"settings.call_actions_edit" = "スクリーン リーダーのアクションを編集する";
+"settings.call_menu_edit" = "ボタンで開いたメニューを編集します";
+"settings.call_command_edit" = "編集コマンド";
+"settings.call_command_add" = "コマンドの追加";
+"settings.call_command_up" = "上に移動";
+"settings.call_command_down" = "下に移動";

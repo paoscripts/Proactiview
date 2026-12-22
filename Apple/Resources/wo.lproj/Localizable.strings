@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI njuumte %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live dafa tass.";
 "call.openai_invalid_response" = "GPT-Live delloo na tontu bu baaxul.";
+"call.screen_toggle" = "Bayi séddoo ekraŋ";
+"call.echo_toggle" = "Bayi yeneen aaru echo";
+"call.prepared_message" = "mesaas biñ waajal";
+"call.prepared_message_send" = "Yonnee mesaas buñu waajal";
+"settings.call_controls" = "Kontrolu woote";
+"settings.call_controls_linked" = "Jëfi jàngat ekraŋ bi ci butoŋu Yeneen doxalal woote méngoo ak mënu bi butoŋu bi ubbi";
+"settings.call_controls_edit" = "Soppi doxalinu woote";
+"settings.call_actions_edit" = "Soppi jëfi jàngat ekraŋ";
+"settings.call_menu_edit" = "Soppi mënu bi ubbeeku ci butoŋu";
+"settings.call_command_edit" = "Soppi ndigal";
+"settings.call_command_add" = "Yokk ndigal";
+"settings.call_command_up" = "Toxu ci kaw";
+"settings.call_command_down" = "Wàcci";

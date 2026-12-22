@@ -170,4 +170,15 @@
     <string name="call_control_on">On</string>
     <string name="call_control_off">Isključeno</string>
     <string name="model_configuration">Modeli i konfiguracija API ključeva</string>
+    <string name="call_controls_linked">Radnje čitača ekrana na dugmetu Više kontrola poziva odgovaraju meniju koji je otvorio dugme</string>
+    <string name="call_controls_edit">Uredite kontrole poziva</string>
+    <string name="call_actions_edit">Uredite radnje čitača ekrana</string>
+    <string name="call_menu_edit">Uredite meni otvoren dugmetom</string>
+    <string name="call_command_add">Dodaj naredbu</string>
+    <string name="call_command_up">Kreni gore</string>
+    <string name="call_command_down">Pomeri se dole</string>
+    <string name="call_prepared_message">Pripremljena poruka</string>
+    <string name="call_prepared_message_send">Pošaljite pripremljenu poruku</string>
+
+
 </resources>

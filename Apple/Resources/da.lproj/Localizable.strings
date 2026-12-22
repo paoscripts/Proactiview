@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI fejl %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live afbrudt.";
 "call.openai_invalid_response" = "GPT-Live returnerede et ugyldigt svar.";
+"call.screen_toggle" = "Slå skærmdeling til/fra";
+"call.echo_toggle" = "Slå ekstra ekkobeskyttelse til/fra";
+"call.prepared_message" = "Forberedt besked";
+"call.prepared_message_send" = "Send forberedt besked";
+"settings.call_controls" = "Opkaldskontrol";
+"settings.call_controls_linked" = "Skærmlæserhandlinger på knappen Flere opkaldskontroller matcher den menu, der åbnes af knappen";
+"settings.call_controls_edit" = "Rediger opkaldskontroller";
+"settings.call_actions_edit" = "Rediger skærmlæserhandlinger";
+"settings.call_menu_edit" = "Rediger menuen, der åbnes af knappen";
+"settings.call_command_edit" = "Rediger kommando";
+"settings.call_command_add" = "Tilføj kommando";
+"settings.call_command_up" = "Flyt op";
+"settings.call_command_down" = "Flyt ned";

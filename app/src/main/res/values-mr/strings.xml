@@ -170,4 +170,15 @@
     <string name="call_control_on">चालू</string>
     <string name="call_control_off">बंद</string>
     <string name="model_configuration">मॉडेल आणि API की कॉन्फिगरेशन</string>
+    <string name="call_controls_linked">अधिक कॉल नियंत्रण बटणावरील स्क्रीन रीडर क्रिया बटणाद्वारे उघडलेल्या मेनूशी जुळतात</string>
+    <string name="call_controls_edit">कॉल नियंत्रणे संपादित करा</string>
+    <string name="call_actions_edit">स्क्रीन रीडर क्रिया संपादित करा</string>
+    <string name="call_menu_edit">बटणाने उघडलेला मेनू संपादित करा</string>
+    <string name="call_command_add">आदेश जोडा</string>
+    <string name="call_command_up">वर हलवा</string>
+    <string name="call_command_down">खाली हलवा</string>
+    <string name="call_prepared_message">तयार संदेश</string>
+    <string name="call_prepared_message_send">तयार संदेश पाठवा</string>
+
+
 </resources>

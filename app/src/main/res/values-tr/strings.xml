@@ -170,4 +170,15 @@
     <string name="call_control_on">Açık</string>
     <string name="call_control_off">Kapalı</string>
     <string name="model_configuration">Modeller ve API anahtarı yapılandırması</string>
+    <string name="call_controls_linked">Diğer çağrı kontrolleri düğmesindeki ekran okuyucu eylemleri, düğmenin açtığı menüyle eşleşiyor</string>
+    <string name="call_controls_edit">Çağrı kontrollerini düzenle</string>
+    <string name="call_actions_edit">Ekran okuyucu eylemlerini düzenleme</string>
+    <string name="call_menu_edit">Düğmeyle açılan menüyü düzenleyin</string>
+    <string name="call_command_add">Komut ekle</string>
+    <string name="call_command_up">Yukarı taşı</string>
+    <string name="call_command_down">Aşağı taşı</string>
+    <string name="call_prepared_message">Hazırlanan mesaj</string>
+    <string name="call_prepared_message_send">Hazırlanan mesajı gönder</string>
+
+
 </resources>

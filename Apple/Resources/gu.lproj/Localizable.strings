@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ભૂલ %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ડિસ્કનેક્ટ થયું.";
 "call.openai_invalid_response" = "GPT-Live એ અમાન્ય પ્રતિસાદ આપ્યો.";
+"call.screen_toggle" = "સ્ક્રીન શેરિંગને ટૉગલ કરો";
+"call.echo_toggle" = "વધારાના ઇકો પ્રોટેક્શનને ટૉગલ કરો";
+"call.prepared_message" = "તૈયાર સંદેશ";
+"call.prepared_message_send" = "તૈયાર સંદેશ મોકલો";
+"settings.call_controls" = "કૉલ નિયંત્રણો";
+"settings.call_controls_linked" = "વધુ કૉલ નિયંત્રણો બટન પર સ્ક્રીન રીડર ક્રિયાઓ બટન દ્વારા ખોલવામાં આવેલા મેનૂ સાથે મેળ ખાય છે";
+"settings.call_controls_edit" = "કૉલ નિયંત્રણો સંપાદિત કરો";
+"settings.call_actions_edit" = "સ્ક્રીન રીડર ક્રિયાઓ સંપાદિત કરો";
+"settings.call_menu_edit" = "બટન દ્વારા ખોલવામાં આવેલ મેનૂમાં ફેરફાર કરો";
+"settings.call_command_edit" = "આદેશ સંપાદિત કરો";
+"settings.call_command_add" = "આદેશ ઉમેરો";
+"settings.call_command_up" = "ઉપર ખસેડો";
+"settings.call_command_down" = "નીચે ખસેડો";

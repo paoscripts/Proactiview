@@ -170,4 +170,15 @@
     <string name="call_control_on">\'ਤੇ</string>
     <string name="call_control_off">ਬੰਦ</string>
     <string name="model_configuration">ਮਾਡਲ ਅਤੇ API ਕੁੰਜੀ ਸੰਰਚਨਾ</string>
+    <string name="call_controls_linked">ਹੋਰ ਕਾਲ ਨਿਯੰਤਰਣ ਬਟਨ \'ਤੇ ਸਕ੍ਰੀਨ ਰੀਡਰ ਕਿਰਿਆਵਾਂ ਬਟਨ ਦੁਆਰਾ ਖੋਲ੍ਹੇ ਗਏ ਮੀਨੂ ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ</string>
+    <string name="call_controls_edit">ਕਾਲ ਨਿਯੰਤਰਣ ਸੰਪਾਦਿਤ ਕਰੋ</string>
+    <string name="call_actions_edit">ਸਕ੍ਰੀਨ ਰੀਡਰ ਦੀਆਂ ਕਾਰਵਾਈਆਂ ਦਾ ਸੰਪਾਦਨ ਕਰੋ</string>
+    <string name="call_menu_edit">ਬਟਨ ਦੁਆਰਾ ਖੋਲ੍ਹੇ ਗਏ ਮੀਨੂ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰੋ</string>
+    <string name="call_command_add">ਕਮਾਂਡ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="call_command_up">ਉੱਪਰ ਜਾਓ</string>
+    <string name="call_command_down">ਹੇਠਾਂ ਚਲੇ ਜਾਓ</string>
+    <string name="call_prepared_message">ਤਿਆਰ ਸੁਨੇਹਾ</string>
+    <string name="call_prepared_message_send">ਤਿਆਰ ਸੁਨੇਹਾ ਭੇਜੋ</string>
+
+
 </resources>

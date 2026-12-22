@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI алдаа %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live салгагдсан.";
 "call.openai_invalid_response" = "GPT-Live буруу хариултыг буцаасан.";
+"call.screen_toggle" = "Дэлгэц хуваалцахыг асаах/унтраах";
+"call.echo_toggle" = "Нэмэлт цуурай хамгаалалтыг асаах/унтраах";
+"call.prepared_message" = "Бэлтгэсэн мессеж";
+"call.prepared_message_send" = "Бэлтгэсэн зурвас илгээх";
+"settings.call_controls" = "Дуудлагын удирдлага";
+"settings.call_controls_linked" = "Дэлгэц уншигчийн \"Дэлгэрэнгүй дуудлагын удирдлага\" товчлуурын үйлдэл нь товчлуурын нээсэн цэстэй таарч байна";
+"settings.call_controls_edit" = "Дуудлагын удирдлагыг засах";
+"settings.call_actions_edit" = "Дэлгэц уншигчийн үйлдлийг засах";
+"settings.call_menu_edit" = "Товчлуураар нээгдсэн цэсийг засна уу";
+"settings.call_command_edit" = "Засварлах команд";
+"settings.call_command_add" = "Команд нэмэх";
+"settings.call_command_up" = "Дээш хөдөл";
+"settings.call_command_down" = "Доош хөдөл";

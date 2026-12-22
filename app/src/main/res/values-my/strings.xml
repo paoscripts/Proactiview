@@ -170,4 +170,15 @@
     <string name="call_control_on">ဂရန်</string>
     <string name="call_control_off">ပိတ်သည်။</string>
     <string name="model_configuration">မော်ဒယ်များနှင့် API သော့ပုံစံဖွဲ့စည်းမှု</string>
+    <string name="call_controls_linked">\'နောက်ထပ်ခေါ်ဆိုမှု ထိန်းချုပ်မှု\' ခလုတ်ရှိ မျက်နှာပြင်ဖတ်သူ လုပ်ဆောင်ချက်များသည် ခလုတ်မှဖွင့်ထားသော မီနူးနှင့် ကိုက်ညီပါသည်။</string>
+    <string name="call_controls_edit">ခေါ်ဆိုမှုထိန်းချုပ်မှုများကို တည်းဖြတ်ပါ။</string>
+    <string name="call_actions_edit">မျက်နှာပြင်ဖတ်ခြင်းလုပ်ဆောင်ချက်များကို တည်းဖြတ်ပါ။</string>
+    <string name="call_menu_edit">ခလုတ်ဖြင့်ဖွင့်ထားသော မီနူးကို တည်းဖြတ်ပါ။</string>
+    <string name="call_command_add">အမိန့်ကိုထည့်ပါ။</string>
+    <string name="call_command_up">အပေါ်ကိုရွှေ့ပါ။</string>
+    <string name="call_command_down">အောက်သို့ရွှေ့ပါ။</string>
+    <string name="call_prepared_message">ပြင်ဆင်ထားတဲ့ သတင်းစကား</string>
+    <string name="call_prepared_message_send">ပြင်ဆင်ထားသော မက်ဆေ့ခ်ျကို ပေးပို့ပါ။</string>
+
+
 </resources>

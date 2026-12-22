@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ýalňyşlygy %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live kesildi.";
 "call.openai_invalid_response" = "GPT-Live nädogry jogap berdi.";
+"call.screen_toggle" = "Ekrany paýlaşmagy üýtgediň";
+"call.echo_toggle" = "Goşmaça eho goragyny üýtgediň";
+"call.prepared_message" = "Taýýar habar";
+"call.prepared_message_send" = "Taýýar habar iberiň";
+"settings.call_controls" = "Çagyryş dolandyryşlary";
+"settings.call_controls_linked" = "Has köp jaň dolandyryş dolandyryş düwmesindäki ekran okaýjy hereketleri, düwme bilen açylan menýu bilen gabat gelýär";
+"settings.call_controls_edit" = "Çagyryş dolandyryşlaryny redaktirläň";
+"settings.call_actions_edit" = "Ekranyň okaýjysynyň hereketlerini redaktirläň";
+"settings.call_menu_edit" = "Düwme bilen açylan menýuny redaktirläň";
+"settings.call_command_edit" = "Buýrugy redaktirläň";
+"settings.call_command_add" = "Buýruk goş";
+"settings.call_command_up" = "Göçüriň";
+"settings.call_command_down" = "Aşak süýşüriň";

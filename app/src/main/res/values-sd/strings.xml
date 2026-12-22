@@ -170,4 +170,15 @@
     <string name="call_control_on">تي</string>
     <string name="call_control_off">بند</string>
     <string name="model_configuration">ماڊلز ۽ API ڪنجي ترتيب</string>
+    <string name="call_controls_linked">وڌيڪ ڪال ڪنٽرول بٽڻ تي اسڪرين ريڊر جي عملن کي بٽڻ سان کوليو مينيو سان ملندو آهي</string>
+    <string name="call_controls_edit">ڪال ڪنٽرولز ۾ ترميم ڪريو</string>
+    <string name="call_actions_edit">اسڪرين ريڊر جي عملن کي تبديل ڪريو</string>
+    <string name="call_menu_edit">بٽڻ سان کوليو مينيو کي تبديل ڪريو</string>
+    <string name="call_command_add">حڪم شامل ڪريو</string>
+    <string name="call_command_up">مٿي چڙهڻ</string>
+    <string name="call_command_down">ھيٺ لھي وڃو</string>
+    <string name="call_prepared_message">تيار ڪيل پيغام</string>
+    <string name="call_prepared_message_send">تيار ڪيل پيغام موڪليو</string>
+
+
 </resources>

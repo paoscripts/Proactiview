@@ -223,3 +223,16 @@
 "call.openai_error" = "خطأ OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "تم قطع اتصال GPT-Live.";
 "call.openai_invalid_response" = "قام GPT-Live بإرجاع استجابة غير صالحة.";
+"call.screen_toggle" = "تبديل مشاركة الشاشة";
+"call.echo_toggle" = "تبديل حماية الصدى الإضافية";
+"call.prepared_message" = "رسالة معدّة";
+"call.prepared_message_send" = "أرسل رسالة معدة";
+"settings.call_controls" = "ضوابط المكالمة";
+"settings.call_controls_linked" = "تتطابق إجراءات قارئ الشاشة على زر المزيد من عناصر التحكم في المكالمات مع القائمة المفتوحة بواسطة الزر";
+"settings.call_controls_edit" = "تحرير عناصر التحكم في المكالمات";
+"settings.call_actions_edit" = "تحرير إجراءات قارئ الشاشة";
+"settings.call_menu_edit" = "تحرير القائمة المفتوحة بواسطة الزر";
+"settings.call_command_edit" = "تحرير الأمر";
+"settings.call_command_add" = "إضافة أمر";
+"settings.call_command_up" = "تحرك للأعلى";
+"settings.call_command_down" = "تحرك للأسفل";

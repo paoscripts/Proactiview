@@ -204,3 +204,16 @@
 "call.openai_error" = "Хатои OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ҷудо карда шудааст.";
 "call.openai_invalid_response" = "GPT-Live ҷавоби беэътибор баргардонд.";
+"call.screen_toggle" = "Гузаронидани мубодилаи экран";
+"call.echo_toggle" = "Ҳифзи иловагии аксоро иваз кунед";
+"call.prepared_message" = "Паёми омодашуда";
+"call.prepared_message_send" = "Паёми омодашударо фиристед";
+"settings.call_controls" = "Назорати зангҳо";
+"settings.call_controls_linked" = "Амалҳои экрани хонанда дар тугмаи Идоракунии зангҳои бештар ба менюи кушодаи тугма мувофиқат мекунанд";
+"settings.call_controls_edit" = "Идоракунии зангҳоро таҳрир кунед";
+"settings.call_actions_edit" = "Амалҳои экрани хонандаро таҳрир кунед";
+"settings.call_menu_edit" = "Менюи бо тугма кушодашударо таҳрир кунед";
+"settings.call_command_edit" = "Фармони таҳрир";
+"settings.call_command_add" = "Илова кардани фармон";
+"settings.call_command_up" = "Ба боло ҳаракат кунед";
+"settings.call_command_down" = "Ба поён ҳаракат кунед";

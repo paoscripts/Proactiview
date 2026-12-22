@@ -170,4 +170,15 @@
     <string name="call_control_on">Aktiv</string>
     <string name="call_control_off">Joaktiv</string>
     <string name="model_configuration">Modelet dhe konfigurimi i çelësit API</string>
+    <string name="call_controls_linked">Veprimet e lexuesit të ekranit në butonin Më shumë kontrolle të thirrjeve përputhen me menynë e hapur nga butoni</string>
+    <string name="call_controls_edit">Redakto kontrollet e thirrjeve</string>
+    <string name="call_actions_edit">Redakto veprimet e lexuesit të ekranit</string>
+    <string name="call_menu_edit">Redaktoni menunë e hapur me butonin</string>
+    <string name="call_command_add">Shto komandë</string>
+    <string name="call_command_up">Lëvizni lart</string>
+    <string name="call_command_down">Lëvizni poshtë</string>
+    <string name="call_prepared_message">Mesazh i përgatitur</string>
+    <string name="call_prepared_message_send">Dërgo mesazh të përgatitur</string>
+
+
 </resources>

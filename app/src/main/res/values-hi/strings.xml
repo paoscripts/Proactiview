@@ -170,4 +170,15 @@
     <string name="call_control_on">लाइट चालू है।</string>
     <string name="call_control_off">लाइट बंद है।</string>
     <string name="model_configuration">मॉडल और एपीआई कुंजी विन्यास</string>
+    <string name="call_controls_linked">अधिक कॉल नियंत्रण बटन पर स्क्रीन रीडर क्रियाएं बटन द्वारा खोले गए मेनू से मेल खाती हैं</string>
+    <string name="call_controls_edit">कॉल नियंत्रण संपादित करें</string>
+    <string name="call_actions_edit">स्क्रीन रीडर क्रियाएँ संपादित करें</string>
+    <string name="call_menu_edit">बटन द्वारा खोले गए मेनू को संपादित करें</string>
+    <string name="call_command_add">आदेश जोड़ें</string>
+    <string name="call_command_up">बढ़ाना</string>
+    <string name="call_command_down">नीचे की ओर</string>
+    <string name="call_prepared_message">संदेश तैयार किया</string>
+    <string name="call_prepared_message_send">तैयार संदेश भेजें</string>
+
+
 </resources>

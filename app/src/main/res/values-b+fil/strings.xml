@@ -170,4 +170,15 @@
     <string name="call_control_on">Naka-on</string>
     <string name="call_control_off">Naka-off</string>
     <string name="model_configuration">Mga modelo at configuration ng API key</string>
+    <string name="call_controls_linked">Ang mga pagkilos ng screen reader sa button na Higit pang mga kontrol sa tawag ay tumutugma sa menu na binuksan ng button</string>
+    <string name="call_controls_edit">I-edit ang mga kontrol sa tawag</string>
+    <string name="call_actions_edit">I-edit ang mga aksyon sa screen reader</string>
+    <string name="call_menu_edit">I-edit ang menu na binuksan ng button</string>
+    <string name="call_command_add">Magdagdag ng utos</string>
+    <string name="call_command_up">Umakyat</string>
+    <string name="call_command_down">Ilipat pababa</string>
+    <string name="call_prepared_message">Inihandang mensahe</string>
+    <string name="call_prepared_message_send">Magpadala ng inihandang mensahe</string>
+
+
 </resources>

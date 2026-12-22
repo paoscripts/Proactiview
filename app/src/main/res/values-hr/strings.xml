@@ -170,4 +170,15 @@
     <string name="call_control_on">Na</string>
     <string name="call_control_off">Isključeno</string>
     <string name="model_configuration">Modeli i konfiguracija API ključa</string>
+    <string name="call_controls_linked">Radnje čitača zaslona na gumbu Više kontrola poziva odgovaraju izborniku koji otvara gumb</string>
+    <string name="call_controls_edit">Uredite kontrole poziva</string>
+    <string name="call_actions_edit">Uređivanje radnji čitača zaslona</string>
+    <string name="call_menu_edit">Uredite izbornik otvoren gumbom</string>
+    <string name="call_command_add">Dodaj naredbu</string>
+    <string name="call_command_up">Pomakni se gore</string>
+    <string name="call_command_down">Pomakni se dolje</string>
+    <string name="call_prepared_message">Pripremljena poruka</string>
+    <string name="call_prepared_message_send">Pošalji pripremljenu poruku</string>
+
+
 </resources>

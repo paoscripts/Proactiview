@@ -170,4 +170,15 @@
     <string name="call_control_on">Включено</string>
     <string name="call_control_off">Изкл</string>
     <string name="model_configuration">Модели и конфигурация на API ключ</string>
+    <string name="call_controls_linked">Действията на екранния четец върху бутона Още контроли за повикване съответстват на менюто, отворено от бутона</string>
+    <string name="call_controls_edit">Редактирайте контролите за повикване</string>
+    <string name="call_actions_edit">Редактирайте действията на екранния четец</string>
+    <string name="call_menu_edit">Редактирайте менюто, отворено от бутона</string>
+    <string name="call_command_add">Добавете команда</string>
+    <string name="call_command_up">Придвижете се нагоре</string>
+    <string name="call_command_down">Придвижете се надолу</string>
+    <string name="call_prepared_message">Подготвено съобщение</string>
+    <string name="call_prepared_message_send">Изпратете подготвено съобщение</string>
+
+
 </resources>

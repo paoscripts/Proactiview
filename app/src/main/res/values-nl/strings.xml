@@ -170,4 +170,15 @@
     <string name="call_control_on">Op</string>
     <string name="call_control_off">Uit</string>
     <string name="model_configuration">Modellen en API-sleutelconfiguratie</string>
+    <string name="call_controls_linked">Schermlezeracties op de knop Meer oproepbediening komen overeen met het menu dat door de knop wordt geopend</string>
+    <string name="call_controls_edit">Gespreksbeheer bewerken</string>
+    <string name="call_actions_edit">Bewerk schermlezeracties</string>
+    <string name="call_menu_edit">Bewerk het menu dat met de knop wordt geopend</string>
+    <string name="call_command_add">Commando toevoegen</string>
+    <string name="call_command_up">Ga omhoog</string>
+    <string name="call_command_down">Ga naar beneden</string>
+    <string name="call_prepared_message">Opgesteld bericht</string>
+    <string name="call_prepared_message_send">Verstuur een voorbereid bericht</string>
+
+
 </resources>

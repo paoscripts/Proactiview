@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI viga %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live on lahti ühendatud.";
 "call.openai_invalid_response" = "GPT-Live tagastas kehtetu vastuse.";
+"call.screen_toggle" = "Ekraani jagamise sisse- ja väljalülitamine";
+"call.echo_toggle" = "Lülitage täiendav kajakaitse sisse";
+"call.prepared_message" = "Ettevalmistatud sõnum";
+"call.prepared_message_send" = "Saada ettevalmistatud sõnum";
+"settings.call_controls" = "Kõnede juhtnupud";
+"settings.call_controls_linked" = "Ekraanilugeja toimingud nupul Rohkem kõne juhtelemente vastavad nupuga avatud menüüle";
+"settings.call_controls_edit" = "Muutke kõne juhtelemente";
+"settings.call_actions_edit" = "Muutke ekraanilugeja toiminguid";
+"settings.call_menu_edit" = "Redigeerige nupuga avatud menüüd";
+"settings.call_command_edit" = "Redigeerimise käsk";
+"settings.call_command_add" = "Lisa käsk";
+"settings.call_command_up" = "Liigu üles";
+"settings.call_command_down" = "Liigu alla";

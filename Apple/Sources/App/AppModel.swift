@@ -105,6 +105,7 @@ final class AppModel: ObservableObject {
             guard isCallActive, phoneInterruptionRestoreState == nil else { return }
             phoneInterruptionRestoreState = (isMicrophoneEnabled, isCameraEnabled, isLightEnabled)
             audio.setPlaybackSuspended(true)
+            audio.interruptPlayback()
             audio.setCaptureEnabled(false)
             try? await transport.finishAudioStream()
             if isCameraEnabled {
@@ -935,6 +936,7 @@ final class AppModel: ObservableObject {
         case let .audio(data):
             diagnosticAudioPacketCount += 1
             diagnostic("audio pakiet=\(diagnosticAudioPacketCount) bajty=\(data.count)")
+            if phoneInterruptionRestoreState != nil { return }
             if !connectionCuePlayed {
                 preConnectionResponseAudio.append(data)
                 return

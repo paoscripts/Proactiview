@@ -170,4 +170,15 @@
     <string name="call_control_on">E butsoe</string>
     <string name="call_control_off">E tima</string>
     <string name="model_configuration">Mefuta le tlhophiso ea senotlolo sa API</string>
+    <string name="call_controls_linked">Liketso tsa sebali sa skrine ho konopo ea More call controls li bapa le lenane le butsoeng ke konopo</string>
+    <string name="call_controls_edit">Fetola taolo ea mohala</string>
+    <string name="call_actions_edit">Fetola liketso tsa ho bala skrine</string>
+    <string name="call_menu_edit">Fetola lenane le butsoeng ka konopo</string>
+    <string name="call_command_add">Kenya taelo</string>
+    <string name="call_command_up">Suthela holimo</string>
+    <string name="call_command_down">Suthela fatshe</string>
+    <string name="call_prepared_message">Molaetsa o lokisitsoeng</string>
+    <string name="call_prepared_message_send">Romela molaetsa o lokiselitsoeng</string>
+
+
 </resources>

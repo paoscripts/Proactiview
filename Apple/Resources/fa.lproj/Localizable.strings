@@ -204,3 +204,16 @@
 "call.openai_error" = "خطای OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live قطع شد.";
 "call.openai_invalid_response" = "GPT-Live یک پاسخ نامعتبر برگرداند.";
+"call.screen_toggle" = "اشتراک‌گذاری صفحه را تغییر دهید";
+"call.echo_toggle" = "محافظ اکو اضافی را روشن کنید";
+"call.prepared_message" = "پیام آماده شده";
+"call.prepared_message_send" = "پیام آماده ارسال کنید";
+"settings.call_controls" = "کنترل های تماس";
+"settings.call_controls_linked" = "عملکردهای صفحه خوان روی دکمه کنترل تماس بیشتر با منوی باز شده توسط دکمه مطابقت دارد";
+"settings.call_controls_edit" = "ویرایش کنترل های تماس";
+"settings.call_actions_edit" = "ویرایش کنش‌های صفحه‌خوان";
+"settings.call_menu_edit" = "منوی باز شده با دکمه را ویرایش کنید";
+"settings.call_command_edit" = "دستور ویرایش";
+"settings.call_command_add" = "دستور اضافه کنید";
+"settings.call_command_up" = "حرکت به بالا";
+"settings.call_command_down" = "به پایین حرکت کنید";

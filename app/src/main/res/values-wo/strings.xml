@@ -170,4 +170,15 @@
     <string name="call_control_on">Ci kaw</string>
     <string name="call_control_off">Dinaa</string>
     <string name="model_configuration">Modèle yi ak tabb caabi API</string>
+    <string name="call_controls_linked">Jëfi jàngat ekraŋ bi ci butoŋu Yeneen doxalal woote méngoo ak mënu bi butoŋu bi ubbi</string>
+    <string name="call_controls_edit">Soppi doxalinu woote</string>
+    <string name="call_actions_edit">Soppi jëfi jàngat ekraŋ</string>
+    <string name="call_menu_edit">Soppi mënu bi ubbeeku ci butoŋu</string>
+    <string name="call_command_add">Yokk ndigal</string>
+    <string name="call_command_up">Toxu ci kaw</string>
+    <string name="call_command_down">Wàcci</string>
+    <string name="call_prepared_message">mesaas biñ waajal</string>
+    <string name="call_prepared_message_send">Yonnee mesaas buñu waajal</string>
+
+
 </resources>

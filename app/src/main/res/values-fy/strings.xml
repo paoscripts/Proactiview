@@ -170,4 +170,15 @@
     <string name="call_control_on">Op</string>
     <string name="call_control_off">Út</string>
     <string name="model_configuration">Modellen en API kaai konfiguraasje</string>
+    <string name="call_controls_linked">Skermlêzeraksjes op \'e knop Mear opropkontrôles komme oerien mei it menu iepene troch de knop</string>
+    <string name="call_controls_edit">Opropkontrôles bewurkje</string>
+    <string name="call_actions_edit">Skermlêzeraksjes bewurkje</string>
+    <string name="call_menu_edit">Bewurkje it menu iepene troch de knop</string>
+    <string name="call_command_add">Foegje kommando ta</string>
+    <string name="call_command_up">Gean omheech</string>
+    <string name="call_command_down">Nei ûnderen</string>
+    <string name="call_prepared_message">Tariede berjocht</string>
+    <string name="call_prepared_message_send">Stjoer taret berjocht</string>
+
+
 </resources>

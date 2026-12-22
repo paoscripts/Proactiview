@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI hiba %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live leválasztva.";
 "call.openai_invalid_response" = "A GPT-Live érvénytelen választ adott vissza.";
+"call.screen_toggle" = "Képernyőmegosztás váltása";
+"call.echo_toggle" = "Kapcsolja be a kiegészítő visszhangvédelmet";
+"call.prepared_message" = "Elkészült üzenet";
+"call.prepared_message_send" = "Készített üzenet küldése";
+"settings.call_controls" = "Hívásvezérlők";
+"settings.call_controls_linked" = "A További hívásvezérlők gomb képernyőolvasói műveletei megegyeznek a gombbal megnyitott menüvel";
+"settings.call_controls_edit" = "Hívásvezérlők szerkesztése";
+"settings.call_actions_edit" = "Képernyőolvasó műveleteinek szerkesztése";
+"settings.call_menu_edit" = "A gombbal megnyitott menü szerkesztése";
+"settings.call_command_edit" = "Szerkesztési parancs";
+"settings.call_command_add" = "Parancs hozzáadása";
+"settings.call_command_up" = "Lépj felfelé";
+"settings.call_command_down" = "Mozgás lefelé";

@@ -170,4 +170,15 @@
     <string name="call_control_on">បើក</string>
     <string name="call_control_off">បិទ</string>
     <string name="model_configuration">ម៉ូដែល និងការកំណត់រចនាសម្ព័ន្ធគន្លឹះ API</string>
+    <string name="call_controls_linked">សកម្មភាពកម្មវិធីអានអេក្រង់នៅលើប៊ូតុង ការគ្រប់គ្រងការហៅបន្ថែម ត្រូវគ្នានឹងម៉ឺនុយដែលបើកដោយប៊ូតុង</string>
+    <string name="call_controls_edit">កែសម្រួលការគ្រប់គ្រងការហៅទូរសព្ទ</string>
+    <string name="call_actions_edit">កែសម្រួលសកម្មភាពកម្មវិធីអានអេក្រង់</string>
+    <string name="call_menu_edit">កែសម្រួលម៉ឺនុយដែលបើកដោយប៊ូតុង</string>
+    <string name="call_command_add">បន្ថែមពាក្យបញ្ជា</string>
+    <string name="call_command_up">ផ្លាស់ទីឡើងលើ</string>
+    <string name="call_command_down">ផ្លាស់ទីចុះក្រោម</string>
+    <string name="call_prepared_message">សារដែលបានរៀបចំ</string>
+    <string name="call_prepared_message_send">ផ្ញើសារដែលបានរៀបចំ</string>
+
+
 </resources>

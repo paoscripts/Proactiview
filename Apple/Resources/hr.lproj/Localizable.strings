@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI pogreška %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live isključen.";
 "call.openai_invalid_response" = "GPT-Live je vratio nevažeći odgovor.";
+"call.screen_toggle" = "Uključi/isključi dijeljenje zaslona";
+"call.echo_toggle" = "Uključite dodatnu zaštitu od jeke";
+"call.prepared_message" = "Pripremljena poruka";
+"call.prepared_message_send" = "Pošalji pripremljenu poruku";
+"settings.call_controls" = "Kontrole poziva";
+"settings.call_controls_linked" = "Radnje čitača zaslona na gumbu Više kontrola poziva odgovaraju izborniku koji otvara gumb";
+"settings.call_controls_edit" = "Uredite kontrole poziva";
+"settings.call_actions_edit" = "Uređivanje radnji čitača zaslona";
+"settings.call_menu_edit" = "Uredite izbornik otvoren gumbom";
+"settings.call_command_edit" = "Uredi naredbu";
+"settings.call_command_add" = "Dodaj naredbu";
+"settings.call_command_up" = "Pomakni se gore";
+"settings.call_command_down" = "Pomakni se dolje";

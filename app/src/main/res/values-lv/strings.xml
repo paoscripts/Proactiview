@@ -170,4 +170,15 @@
     <string name="call_control_on">Ieslēgts</string>
     <string name="call_control_off">Izslēgts</string>
     <string name="model_configuration">Modeļi un API atslēgas konfigurācija</string>
+    <string name="call_controls_linked">Ekrāna lasītāja darbības uz pogas Citas zvanu vadīklas atbilst izvēlnei, kas atvērta ar pogu</string>
+    <string name="call_controls_edit">Rediģēt zvanu vadīklas</string>
+    <string name="call_actions_edit">Rediģēt ekrāna lasītāja darbības</string>
+    <string name="call_menu_edit">Rediģējiet ar pogu atvērto izvēlni</string>
+    <string name="call_command_add">Pievienot komandu</string>
+    <string name="call_command_up">Pārvietojieties uz augšu</string>
+    <string name="call_command_down">Pārvietojieties uz leju</string>
+    <string name="call_prepared_message">Sagatavota ziņa</string>
+    <string name="call_prepared_message_send">Nosūtiet sagatavotu ziņojumu</string>
+
+
 </resources>

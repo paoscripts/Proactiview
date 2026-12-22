@@ -170,4 +170,15 @@
     <string name="call_control_on">Aan</string>
     <string name="call_control_off">Af</string>
     <string name="model_configuration">Modelle en API-sleutelkonfigurasie</string>
+    <string name="call_controls_linked">Skermleser-handelinge op die Meer oproepkontroles-knoppie pas by die spyskaart wat deur die knoppie oopgemaak word</string>
+    <string name="call_controls_edit">Wysig oproepkontroles</string>
+    <string name="call_actions_edit">Wysig skermleseraksies</string>
+    <string name="call_menu_edit">Wysig die spyskaart wat deur die knoppie oopgemaak word</string>
+    <string name="call_command_add">Voeg opdrag by</string>
+    <string name="call_command_up">Beweeg op</string>
+    <string name="call_command_down">Beweeg af</string>
+    <string name="call_prepared_message">Voorbereide boodskap</string>
+    <string name="call_prepared_message_send">Stuur voorbereide boodskap</string>
+
+
 </resources>

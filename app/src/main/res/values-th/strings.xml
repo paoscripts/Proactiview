@@ -170,4 +170,15 @@
     <string name="call_control_on">บน</string>
     <string name="call_control_off">ปิด</string>
     <string name="model_configuration">โมเดลและการกำหนดค่าคีย์ API</string>
+    <string name="call_controls_linked">การทำงานของโปรแกรมอ่านหน้าจอบนปุ่มควบคุมการโทรเพิ่มเติมจะตรงกับเมนูที่เปิดโดยปุ่มนั้น</string>
+    <string name="call_controls_edit">แก้ไขการควบคุมการโทร</string>
+    <string name="call_actions_edit">แก้ไขการดำเนินการของโปรแกรมอ่านหน้าจอ</string>
+    <string name="call_menu_edit">แก้ไขเมนูที่เปิดโดยปุ่ม</string>
+    <string name="call_command_add">เพิ่มคำสั่ง</string>
+    <string name="call_command_up">เลื่อนขึ้น</string>
+    <string name="call_command_down">เลื่อนลง</string>
+    <string name="call_prepared_message">ข้อความที่เตรียมไว้</string>
+    <string name="call_prepared_message_send">ส่งข้อความที่เตรียมไว้</string>
+
+
 </resources>

@@ -170,4 +170,15 @@
     <string name="call_control_on">Washa</string>
     <string name="call_control_off">Imezimwa</string>
     <string name="model_configuration">Miundo na usanidi wa ufunguo wa API</string>
+    <string name="call_controls_linked">Vitendo vya kusoma skrini kwenye kitufe cha Vidhibiti vya simu Zaidi vinalingana na menyu iliyofunguliwa kwa kitufe</string>
+    <string name="call_controls_edit">Badilisha vidhibiti vya simu</string>
+    <string name="call_actions_edit">Badilisha vitendo vya kisomaji skrini</string>
+    <string name="call_menu_edit">Badilisha menyu iliyofunguliwa na kitufe</string>
+    <string name="call_command_add">Ongeza amri</string>
+    <string name="call_command_up">Sogeza juu</string>
+    <string name="call_command_down">Sogeza chini</string>
+    <string name="call_prepared_message">Ujumbe uliotayarishwa</string>
+    <string name="call_prepared_message_send">Tuma ujumbe ulioandaliwa</string>
+
+
 </resources>

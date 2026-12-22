@@ -204,3 +204,16 @@
 "call.openai_error" = "Żball OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live skonnettjat.";
 "call.openai_invalid_response" = "GPT-Live irritorna tweġiba invalida.";
+"call.screen_toggle" = "Toggle screen sharing";
+"call.echo_toggle" = "Toggle protezzjoni eku addizzjonali";
+"call.prepared_message" = "Messaġġ ippreparat";
+"call.prepared_message_send" = "Ibgħat messaġġ ippreparat";
+"settings.call_controls" = "Kontrolli tas-sejħiet";
+"settings.call_controls_linked" = "L-azzjonijiet tal-qarrej tal-iskrin fuq il-buttuna Aktar kontrolli tas-sejħa jaqblu mal-menu miftuħ mill-buttuna";
+"settings.call_controls_edit" = "Editja l-kontrolli tas-sejħiet";
+"settings.call_actions_edit" = "Editja l-azzjonijiet tal-qarrej tal-iskrin";
+"settings.call_menu_edit" = "Editja l-menu miftuħ mill-buttuna";
+"settings.call_command_edit" = "Editja kmand";
+"settings.call_command_add" = "Żid kmand";
+"settings.call_command_up" = "Nimxu 'l fuq";
+"settings.call_command_down" = "Nimxu 'l isfel";

@@ -170,4 +170,15 @@
     <string name="call_control_on">अन</string>
     <string name="call_control_off">बन्द</string>
     <string name="model_configuration">मोडेल र API कुञ्जी कन्फिगरेसन</string>
+    <string name="call_controls_linked">थप कल नियन्त्रण बटनमा स्क्रिन रिडर कार्यहरू बटनद्वारा खोलिएको मेनुसँग मेल खान्छ</string>
+    <string name="call_controls_edit">कल नियन्त्रणहरू सम्पादन गर्नुहोस्</string>
+    <string name="call_actions_edit">स्क्रिन रिडर कार्यहरू सम्पादन गर्नुहोस्</string>
+    <string name="call_menu_edit">बटन द्वारा खोलिएको मेनु सम्पादन गर्नुहोस्</string>
+    <string name="call_command_add">आदेश थप्नुहोस्</string>
+    <string name="call_command_up">माथि सार्नुहोस्</string>
+    <string name="call_command_down">तल सार्नुहोस्</string>
+    <string name="call_prepared_message">तयार सन्देश</string>
+    <string name="call_prepared_message_send">तयार सन्देश पठाउनुहोस्</string>
+
+
 </resources>

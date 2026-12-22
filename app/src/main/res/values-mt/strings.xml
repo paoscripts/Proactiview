@@ -170,4 +170,15 @@
     <string name="call_control_on">Fuq</string>
     <string name="call_control_off">Mitfi</string>
     <string name="model_configuration">Mudelli u konfigurazzjoni taċ-ċavetta API</string>
+    <string name="call_controls_linked">L-azzjonijiet tal-qarrej tal-iskrin fuq il-buttuna Aktar kontrolli tas-sejħa jaqblu mal-menu miftuħ mill-buttuna</string>
+    <string name="call_controls_edit">Editja l-kontrolli tas-sejħiet</string>
+    <string name="call_actions_edit">Editja l-azzjonijiet tal-qarrej tal-iskrin</string>
+    <string name="call_menu_edit">Editja l-menu miftuħ mill-buttuna</string>
+    <string name="call_command_add">Żid kmand</string>
+    <string name="call_command_up">Nimxu \'l fuq</string>
+    <string name="call_command_down">Nimxu \'l isfel</string>
+    <string name="call_prepared_message">Messaġġ ippreparat</string>
+    <string name="call_prepared_message_send">Ibgħat messaġġ ippreparat</string>
+
+
 </resources>

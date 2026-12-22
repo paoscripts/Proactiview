@@ -223,3 +223,16 @@
 "call.openai_error" = "OpenAI 错误 %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live 已断开。";
 "call.openai_invalid_response" = "GPT-Live 返回无效响应。";
+"call.screen_toggle" = "切换屏幕共享";
+"call.echo_toggle" = "切换附加回声保护";
+"call.prepared_message" = "准备好的消息";
+"call.prepared_message_send" = "发送准备好的消息";
+"settings.call_controls" = "呼叫控制";
+"settings.call_controls_linked" = "“更多呼叫控制”按钮上的屏幕阅读器操作与该按钮打开的菜单相匹配";
+"settings.call_controls_edit" = "编辑通话控制";
+"settings.call_actions_edit" = "编辑屏幕阅读器操作";
+"settings.call_menu_edit" = "编辑按钮打开的菜单";
+"settings.call_command_edit" = "编辑命令";
+"settings.call_command_add" = "添加命令";
+"settings.call_command_up" = "向上移动";
+"settings.call_command_down" = "下移";

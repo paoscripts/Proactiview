@@ -166,6 +166,15 @@
     <string name="call_toggle_microphone">Przełącz mikrofon</string>
     <string name="call_toggle_camera">Przełącz kamerę</string>
     <string name="call_toggle_echo_protection">Przełącz dodatkową ochronę przed echem</string>
+    <string name="call_controls_linked">Działania czytnika ekranu na przycisku Więcej opcji sterowania rozmową tożsame z menu dostępnym po jego kliknięciu</string>
+    <string name="call_controls_edit">Edytuj opcje sterowania rozmową</string>
+    <string name="call_actions_edit">Edytuj działania czytnika ekranu</string>
+    <string name="call_menu_edit">Edytuj menu dostępne po kliknięciu w przycisk</string>
+    <string name="call_command_add">Dodaj polecenie</string>
+    <string name="call_command_up">Przenieś w górę</string>
+    <string name="call_command_down">Przenieś w dół</string>
+    <string name="call_prepared_message">Przygotowana wiadomość</string>
+    <string name="call_prepared_message_send">Wyślij przygotowaną wiadomość</string>
     <string name="call_capture_view">Zrób zdjęcie lub zrzut ekranu</string>
     <string name="call_control_on">Włączony</string>
     <string name="call_control_off">Wyłączony</string>

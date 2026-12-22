@@ -170,4 +170,15 @@
     <string name="call_control_on">ライトをオンにしました。</string>
     <string name="call_control_off">ライトをオフにしました。</string>
     <string name="model_configuration">モデルとAPIキーの設定</string>
+    <string name="call_controls_linked">[その他の通話コントロール] ボタンのスクリーン リーダーのアクションは、ボタンで開かれたメニューと一致します。</string>
+    <string name="call_controls_edit">通話制御の編集</string>
+    <string name="call_actions_edit">スクリーン リーダーのアクションを編集する</string>
+    <string name="call_menu_edit">ボタンで開いたメニューを編集します</string>
+    <string name="call_command_add">コマンドの追加</string>
+    <string name="call_command_up">上に移動</string>
+    <string name="call_command_down">下に移動</string>
+    <string name="call_prepared_message">準備されたメッセージ</string>
+    <string name="call_prepared_message_send">準備したメッセージを送信する</string>
+
+
 </resources>

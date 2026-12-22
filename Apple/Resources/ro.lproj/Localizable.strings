@@ -204,3 +204,16 @@
 "call.openai_error" = "Eroare OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live deconectat.";
 "call.openai_invalid_response" = "GPT-Live a returnat un răspuns nevalid.";
+"call.screen_toggle" = "Comutați partajarea ecranului";
+"call.echo_toggle" = "Comutați protecția suplimentară împotriva ecoului";
+"call.prepared_message" = "Mesaj pregătit";
+"call.prepared_message_send" = "Trimite mesajul pregătit";
+"settings.call_controls" = "Controale pentru apeluri";
+"settings.call_controls_linked" = "Acțiunile cititorului de ecran de pe butonul Mai multe comenzi pentru apeluri se potrivesc cu meniul deschis de butonul";
+"settings.call_controls_edit" = "Editați comenzile pentru apeluri";
+"settings.call_actions_edit" = "Editați acțiunile cititorului de ecran";
+"settings.call_menu_edit" = "Editați meniul deschis de butonul";
+"settings.call_command_edit" = "Comanda Editare";
+"settings.call_command_add" = "Adăugați comanda";
+"settings.call_command_up" = "Mișcă-te în sus";
+"settings.call_command_down" = "Deplasați-vă în jos";

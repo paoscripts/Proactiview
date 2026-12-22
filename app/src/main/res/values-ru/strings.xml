@@ -170,4 +170,15 @@
     <string name="call_control_on">Свет включён.</string>
     <string name="call_control_off">Свет выключен.</string>
     <string name="model_configuration">Модели и конфигурация ключей API</string>
+    <string name="call_controls_linked">Действия средства чтения с экрана на кнопке «Дополнительные элементы управления вызовами» соответствуют меню, открытому кнопкой.</string>
+    <string name="call_controls_edit">Изменить элементы управления звонками</string>
+    <string name="call_actions_edit">Изменение действий программы чтения с экрана</string>
+    <string name="call_menu_edit">Редактировать меню, открытое по кнопке</string>
+    <string name="call_command_add">Добавить команду</string>
+    <string name="call_command_up">Вверх</string>
+    <string name="call_command_down">Двигаться вниз</string>
+    <string name="call_prepared_message">Подготовленное сообщение</string>
+    <string name="call_prepared_message_send">Отправить подготовленное сообщение</string>
+
+
 </resources>

@@ -223,3 +223,16 @@
 "call.openai_error" = "OpenAI ত্রুটি %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live সংযোগ বিচ্ছিন্ন হয়েছে৷";
 "call.openai_invalid_response" = "GPT-Live একটি অবৈধ প্রতিক্রিয়া ফিরিয়ে দিয়েছে৷";
+"call.screen_toggle" = "স্ক্রিন শেয়ারিং টগল করুন";
+"call.echo_toggle" = "অতিরিক্ত ইকো সুরক্ষা টগল করুন";
+"call.prepared_message" = "প্রস্তুত বার্তা";
+"call.prepared_message_send" = "প্রস্তুত বার্তা পাঠান";
+"settings.call_controls" = "কল নিয়ন্ত্রণ";
+"settings.call_controls_linked" = "আরও কল কন্ট্রোল বোতামে স্ক্রীন রিডার ক্রিয়াগুলি বোতাম দ্বারা খোলা মেনুর সাথে মেলে৷";
+"settings.call_controls_edit" = "কল নিয়ন্ত্রণ সম্পাদনা করুন";
+"settings.call_actions_edit" = "স্ক্রিন রিডার ক্রিয়া সম্পাদনা করুন";
+"settings.call_menu_edit" = "বোতাম দ্বারা খোলা মেনু সম্পাদনা করুন";
+"settings.call_command_edit" = "কমান্ড সম্পাদনা করুন";
+"settings.call_command_add" = "কমান্ড যোগ করুন";
+"settings.call_command_up" = "উপরে সরান";
+"settings.call_command_down" = "নিচে সরান";

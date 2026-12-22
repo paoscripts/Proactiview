@@ -170,4 +170,15 @@
     <string name="call_control_on">Aktiv</string>
     <string name="call_control_off">Söndür</string>
     <string name="model_configuration">Modellər və API açarının konfiqurasiyası</string>
+    <string name="call_controls_linked">Daha çox zəngə nəzarət düyməsindəki ekran oxuyucu hərəkətləri düymənin açdığı menyuya uyğun gəlir</string>
+    <string name="call_controls_edit">Zəng nəzarətlərini redaktə edin</string>
+    <string name="call_actions_edit">Ekran oxuyucu hərəkətlərini redaktə edin</string>
+    <string name="call_menu_edit">Düymə ilə açılan menyunu redaktə edin</string>
+    <string name="call_command_add">Komanda əlavə edin</string>
+    <string name="call_command_up">Yuxarı hərəkət edin</string>
+    <string name="call_command_down">Aşağı hərəkət edin</string>
+    <string name="call_prepared_message">Hazırlanmış mesaj</string>
+    <string name="call_prepared_message_send">Hazırlanmış mesaj göndərin</string>
+
+
 </resources>

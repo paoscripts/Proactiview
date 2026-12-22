@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI kļūda %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ir atvienots.";
 "call.openai_invalid_response" = "GPT-Live atgrieza nederīgu atbildi.";
+"call.screen_toggle" = "Pārslēgt ekrāna kopīgošanu";
+"call.echo_toggle" = "Pārslēdziet papildu atbalss aizsardzību";
+"call.prepared_message" = "Sagatavota ziņa";
+"call.prepared_message_send" = "Nosūtiet sagatavotu ziņojumu";
+"settings.call_controls" = "Zvanu vadīklas";
+"settings.call_controls_linked" = "Ekrāna lasītāja darbības uz pogas Citas zvanu vadīklas atbilst izvēlnei, kas atvērta ar pogu";
+"settings.call_controls_edit" = "Rediģēt zvanu vadīklas";
+"settings.call_actions_edit" = "Rediģēt ekrāna lasītāja darbības";
+"settings.call_menu_edit" = "Rediģējiet ar pogu atvērto izvēlni";
+"settings.call_command_edit" = "Rediģēšanas komanda";
+"settings.call_command_add" = "Pievienot komandu";
+"settings.call_command_up" = "Pārvietojieties uz augšu";
+"settings.call_command_down" = "Pārvietojieties uz leju";

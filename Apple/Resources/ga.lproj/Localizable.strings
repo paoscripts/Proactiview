@@ -204,3 +204,16 @@
 "call.openai_error" = "Earráid OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live dícheangailte.";
 "call.openai_invalid_response" = "Thug GPT-Live freagra neamhbhailí ar ais.";
+"call.screen_toggle" = "Scoránaigh comhroinnt scáileáin";
+"call.echo_toggle" = "Scoránaigh cosaint macalla bhreise";
+"call.prepared_message" = "Teachtaireacht ullmhaithe";
+"call.prepared_message_send" = "Seol teachtaireacht ullmhaithe";
+"settings.call_controls" = "Rialuithe glaonna";
+"settings.call_controls_linked" = "Meaitseálann gníomhartha léitheora scáileáin ar an gcnaipe Tuilleadh rialuithe glaonna an roghchlár a d'oscail an cnaipe";
+"settings.call_controls_edit" = "Cuir rialuithe glaonna in eagar";
+"settings.call_actions_edit" = "Cuir gníomhartha léitheoir scáileáin in eagar";
+"settings.call_menu_edit" = "Cuir an roghchlár a d'oscail an cnaipe in eagar";
+"settings.call_command_edit" = "Cuir ordú in eagar";
+"settings.call_command_add" = "Cuir ordú leis";
+"settings.call_command_up" = "Bog suas";
+"settings.call_command_down" = "Bog síos";

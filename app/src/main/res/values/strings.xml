@@ -170,6 +170,15 @@
     <string name="call_toggle_microphone">Toggle microphone</string>
     <string name="call_toggle_camera">Toggle camera</string>
     <string name="call_toggle_echo_protection">Toggle additional echo protection</string>
+    <string name="call_controls_linked">Screen reader actions on the More call controls button match the menu opened by the button</string>
+    <string name="call_controls_edit">Edit call controls</string>
+    <string name="call_actions_edit">Edit screen reader actions</string>
+    <string name="call_menu_edit">Edit the menu opened by the button</string>
+    <string name="call_command_add">Add command</string>
+    <string name="call_command_up">Move up</string>
+    <string name="call_command_down">Move down</string>
+    <string name="call_prepared_message">Prepared message</string>
+    <string name="call_prepared_message_send">Send prepared message</string>
     <string name="call_capture_view">Take a photo or screenshot</string>
     <string name="call_control_on">On</string>
     <string name="call_control_off">Off</string>

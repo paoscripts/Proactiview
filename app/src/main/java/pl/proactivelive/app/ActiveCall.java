@@ -249,7 +249,10 @@ final class ActiveCall implements GeminiLive.Listener {
     private void pauseForPhoneCall() {
         if (closed || phoneInterruptionPaused) return;
         phoneInterruptionPaused = true;
-        if (speaker != null) speaker.pause();
+        if (speaker != null) {
+            speaker.pause();
+            speaker.interrupt();
+        }
         if (!isMediaPaused()) {
             phoneInterruptionPausedMedia = true;
             toggleMediaPause();
@@ -676,7 +679,7 @@ final class ActiveCall implements GeminiLive.Listener {
 
     @Override
     public void onAudio(byte[] pcm) {
-        if (speaker != null) speaker.play(pcm);
+        if (speaker != null && !phoneInterruptionPaused) speaker.play(pcm);
     }
 
     @Override

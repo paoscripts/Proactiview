@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI غلطي %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ڌار ڪيو ويو.";
 "call.openai_invalid_response" = "GPT-Live هڪ غلط جواب ڏنو.";
+"call.screen_toggle" = "اسڪرين شيئرنگ کي ٽوگل ڪريو";
+"call.echo_toggle" = "اضافي گونج تحفظ کي ٽوگل ڪريو";
+"call.prepared_message" = "تيار ڪيل پيغام";
+"call.prepared_message_send" = "تيار ڪيل پيغام موڪليو";
+"settings.call_controls" = "ڪال ڪنٽرول";
+"settings.call_controls_linked" = "وڌيڪ ڪال ڪنٽرول بٽڻ تي اسڪرين ريڊر جي عملن کي بٽڻ سان کوليو مينيو سان ملندو آهي";
+"settings.call_controls_edit" = "ڪال ڪنٽرولز ۾ ترميم ڪريو";
+"settings.call_actions_edit" = "اسڪرين ريڊر جي عملن کي تبديل ڪريو";
+"settings.call_menu_edit" = "بٽڻ سان کوليو مينيو کي تبديل ڪريو";
+"settings.call_command_edit" = "حڪم تبديل ڪريو";
+"settings.call_command_add" = "حڪم شامل ڪريو";
+"settings.call_command_up" = "مٿي چڙهڻ";
+"settings.call_command_down" = "ھيٺ لھي وڃو";

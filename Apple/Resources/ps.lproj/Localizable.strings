@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI تېروتنه %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live منحل شو.";
 "call.openai_invalid_response" = "GPT-Live یو ناسم ځواب بیرته ورکړ.";
+"call.screen_toggle" = "د سکرین شریکول بدل کړئ";
+"call.echo_toggle" = "اضافي اکو محافظت بدل کړئ";
+"call.prepared_message" = "چمتو شوی پیغام";
+"call.prepared_message_send" = "چمتو شوی پیغام واستوئ";
+"settings.call_controls" = "د تلیفون کنټرول";
+"settings.call_controls_linked" = "د نور کال کنټرول تڼۍ کې د سکرین لوستونکي کړنې د تڼۍ لخوا پرانیستل شوي مینو سره سمون لري";
+"settings.call_controls_edit" = "د تلیفون کنټرولونه ایډیټ کړئ";
+"settings.call_actions_edit" = "د سکرین ریډر کړنې ایډیټ کړئ";
+"settings.call_menu_edit" = "د تڼۍ په واسطه پرانیستل شوی مینو ترمیم کړئ";
+"settings.call_command_edit" = "د سمون امر";
+"settings.call_command_add" = "کمانډ اضافه کړئ";
+"settings.call_command_up" = "پورته لاړ شه";
+"settings.call_command_down" = "لاندې حرکت وکړئ";

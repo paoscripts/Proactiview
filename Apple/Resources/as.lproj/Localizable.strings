@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ত্ৰুটি %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live সংযোগ বিচ্ছিন্ন কৰা হৈছে।";
 "call.openai_invalid_response" = "GPT-Live এ এটা অবৈধ সঁহাৰি ঘূৰাই দিলে।";
+"call.screen_toggle" = "পৰ্দা অংশীদাৰী টগল কৰক";
+"call.echo_toggle" = "অতিৰিক্ত প্ৰতিধ্বনি সুৰক্ষা টগল কৰক";
+"call.prepared_message" = "প্ৰস্তুত কৰা বাৰ্তা";
+"call.prepared_message_send" = "প্ৰস্তুত বাৰ্তা প্ৰেৰণ কৰক";
+"settings.call_controls" = "কল নিয়ন্ত্ৰণ";
+"settings.call_controls_linked" = "অধিক কল নিয়ন্ত্ৰণ বুটামত পৰ্দা ৰিডাৰৰ কাৰ্য্যসমূহ বুটামে খোলা মেনুৰ সৈতে মিলে";
+"settings.call_controls_edit" = "কল নিয়ন্ত্ৰণ সম্পাদনা কৰক";
+"settings.call_actions_edit" = "পৰ্দা পাঠকৰ কাৰ্য্যসমূহ সম্পাদনা কৰক";
+"settings.call_menu_edit" = "বুটামৰ দ্বাৰা খোলা মেনু সম্পাদনা কৰক";
+"settings.call_command_edit" = "সম্পাদনা আদেশ";
+"settings.call_command_add" = "আদেশ যোগ কৰক";
+"settings.call_command_up" = "ওপৰলৈ উঠি যাওক";
+"settings.call_command_down" = "তললৈ যোৱা";

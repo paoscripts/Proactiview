@@ -204,3 +204,16 @@
 "call.openai_error" = "Chyba OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live odpojený.";
 "call.openai_invalid_response" = "GPT-Live vrátil neplatnú odpoveď.";
+"call.screen_toggle" = "Prepnúť zdieľanie obrazovky";
+"call.echo_toggle" = "Prepnúť dodatočnú ochranu proti ozvene";
+"call.prepared_message" = "Pripravená správa";
+"call.prepared_message_send" = "Odoslať pripravenú správu";
+"settings.call_controls" = "Ovládanie hovorov";
+"settings.call_controls_linked" = "Akcie čítačky obrazovky na tlačidle Viac ovládacích prvkov hovoru zodpovedajú ponuke otvorenej tlačidlom";
+"settings.call_controls_edit" = "Upravte ovládacie prvky hovorov";
+"settings.call_actions_edit" = "Upraviť akcie čítačky obrazovky";
+"settings.call_menu_edit" = "Upravte ponuku otvorenú tlačidlom";
+"settings.call_command_edit" = "Upraviť príkaz";
+"settings.call_command_add" = "Pridať príkaz";
+"settings.call_command_up" = "Posunúť sa hore";
+"settings.call_command_down" = "Presuňte sa nadol";

@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI aṣiṣe %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ge asopọ.";
 "call.openai_invalid_response" = "GPT-Live da esi aiṣedeede pada.";
+"call.screen_toggle" = "Yipada pinpin iboju";
+"call.echo_toggle" = "Yipada aabo iwoyi afikun";
+"call.prepared_message" = "Ifiranṣẹ ti o ṣetan";
+"call.prepared_message_send" = "Firanṣẹ ifiranṣẹ ti a pese silẹ";
+"settings.call_controls" = "Awọn iṣakoso ipe";
+"settings.call_controls_linked" = "Awọn iṣe oluka iboju lori bọtini iṣakoso ipe diẹ sii baramu akojọ aṣayan ti o ṣii nipasẹ bọtini naa";
+"settings.call_controls_edit" = "Ṣatunkọ awọn idari ipe";
+"settings.call_actions_edit" = "Ṣatunkọ awọn iṣẹ oluka iboju";
+"settings.call_menu_edit" = "Ṣatunkọ akojọ aṣayan ti o ṣii nipasẹ bọtini";
+"settings.call_command_edit" = "Ṣatunkọ aṣẹ";
+"settings.call_command_add" = "Fi aṣẹ kun";
+"settings.call_command_up" = "Gbe soke";
+"settings.call_command_down" = "Yi lọ si isalẹ";

@@ -170,4 +170,15 @@
     <string name="call_control_on">Увімкнено</string>
     <string name="call_control_off">Вимкнено</string>
     <string name="model_configuration">Моделі та налаштування ключа API</string>
+    <string name="call_controls_linked">Дії програми зчитування з екрана на кнопці Більше елементів керування викликом відповідають меню, яке відкривається цією кнопкою</string>
+    <string name="call_controls_edit">Редагувати елементи керування дзвінками</string>
+    <string name="call_actions_edit">Редагувати дії програми зчитування з екрана</string>
+    <string name="call_menu_edit">Відредагуйте меню, відкрите кнопкою</string>
+    <string name="call_command_add">Додати команду</string>
+    <string name="call_command_up">Рухатися вгору</string>
+    <string name="call_command_down">Рухатися вниз</string>
+    <string name="call_prepared_message">Підготовлене повідомлення</string>
+    <string name="call_prepared_message_send">Надіслати підготовлене повідомлення</string>
+
+
 </resources>

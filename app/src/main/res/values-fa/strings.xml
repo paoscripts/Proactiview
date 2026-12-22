@@ -170,4 +170,15 @@
     <string name="call_control_on">روشن</string>
     <string name="call_control_off">خاموش</string>
     <string name="model_configuration">مدل ها و پیکربندی کلید API</string>
+    <string name="call_controls_linked">عملکردهای صفحه خوان روی دکمه کنترل تماس بیشتر با منوی باز شده توسط دکمه مطابقت دارد</string>
+    <string name="call_controls_edit">ویرایش کنترل های تماس</string>
+    <string name="call_actions_edit">ویرایش کنش‌های صفحه‌خوان</string>
+    <string name="call_menu_edit">منوی باز شده با دکمه را ویرایش کنید</string>
+    <string name="call_command_add">دستور اضافه کنید</string>
+    <string name="call_command_up">حرکت به بالا</string>
+    <string name="call_command_down">به پایین حرکت کنید</string>
+    <string name="call_prepared_message">پیام آماده شده</string>
+    <string name="call_prepared_message_send">پیام آماده ارسال کنید</string>
+
+
 </resources>

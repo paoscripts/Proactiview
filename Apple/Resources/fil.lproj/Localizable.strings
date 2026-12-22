@@ -204,3 +204,16 @@
 "call.openai_error" = "Error sa OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "Nadiskonekta ang GPT-Live.";
 "call.openai_invalid_response" = "Nagbalik ang GPT-Live ng di-wastong tugon.";
+"call.screen_toggle" = "I-toggle ang pagbabahagi ng screen";
+"call.echo_toggle" = "I-toggle ang karagdagang proteksyon sa echo";
+"call.prepared_message" = "Inihandang mensahe";
+"call.prepared_message_send" = "Magpadala ng inihandang mensahe";
+"settings.call_controls" = "Mga kontrol sa tawag";
+"settings.call_controls_linked" = "Ang mga pagkilos ng screen reader sa button na Higit pang mga kontrol sa tawag ay tumutugma sa menu na binuksan ng button";
+"settings.call_controls_edit" = "I-edit ang mga kontrol sa tawag";
+"settings.call_actions_edit" = "I-edit ang mga aksyon sa screen reader";
+"settings.call_menu_edit" = "I-edit ang menu na binuksan ng button";
+"settings.call_command_edit" = "I-edit ang utos";
+"settings.call_command_add" = "Magdagdag ng utos";
+"settings.call_command_up" = "Umakyat";
+"settings.call_command_down" = "Ilipat pababa";

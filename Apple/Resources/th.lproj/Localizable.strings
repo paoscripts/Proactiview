@@ -204,3 +204,16 @@
 "call.openai_error" = "ข้อผิดพลาด OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ถูกตัดการเชื่อมต่อ";
 "call.openai_invalid_response" = "GPT-Live ส่งคืนการตอบกลับที่ไม่ถูกต้อง";
+"call.screen_toggle" = "สลับการแชร์หน้าจอ";
+"call.echo_toggle" = "สลับการป้องกันเสียงก้องเพิ่มเติม";
+"call.prepared_message" = "ข้อความที่เตรียมไว้";
+"call.prepared_message_send" = "ส่งข้อความที่เตรียมไว้";
+"settings.call_controls" = "การควบคุมการโทร";
+"settings.call_controls_linked" = "การทำงานของโปรแกรมอ่านหน้าจอบนปุ่มควบคุมการโทรเพิ่มเติมจะตรงกับเมนูที่เปิดโดยปุ่มนั้น";
+"settings.call_controls_edit" = "แก้ไขการควบคุมการโทร";
+"settings.call_actions_edit" = "แก้ไขการดำเนินการของโปรแกรมอ่านหน้าจอ";
+"settings.call_menu_edit" = "แก้ไขเมนูที่เปิดโดยปุ่ม";
+"settings.call_command_edit" = "แก้ไขคำสั่ง";
+"settings.call_command_add" = "เพิ่มคำสั่ง";
+"settings.call_command_up" = "เลื่อนขึ้น";
+"settings.call_command_down" = "เลื่อนลง";

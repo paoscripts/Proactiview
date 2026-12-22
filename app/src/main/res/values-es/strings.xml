@@ -170,4 +170,15 @@
     <string name="call_control_on">Luz encendida.</string>
     <string name="call_control_off">Luz apagada.</string>
     <string name="model_configuration">Modelos y configuración de claves API.</string>
+    <string name="call_controls_linked">Las acciones del lector de pantalla en el botón Más controles de llamadas coinciden con el menú abierto por el botón</string>
+    <string name="call_controls_edit">Editar controles de llamadas</string>
+    <string name="call_actions_edit">Editar acciones del lector de pantalla</string>
+    <string name="call_menu_edit">Edite el menú abierto por el botón</string>
+    <string name="call_command_add">Agregar comando</string>
+    <string name="call_command_up">Subir</string>
+    <string name="call_command_down">Bajar</string>
+    <string name="call_prepared_message">mensaje preparado</string>
+    <string name="call_prepared_message_send">Enviar mensaje preparado</string>
+
+
 </resources>

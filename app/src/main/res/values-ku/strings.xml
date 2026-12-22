@@ -170,4 +170,15 @@
     <string name="call_control_on">Li</string>
     <string name="call_control_off">Ji</string>
     <string name="model_configuration">Model û veavakirina mifteya API</string>
+    <string name="call_controls_linked">Kiryarên xwendevana ekranê yên li ser bişkoja Zêdetir Kontrolên bangê bi menuya ku ji hêla bişkojê ve hatî vekirin li hev dikin</string>
+    <string name="call_controls_edit">Biguherîne kontrolên banga</string>
+    <string name="call_actions_edit">Çalakiyên xwendevana ekranê biguherînin</string>
+    <string name="call_menu_edit">Menuya ku bi bişkojê vekiriye biguherîne</string>
+    <string name="call_command_add">Ferman lê zêde bike</string>
+    <string name="call_command_up">Derketina jor</string>
+    <string name="call_command_down">Biçe jêr</string>
+    <string name="call_prepared_message">Peyama amade kirin</string>
+    <string name="call_prepared_message_send">Peyama amadekirî bişînin</string>
+
+
 </resources>

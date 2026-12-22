@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI қатесі %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ажыратылды.";
 "call.openai_invalid_response" = "GPT-Live жарамсыз жауапты қайтарды.";
+"call.screen_toggle" = "Экранды бөлісуді қосу/өшіру";
+"call.echo_toggle" = "Қосымша жаңғырық қорғауды қосу/өшіру";
+"call.prepared_message" = "Дайындалған хабарлама";
+"call.prepared_message_send" = "Дайындалған хабарламаны жіберіңіз";
+"settings.call_controls" = "Қоңырауды басқару элементтері";
+"settings.call_controls_linked" = "Қосымша қоңырауларды басқару түймешігіндегі экранды оқу құралының әрекеттері түйме ашатын мәзірге сәйкес келеді";
+"settings.call_controls_edit" = "Қоңырауды басқару элементтерін өңдеу";
+"settings.call_actions_edit" = "Экранды оқу құралының әрекеттерін өңдеу";
+"settings.call_menu_edit" = "Түймешік арқылы ашылған мәзірді өңдеңіз";
+"settings.call_command_edit" = "Өңдеу пәрмені";
+"settings.call_command_add" = "Пәрменді қосу";
+"settings.call_command_up" = "Жоғары жылжытыңыз";
+"settings.call_command_down" = "Төмен жылжытыңыз";

@@ -223,3 +223,16 @@
 "call.openai_error" = "Erreur OpenAI %1$@ : %2$@";
 "call.openai_disconnected" = "GPT-Live déconnecté.";
 "call.openai_invalid_response" = "GPT-Live a renvoyé une réponse non valide.";
+"call.screen_toggle" = "Activer le partage d'écran";
+"call.echo_toggle" = "Activer la protection contre l'écho supplémentaire";
+"call.prepared_message" = "Message préparé";
+"call.prepared_message_send" = "Envoyer un message préparé";
+"settings.call_controls" = "Contrôles d'appel";
+"settings.call_controls_linked" = "Les actions du lecteur d'écran sur le bouton Plus de contrôles d'appel correspondent au menu ouvert par le bouton";
+"settings.call_controls_edit" = "Modifier les contrôles d'appel";
+"settings.call_actions_edit" = "Modifier les actions du lecteur d'écran";
+"settings.call_menu_edit" = "Editer le menu ouvert par le bouton";
+"settings.call_command_edit" = "Modifier la commande";
+"settings.call_command_add" = "Ajouter une commande";
+"settings.call_command_up" = "Monter";
+"settings.call_command_down" = "Descendre";

@@ -170,4 +170,15 @@
     <string name="call_control_on">پر</string>
     <string name="call_control_off">بند</string>
     <string name="model_configuration">ماډلونه او د API کلیدي ترتیب</string>
+    <string name="call_controls_linked">د نور کال کنټرول تڼۍ کې د سکرین لوستونکي کړنې د تڼۍ لخوا پرانیستل شوي مینو سره سمون لري</string>
+    <string name="call_controls_edit">د تلیفون کنټرولونه ایډیټ کړئ</string>
+    <string name="call_actions_edit">د سکرین ریډر کړنې ایډیټ کړئ</string>
+    <string name="call_menu_edit">د تڼۍ په واسطه پرانیستل شوی مینو ترمیم کړئ</string>
+    <string name="call_command_add">کمانډ اضافه کړئ</string>
+    <string name="call_command_up">پورته لاړ شه</string>
+    <string name="call_command_down">لاندې حرکت وکړئ</string>
+    <string name="call_prepared_message">چمتو شوی پیغام</string>
+    <string name="call_prepared_message_send">چمتو شوی پیغام واستوئ</string>
+
+
 </resources>

@@ -170,4 +170,15 @@
     <string name="call_control_on">Асаалттай</string>
     <string name="call_control_off">Унтраах</string>
     <string name="model_configuration">Загварууд болон API түлхүүрийн тохиргоо</string>
+    <string name="call_controls_linked">Дэлгэц уншигчийн "Дэлгэрэнгүй дуудлагын удирдлага" товчлуурын үйлдэл нь товчлуурын нээсэн цэстэй таарч байна</string>
+    <string name="call_controls_edit">Дуудлагын удирдлагыг засах</string>
+    <string name="call_actions_edit">Дэлгэц уншигчийн үйлдлийг засах</string>
+    <string name="call_menu_edit">Товчлуураар нээгдсэн цэсийг засна уу</string>
+    <string name="call_command_add">Команд нэмэх</string>
+    <string name="call_command_up">Дээш хөдөл</string>
+    <string name="call_command_down">Доош хөдөл</string>
+    <string name="call_prepared_message">Бэлтгэсэн мессеж</string>
+    <string name="call_prepared_message_send">Бэлтгэсэн зурвас илгээх</string>
+
+
 </resources>

@@ -170,4 +170,15 @@
     <string name="call_control_on">Em</string>
     <string name="call_control_off">Desligado</string>
     <string name="model_configuration">Configuração de modelos e chave API</string>
+    <string name="call_controls_linked">As ações do leitor de ecrã no botão Mais controlos de chamada correspondem ao menu aberto pelo botão</string>
+    <string name="call_controls_edit">Editar os controlos de chamada</string>
+    <string name="call_actions_edit">Editar ações do leitor de ecrã</string>
+    <string name="call_menu_edit">Edite o menu aberto pelo botão</string>
+    <string name="call_command_add">Adicionar comando</string>
+    <string name="call_command_up">Subir</string>
+    <string name="call_command_down">Mover para baixo</string>
+    <string name="call_prepared_message">Mensagem preparada</string>
+    <string name="call_prepared_message_send">Enviar mensagem preparada</string>
+
+
 </resources>

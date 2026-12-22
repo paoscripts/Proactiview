@@ -204,3 +204,16 @@
 "call.openai_error" = "Kuskuren OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "An katse GPT-Live.";
 "call.openai_invalid_response" = "GPT-Live ya mayar da martani mara inganci.";
+"call.screen_toggle" = "Juya raba allo";
+"call.echo_toggle" = "Juya ƙarin kariyar amsawa";
+"call.prepared_message" = "Sakon da aka shirya";
+"call.prepared_message_send" = "Aika saƙon da aka shirya";
+"settings.call_controls" = "Ikon kira";
+"settings.call_controls_linked" = "Ayyukan mai karanta allo akan Ƙarin maɓallin sarrafa kira sun dace da menu da maɓallin da aka buɗe";
+"settings.call_controls_edit" = "Shirya sarrafa kira";
+"settings.call_actions_edit" = "Gyara ayyukan mai karanta allo";
+"settings.call_menu_edit" = "Shirya menu da aka buɗe ta maballin";
+"settings.call_command_edit" = "Gyara umarni";
+"settings.call_command_add" = "Ƙara umarni";
+"settings.call_command_up" = "Matsa sama";
+"settings.call_command_down" = "Matsa ƙasa";

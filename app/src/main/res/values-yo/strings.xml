@@ -170,4 +170,15 @@
     <string name="call_control_on">Tan-an</string>
     <string name="call_control_off">Paa</string>
     <string name="model_configuration">Awọn awoṣe ati iṣeto bọtini API</string>
+    <string name="call_controls_linked">Awọn iṣe oluka iboju lori bọtini iṣakoso ipe diẹ sii baramu akojọ aṣayan ti o ṣii nipasẹ bọtini naa</string>
+    <string name="call_controls_edit">Ṣatunkọ awọn idari ipe</string>
+    <string name="call_actions_edit">Ṣatunkọ awọn iṣẹ oluka iboju</string>
+    <string name="call_menu_edit">Ṣatunkọ akojọ aṣayan ti o ṣii nipasẹ bọtini</string>
+    <string name="call_command_add">Fi aṣẹ kun</string>
+    <string name="call_command_up">Gbe soke</string>
+    <string name="call_command_down">Yi lọ si isalẹ</string>
+    <string name="call_prepared_message">Ifiranṣẹ ti o ṣetan</string>
+    <string name="call_prepared_message_send">Firanṣẹ ifiranṣẹ ti a pese silẹ</string>
+
+
 </resources>

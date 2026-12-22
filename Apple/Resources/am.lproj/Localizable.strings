@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ስህተት %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ተቋርጧል።";
 "call.openai_invalid_response" = "GPT-Live ልክ ያልሆነ ምላሽ መለሰ።";
+"call.screen_toggle" = "ማያ ገጽ ማጋራትን ቀያይር";
+"call.echo_toggle" = "ተጨማሪ የማስተጋባት ጥበቃን ቀያይር";
+"call.prepared_message" = "የተዘጋጀ መልእክት";
+"call.prepared_message_send" = "የተዘጋጀ መልእክት ይላኩ።";
+"settings.call_controls" = "የጥሪ መቆጣጠሪያዎች";
+"settings.call_controls_linked" = "የስክሪን አንባቢ ተጨማሪ የጥሪ መቆጣጠሪያዎች አዝራር በአዝራሩ ከተከፈተው ምናሌ ጋር ይዛመዳል";
+"settings.call_controls_edit" = "የጥሪ መቆጣጠሪያዎችን ያርትዑ";
+"settings.call_actions_edit" = "የማያ ገጽ አንባቢ እርምጃዎችን ያርትዑ";
+"settings.call_menu_edit" = "በአዝራሩ የተከፈተውን ሜኑ ያርትዑ";
+"settings.call_command_edit" = "ትዕዛዙን ያርትዑ";
+"settings.call_command_add" = "ትዕዛዝ ጨምር";
+"settings.call_command_up" = "ወደ ላይ ተንቀሳቀስ";
+"settings.call_command_down" = "ወደ ታች ውሰድ";

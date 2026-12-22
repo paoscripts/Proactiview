@@ -204,3 +204,16 @@
 "call.openai_error" = "kosa la OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live imetenganishwa.";
 "call.openai_invalid_response" = "GPT-Live ilileta jibu lisilo sahihi.";
+"call.screen_toggle" = "Geuza kushiriki skrini";
+"call.echo_toggle" = "Geuza ulinzi wa ziada wa mwangwi";
+"call.prepared_message" = "Ujumbe uliotayarishwa";
+"call.prepared_message_send" = "Tuma ujumbe ulioandaliwa";
+"settings.call_controls" = "Vidhibiti vya simu";
+"settings.call_controls_linked" = "Vitendo vya kusoma skrini kwenye kitufe cha Vidhibiti vya simu Zaidi vinalingana na menyu iliyofunguliwa kwa kitufe";
+"settings.call_controls_edit" = "Badilisha vidhibiti vya simu";
+"settings.call_actions_edit" = "Badilisha vitendo vya kisomaji skrini";
+"settings.call_menu_edit" = "Badilisha menyu iliyofunguliwa na kitufe";
+"settings.call_command_edit" = "Badilisha amri";
+"settings.call_command_add" = "Ongeza amri";
+"settings.call_command_up" = "Sogeza juu";
+"settings.call_command_down" = "Sogeza chini";

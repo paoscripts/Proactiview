@@ -170,4 +170,15 @@
     <string name="call_control_on">Vklopljeno</string>
     <string name="call_control_off">Izključeno</string>
     <string name="model_configuration">Modeli in konfiguracija ključa API</string>
+    <string name="call_controls_linked">Dejanja bralnika zaslona na gumbu Več kontrolnikov klicev se ujemajo z menijem, ki ga odpre gumb</string>
+    <string name="call_controls_edit">Urejanje kontrolnikov klicev</string>
+    <string name="call_actions_edit">Urejanje dejanj bralnika zaslona</string>
+    <string name="call_menu_edit">Uredite meni, ki ga odpre gumb</string>
+    <string name="call_command_add">Dodaj ukaz</string>
+    <string name="call_command_up">Premakni se navzgor</string>
+    <string name="call_command_down">Premakni se navzdol</string>
+    <string name="call_prepared_message">Pripravljeno sporočilo</string>
+    <string name="call_prepared_message_send">Pošlji pripravljeno sporočilo</string>
+
+
 </resources>

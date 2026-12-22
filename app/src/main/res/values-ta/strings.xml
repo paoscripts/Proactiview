@@ -170,4 +170,15 @@
     <string name="call_control_on">அன்று</string>
     <string name="call_control_off">ஆஃப்</string>
     <string name="model_configuration">மாதிரிகள் மற்றும் API முக்கிய கட்டமைப்பு</string>
+    <string name="call_controls_linked">மேலும் அழைப்புக் கட்டுப்பாடுகள் பட்டனில் உள்ள ஸ்கிரீன் ரீடர் செயல்கள் பொத்தானால் திறக்கப்பட்ட மெனுவுடன் பொருந்தும்</string>
+    <string name="call_controls_edit">அழைப்புக் கட்டுப்பாடுகளைத் திருத்தவும்</string>
+    <string name="call_actions_edit">ஸ்கிரீன் ரீடர் செயல்களைத் திருத்தவும்</string>
+    <string name="call_menu_edit">பொத்தானால் திறக்கப்பட்ட மெனுவைத் திருத்தவும்</string>
+    <string name="call_command_add">கட்டளையைச் சேர்க்கவும்</string>
+    <string name="call_command_up">மேலே செல்லவும்</string>
+    <string name="call_command_down">கீழே நகர்த்தவும்</string>
+    <string name="call_prepared_message">தயாரிக்கப்பட்ட செய்தி</string>
+    <string name="call_prepared_message_send">தயாரிக்கப்பட்ட செய்தியை அனுப்பவும்</string>
+
+
 </resources>

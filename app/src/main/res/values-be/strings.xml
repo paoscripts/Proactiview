@@ -170,4 +170,15 @@
     <string name="call_control_on">Укл</string>
     <string name="call_control_off">Выкл</string>
     <string name="model_configuration">Мадэлі і канфігурацыя ключа API</string>
+    <string name="call_controls_linked">Дзеянні праграмы чытання з экрана на кнопцы "Дадатковыя элементы кіравання выклікамі" супадаюць з меню, якое адкрываецца кнопкай</string>
+    <string name="call_controls_edit">Рэдагаваць элементы кіравання выклікам</string>
+    <string name="call_actions_edit">Рэдагаваць дзеянні праграмы чытання з экрана</string>
+    <string name="call_menu_edit">Рэдагаваць меню, адкрытае кнопкай</string>
+    <string name="call_command_add">Дадаць каманду</string>
+    <string name="call_command_up">Рухайцеся ўверх</string>
+    <string name="call_command_down">Рухайцеся ўніз</string>
+    <string name="call_prepared_message">Падрыхтаванае паведамленне</string>
+    <string name="call_prepared_message_send">Адправіць падрыхтаванае паведамленне</string>
+
+
 </resources>

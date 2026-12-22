@@ -170,4 +170,15 @@
     <string name="call_control_on">An</string>
     <string name="call_control_off">Messa ord funcziun.</string>
     <string name="model_configuration">Configuraziun dals models e da las clavs API</string>
+    <string name="call_controls_linked">Screen reader actions on the More call controls button match the menu opened by the button</string>
+    <string name="call_controls_edit">Edit call controls</string>
+    <string name="call_actions_edit">Edit screen reader actions</string>
+    <string name="call_menu_edit">Edit the menu opened by the button</string>
+    <string name="call_command_add">Add command</string>
+    <string name="call_command_up">Move up</string>
+    <string name="call_command_down">Move down</string>
+    <string name="call_prepared_message">Prepared message</string>
+    <string name="call_prepared_message_send">Send prepared message</string>
+
+
 </resources>

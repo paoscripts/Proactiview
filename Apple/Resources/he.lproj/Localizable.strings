@@ -204,3 +204,16 @@
 "call.openai_error" = "שגיאת OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live מנותק.";
 "call.openai_invalid_response" = "GPT-Live החזיר תגובה לא חוקית.";
+"call.screen_toggle" = "החלף את שיתוף המסך";
+"call.echo_toggle" = "החלף את הגנת הד נוספת";
+"call.prepared_message" = "הודעה מוכנה";
+"call.prepared_message_send" = "שלח הודעה מוכנה";
+"settings.call_controls" = "בקרות שיחות";
+"settings.call_controls_linked" = "פעולות קורא מסך בלחצן פקדי שיחה נוספים תואמות לתפריט שנפתח על ידי הכפתור";
+"settings.call_controls_edit" = "ערוך פקדי שיחות";
+"settings.call_actions_edit" = "ערוך פעולות של קורא מסך";
+"settings.call_menu_edit" = "ערוך את התפריט שנפתח על ידי הכפתור";
+"settings.call_command_edit" = "ערוך פקודה";
+"settings.call_command_add" = "הוסף פקודה";
+"settings.call_command_up" = "לזוז למעלה";
+"settings.call_command_down" = "לזוז למטה";

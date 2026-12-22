@@ -170,4 +170,15 @@
     <string name="call_control_on">Encès</string>
     <string name="call_control_off">Apagat</string>
     <string name="model_configuration">Models i configuració de claus API</string>
+    <string name="call_controls_linked">Les accions del lector de pantalla al botó Més controls de trucada coincideixen amb el menú obert pel botó</string>
+    <string name="call_controls_edit">Edita els controls de trucada</string>
+    <string name="call_actions_edit">Edita les accions del lector de pantalla</string>
+    <string name="call_menu_edit">Editeu el menú obert amb el botó</string>
+    <string name="call_command_add">Afegeix l\'ordre</string>
+    <string name="call_command_up">Mou cap amunt</string>
+    <string name="call_command_down">Mou cap avall</string>
+    <string name="call_prepared_message">Missatge preparat</string>
+    <string name="call_prepared_message_send">Envia un missatge preparat</string>
+
+
 </resources>

@@ -170,4 +170,15 @@
     <string name="call_control_on">Ჩართულია</string>
     <string name="call_control_off">Გამორთულია</string>
     <string name="model_configuration">მოდელები და API გასაღების კონფიგურაცია</string>
+    <string name="call_controls_linked">ეკრანის წამკითხველის მოქმედებები მეტი ზარის მართვის ღილაკზე ემთხვევა ღილაკით გახსნილ მენიუს</string>
+    <string name="call_controls_edit">ზარის კონტროლის რედაქტირება</string>
+    <string name="call_actions_edit">ეკრანის წამკითხველის მოქმედებების რედაქტირება</string>
+    <string name="call_menu_edit">ღილაკით გახსნილი მენიუს რედაქტირება</string>
+    <string name="call_command_add">დაამატეთ ბრძანება</string>
+    <string name="call_command_up">ზევით გადაადგილება</string>
+    <string name="call_command_down">ქვევით გადაადგილება</string>
+    <string name="call_prepared_message">მომზადებული შეტყობინება</string>
+    <string name="call_prepared_message_send">მომზადებული შეტყობინების გაგზავნა</string>
+
+
 </resources>

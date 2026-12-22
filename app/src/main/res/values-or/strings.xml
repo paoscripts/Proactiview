@@ -170,4 +170,15 @@
     <string name="call_control_on">ଅନ୍</string>
     <string name="call_control_off">ବନ୍ଦ</string>
     <string name="model_configuration">ମଡେଲ ଏବଂ API କି ସଂରଚନା</string>
+    <string name="call_controls_linked">ଅଧିକ କଲ୍ କଣ୍ଟ୍ରୋଲ୍ ବଟନ୍ ଉପରେ ସ୍କ୍ରିନ୍ ରିଡର୍ କ୍ରିୟାଗୁଡ଼ିକ ବଟନ୍ ଦ୍ୱାରା ଖୋଲାଯାଇଥିବା ମେନୁ ସହିତ ମେଳ ଖାଏ |</string>
+    <string name="call_controls_edit">କଲ୍ କଣ୍ଟ୍ରୋଲ୍ ସଂପାଦନ କରନ୍ତୁ |</string>
+    <string name="call_actions_edit">ସ୍କ୍ରିନ୍ ରିଡର୍ କ୍ରିୟା ସଂପାଦନ କରନ୍ତୁ |</string>
+    <string name="call_menu_edit">ବଟନ୍ ଦ୍ୱାରା ଖୋଲାଯାଇଥିବା ମେନୁକୁ ସଂପାଦନ କରନ୍ତୁ |</string>
+    <string name="call_command_add">କମାଣ୍ଡ୍ ଯୋଡନ୍ତୁ |</string>
+    <string name="call_command_up">ଉପରକୁ ଯାଅ |</string>
+    <string name="call_command_down">ତଳକୁ ଯାଅ |</string>
+    <string name="call_prepared_message">ପ୍ରସ୍ତୁତ ବାର୍ତ୍ତା |</string>
+    <string name="call_prepared_message_send">ପ୍ରସ୍ତୁତ ବାର୍ତ୍ତା ପଠାନ୍ତୁ |</string>
+
+
 </resources>

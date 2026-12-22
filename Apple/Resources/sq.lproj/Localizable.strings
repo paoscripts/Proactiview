@@ -204,3 +204,16 @@
 "call.openai_error" = "Gabim OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live u shkëput.";
 "call.openai_invalid_response" = "GPT-Live ktheu një përgjigje të pavlefshme.";
+"call.screen_toggle" = "Ndrysho ndarjen e ekranit";
+"call.echo_toggle" = "Ndrysho mbrojtjen shtesë nga jehona";
+"call.prepared_message" = "Mesazh i përgatitur";
+"call.prepared_message_send" = "Dërgo mesazh të përgatitur";
+"settings.call_controls" = "Kontrollet e thirrjeve";
+"settings.call_controls_linked" = "Veprimet e lexuesit të ekranit në butonin Më shumë kontrolle të thirrjeve përputhen me menynë e hapur nga butoni";
+"settings.call_controls_edit" = "Redakto kontrollet e thirrjeve";
+"settings.call_actions_edit" = "Redakto veprimet e lexuesit të ekranit";
+"settings.call_menu_edit" = "Redaktoni menunë e hapur me butonin";
+"settings.call_command_edit" = "Redakto komandën";
+"settings.call_command_add" = "Shto komandë";
+"settings.call_command_up" = "Lëvizni lart";
+"settings.call_command_down" = "Lëvizni poshtë";

@@ -170,4 +170,15 @@
     <string name="call_control_on">Işlediň</string>
     <string name="call_control_off">Öçürilen</string>
     <string name="model_configuration">Modeller we API açar konfigurasiýasy</string>
+    <string name="call_controls_linked">Has köp jaň dolandyryş dolandyryş düwmesindäki ekran okaýjy hereketleri, düwme bilen açylan menýu bilen gabat gelýär</string>
+    <string name="call_controls_edit">Çagyryş dolandyryşlaryny redaktirläň</string>
+    <string name="call_actions_edit">Ekranyň okaýjysynyň hereketlerini redaktirläň</string>
+    <string name="call_menu_edit">Düwme bilen açylan menýuny redaktirläň</string>
+    <string name="call_command_add">Buýruk goş</string>
+    <string name="call_command_up">Göçüriň</string>
+    <string name="call_command_down">Aşak süýşüriň</string>
+    <string name="call_prepared_message">Taýýar habar</string>
+    <string name="call_prepared_message_send">Taýýar habar iberiň</string>
+
+
 </resources>

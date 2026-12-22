@@ -170,4 +170,15 @@
     <string name="call_control_on">Á</string>
     <string name="call_control_off">Fara</string>
     <string name="model_configuration">Modell og API lykla uppseting</string>
+    <string name="call_controls_linked">Skjálvtalesarahandlingar á knøttinum Fleiri samrøðustýringar passa til valmyndina, sum knøtturin letur upp</string>
+    <string name="call_controls_edit">Rætta samrøðustýringar</string>
+    <string name="call_actions_edit">Rætta skermlesarahandlingar</string>
+    <string name="call_menu_edit">Rætta valmyndina, sum er opnað við knøttinum</string>
+    <string name="call_command_add">Legg skipan til</string>
+    <string name="call_command_up">Flyt upp</string>
+    <string name="call_command_down">Flyt niður</string>
+    <string name="call_prepared_message">Fyrireikað boð</string>
+    <string name="call_prepared_message_send">Send fyrireikað boð</string>
+
+
 </resources>

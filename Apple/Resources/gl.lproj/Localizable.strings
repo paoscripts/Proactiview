@@ -204,3 +204,16 @@
 "call.openai_error" = "Erro OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live desconectado.";
 "call.openai_invalid_response" = "GPT-Live devolveu unha resposta non válida.";
+"call.screen_toggle" = "Activa/desactiva o uso compartido da pantalla";
+"call.echo_toggle" = "Activar/desactivar a protección de eco adicional";
+"call.prepared_message" = "Mensaxe preparada";
+"call.prepared_message_send" = "Enviar mensaxe preparada";
+"settings.call_controls" = "Controis de chamadas";
+"settings.call_controls_linked" = "As accións do lector de pantalla no botón Máis controis de chamada coinciden co menú aberto polo botón";
+"settings.call_controls_edit" = "Editar controis de chamada";
+"settings.call_actions_edit" = "Editar accións do lector de pantalla";
+"settings.call_menu_edit" = "Edita o menú aberto polo botón";
+"settings.call_command_edit" = "Comando de edición";
+"settings.call_command_add" = "Engadir comando";
+"settings.call_command_up" = "Moverse cara arriba";
+"settings.call_command_down" = "Mover cara abaixo";

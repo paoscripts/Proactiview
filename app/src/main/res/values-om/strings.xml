@@ -170,4 +170,15 @@
     <string name="call_control_on">Irra</string>
     <string name="call_control_off">Dhaamsuu</string>
     <string name="model_configuration">Moodeelotaa fi qindeessaa furtuu API</string>
+    <string name="call_controls_linked">Gochoonni dubbisaa iskiriinii qaree To\'annoo waamicha dabalataa irratti menu qaree baname waliin walsimu</string>
+    <string name="call_controls_edit">To\'annoo waamicha gulaali</string>
+    <string name="call_actions_edit">Gochoota dubbisaa iskiriinii gulaali</string>
+    <string name="call_menu_edit">Menuu qareedhaan baname gulaali</string>
+    <string name="call_command_add">Ajaja itti dabali</string>
+    <string name="call_command_up">Ol socho\'aa</string>
+    <string name="call_command_down">Gad bu\'aa</string>
+    <string name="call_prepared_message">Ergaa qophaa\'e</string>
+    <string name="call_prepared_message_send">Ergaa qophaa\'e ergaa</string>
+
+
 </resources>

@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI flater %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live loskeppele.";
 "call.openai_invalid_response" = "GPT-Live joech in ûnjildich antwurd werom.";
+"call.screen_toggle" = "Skeakelje skerm dielen";
+"call.echo_toggle" = "Skeakelje ekstra echo-beskerming";
+"call.prepared_message" = "Tariede berjocht";
+"call.prepared_message_send" = "Stjoer taret berjocht";
+"settings.call_controls" = "Oprop kontrôles";
+"settings.call_controls_linked" = "Skermlêzeraksjes op 'e knop Mear opropkontrôles komme oerien mei it menu iepene troch de knop";
+"settings.call_controls_edit" = "Opropkontrôles bewurkje";
+"settings.call_actions_edit" = "Skermlêzeraksjes bewurkje";
+"settings.call_menu_edit" = "Bewurkje it menu iepene troch de knop";
+"settings.call_command_edit" = "Kommando bewurkje";
+"settings.call_command_add" = "Foegje kommando ta";
+"settings.call_command_up" = "Gean omheech";
+"settings.call_command_down" = "Nei ûnderen";

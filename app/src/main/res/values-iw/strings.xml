@@ -170,4 +170,15 @@
     <string name="call_control_on">עַל</string>
     <string name="call_control_off">כבוי</string>
     <string name="model_configuration">מודלים ותצורת מפתח API</string>
+    <string name="call_controls_linked">פעולות קורא מסך בלחצן פקדי שיחה נוספים תואמות לתפריט שנפתח על ידי הכפתור</string>
+    <string name="call_controls_edit">ערוך פקדי שיחות</string>
+    <string name="call_actions_edit">ערוך פעולות של קורא מסך</string>
+    <string name="call_menu_edit">ערוך את התפריט שנפתח על ידי הכפתור</string>
+    <string name="call_command_add">הוסף פקודה</string>
+    <string name="call_command_up">לזוז למעלה</string>
+    <string name="call_command_down">לזוז למטה</string>
+    <string name="call_prepared_message">הודעה מוכנה</string>
+    <string name="call_prepared_message_send">שלח הודעה מוכנה</string>
+
+
 </resources>

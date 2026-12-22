@@ -170,4 +170,15 @@
     <string name="call_control_on">Yoniq</string>
     <string name="call_control_off">Oʻchirilgan</string>
     <string name="model_configuration">Modellar va API kalit konfiguratsiyasi</string>
+    <string name="call_controls_linked">Qo‘shimcha qo‘ng‘iroqlarni boshqarish tugmasidagi ekranni o‘qish funksiyasi tugma bilan ochilgan menyuga mos keladi</string>
+    <string name="call_controls_edit">Qo\'ng\'iroqlarni boshqarish elementlarini tahrirlash</string>
+    <string name="call_actions_edit">Ekranni o\'qish harakatlarini tahrirlash</string>
+    <string name="call_menu_edit">Tugma orqali ochilgan menyuni tahrirlang</string>
+    <string name="call_command_add">Buyruq qo\'shish</string>
+    <string name="call_command_up">Yuqoriga siljiting</string>
+    <string name="call_command_down">Pastga siljiting</string>
+    <string name="call_prepared_message">Tayyorlangan xabar</string>
+    <string name="call_prepared_message_send">Tayyor xabarni yuboring</string>
+
+
 </resources>

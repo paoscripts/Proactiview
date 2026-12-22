@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI hapa %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live kua momotu.";
 "call.openai_invalid_response" = "I whakahokia mai e GPT-Live he whakautu muhu.";
+"call.screen_toggle" = "Takahuri tiritiri mata";
+"call.echo_toggle" = "Takahurihia etahi atu whakamarumaru paoro";
+"call.prepared_message" = "Karere kua rite";
+"call.prepared_message_send" = "Tukuna he karere kua rite";
+"settings.call_controls" = "Nga mana waea";
+"settings.call_controls_linked" = "Ko nga mahi a te kaipanui mata i runga i te paatene Mana waea atu ki te tahua i whakatuwherahia e te paatene";
+"settings.call_controls_edit" = "Whakatikahia nga mana waea";
+"settings.call_actions_edit" = "Whakatikahia nga mahi panui mata";
+"settings.call_menu_edit" = "Whakatikahia te tahua i whakatuwherahia e te paatene";
+"settings.call_command_edit" = "Whakatika whakahau";
+"settings.call_command_add" = "Tāpiri whakahau";
+"settings.call_command_up" = "Neke ki runga";
+"settings.call_command_down" = "Nuku ki raro";

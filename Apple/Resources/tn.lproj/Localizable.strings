@@ -204,3 +204,16 @@
 "call.openai_error" = "Phoso ya OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live e kgaotswe.";
 "call.openai_invalid_response" = "GPT-Live e busitse karabo e e sa direng.";
+"call.screen_toggle" = "Fetola go abelana sekerini";
+"call.echo_toggle" = "Fetola tshireletso e nngwe ya modumo";
+"call.prepared_message" = "Molaetsa o o baakantsweng";
+"call.prepared_message_send" = "Romela molaetsa o o baakantsweng";
+"settings.call_controls" = "Ditaolo tsa mogala";
+"settings.call_controls_linked" = "Ditiro tsa sebuisi sa sekerini mo konopong ya Ditaolo tse dingwe tsa mogala di tsamaisana le menyu o o butsweng ke konopo";
+"settings.call_controls_edit" = "Tseleganya ditaolo tsa mogala";
+"settings.call_actions_edit" = "Tseleganya ditiro tsa sebuisi sa sekerini";
+"settings.call_menu_edit" = "Tseleganya menyu o o butsweng ka konopo";
+"settings.call_command_edit" = "Tseleganya taelo";
+"settings.call_command_add" = "Tsenya taelo";
+"settings.call_command_up" = "Sutela kwa godimo";
+"settings.call_command_down" = "Sutela kwa tlase";

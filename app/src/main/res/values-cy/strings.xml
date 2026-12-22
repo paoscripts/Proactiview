@@ -170,4 +170,15 @@
     <string name="call_control_on">Ar</string>
     <string name="call_control_off">I ffwrdd</string>
     <string name="model_configuration">Modelau a chyfluniad allwedd API</string>
+    <string name="call_controls_linked">Mae gweithredoedd darllenydd sgrin ar y botwm Mwy o reolaethau galwadau yn cyd-fynd â\'r ddewislen a agorir gan y botwm</string>
+    <string name="call_controls_edit">Golygu rheolyddion galwadau</string>
+    <string name="call_actions_edit">Golygu gweithredoedd darllenydd sgrin</string>
+    <string name="call_menu_edit">Golygwch y ddewislen a agorwyd gan y botwm</string>
+    <string name="call_command_add">Ychwanegu gorchymyn</string>
+    <string name="call_command_up">Symud i fyny</string>
+    <string name="call_command_down">Symud i lawr</string>
+    <string name="call_prepared_message">Neges wedi\'i pharatoi</string>
+    <string name="call_prepared_message_send">Anfonwch neges barod</string>
+
+
 </resources>

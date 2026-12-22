@@ -170,4 +170,15 @@
     <string name="call_control_on">Lampe allumée.</string>
     <string name="call_control_off">Lampe éteinte.</string>
     <string name="model_configuration">Modèles et configuration des clés API</string>
+    <string name="call_controls_linked">Les actions du lecteur d\'écran sur le bouton Plus de contrôles d\'appel correspondent au menu ouvert par le bouton</string>
+    <string name="call_controls_edit">Modifier les contrôles d\'appel</string>
+    <string name="call_actions_edit">Modifier les actions du lecteur d\'écran</string>
+    <string name="call_menu_edit">Editer le menu ouvert par le bouton</string>
+    <string name="call_command_add">Ajouter une commande</string>
+    <string name="call_command_up">Monter</string>
+    <string name="call_command_down">Descendre</string>
+    <string name="call_prepared_message">Message préparé</string>
+    <string name="call_prepared_message_send">Envoyer un message préparé</string>
+
+
 </resources>

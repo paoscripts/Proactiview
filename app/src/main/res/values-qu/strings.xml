@@ -170,4 +170,15 @@
     <string name="call_control_on">On</string>
     <string name="call_control_off">Wañuchisqa</string>
     <string name="model_configuration">Modelokuna chaymanta API llave ruway</string>
+    <string name="call_controls_linked">Pantalla ñawiriq ruwaykuna Aswan waqyay kamachiqkuna ñit\'inapi tupan chay botón kichasqa menú kaqwan</string>
+    <string name="call_controls_edit">Llamada kamachiykunata llamk\'achiy</string>
+    <string name="call_actions_edit">Pantalla ñawiriq ruwaykunata allichay</string>
+    <string name="call_menu_edit">Chay ñit’inawan kichasqa menú nisqapi allichay</string>
+    <string name="call_command_add">Kamachiyta yapay</string>
+    <string name="call_command_up">Wichayman kuyuy</string>
+    <string name="call_command_down">Urayman kuyuy</string>
+    <string name="call_prepared_message">Wakichisqa willakuy</string>
+    <string name="call_prepared_message_send">Wakichisqa willayta apachiy</string>
+
+
 </resources>

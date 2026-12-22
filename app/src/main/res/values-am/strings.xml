@@ -170,4 +170,15 @@
     <string name="call_control_on">በርቷል</string>
     <string name="call_control_off">ጠፍቷል</string>
     <string name="model_configuration">ሞዴሎች እና የኤፒአይ ቁልፍ ውቅር</string>
+    <string name="call_controls_linked">የስክሪን አንባቢ ተጨማሪ የጥሪ መቆጣጠሪያዎች አዝራር በአዝራሩ ከተከፈተው ምናሌ ጋር ይዛመዳል</string>
+    <string name="call_controls_edit">የጥሪ መቆጣጠሪያዎችን ያርትዑ</string>
+    <string name="call_actions_edit">የማያ ገጽ አንባቢ እርምጃዎችን ያርትዑ</string>
+    <string name="call_menu_edit">በአዝራሩ የተከፈተውን ሜኑ ያርትዑ</string>
+    <string name="call_command_add">ትዕዛዝ ጨምር</string>
+    <string name="call_command_up">ወደ ላይ ተንቀሳቀስ</string>
+    <string name="call_command_down">ወደ ታች ውሰድ</string>
+    <string name="call_prepared_message">የተዘጋጀ መልእክት</string>
+    <string name="call_prepared_message_send">የተዘጋጀ መልእክት ይላኩ።</string>
+
+
 </resources>

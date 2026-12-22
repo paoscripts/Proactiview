@@ -170,4 +170,15 @@
     <string name="call_control_on">لائٹ آن ہے۔</string>
     <string name="call_control_off">لائٹ بند ہے۔</string>
     <string name="model_configuration">ماڈلز اور API کلیدی ترتیب</string>
+    <string name="call_controls_linked">مزید کال کنٹرولز بٹن پر اسکرین ریڈر کی کارروائیاں بٹن کے ذریعے کھولے گئے مینو سے ملتی ہیں۔</string>
+    <string name="call_controls_edit">کال کنٹرولز میں ترمیم کریں۔</string>
+    <string name="call_actions_edit">اسکرین ریڈر کے اعمال میں ترمیم کریں۔</string>
+    <string name="call_menu_edit">بٹن کے ذریعہ کھولے گئے مینو میں ترمیم کریں۔</string>
+    <string name="call_command_add">کمانڈ شامل کریں۔</string>
+    <string name="call_command_up">اوپر بڑھیں۔</string>
+    <string name="call_command_down">نیچے کی طرف بڑھیں۔</string>
+    <string name="call_prepared_message">تیار پیغام</string>
+    <string name="call_prepared_message_send">تیار پیغام بھیجیں۔</string>
+
+
 </resources>

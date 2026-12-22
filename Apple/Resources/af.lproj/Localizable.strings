@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI fout %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ontkoppel.";
 "call.openai_invalid_response" = "GPT-Live het 'n ongeldige antwoord teruggestuur.";
+"call.screen_toggle" = "Wissel skermdeling";
+"call.echo_toggle" = "Wissel bykomende eggobeskerming";
+"call.prepared_message" = "Voorbereide boodskap";
+"call.prepared_message_send" = "Stuur voorbereide boodskap";
+"settings.call_controls" = "Oproepkontroles";
+"settings.call_controls_linked" = "Skermleser-handelinge op die Meer oproepkontroles-knoppie pas by die spyskaart wat deur die knoppie oopgemaak word";
+"settings.call_controls_edit" = "Wysig oproepkontroles";
+"settings.call_actions_edit" = "Wysig skermleseraksies";
+"settings.call_menu_edit" = "Wysig die spyskaart wat deur die knoppie oopgemaak word";
+"settings.call_command_edit" = "Wysig opdrag";
+"settings.call_command_add" = "Voeg opdrag by";
+"settings.call_command_up" = "Beweeg op";
+"settings.call_command_down" = "Beweeg af";

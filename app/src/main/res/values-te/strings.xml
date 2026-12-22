@@ -170,4 +170,15 @@
     <string name="call_control_on">ఆన్</string>
     <string name="call_control_off">ఆఫ్</string>
     <string name="model_configuration">మోడల్స్ మరియు API కీ కాన్ఫిగరేషన్</string>
+    <string name="call_controls_linked">మరిన్ని కాల్ నియంత్రణల బటన్‌పై స్క్రీన్ రీడర్ చర్యలు బటన్ ద్వారా తెరిచిన మెనుతో సరిపోలుతాయి</string>
+    <string name="call_controls_edit">కాల్ నియంత్రణలను సవరించండి</string>
+    <string name="call_actions_edit">స్క్రీన్ రీడర్ చర్యలను సవరించండి</string>
+    <string name="call_menu_edit">బటన్ ద్వారా తెరిచిన మెనుని సవరించండి</string>
+    <string name="call_command_add">ఆదేశాన్ని జోడించండి</string>
+    <string name="call_command_up">పైకి కదలండి</string>
+    <string name="call_command_down">క్రిందికి తరలించు</string>
+    <string name="call_prepared_message">సిద్ధం చేసిన సందేశం</string>
+    <string name="call_prepared_message_send">సిద్ధం చేసిన సందేశాన్ని పంపండి</string>
+
+
 </resources>

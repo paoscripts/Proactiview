@@ -204,3 +204,16 @@
 "call.openai_error" = "Памылка OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live адключаны.";
 "call.openai_invalid_response" = "GPT-Live вярнуў няправільны адказ.";
+"call.screen_toggle" = "Пераключыць агульны доступ да экрана";
+"call.echo_toggle" = "Уключыць дадатковую абарону ад рэха";
+"call.prepared_message" = "Падрыхтаванае паведамленне";
+"call.prepared_message_send" = "Адправіць падрыхтаванае паведамленне";
+"settings.call_controls" = "Элементы кіравання званкамі";
+"settings.call_controls_linked" = "Дзеянні праграмы чытання з экрана на кнопцы \"Дадатковыя элементы кіравання выклікамі\" супадаюць з меню, якое адкрываецца кнопкай";
+"settings.call_controls_edit" = "Рэдагаваць элементы кіравання выклікам";
+"settings.call_actions_edit" = "Рэдагаваць дзеянні праграмы чытання з экрана";
+"settings.call_menu_edit" = "Рэдагаваць меню, адкрытае кнопкай";
+"settings.call_command_edit" = "Каманда рэдагавання";
+"settings.call_command_add" = "Дадаць каманду";
+"settings.call_command_up" = "Рухайцеся ўверх";
+"settings.call_command_down" = "Рухайцеся ўніз";

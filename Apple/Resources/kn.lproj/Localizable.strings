@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ದೋಷ %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ.";
 "call.openai_invalid_response" = "GPT-Live ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಿಂತಿರುಗಿಸಿದೆ.";
+"call.screen_toggle" = "ಪರದೆ ಹಂಚಿಕೆಯನ್ನು ಟಾಗಲ್ ಮಾಡಿ";
+"call.echo_toggle" = "ಹೆಚ್ಚುವರಿ ಪ್ರತಿಧ್ವನಿ ರಕ್ಷಣೆಯನ್ನು ಟಾಗಲ್ ಮಾಡಿ";
+"call.prepared_message" = "ಸಿದ್ಧಪಡಿಸಿದ ಸಂದೇಶ";
+"call.prepared_message_send" = "ಸಿದ್ಧಪಡಿಸಿದ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿ";
+"settings.call_controls" = "ಕರೆ ನಿಯಂತ್ರಣಗಳು";
+"settings.call_controls_linked" = "ಇನ್ನಷ್ಟು ಕರೆ ನಿಯಂತ್ರಣಗಳ ಬಟನ್‌ನಲ್ಲಿನ ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಕ್ರಿಯೆಗಳು ಬಟನ್‌ನಿಂದ ತೆರೆಯಲಾದ ಮೆನುಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ";
+"settings.call_controls_edit" = "ಕರೆ ನಿಯಂತ್ರಣಗಳನ್ನು ಸಂಪಾದಿಸಿ";
+"settings.call_actions_edit" = "ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಕ್ರಿಯೆಗಳನ್ನು ಎಡಿಟ್ ಮಾಡಿ";
+"settings.call_menu_edit" = "ಬಟನ್ ಮೂಲಕ ತೆರೆಯಲಾದ ಮೆನುವನ್ನು ಸಂಪಾದಿಸಿ";
+"settings.call_command_edit" = "ಆಜ್ಞೆಯನ್ನು ಸಂಪಾದಿಸಿ";
+"settings.call_command_add" = "ಆಜ್ಞೆಯನ್ನು ಸೇರಿಸಿ";
+"settings.call_command_up" = "ಮೇಲಕ್ಕೆ ಸರಿಸಿ";
+"settings.call_command_down" = "ಕೆಳಗೆ ಸರಿಸಿ";

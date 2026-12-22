@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI xətası %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live əlaqəsi kəsildi.";
 "call.openai_invalid_response" = "GPT-Live yanlış cavab qaytardı.";
+"call.screen_toggle" = "Ekran paylaşımını dəyişin";
+"call.echo_toggle" = "Əlavə əks-səda mühafizəsini dəyişin";
+"call.prepared_message" = "Hazırlanmış mesaj";
+"call.prepared_message_send" = "Hazırlanmış mesaj göndərin";
+"settings.call_controls" = "Zəng nəzarətləri";
+"settings.call_controls_linked" = "Daha çox zəngə nəzarət düyməsindəki ekran oxuyucu hərəkətləri düymənin açdığı menyuya uyğun gəlir";
+"settings.call_controls_edit" = "Zəng nəzarətlərini redaktə edin";
+"settings.call_actions_edit" = "Ekran oxuyucu hərəkətlərini redaktə edin";
+"settings.call_menu_edit" = "Düymə ilə açılan menyunu redaktə edin";
+"settings.call_command_edit" = "Redaktə əmri";
+"settings.call_command_add" = "Komanda əlavə edin";
+"settings.call_command_up" = "Yuxarı hərəkət edin";
+"settings.call_command_down" = "Aşağı hərəkət edin";

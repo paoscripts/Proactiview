@@ -170,4 +170,15 @@
     <string name="call_control_on">Ar</string>
     <string name="call_control_off">As</string>
     <string name="model_configuration">Múnlaí agus cumraíocht eochair API</string>
+    <string name="call_controls_linked">Meaitseálann gníomhartha léitheora scáileáin ar an gcnaipe Tuilleadh rialuithe glaonna an roghchlár a d\'oscail an cnaipe</string>
+    <string name="call_controls_edit">Cuir rialuithe glaonna in eagar</string>
+    <string name="call_actions_edit">Cuir gníomhartha léitheoir scáileáin in eagar</string>
+    <string name="call_menu_edit">Cuir an roghchlár a d\'oscail an cnaipe in eagar</string>
+    <string name="call_command_add">Cuir ordú leis</string>
+    <string name="call_command_up">Bog suas</string>
+    <string name="call_command_down">Bog síos</string>
+    <string name="call_prepared_message">Teachtaireacht ullmhaithe</string>
+    <string name="call_prepared_message_send">Seol teachtaireacht ullmhaithe</string>
+
+
 </resources>

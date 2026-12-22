@@ -170,4 +170,15 @@
     <string name="call_control_on">ચાલુ</string>
     <string name="call_control_off">બંધ</string>
     <string name="model_configuration">મોડલ્સ અને API કી રૂપરેખાંકન</string>
+    <string name="call_controls_linked">વધુ કૉલ નિયંત્રણો બટન પર સ્ક્રીન રીડર ક્રિયાઓ બટન દ્વારા ખોલવામાં આવેલા મેનૂ સાથે મેળ ખાય છે</string>
+    <string name="call_controls_edit">કૉલ નિયંત્રણો સંપાદિત કરો</string>
+    <string name="call_actions_edit">સ્ક્રીન રીડર ક્રિયાઓ સંપાદિત કરો</string>
+    <string name="call_menu_edit">બટન દ્વારા ખોલવામાં આવેલ મેનૂમાં ફેરફાર કરો</string>
+    <string name="call_command_add">આદેશ ઉમેરો</string>
+    <string name="call_command_up">ઉપર ખસેડો</string>
+    <string name="call_command_down">નીચે ખસેડો</string>
+    <string name="call_prepared_message">તૈયાર સંદેશ</string>
+    <string name="call_prepared_message_send">તૈયાર સંદેશ મોકલો</string>
+
+
 </resources>

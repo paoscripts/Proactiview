@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI ikosa %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live yaciwe.";
 "call.openai_invalid_response" = "GPT-Live yasubije igisubizo kitemewe.";
+"call.screen_toggle" = "Hindura kugabana ecran";
+"call.echo_toggle" = "Shyira hejuru kurinda echo";
+"call.prepared_message" = "Ubutumwa bwateguwe";
+"call.prepared_message_send" = "Ohereza ubutumwa bwateguwe";
+"settings.call_controls" = "Igenzura ryo guhamagara";
+"settings.call_controls_linked" = "Mugaragaza ibikorwa byabasomyi kuri bouton ihamagarira kugenzura ihuza menu yafunguwe na buto";
+"settings.call_controls_edit" = "Hindura igenzura ryo guhamagara";
+"settings.call_actions_edit" = "Hindura ibikorwa byabasomyi";
+"settings.call_menu_edit" = "Hindura menu yafunguwe na buto";
+"settings.call_command_edit" = "Hindura itegeko";
+"settings.call_command_add" = "Ongeraho itegeko";
+"settings.call_command_up" = "Zamuka";
+"settings.call_command_down" = "Manuka hepfo";

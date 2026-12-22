@@ -204,3 +204,16 @@
 "call.openai_error" = "Dogoggora OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live addaan cite.";
 "call.openai_invalid_response" = "GPT-Live deebii sirrii hin taane deebiseera.";
+"call.screen_toggle" = "Qoodinsa iskiriinii jijjiiruu";
+"call.echo_toggle" = "Eegumsa sagalee dabalataa jijjiiri";
+"call.prepared_message" = "Ergaa qophaa'e";
+"call.prepared_message_send" = "Ergaa qophaa'e ergaa";
+"settings.call_controls" = "To'annoo bilbilaa";
+"settings.call_controls_linked" = "Gochoonni dubbisaa iskiriinii qaree To'annoo waamicha dabalataa irratti menu qaree baname waliin walsimu";
+"settings.call_controls_edit" = "To'annoo waamicha gulaali";
+"settings.call_actions_edit" = "Gochoota dubbisaa iskiriinii gulaali";
+"settings.call_menu_edit" = "Menuu qareedhaan baname gulaali";
+"settings.call_command_edit" = "Ajaja gulaali";
+"settings.call_command_add" = "Ajaja itti dabali";
+"settings.call_command_up" = "Ol socho'aa";
+"settings.call_command_down" = "Gad bu'aa";

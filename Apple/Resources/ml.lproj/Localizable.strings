@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI പിശക് %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live വിച്ഛേദിച്ചു.";
 "call.openai_invalid_response" = "GPT-Live ഒരു അസാധുവായ പ്രതികരണം നൽകി.";
+"call.screen_toggle" = "സ്‌ക്രീൻ പങ്കിടൽ ടോഗിൾ ചെയ്യുക";
+"call.echo_toggle" = "അധിക എക്കോ സംരക്ഷണം ടോഗിൾ ചെയ്യുക";
+"call.prepared_message" = "തയ്യാറാക്കിയ സന്ദേശം";
+"call.prepared_message_send" = "തയ്യാറാക്കിയ സന്ദേശം അയയ്ക്കുക";
+"settings.call_controls" = "കോൾ നിയന്ത്രണങ്ങൾ";
+"settings.call_controls_linked" = "കൂടുതൽ കോൾ നിയന്ത്രണ ബട്ടണിലെ സ്‌ക്രീൻ റീഡർ പ്രവർത്തനങ്ങൾ ബട്ടൺ തുറക്കുന്ന മെനുവുമായി പൊരുത്തപ്പെടുന്നു";
+"settings.call_controls_edit" = "കോൾ നിയന്ത്രണങ്ങൾ എഡിറ്റ് ചെയ്യുക";
+"settings.call_actions_edit" = "സ്ക്രീൻ റീഡർ പ്രവർത്തനങ്ങൾ എഡിറ്റ് ചെയ്യുക";
+"settings.call_menu_edit" = "ബട്ടൺ തുറക്കുന്ന മെനു എഡിറ്റ് ചെയ്യുക";
+"settings.call_command_edit" = "കമാൻഡ് എഡിറ്റ് ചെയ്യുക";
+"settings.call_command_add" = "കമാൻഡ് ചേർക്കുക";
+"settings.call_command_up" = "മുകളിലേക്ക് നീങ്ങുക";
+"settings.call_command_down" = "താഴേക്ക് നീങ്ങുക";

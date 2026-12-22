@@ -170,4 +170,15 @@
     <string name="call_control_on">Pe</string>
     <string name="call_control_off">Oprit</string>
     <string name="model_configuration">Modele și configurație cheie API</string>
+    <string name="call_controls_linked">Acțiunile cititorului de ecran de pe butonul Mai multe comenzi pentru apeluri se potrivesc cu meniul deschis de butonul</string>
+    <string name="call_controls_edit">Editați comenzile pentru apeluri</string>
+    <string name="call_actions_edit">Editați acțiunile cititorului de ecran</string>
+    <string name="call_menu_edit">Editați meniul deschis de butonul</string>
+    <string name="call_command_add">Adăugați comanda</string>
+    <string name="call_command_up">Mișcă-te în sus</string>
+    <string name="call_command_down">Deplasați-vă în jos</string>
+    <string name="call_prepared_message">Mesaj pregătit</string>
+    <string name="call_prepared_message_send">Trimite mesajul pregătit</string>
+
+
 </resources>

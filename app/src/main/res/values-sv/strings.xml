@@ -170,4 +170,15 @@
     <string name="call_control_on">På</string>
     <string name="call_control_off">Av</string>
     <string name="model_configuration">Modeller och API-nyckelkonfiguration</string>
+    <string name="call_controls_linked">Skärmläsaråtgärder på knappen Fler samtalskontroller matchar menyn som öppnas av knappen</string>
+    <string name="call_controls_edit">Redigera samtalskontroller</string>
+    <string name="call_actions_edit">Redigera skärmläsaråtgärder</string>
+    <string name="call_menu_edit">Redigera menyn som öppnas av knappen</string>
+    <string name="call_command_add">Lägg till kommando</string>
+    <string name="call_command_up">Flytta upp</string>
+    <string name="call_command_down">Flytta ner</string>
+    <string name="call_prepared_message">Förberett meddelande</string>
+    <string name="call_prepared_message_send">Skicka förberett meddelande</string>
+
+
 </resources>

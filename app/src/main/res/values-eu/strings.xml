@@ -170,4 +170,15 @@
     <string name="call_control_on">On</string>
     <string name="call_control_off">Desaktibatuta</string>
     <string name="model_configuration">Ereduak eta API gakoen konfigurazioa</string>
+    <string name="call_controls_linked">Dei-kontrol gehiago botoian pantaila-irakurlearen ekintzak botoiak irekitako menuarekin bat datoz</string>
+    <string name="call_controls_edit">Editatu deien kontrolak</string>
+    <string name="call_actions_edit">Editatu pantaila-irakurlearen ekintzak</string>
+    <string name="call_menu_edit">Editatu botoiak irekitako menua</string>
+    <string name="call_command_add">Gehitu komandoa</string>
+    <string name="call_command_up">Gora</string>
+    <string name="call_command_down">Mugitu behera</string>
+    <string name="call_prepared_message">Prestatutako mezua</string>
+    <string name="call_prepared_message_send">Bidali prestatutako mezua</string>
+
+
 </resources>

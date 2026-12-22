@@ -170,4 +170,15 @@
     <string name="call_control_on">ഓൺ</string>
     <string name="call_control_off">ഓഫ്</string>
     <string name="model_configuration">മോഡലുകളും API കീ കോൺഫിഗറേഷനും</string>
+    <string name="call_controls_linked">കൂടുതൽ കോൾ നിയന്ത്രണ ബട്ടണിലെ സ്‌ക്രീൻ റീഡർ പ്രവർത്തനങ്ങൾ ബട്ടൺ തുറക്കുന്ന മെനുവുമായി പൊരുത്തപ്പെടുന്നു</string>
+    <string name="call_controls_edit">കോൾ നിയന്ത്രണങ്ങൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="call_actions_edit">സ്ക്രീൻ റീഡർ പ്രവർത്തനങ്ങൾ എഡിറ്റ് ചെയ്യുക</string>
+    <string name="call_menu_edit">ബട്ടൺ തുറക്കുന്ന മെനു എഡിറ്റ് ചെയ്യുക</string>
+    <string name="call_command_add">കമാൻഡ് ചേർക്കുക</string>
+    <string name="call_command_up">മുകളിലേക്ക് നീങ്ങുക</string>
+    <string name="call_command_down">താഴേക്ക് നീങ്ങുക</string>
+    <string name="call_prepared_message">തയ്യാറാക്കിയ സന്ദേശം</string>
+    <string name="call_prepared_message_send">തയ്യാറാക്കിയ സന്ദേശം അയയ്ക്കുക</string>
+
+
 </resources>

@@ -170,4 +170,15 @@
     <string name="call_control_on">灯已开启。</string>
     <string name="call_control_off">灯已关闭。</string>
     <string name="model_configuration">型号和 API 密钥配置</string>
+    <string name="call_controls_linked">“更多呼叫控制”按钮上的屏幕阅读器操作与该按钮打开的菜单相匹配</string>
+    <string name="call_controls_edit">编辑通话控制</string>
+    <string name="call_actions_edit">编辑屏幕阅读器操作</string>
+    <string name="call_menu_edit">编辑按钮打开的菜单</string>
+    <string name="call_command_add">添加命令</string>
+    <string name="call_command_up">向上移动</string>
+    <string name="call_command_down">下移</string>
+    <string name="call_prepared_message">准备好的消息</string>
+    <string name="call_prepared_message_send">发送准备好的消息</string>
+
+
 </resources>

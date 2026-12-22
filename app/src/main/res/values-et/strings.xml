@@ -170,4 +170,15 @@
     <string name="call_control_on">Sees</string>
     <string name="call_control_off">Väljas</string>
     <string name="model_configuration">Mudelid ja API võtme konfiguratsioon</string>
+    <string name="call_controls_linked">Ekraanilugeja toimingud nupul Rohkem kõne juhtelemente vastavad nupuga avatud menüüle</string>
+    <string name="call_controls_edit">Muutke kõne juhtelemente</string>
+    <string name="call_actions_edit">Muutke ekraanilugeja toiminguid</string>
+    <string name="call_menu_edit">Redigeerige nupuga avatud menüüd</string>
+    <string name="call_command_add">Lisa käsk</string>
+    <string name="call_command_up">Liigu üles</string>
+    <string name="call_command_down">Liigu alla</string>
+    <string name="call_prepared_message">Ettevalmistatud sõnum</string>
+    <string name="call_prepared_message_send">Saada ettevalmistatud sõnum</string>
+
+
 </resources>

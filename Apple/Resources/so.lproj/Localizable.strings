@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI qalad %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live waa go'ay.";
 "call.openai_invalid_response" = "GPT-Live waxay soo celisay jawaab aan sax ahayn.";
+"call.screen_toggle" = "Beddel wadaagista shaashadda";
+"call.echo_toggle" = "Bedeli ilaalinta dhawaaqa dheeraadka ah";
+"call.prepared_message" = "Fariin la diyaariyay";
+"call.prepared_message_send" = "Dir fariin diyaarsan";
+"settings.call_controls" = "Koontaroolada wacitaanka";
+"settings.call_controls_linked" = "Ficilada akhristaha shaashadda ee badhanka kontaroolada wicitaanka oo badan ayaa u dhigma liiska uu furay badhanka";
+"settings.call_controls_edit" = "Tafatir kontaroolada wacitaanka";
+"settings.call_actions_edit" = "Wax ka beddel ficilka akhristaha shaashadda";
+"settings.call_menu_edit" = "Tafatir liiska uu furay badhanka";
+"settings.call_command_edit" = "Tafatir amarka";
+"settings.call_command_add" = "Ku dar amar";
+"settings.call_command_up" = "Kor u dhaqaaq";
+"settings.call_command_down" = "Hoos u dhaqaaq";

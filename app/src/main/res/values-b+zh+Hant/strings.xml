@@ -170,4 +170,15 @@
     <string name="call_control_on">在</string>
     <string name="call_control_off">離開</string>
     <string name="model_configuration">型號和 API 金鑰配置</string>
+    <string name="call_controls_linked">「更多呼叫控制」按鈕上的螢幕閱讀器操作與該按鈕開啟的選單相符</string>
+    <string name="call_controls_edit">編輯通話控制</string>
+    <string name="call_actions_edit">編輯螢幕閱讀器操作</string>
+    <string name="call_menu_edit">編輯按鈕打開的選單</string>
+    <string name="call_command_add">新增命令</string>
+    <string name="call_command_up">向上移動</string>
+    <string name="call_command_down">下移</string>
+    <string name="call_prepared_message">準備好的消息</string>
+    <string name="call_prepared_message_send">發送準備好的訊息</string>
+
+
 </resources>

@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI အမှား %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live အဆက်အသွယ်ဖြတ်ထားသည်။";
 "call.openai_invalid_response" = "GPT-Live သည် မမှန်ကန်သော တုံ့ပြန်မှုကို ပြန်ပေးခဲ့သည်။";
+"call.screen_toggle" = "မျက်နှာပြင်မျှဝေခြင်းကို ပြောင်းရန်";
+"call.echo_toggle" = "ထပ်ဆင့်ပဲ့တင်သံ အကာအကွယ်ကို ပြောင်းပါ။";
+"call.prepared_message" = "ပြင်ဆင်ထားတဲ့ သတင်းစကား";
+"call.prepared_message_send" = "ပြင်ဆင်ထားသော မက်ဆေ့ခ်ျကို ပေးပို့ပါ။";
+"settings.call_controls" = "ခေါ်ဆိုမှု ထိန်းချုပ်မှုများ";
+"settings.call_controls_linked" = "'နောက်ထပ်ခေါ်ဆိုမှု ထိန်းချုပ်မှု' ခလုတ်ရှိ မျက်နှာပြင်ဖတ်သူ လုပ်ဆောင်ချက်များသည် ခလုတ်မှဖွင့်ထားသော မီနူးနှင့် ကိုက်ညီပါသည်။";
+"settings.call_controls_edit" = "ခေါ်ဆိုမှုထိန်းချုပ်မှုများကို တည်းဖြတ်ပါ။";
+"settings.call_actions_edit" = "မျက်နှာပြင်ဖတ်ခြင်းလုပ်ဆောင်ချက်များကို တည်းဖြတ်ပါ။";
+"settings.call_menu_edit" = "ခလုတ်ဖြင့်ဖွင့်ထားသော မီနူးကို တည်းဖြတ်ပါ။";
+"settings.call_command_edit" = "အမိန့်ကို တည်းဖြတ်ပါ။";
+"settings.call_command_add" = "အမိန့်ကိုထည့်ပါ။";
+"settings.call_command_up" = "အပေါ်ကိုရွှေ့ပါ။";
+"settings.call_command_down" = "အောက်သို့ရွှေ့ပါ။";

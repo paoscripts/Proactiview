@@ -170,4 +170,15 @@
     <string name="call_control_on">Įjungta</string>
     <string name="call_control_off">Išjungta</string>
     <string name="model_configuration">Modeliai ir API rakto konfigūracija</string>
+    <string name="call_controls_linked">Ekrano skaitytuvo veiksmai mygtuke Daugiau skambučių valdiklių atitinka mygtuku atidarytą meniu</string>
+    <string name="call_controls_edit">Redaguoti skambučių valdiklius</string>
+    <string name="call_actions_edit">Redaguoti ekrano skaitytuvo veiksmus</string>
+    <string name="call_menu_edit">Redaguokite mygtuku atidarytą meniu</string>
+    <string name="call_command_add">Pridėti komandą</string>
+    <string name="call_command_up">Judėti aukštyn</string>
+    <string name="call_command_down">Judėti žemyn</string>
+    <string name="call_prepared_message">Paruošta žinutė</string>
+    <string name="call_prepared_message_send">Siųsti paruoštą žinutę</string>
+
+
 </resources>

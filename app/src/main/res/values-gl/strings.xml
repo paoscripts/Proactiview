@@ -170,4 +170,15 @@
     <string name="call_control_on">Activado</string>
     <string name="call_control_off">Desactivado</string>
     <string name="model_configuration">Modelos e configuración da clave API</string>
+    <string name="call_controls_linked">As accións do lector de pantalla no botón Máis controis de chamada coinciden co menú aberto polo botón</string>
+    <string name="call_controls_edit">Editar controis de chamada</string>
+    <string name="call_actions_edit">Editar accións do lector de pantalla</string>
+    <string name="call_menu_edit">Edita o menú aberto polo botón</string>
+    <string name="call_command_add">Engadir comando</string>
+    <string name="call_command_up">Moverse cara arriba</string>
+    <string name="call_command_down">Mover cara abaixo</string>
+    <string name="call_prepared_message">Mensaxe preparada</string>
+    <string name="call_prepared_message_send">Enviar mensaxe preparada</string>
+
+
 </resources>

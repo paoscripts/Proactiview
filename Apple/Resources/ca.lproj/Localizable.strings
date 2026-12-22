@@ -204,3 +204,16 @@
 "call.openai_error" = "Error OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live desconnectat.";
 "call.openai_invalid_response" = "GPT-Live ha retornat una resposta no vàlida.";
+"call.screen_toggle" = "Commuta la compartició de pantalla";
+"call.echo_toggle" = "Commuta la protecció d'eco addicional";
+"call.prepared_message" = "Missatge preparat";
+"call.prepared_message_send" = "Envia un missatge preparat";
+"settings.call_controls" = "Controls de trucada";
+"settings.call_controls_linked" = "Les accions del lector de pantalla al botó Més controls de trucada coincideixen amb el menú obert pel botó";
+"settings.call_controls_edit" = "Edita els controls de trucada";
+"settings.call_actions_edit" = "Edita les accions del lector de pantalla";
+"settings.call_menu_edit" = "Editeu el menú obert amb el botó";
+"settings.call_command_edit" = "Edita l'ordre";
+"settings.call_command_add" = "Afegeix l'ordre";
+"settings.call_command_up" = "Mou cap amunt";
+"settings.call_command_down" = "Mou cap avall";

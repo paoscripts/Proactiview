@@ -170,4 +170,15 @@
     <string name="call_control_on">Επί</string>
     <string name="call_control_off">Μακριά από</string>
     <string name="model_configuration">Μοντέλα και διαμόρφωση κλειδιού API</string>
+    <string name="call_controls_linked">Οι ενέργειες του προγράμματος ανάγνωσης οθόνης στο κουμπί Περισσότερα στοιχεία ελέγχου κλήσεων αντιστοιχούν στο μενού που ανοίγει από το κουμπί</string>
+    <string name="call_controls_edit">Επεξεργασία στοιχείων ελέγχου κλήσεων</string>
+    <string name="call_actions_edit">Επεξεργασία ενεργειών ανάγνωσης οθόνης</string>
+    <string name="call_menu_edit">Επεξεργαστείτε το μενού που ανοίγει με το κουμπί</string>
+    <string name="call_command_add">Προσθήκη εντολής</string>
+    <string name="call_command_up">Μετακινηθείτε προς τα πάνω</string>
+    <string name="call_command_down">Μετακίνηση προς τα κάτω</string>
+    <string name="call_prepared_message">Ετοιμασμένο μήνυμα</string>
+    <string name="call_prepared_message_send">Στείλτε έτοιμο μήνυμα</string>
+
+
 </resources>

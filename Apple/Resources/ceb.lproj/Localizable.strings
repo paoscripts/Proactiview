@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI sayop %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live nadiskonekta.";
 "call.openai_invalid_response" = "Ang GPT-Live mibalik ug dili balido nga tubag.";
+"call.screen_toggle" = "I-toggle ang pagpakigbahin sa screen";
+"call.echo_toggle" = "I-toggle ang dugang nga proteksyon sa echo";
+"call.prepared_message" = "Giandam nga mensahe";
+"call.prepared_message_send" = "Ipadala ang andam nga mensahe";
+"settings.call_controls" = "Mga kontrol sa tawag";
+"settings.call_controls_linked" = "Ang mga aksyon sa screen reader sa More call controls button motakdo sa menu nga giablihan sa button";
+"settings.call_controls_edit" = "I-edit ang mga kontrol sa tawag";
+"settings.call_actions_edit" = "I-edit ang mga aksyon sa screen reader";
+"settings.call_menu_edit" = "I-edit ang menu nga giablihan sa buton";
+"settings.call_command_edit" = "I-edit ang sugo";
+"settings.call_command_add" = "Idugang ang sugo";
+"settings.call_command_up" = "Pagtaas";
+"settings.call_command_down" = "Lihok paubos";

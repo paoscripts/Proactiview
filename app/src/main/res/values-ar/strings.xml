@@ -170,4 +170,15 @@
     <string name="call_control_on">تم تشغيل الضوء.</string>
     <string name="call_control_off">تم إطفاء الضوء.</string>
     <string name="model_configuration">النماذج وتكوين مفتاح API</string>
+    <string name="call_controls_linked">تتطابق إجراءات قارئ الشاشة على زر المزيد من عناصر التحكم في المكالمات مع القائمة المفتوحة بواسطة الزر</string>
+    <string name="call_controls_edit">تحرير عناصر التحكم في المكالمات</string>
+    <string name="call_actions_edit">تحرير إجراءات قارئ الشاشة</string>
+    <string name="call_menu_edit">تحرير القائمة المفتوحة بواسطة الزر</string>
+    <string name="call_command_add">إضافة أمر</string>
+    <string name="call_command_up">تحرك للأعلى</string>
+    <string name="call_command_down">تحرك للأسفل</string>
+    <string name="call_prepared_message">رسالة معدّة</string>
+    <string name="call_prepared_message_send">أرسل رسالة معدة</string>
+
+
 </resources>

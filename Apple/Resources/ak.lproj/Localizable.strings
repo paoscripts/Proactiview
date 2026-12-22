@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI mfomso %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live a wɔatwa mu.";
 "call.openai_invalid_response" = "GPT-Live san de mmuae a ɛnteɛ bae.";
+"call.screen_toggle" = "Toggle screen kyɛfa a wɔde kyɛ";
+"call.echo_toggle" = "Toggle echo ahobammɔ foforo";
+"call.prepared_message" = "Nkrasɛm a wɔasiesie";
+"call.prepared_message_send" = "Fa nkrasɛm a woasiesie no mena";
+"settings.call_controls" = "Frɛ sohwɛ ahorow";
+"settings.call_controls_linked" = "Screen reader nneyɛe a ɛwɔ More call controls button no so no ne menu a button no abue no hyia";
+"settings.call_controls_edit" = "Sesa ɔfrɛ sohwɛ ahorow";
+"settings.call_actions_edit" = "Sesa screen akenkanfo nneyɛe";
+"settings.call_menu_edit" = "Sesa menu a button no bue no";
+"settings.call_command_edit" = "Edit ahyɛde no";
+"settings.call_command_add" = "Fa ahyɛde ka ho";
+"settings.call_command_up" = "Tu kɔ soro";
+"settings.call_command_down" = "Fa wo ho kɔ fam";

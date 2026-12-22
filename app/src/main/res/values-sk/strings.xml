@@ -170,4 +170,15 @@
     <string name="call_control_on">Zapnuté</string>
     <string name="call_control_off">Vypnuté</string>
     <string name="model_configuration">Modely a konfigurácia kľúča API</string>
+    <string name="call_controls_linked">Akcie čítačky obrazovky na tlačidle Viac ovládacích prvkov hovoru zodpovedajú ponuke otvorenej tlačidlom</string>
+    <string name="call_controls_edit">Upravte ovládacie prvky hovorov</string>
+    <string name="call_actions_edit">Upraviť akcie čítačky obrazovky</string>
+    <string name="call_menu_edit">Upravte ponuku otvorenú tlačidlom</string>
+    <string name="call_command_add">Pridať príkaz</string>
+    <string name="call_command_up">Posunúť sa hore</string>
+    <string name="call_command_down">Presuňte sa nadol</string>
+    <string name="call_prepared_message">Pripravená správa</string>
+    <string name="call_prepared_message_send">Odoslať pripravenú správu</string>
+
+
 </resources>

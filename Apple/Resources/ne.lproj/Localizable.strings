@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI त्रुटि %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live विच्छेद भयो।";
 "call.openai_invalid_response" = "GPT-Live ले एउटा अवैध प्रतिक्रिया फर्कायो।";
+"call.screen_toggle" = "स्क्रिन साझेदारी टगल गर्नुहोस्";
+"call.echo_toggle" = "अतिरिक्त इको सुरक्षा टगल गर्नुहोस्";
+"call.prepared_message" = "तयार सन्देश";
+"call.prepared_message_send" = "तयार सन्देश पठाउनुहोस्";
+"settings.call_controls" = "कल नियन्त्रणहरू";
+"settings.call_controls_linked" = "थप कल नियन्त्रण बटनमा स्क्रिन रिडर कार्यहरू बटनद्वारा खोलिएको मेनुसँग मेल खान्छ";
+"settings.call_controls_edit" = "कल नियन्त्रणहरू सम्पादन गर्नुहोस्";
+"settings.call_actions_edit" = "स्क्रिन रिडर कार्यहरू सम्पादन गर्नुहोस्";
+"settings.call_menu_edit" = "बटन द्वारा खोलिएको मेनु सम्पादन गर्नुहोस्";
+"settings.call_command_edit" = "आदेश सम्पादन गर्नुहोस्";
+"settings.call_command_add" = "आदेश थप्नुहोस्";
+"settings.call_command_up" = "माथि सार्नुहोस्";
+"settings.call_command_down" = "तल सार्नुहोस्";

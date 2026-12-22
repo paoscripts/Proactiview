@@ -1,5 +1,23 @@
 import Foundation
 
+enum CallControlCommand: String, Codable, CaseIterable, Identifiable, Sendable {
+    case photo, flashlight, screen, message, preparedMessage, model, echoProtection
+
+    var id: String { rawValue }
+
+    static var platformCommands: [Self] {
+        #if os(macOS)
+        [.photo, .flashlight, .screen, .message, .preparedMessage, .model, .echoProtection]
+        #else
+        [.photo, .flashlight, .message, .preparedMessage, .model, .echoProtection]
+        #endif
+    }
+
+    static var defaultCommands: [Self] {
+        platformCommands.filter { $0 != .preparedMessage }
+    }
+}
+
 struct AppSettings: Codable, Equatable, Sendable {
     static let supportedLanguageCodes = [
         "af", "ak", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "ceb", "cs", "cy", "da", "de",
@@ -59,6 +77,10 @@ struct AppSettings: Codable, Equatable, Sendable {
     var secondCallShortcut = IOSCallShortcutAction.end
     var firstCallShortcutMessage = ""
     var secondCallShortcutMessage = ""
+    var callControlListsLinked = true
+    var callControlMenuCommands = CallControlCommand.defaultCommands
+    var callControlActionCommands = CallControlCommand.defaultCommands
+    var callControlPreparedMessage = ""
 
     static let availableVoices = [
         "", "Aoede", "Charon", "Fenrir", "Kore", "Leda", "Orus", "Puck", "Zephyr"
@@ -74,6 +96,7 @@ struct AppSettings: Codable, Equatable, Sendable {
         case liveProvider, openAiVoice, openAiSystemInstruction, allowOpenAiSearch, openAiSearchDefaultMigrated,
              welcomeCompleted
         case firstCallShortcut, secondCallShortcut, firstCallShortcutMessage, secondCallShortcutMessage
+        case callControlListsLinked, callControlMenuCommands, callControlActionCommands, callControlPreparedMessage
     }
 
     init() {
@@ -118,6 +141,22 @@ struct AppSettings: Codable, Equatable, Sendable {
         secondCallShortcut = (try? values.decode(IOSCallShortcutAction.self, forKey: .secondCallShortcut)) ?? .end
         firstCallShortcutMessage = try values.decodeIfPresent(String.self, forKey: .firstCallShortcutMessage) ?? ""
         secondCallShortcutMessage = try values.decodeIfPresent(String.self, forKey: .secondCallShortcutMessage) ?? ""
+        callControlListsLinked = try values.decodeIfPresent(Bool.self, forKey: .callControlListsLinked) ?? true
+        callControlMenuCommands = Self.normalizedCommands(
+            try values.decodeIfPresent([CallControlCommand].self, forKey: .callControlMenuCommands)
+        )
+        callControlActionCommands = Self.normalizedCommands(
+            try values.decodeIfPresent([CallControlCommand].self, forKey: .callControlActionCommands)
+        )
+        callControlPreparedMessage = try values.decodeIfPresent(String.self, forKey: .callControlPreparedMessage) ?? ""
+    }
+
+    private static func normalizedCommands(_ commands: [CallControlCommand]?) -> [CallControlCommand] {
+        let allowed = Set(CallControlCommand.platformCommands)
+        let unique = (commands ?? CallControlCommand.defaultCommands).reduce(into: [CallControlCommand]()) {
+            if allowed.contains($1), !$0.contains($1) { $0.append($1) }
+        }
+        return unique
     }
 }
 

@@ -204,3 +204,16 @@
 "call.openai_error" = "Gwall OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live datgysylltu.";
 "call.openai_invalid_response" = "Dychwelodd GPT-Live ymateb annilys.";
+"call.screen_toggle" = "Toglo rhannu sgrin";
+"call.echo_toggle" = "Toggle amddiffyniad adlais ychwanegol";
+"call.prepared_message" = "Neges wedi'i pharatoi";
+"call.prepared_message_send" = "Anfonwch neges barod";
+"settings.call_controls" = "Rheolaethau galwadau";
+"settings.call_controls_linked" = "Mae gweithredoedd darllenydd sgrin ar y botwm Mwy o reolaethau galwadau yn cyd-fynd â'r ddewislen a agorir gan y botwm";
+"settings.call_controls_edit" = "Golygu rheolyddion galwadau";
+"settings.call_actions_edit" = "Golygu gweithredoedd darllenydd sgrin";
+"settings.call_menu_edit" = "Golygwch y ddewislen a agorwyd gan y botwm";
+"settings.call_command_edit" = "Golygu gorchymyn";
+"settings.call_command_add" = "Ychwanegu gorchymyn";
+"settings.call_command_up" = "Symud i fyny";
+"settings.call_command_down" = "Symud i lawr";

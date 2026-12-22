@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI klaida %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live atjungtas.";
 "call.openai_invalid_response" = "GPT-Live pateikė neteisingą atsakymą.";
+"call.screen_toggle" = "Perjungti ekrano bendrinimą";
+"call.echo_toggle" = "Įjunkite papildomą apsaugą nuo aido";
+"call.prepared_message" = "Paruošta žinutė";
+"call.prepared_message_send" = "Siųsti paruoštą žinutę";
+"settings.call_controls" = "Skambučių valdikliai";
+"settings.call_controls_linked" = "Ekrano skaitytuvo veiksmai mygtuke Daugiau skambučių valdiklių atitinka mygtuku atidarytą meniu";
+"settings.call_controls_edit" = "Redaguoti skambučių valdiklius";
+"settings.call_actions_edit" = "Redaguoti ekrano skaitytuvo veiksmus";
+"settings.call_menu_edit" = "Redaguokite mygtuku atidarytą meniu";
+"settings.call_command_edit" = "Redaguoti komandą";
+"settings.call_command_add" = "Pridėti komandą";
+"settings.call_command_up" = "Judėti aukštyn";
+"settings.call_command_down" = "Judėti žemyn";

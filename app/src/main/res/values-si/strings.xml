@@ -170,4 +170,15 @@
     <string name="call_control_on">ක්‍රියාත්මකයි</string>
     <string name="call_control_off">අක්රියයි</string>
     <string name="model_configuration">ආකෘති සහ API යතුරු වින්‍යාසය</string>
+    <string name="call_controls_linked">තවත් ඇමතුම් පාලන බොත්තම මත ඇති තිර කියවනය ක්‍රියා බොත්තම මඟින් විවෘත කරන ලද මෙනුවට ගැලපේ</string>
+    <string name="call_controls_edit">ඇමතුම් පාලන සංස්කරණය කරන්න</string>
+    <string name="call_actions_edit">තිර කියවනය ක්‍රියා සංස්කරණය කරන්න</string>
+    <string name="call_menu_edit">බොත්තම මඟින් විවෘත කරන ලද මෙනුව සංස්කරණය කරන්න</string>
+    <string name="call_command_add">විධානය එක් කරන්න</string>
+    <string name="call_command_up">ඉහළට ගමන් කරන්න</string>
+    <string name="call_command_down">පහළට ගමන් කරන්න</string>
+    <string name="call_prepared_message">සූදානම් කළ පණිවිඩය</string>
+    <string name="call_prepared_message_send">සූදානම් කළ පණිවිඩයක් යවන්න</string>
+
+
 </resources>

@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI შეცდომა %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live გათიშულია.";
 "call.openai_invalid_response" = "GPT-Live-მა დააბრუნა არასწორი პასუხი.";
+"call.screen_toggle" = "ეკრანის გაზიარების გადართვა";
+"call.echo_toggle" = "ჩართეთ დამატებითი ექოს დაცვა";
+"call.prepared_message" = "მომზადებული შეტყობინება";
+"call.prepared_message_send" = "მომზადებული შეტყობინების გაგზავნა";
+"settings.call_controls" = "ზარის კონტროლი";
+"settings.call_controls_linked" = "ეკრანის წამკითხველის მოქმედებები მეტი ზარის მართვის ღილაკზე ემთხვევა ღილაკით გახსნილ მენიუს";
+"settings.call_controls_edit" = "ზარის კონტროლის რედაქტირება";
+"settings.call_actions_edit" = "ეკრანის წამკითხველის მოქმედებების რედაქტირება";
+"settings.call_menu_edit" = "ღილაკით გახსნილი მენიუს რედაქტირება";
+"settings.call_command_edit" = "რედაქტირების ბრძანება";
+"settings.call_command_add" = "დაამატეთ ბრძანება";
+"settings.call_command_up" = "ზევით გადაადგილება";
+"settings.call_command_down" = "ქვევით გადაადგილება";

@@ -170,4 +170,15 @@
     <string name="call_control_on">Na</string>
     <string name="call_control_off">Vypnuto</string>
     <string name="model_configuration">Modely a konfigurace klíče API</string>
+    <string name="call_controls_linked">Akce čtečky obrazovky na tlačítku Další ovládací prvky hovoru odpovídají nabídce otevřené tímto tlačítkem</string>
+    <string name="call_controls_edit">Upravit ovládací prvky hovorů</string>
+    <string name="call_actions_edit">Upravit akce čtečky obrazovky</string>
+    <string name="call_menu_edit">Upravte nabídku otevřenou tlačítkem</string>
+    <string name="call_command_add">Přidat příkaz</string>
+    <string name="call_command_up">Posuňte se nahoru</string>
+    <string name="call_command_down">Posuňte se dolů</string>
+    <string name="call_prepared_message">Připravená zpráva</string>
+    <string name="call_prepared_message_send">Odeslat připravenou zprávu</string>
+
+
 </resources>

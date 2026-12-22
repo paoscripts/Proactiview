@@ -170,4 +170,15 @@
     <string name="call_control_on">Kunna</string>
     <string name="call_control_off">Kashe</string>
     <string name="model_configuration">Samfura da saitin maɓallin API</string>
+    <string name="call_controls_linked">Ayyukan mai karanta allo akan Ƙarin maɓallin sarrafa kira sun dace da menu da maɓallin da aka buɗe</string>
+    <string name="call_controls_edit">Shirya sarrafa kira</string>
+    <string name="call_actions_edit">Gyara ayyukan mai karanta allo</string>
+    <string name="call_menu_edit">Shirya menu da aka buɗe ta maballin</string>
+    <string name="call_command_add">Ƙara umarni</string>
+    <string name="call_command_up">Matsa sama</string>
+    <string name="call_command_down">Matsa ƙasa</string>
+    <string name="call_prepared_message">Sakon da aka shirya</string>
+    <string name="call_prepared_message_send">Aika saƙon da aka shirya</string>
+
+
 </resources>

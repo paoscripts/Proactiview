@@ -204,3 +204,16 @@
 "call.openai_error" = "Lỗi OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live bị ngắt kết nối.";
 "call.openai_invalid_response" = "GPT-Live trả về phản hồi không hợp lệ.";
+"call.screen_toggle" = "Chuyển đổi chia sẻ màn hình";
+"call.echo_toggle" = "Chuyển đổi tính năng bảo vệ tiếng vang bổ sung";
+"call.prepared_message" = "Tin nhắn đã chuẩn bị";
+"call.prepared_message_send" = "Gửi tin nhắn đã chuẩn bị";
+"settings.call_controls" = "Điều khiển cuộc gọi";
+"settings.call_controls_linked" = "Các tác vụ của trình đọc màn hình trên nút Điều khiển cuộc gọi khác khớp với menu được mở bằng nút này";
+"settings.call_controls_edit" = "Chỉnh sửa điều khiển cuộc gọi";
+"settings.call_actions_edit" = "Chỉnh sửa hành động của trình đọc màn hình";
+"settings.call_menu_edit" = "Chỉnh sửa menu mở bằng nút";
+"settings.call_command_edit" = "Chỉnh sửa lệnh";
+"settings.call_command_add" = "Thêm lệnh";
+"settings.call_command_up" = "Di chuyển lên";
+"settings.call_command_down" = "Di chuyển xuống";

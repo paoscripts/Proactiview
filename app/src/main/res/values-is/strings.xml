@@ -170,4 +170,15 @@
     <string name="call_control_on">Á</string>
     <string name="call_control_off">Slökkt</string>
     <string name="model_configuration">Líkön og API lykilstillingar</string>
+    <string name="call_controls_linked">Skjálesaraaðgerðir á hnappinum Fleiri símtalastýringar passa við valmyndina sem hnappurinn opnar</string>
+    <string name="call_controls_edit">Breyta símtalastýringum</string>
+    <string name="call_actions_edit">Breyttu aðgerðum skjálesara</string>
+    <string name="call_menu_edit">Breyttu valmyndinni sem opnuð er með hnappinum</string>
+    <string name="call_command_add">Bæta við skipun</string>
+    <string name="call_command_up">Færðu þig upp</string>
+    <string name="call_command_down">Færðu þig niður</string>
+    <string name="call_prepared_message">Tilbúin skilaboð</string>
+    <string name="call_prepared_message_send">Sendu tilbúin skilaboð</string>
+
+
 </resources>

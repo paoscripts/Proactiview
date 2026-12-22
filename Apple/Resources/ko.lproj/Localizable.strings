@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI 오류 %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live 연결이 끊어졌습니다.";
 "call.openai_invalid_response" = "GPT-Live가 잘못된 응답을 반환했습니다.";
+"call.screen_toggle" = "화면 공유 전환";
+"call.echo_toggle" = "추가 에코 보호 전환";
+"call.prepared_message" = "준비된 메시지";
+"call.prepared_message_send" = "준비된 메시지 보내기";
+"settings.call_controls" = "통화 제어";
+"settings.call_controls_linked" = "추가 통화 제어 버튼의 화면 리더 작업은 버튼으로 열리는 메뉴와 일치합니다.";
+"settings.call_controls_edit" = "통화 제어 수정";
+"settings.call_actions_edit" = "스크린 리더 작업 편집";
+"settings.call_menu_edit" = "버튼으로 열리는 메뉴 편집";
+"settings.call_command_edit" = "편집 명령";
+"settings.call_command_add" = "명령 추가";
+"settings.call_command_up" = "위로 이동";
+"settings.call_command_down" = "아래로 이동";

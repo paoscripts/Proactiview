@@ -204,3 +204,16 @@
 "call.openai_error" = "Σφάλμα OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "Το GPT-Live αποσυνδέθηκε.";
 "call.openai_invalid_response" = "Το GPT-Live επέστρεψε μια μη έγκυρη απάντηση.";
+"call.screen_toggle" = "Εναλλαγή κοινής χρήσης οθόνης";
+"call.echo_toggle" = "Εναλλαγή πρόσθετης προστασίας ηχούς";
+"call.prepared_message" = "Ετοιμασμένο μήνυμα";
+"call.prepared_message_send" = "Στείλτε έτοιμο μήνυμα";
+"settings.call_controls" = "Χειριστήρια κλήσεων";
+"settings.call_controls_linked" = "Οι ενέργειες του προγράμματος ανάγνωσης οθόνης στο κουμπί Περισσότερα στοιχεία ελέγχου κλήσεων αντιστοιχούν στο μενού που ανοίγει από το κουμπί";
+"settings.call_controls_edit" = "Επεξεργασία στοιχείων ελέγχου κλήσεων";
+"settings.call_actions_edit" = "Επεξεργασία ενεργειών ανάγνωσης οθόνης";
+"settings.call_menu_edit" = "Επεξεργαστείτε το μενού που ανοίγει με το κουμπί";
+"settings.call_command_edit" = "Εντολή επεξεργασίας";
+"settings.call_command_add" = "Προσθήκη εντολής";
+"settings.call_command_up" = "Μετακινηθείτε προς τα πάνω";
+"settings.call_command_down" = "Μετακίνηση προς τα κάτω";

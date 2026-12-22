@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI-virhe %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live irrotettu.";
 "call.openai_invalid_response" = "GPT-Live palautti virheellisen vastauksen.";
+"call.screen_toggle" = "Näytön jakaminen päälle/pois";
+"call.echo_toggle" = "Kytke ylimääräinen kaikusuojaus päälle";
+"call.prepared_message" = "Valmis viesti";
+"call.prepared_message_send" = "Lähetä valmis viesti";
+"settings.call_controls" = "Puhelun säätimet";
+"settings.call_controls_linked" = "Näytönlukijan toiminnot Lisää puhelunhallintaa -painikkeella vastaavat painikkeella avattua valikkoa";
+"settings.call_controls_edit" = "Muokkaa puhelusäätimiä";
+"settings.call_actions_edit" = "Muokkaa näytönlukuohjelman toimintoja";
+"settings.call_menu_edit" = "Muokkaa painikkeella avattua valikkoa";
+"settings.call_command_edit" = "Muokkaa komentoa";
+"settings.call_command_add" = "Lisää komento";
+"settings.call_command_up" = "Siirrä ylös";
+"settings.call_command_down" = "Siirry alas";

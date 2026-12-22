@@ -170,4 +170,15 @@
     <string name="call_control_on">TRÊN</string>
     <string name="call_control_off">Tắt</string>
     <string name="model_configuration">Cấu hình mô hình và khóa API</string>
+    <string name="call_controls_linked">Các tác vụ của trình đọc màn hình trên nút Điều khiển cuộc gọi khác khớp với menu được mở bằng nút này</string>
+    <string name="call_controls_edit">Chỉnh sửa điều khiển cuộc gọi</string>
+    <string name="call_actions_edit">Chỉnh sửa hành động của trình đọc màn hình</string>
+    <string name="call_menu_edit">Chỉnh sửa menu mở bằng nút</string>
+    <string name="call_command_add">Thêm lệnh</string>
+    <string name="call_command_up">Di chuyển lên</string>
+    <string name="call_command_down">Di chuyển xuống</string>
+    <string name="call_prepared_message">Tin nhắn đã chuẩn bị</string>
+    <string name="call_prepared_message_send">Gửi tin nhắn đã chuẩn bị</string>
+
+
 </resources>

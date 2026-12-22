@@ -204,3 +204,16 @@
 "call.openai_error" = "Ralat OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live terputus sambungan.";
 "call.openai_invalid_response" = "GPT-Live mengembalikan respons yang tidak sah.";
+"call.screen_toggle" = "Togol perkongsian skrin";
+"call.echo_toggle" = "Togol perlindungan gema tambahan";
+"call.prepared_message" = "Mesej yang disediakan";
+"call.prepared_message_send" = "Hantar mesej yang disediakan";
+"settings.call_controls" = "Kawalan panggilan";
+"settings.call_controls_linked" = "Tindakan pembaca skrin pada butang Lagi kawalan panggilan sepadan dengan menu yang dibuka oleh butang";
+"settings.call_controls_edit" = "Edit kawalan panggilan";
+"settings.call_actions_edit" = "Edit tindakan pembaca skrin";
+"settings.call_menu_edit" = "Edit menu yang dibuka dengan butang";
+"settings.call_command_edit" = "Edit arahan";
+"settings.call_command_add" = "Tambah arahan";
+"settings.call_command_up" = "Bergerak ke atas";
+"settings.call_command_down" = "Bergerak ke bawah";

@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI feilur %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live er slitið.";
 "call.openai_invalid_response" = "GPT-Live gav eitt ógyldugt svar aftur.";
+"call.screen_toggle" = "Skift skermdeiling";
+"call.echo_toggle" = "Skift eyka ekkoverju";
+"call.prepared_message" = "Fyrireikað boð";
+"call.prepared_message_send" = "Send fyrireikað boð";
+"settings.call_controls" = "Samrøðustýring";
+"settings.call_controls_linked" = "Skjálvtalesarahandlingar á knøttinum Fleiri samrøðustýringar passa til valmyndina, sum knøtturin letur upp";
+"settings.call_controls_edit" = "Rætta samrøðustýringar";
+"settings.call_actions_edit" = "Rætta skermlesarahandlingar";
+"settings.call_menu_edit" = "Rætta valmyndina, sum er opnað við knøttinum";
+"settings.call_command_edit" = "Rætta skipan";
+"settings.call_command_add" = "Legg skipan til";
+"settings.call_command_up" = "Flyt upp";
+"settings.call_command_down" = "Flyt niður";

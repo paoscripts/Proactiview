@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI pantasqa %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live t'inkisqa.";
 "call.openai_invalid_response" = "GPT-Live mana allin kutichiyta kutichirqan.";
+"call.screen_toggle" = "Pantalla rakinakuyta tikray";
+"call.echo_toggle" = "Huk eco hark'ayta tikray";
+"call.prepared_message" = "Wakichisqa willakuy";
+"call.prepared_message_send" = "Wakichisqa willayta apachiy";
+"settings.call_controls" = "Llamada controles nisqakuna";
+"settings.call_controls_linked" = "Pantalla ñawiriq ruwaykuna Aswan waqyay kamachiqkuna ñit'inapi tupan chay botón kichasqa menú kaqwan";
+"settings.call_controls_edit" = "Llamada kamachiykunata llamk'achiy";
+"settings.call_actions_edit" = "Pantalla ñawiriq ruwaykunata allichay";
+"settings.call_menu_edit" = "Chay ñit’inawan kichasqa menú nisqapi allichay";
+"settings.call_command_edit" = "Llamk'apuy kamachiy";
+"settings.call_command_add" = "Kamachiyta yapay";
+"settings.call_command_up" = "Wichayman kuyuy";
+"settings.call_command_down" = "Urayman kuyuy";

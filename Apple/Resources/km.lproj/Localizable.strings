@@ -204,3 +204,16 @@
 "call.openai_error" = "កំហុស OpenAI %1$@៖ %2$@";
 "call.openai_disconnected" = "GPT-Live ត្រូវបានផ្តាច់។";
 "call.openai_invalid_response" = "GPT-Live ត្រឡប់ការឆ្លើយតបមិនត្រឹមត្រូវ។";
+"call.screen_toggle" = "បិទ/បើកការចែករំលែកអេក្រង់";
+"call.echo_toggle" = "បិទបើកការការពារអេកូបន្ថែម";
+"call.prepared_message" = "សារដែលបានរៀបចំ";
+"call.prepared_message_send" = "ផ្ញើសារដែលបានរៀបចំ";
+"settings.call_controls" = "ការគ្រប់គ្រងការហៅទូរសព្ទ";
+"settings.call_controls_linked" = "សកម្មភាពកម្មវិធីអានអេក្រង់នៅលើប៊ូតុង ការគ្រប់គ្រងការហៅបន្ថែម ត្រូវគ្នានឹងម៉ឺនុយដែលបើកដោយប៊ូតុង";
+"settings.call_controls_edit" = "កែសម្រួលការគ្រប់គ្រងការហៅទូរសព្ទ";
+"settings.call_actions_edit" = "កែសម្រួលសកម្មភាពកម្មវិធីអានអេក្រង់";
+"settings.call_menu_edit" = "កែសម្រួលម៉ឺនុយដែលបើកដោយប៊ូតុង";
+"settings.call_command_edit" = "កែសម្រួលពាក្យបញ្ជា";
+"settings.call_command_add" = "បន្ថែមពាក្យបញ្ជា";
+"settings.call_command_up" = "ផ្លាស់ទីឡើងលើ";
+"settings.call_command_down" = "ផ្លាស់ទីចុះក្រោម";

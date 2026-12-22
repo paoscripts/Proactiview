@@ -170,4 +170,15 @@
     <string name="call_control_on">Hidup</string>
     <string name="call_control_off">Mati</string>
     <string name="model_configuration">Model dan konfigurasi kunci API</string>
+    <string name="call_controls_linked">Tindakan pembaca skrin pada butang Lagi kawalan panggilan sepadan dengan menu yang dibuka oleh butang</string>
+    <string name="call_controls_edit">Edit kawalan panggilan</string>
+    <string name="call_actions_edit">Edit tindakan pembaca skrin</string>
+    <string name="call_menu_edit">Edit menu yang dibuka dengan butang</string>
+    <string name="call_command_add">Tambah arahan</string>
+    <string name="call_command_up">Bergerak ke atas</string>
+    <string name="call_command_down">Bergerak ke bawah</string>
+    <string name="call_prepared_message">Mesej yang disediakan</string>
+    <string name="call_prepared_message_send">Hantar mesej yang disediakan</string>
+
+
 </resources>

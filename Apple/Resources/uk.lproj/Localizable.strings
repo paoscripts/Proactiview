@@ -204,3 +204,16 @@
 "call.openai_error" = "Помилка OpenAI %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live відключено.";
 "call.openai_invalid_response" = "GPT-Live повернув недійсну відповідь.";
+"call.screen_toggle" = "Увімкнути спільний доступ до екрана";
+"call.echo_toggle" = "Увімкнути додатковий захист від відлуння";
+"call.prepared_message" = "Підготовлене повідомлення";
+"call.prepared_message_send" = "Надіслати підготовлене повідомлення";
+"settings.call_controls" = "Елементи управління дзвінками";
+"settings.call_controls_linked" = "Дії програми зчитування з екрана на кнопці Більше елементів керування викликом відповідають меню, яке відкривається цією кнопкою";
+"settings.call_controls_edit" = "Редагувати елементи керування дзвінками";
+"settings.call_actions_edit" = "Редагувати дії програми зчитування з екрана";
+"settings.call_menu_edit" = "Відредагуйте меню, відкрите кнопкою";
+"settings.call_command_edit" = "Команда редагування";
+"settings.call_command_add" = "Додати команду";
+"settings.call_command_up" = "Рухатися вгору";
+"settings.call_command_down" = "Рухатися вниз";

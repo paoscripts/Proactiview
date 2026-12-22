@@ -519,23 +519,55 @@ private struct CallView: View {
 
     @ViewBuilder
     private var callControlAccessibilityActions: some View {
-        Button(L("call.photo")) {
+        ForEach(accessibilityCommands) { command in
+            accessibilityAction(command)
+        }
+    }
+
+    private var accessibilityCommands: [CallControlCommand] {
+        model.settings.callControlListsLinked
+            ? model.settings.callControlMenuCommands
+            : model.settings.callControlActionCommands
+    }
+
+    @ViewBuilder
+    private func accessibilityAction(_ command: CallControlCommand) -> some View {
+        switch command {
+        case .photo:
+            Button(L("call.photo")) {
             if model.isCameraEnabled && !model.isSavingPhoto {
                 Task { await model.takePhoto() }
             } else {
                 AccessibilityAnnouncer.announce(L("call.camera_enable"))
             }
         }
-        Button(model.isLightEnabled ? L("call.light_disable") : L("call.light_enable")) {
+        case .flashlight:
+            Button(model.isLightEnabled ? L("call.light_disable") : L("call.light_enable")) {
             Task { await model.toggleLight() }
         }
-        Button(L("call.message_open")) { showsMessageComposer = true }
-        if model.canSwitchModel {
+        case .screen:
+#if os(macOS)
+            Button(model.isScreenSharing ? L("call.screen_stop") : L("call.screen_start")) {
+                Task { await model.toggleScreenSharing() }
+            }
+#endif
+        case .message:
+            Button(L("call.message_open")) { showsMessageComposer = true }
+        case .preparedMessage:
+            Button(L("call.prepared_message_send")) {
+                let message = model.settings.callControlPreparedMessage.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !message.isEmpty else { return }
+                Task { _ = await model.sendTextMessage(message) }
+            }
+        case .model:
+            if model.canSwitchModel {
             Button(L("switch_model")) { Task { await model.switchModel() } }
         }
-        Button(echoProtectionActionLabel) {
+        case .echoProtection:
+            Button(echoProtectionActionLabel) {
             model.toggleCallEchoProtection()
             AccessibilityAnnouncer.announce(echoProtectionActionLabel)
+        }
         }
     }
 
@@ -607,12 +639,16 @@ private struct CallView: View {
 
     private var moreControls: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 135), spacing: 8)], spacing: 8) {
-            moreControlItems
+            ForEach(model.settings.callControlMenuCommands) { command in
+                moreControl(command)
+            }
         }
     }
 
     @ViewBuilder
-    private var moreControlItems: some View {
+    private func moreControl(_ command: CallControlCommand) -> some View {
+        switch command {
+        case .photo:
             Button {
                 Task { await model.takePhoto() }
             } label: {
@@ -621,6 +657,7 @@ private struct CallView: View {
             }
             .disabled(!model.isCameraEnabled || model.isSavingPhoto)
 
+        case .screen:
 #if os(macOS)
             Button {
                 Task { await model.toggleScreenSharing() }
@@ -634,6 +671,7 @@ private struct CallView: View {
             .accessibilityValue(model.isScreenSharing ? L("common.enabled") : L("common.disabled"))
 #endif
 
+        case .flashlight:
             Button {
                 Task { await model.toggleLight() }
             } label: {
@@ -647,22 +685,24 @@ private struct CallView: View {
             }
             .disabled(!model.isCameraEnabled)
 
-#if os(iOS)
+        case .message:
             Button {
                 showsMessageComposer = true
             } label: {
                 Label(L("call.message_open"), systemImage: "keyboard")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-#else
+        case .preparedMessage:
             Button {
-                showsMessageComposer = true
+                let message = model.settings.callControlPreparedMessage.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !message.isEmpty else { return }
+                Task { _ = await model.sendTextMessage(message) }
             } label: {
-                Label(L("call.message_open"), systemImage: "keyboard")
+                Label(L("call.prepared_message_send"), systemImage: "text.bubble")
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-#endif
-
+            .disabled(model.settings.callControlPreparedMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        case .model:
             if model.canSwitchModel {
                 Button {
                     Task { await model.switchModel() }
@@ -671,10 +711,12 @@ private struct CallView: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
             }
+        case .echoProtection:
             Toggle(L("settings.echo_protection"), isOn: Binding(
                 get: { model.callEchoProtection },
                 set: { if $0 != model.callEchoProtection { model.toggleCallEchoProtection() } }
             ))
+        }
     }
 }
 
@@ -980,6 +1022,31 @@ private struct SettingsView: View {
 
             }
 
+            Section(L("settings.call_controls")) {
+                Toggle(L("settings.call_controls_linked"), isOn: $draft.callControlListsLinked)
+                if draft.callControlListsLinked {
+                    NavigationLink(L("settings.call_controls_edit")) {
+                        CallControlCommandsEditor(
+                            commands: $draft.callControlMenuCommands,
+                            preparedMessage: $draft.callControlPreparedMessage
+                        )
+                    }
+                } else {
+                    NavigationLink(L("settings.call_actions_edit")) {
+                        CallControlCommandsEditor(
+                            commands: $draft.callControlActionCommands,
+                            preparedMessage: $draft.callControlPreparedMessage
+                        )
+                    }
+                    NavigationLink(L("settings.call_menu_edit")) {
+                        CallControlCommandsEditor(
+                            commands: $draft.callControlMenuCommands,
+                            preparedMessage: $draft.callControlPreparedMessage
+                        )
+                    }
+                }
+            }
+
             Section(L("settings.gestures_section")) {
 #if os(iOS)
                 Toggle(L("settings.shake_enabled"), isOn: $draft.shakeEnabled)
@@ -1280,6 +1347,64 @@ private struct QuickStartSettingsView: View {
     }
 }
 #endif
+
+private struct CallControlCommandsEditor: View {
+    @Binding var commands: [CallControlCommand]
+    @Binding var preparedMessage: String
+    @State private var editedCommand: CallControlCommand?
+    @State private var showsAddCommands = false
+
+    var body: some View {
+        List {
+            ForEach(commands) { command in
+                Button(command.title) { editedCommand = command }
+            }
+            Button(L("settings.call_command_add")) { showsAddCommands = true }
+            if commands.contains(.preparedMessage) {
+                TextField(L("call.prepared_message"), text: $preparedMessage, axis: .vertical)
+                    .lineLimit(1...4)
+            }
+        }
+        .navigationTitle(L("settings.call_controls_edit"))
+        .confirmationDialog(
+            editedCommand?.title ?? L("settings.call_command_edit"),
+            isPresented: Binding(get: { editedCommand != nil }, set: { if !$0 { editedCommand = nil } })
+        ) {
+            if let command = editedCommand, let index = commands.firstIndex(of: command) {
+                Button(L("history.delete"), role: .destructive) { commands.remove(at: index) }
+                Button(L("settings.call_command_up")) { commands.swapAt(index, index - 1) }
+                    .disabled(index == commands.startIndex)
+                Button(L("settings.call_command_down")) { commands.swapAt(index, index + 1) }
+                    .disabled(index == commands.index(before: commands.endIndex))
+            }
+            Button(L("common.cancel"), role: .cancel) {}
+        }
+        .confirmationDialog(L("settings.call_command_add"), isPresented: $showsAddCommands) {
+            ForEach(availableCommands) { command in
+                Button(command.title) { commands.append(command) }
+            }
+            Button(L("common.cancel"), role: .cancel) {}
+        }
+    }
+
+    private var availableCommands: [CallControlCommand] {
+        CallControlCommand.platformCommands.filter { !commands.contains($0) }
+    }
+}
+
+private extension CallControlCommand {
+    var title: String {
+        switch self {
+        case .photo: L("call.photo")
+        case .flashlight: L("call.toggle_light")
+        case .screen: L("call.screen_toggle")
+        case .message: L("call.message_open")
+        case .preparedMessage: L("call.prepared_message_send")
+        case .model: L("switch_model")
+        case .echoProtection: L("call.echo_toggle")
+        }
+    }
+}
 
 private struct ModelSettingsView: View {
     @EnvironmentObject private var model: AppModel

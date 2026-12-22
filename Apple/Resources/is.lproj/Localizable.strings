@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI villa %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live aftengdur.";
 "call.openai_invalid_response" = "GPT-Live skilaði ógildu svari.";
+"call.screen_toggle" = "Skiptu um skjádeilingu";
+"call.echo_toggle" = "Skiptu um viðbótar bergmálsvörn";
+"call.prepared_message" = "Tilbúin skilaboð";
+"call.prepared_message_send" = "Sendu tilbúin skilaboð";
+"settings.call_controls" = "Símtalsstýringar";
+"settings.call_controls_linked" = "Skjálesaraaðgerðir á hnappinum Fleiri símtalastýringar passa við valmyndina sem hnappurinn opnar";
+"settings.call_controls_edit" = "Breyta símtalastýringum";
+"settings.call_actions_edit" = "Breyttu aðgerðum skjálesara";
+"settings.call_menu_edit" = "Breyttu valmyndinni sem opnuð er með hnappinum";
+"settings.call_command_edit" = "Breyta skipun";
+"settings.call_command_add" = "Bæta við skipun";
+"settings.call_command_up" = "Færðu þig upp";
+"settings.call_command_down" = "Færðu þig niður";

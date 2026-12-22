@@ -204,3 +204,16 @@
 "call.openai_error" = "OpenAI phoso %1$@: %2$@";
 "call.openai_disconnected" = "GPT-Live e khaotsoe.";
 "call.openai_invalid_response" = "GPT-Live e khutlisitse karabo e fosahetseng.";
+"call.screen_toggle" = "Fetolela ho arolelana skrini";
+"call.echo_toggle" = "Fetola tšireletso e eketsehileng ea echo";
+"call.prepared_message" = "Molaetsa o lokisitsoeng";
+"call.prepared_message_send" = "Romela molaetsa o lokiselitsoeng";
+"settings.call_controls" = "Litaolo tsa mohala";
+"settings.call_controls_linked" = "Liketso tsa sebali sa skrine ho konopo ea More call controls li bapa le lenane le butsoeng ke konopo";
+"settings.call_controls_edit" = "Fetola taolo ea mohala";
+"settings.call_actions_edit" = "Fetola liketso tsa ho bala skrine";
+"settings.call_menu_edit" = "Fetola lenane le butsoeng ka konopo";
+"settings.call_command_edit" = "Fetola taelo";
+"settings.call_command_add" = "Kenya taelo";
+"settings.call_command_up" = "Suthela holimo";
+"settings.call_command_down" = "Suthela fatshe";
