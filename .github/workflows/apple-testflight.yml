@@ -85,6 +85,16 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
+      - name: Make the private Mac signing keychain available
+        if: ${{ inputs.existing_build_number == '' && (github.ref_type == 'tag' || inputs.runner == 'self-hosted') }}
+        shell: bash
+        run: |
+          temporary_keychain="$(security default-keychain -d user | tr -d '"')"
+          signing_keychain="$HOME/Codex-work-space/_sekrety/apple-signing-20261126/accessiblegram-build.keychain-db"
+          test -f "$signing_keychain"
+          security list-keychains -d user -s "$temporary_keychain" "$signing_keychain"
+          security find-identity -v -p codesigning "$signing_keychain" | grep -q '6076D2481D118146B4637F5CA582FFFD47D692EA'
+
       - name: Restore App Store Connect API key
         shell: bash
         env:
@@ -168,7 +178,6 @@ jobs:
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             MARKETING_VERSION="$MARKETING_VERSION" \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
             archive
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
