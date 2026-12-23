@@ -44,6 +44,9 @@ struct RootView: View {
 #if os(iOS)
         .onChange(of: model.didLoad, initial: true) { _, _ in openShortcutCallIfReady() }
         .onChange(of: model.shouldOpenCallFromShortcut, initial: true) { _, _ in openShortcutCallIfReady() }
+        .onChange(of: model.isCallActive, initial: true) { _, active in
+            UIApplication.shared.isIdleTimerDisabled = active
+        }
 #endif
     }
 
@@ -133,6 +136,7 @@ struct RootView: View {
                         HomeNavigationLabel(title: L("home.help"), systemImage: "questionmark.circle")
                     }
 
+                    #if os(macOS)
                     NavigationLink {
                         SettingsView()
                     } label: {
@@ -142,9 +146,25 @@ struct RootView: View {
                             alignment: .trailing
                         )
                     }
+                    #endif
                 }
             }
         .navigationTitle("")
+#if os(iOS)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            NavigationLink {
+                SettingsView()
+            } label: {
+                Label(L("home.settings"), systemImage: "gear")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(.regularMaterial)
+        }
+#endif
     }
 
     private var isCallActive: Bool {
