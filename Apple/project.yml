@@ -132,6 +132,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app
         PRODUCT_NAME: Proactiview
+        DEVELOPMENT_TEAM: 24746SFK95
         CODE_SIGN_ENTITLEMENTS: Supporting/Proactiview-macOS.entitlements
       configs:
         Release:
