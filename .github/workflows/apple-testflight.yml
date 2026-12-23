@@ -184,6 +184,7 @@ jobs:
           mac = dict(common, provisioningProfiles={
               "pl.proactivelive.app": os.environ["MAC_APP_PROFILE_NAME"],
           })
+          mac["installerSigningCertificate"] = "Mac Installer Distribution"
           with (root / "ExportOptions-iOS.plist").open("wb") as handle:
               plistlib.dump(ios, handle)
           with (root / "ExportOptions-macOS.plist").open("wb") as handle:
