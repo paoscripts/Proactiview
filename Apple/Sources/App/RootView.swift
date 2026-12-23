@@ -158,8 +158,9 @@ struct RootView: View {
                 Label(L("home.settings"), systemImage: "gear")
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
+                    .foregroundStyle(Color.primary)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.plain)
             .padding(.horizontal)
             .padding(.vertical, 8)
             .background(.regularMaterial)
