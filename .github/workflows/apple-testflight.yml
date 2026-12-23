@@ -79,21 +79,22 @@ jobs:
         run: bash .github/scripts/prepare_apple_runner.sh build
 
       - name: Import Apple distribution certificate
+        id: import-distribution-certificate
         if: ${{ inputs.existing_build_number == '' }}
         uses: Apple-Actions/import-codesign-certs@95e84a1a18f2bdbc5c6ab9b7f4429372e4b13a8b
         with:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
-      - name: Make the private Mac signing keychain available
-        if: ${{ inputs.existing_build_number == '' && (github.ref_type == 'tag' || inputs.runner == 'self-hosted') }}
-        shell: bash
-        run: |
-          temporary_keychain="$(security default-keychain -d user | tr -d '"')"
-          signing_keychain="$HOME/Codex-work-space/_sekrety/apple-signing-20261126/accessiblegram-build.keychain-db"
-          test -f "$signing_keychain"
-          security list-keychains -d user -s "$temporary_keychain" "$signing_keychain"
-          security find-identity -v -p codesigning "$signing_keychain" | grep -q '6076D2481D118146B4637F5CA582FFFD47D692EA'
+      - name: Import Apple development certificate
+        if: ${{ inputs.existing_build_number == '' }}
+        uses: Apple-Actions/import-codesign-certs@95e84a1a18f2bdbc5c6ab9b7f4429372e4b13a8b
+        with:
+          keychain: signing_temp
+          create-keychain: false
+          keychain-password: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
+          p12-file-base64: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_BASE64 }}
+          p12-password: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD }}
 
       - name: Restore App Store Connect API key
         shell: bash
