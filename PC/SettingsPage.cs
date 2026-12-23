@@ -88,6 +88,7 @@ internal sealed partial class MainWindow
         content.Children.Add(Heading(strings["settings"]));
         var goBack = Button("back");
         content.Children.Add(goBack);
+        var modelContent = Column();
         var openAi = settings.UsesOpenAi;
         var originalOpenAiKey = OpenAiCredential.Read(settings.ProtectedOpenAiKey);
         var providerTabs = new TabControl { Margin = new Thickness(0, 8, 0, 12) };
@@ -99,7 +100,7 @@ internal sealed partial class MainWindow
         providerTabs.Items.Add(geminiTab);
         providerTabs.Items.Add(openAiTab);
         providerTabs.SelectedIndex = openAi ? 1 : 0;
-        content.Children.Add(providerTabs);
+        modelContent.Children.Add(providerTabs);
         var geminiEditor = AddProviderKey(geminiPanel, false, settings.ApiKey);
         var openAiEditor = AddProviderKey(openAiPanel, true, originalOpenAiKey);
         TextBox SelectedKeyEditor() => openAi ? openAiEditor : geminiEditor;
@@ -131,6 +132,9 @@ internal sealed partial class MainWindow
             new Choice(language, Strings.LanguageCulture(language).NativeName))
             .OrderBy(choice => choice.Label, StringComparer.Create(strings.Culture, ignoreCase: true)));
         var languagePicker = Picker("language", languages, settings.Language);
+        Button modelConfiguration = null!;
+        modelConfiguration = Button("model_configuration", () => ShowModelConfiguration(false));
+        content.Children.Add(modelConfiguration);
         content.Children.Add(FieldLabel(strings["language"], languagePicker));
         content.Children.Add(languagePicker);
 
@@ -142,10 +146,10 @@ internal sealed partial class MainWindow
             MaxLength = 30_000, Height = 142, Padding = new Thickness(6), Margin = new Thickness(0, 0, 0, 4)
         };
         AutomationProperties.SetName(prompt, strings["system_prompt"]);
-        content.Children.Add(FieldLabel(strings["system_prompt"], prompt));
-        content.Children.Add(prompt);
+        modelContent.Children.Add(FieldLabel(strings["system_prompt"], prompt));
+        modelContent.Children.Add(prompt);
         var resetPrompt = Button("reset_system_prompt", () => prompt.Text = promptStrings["assistant_instruction"]);
-        content.Children.Add(resetPrompt);
+        modelContent.Children.Add(resetPrompt);
         prompt.TextChanged += (_, _) => UpdateReset();
         ReadPrompt();
         languagePicker.SelectionChanged += (_, _) =>
@@ -232,8 +236,7 @@ internal sealed partial class MainWindow
         layout.Children.Add(actions);
         layout.PreviewKeyDown += (_, args) =>
         {
-            if (args.Key != Key.Enter || prompt.IsKeyboardFocusWithin || ReferenceEquals(args.Source, prompt)
-                || emailLink.IsKeyboardFocused || ReferenceEquals(args.OriginalSource, emailLink)) return;
+            if (args.Key != Key.Enter || emailLink.IsKeyboardFocused || ReferenceEquals(args.OriginalSource, emailLink)) return;
             if ((args.OriginalSource as Button ?? Keyboard.FocusedElement as Button) is { } button)
             {
                 args.Handled = true;
@@ -248,8 +251,10 @@ internal sealed partial class MainWindow
             args.Handled = true;
             if (!args.IsRepeat) SaveAll();
         };
-        Display(layout, focusKey ? SelectedKeyEditor() : goBack, Leave, Leave);
+        Display(layout, focusKey ? modelConfiguration : goBack, Leave, Leave);
         confirmSettingsExit = ConfirmExit;
+        if (focusKey) _ = Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle,
+            () => ShowModelConfiguration(true));
 
         CheckBox SettingsCheckBox(string keyName, bool initial)
         {
@@ -271,6 +276,41 @@ internal sealed partial class MainWindow
             catch (Exception ex) when (LocalStore.IsStorageError(ex) || ex is System.ComponentModel.Win32Exception)
             {
                 Announce("capture_folder_error");
+            }
+        }
+
+        void ShowModelConfiguration(bool focusEditor)
+        {
+            var window = new Window
+            {
+                Owner = this, Title = strings["model_configuration"], Width = 620, Height = 720,
+                MaxWidth = SystemParameters.WorkArea.Width, MaxHeight = SystemParameters.WorkArea.Height,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontSize = FontSize,
+                FlowDirection = page.FlowDirection, Language = page.Language
+            };
+            var panel = new DockPanel { Margin = new Thickness(18) };
+            var back = Button("back", window.Close);
+            DockPanel.SetDock(back, Dock.Bottom);
+            panel.Children.Add(back);
+            var modelScroll = Scroll(modelContent);
+            panel.Children.Add(modelScroll);
+            window.Content = panel;
+            window.Loaded += (_, _) => (focusEditor ? (UIElement)SelectedKeyEditor() : providerTabs).Focus();
+            window.PreviewKeyDown += (_, args) =>
+            {
+                if (args.Key != Key.Escape) return;
+                args.Handled = true;
+                window.Close();
+            };
+            dialog = window;
+            try { window.ShowDialog(); }
+            finally
+            {
+                panel.Children.Remove(modelScroll);
+                modelScroll.Content = null;
+                window.Content = null;
+                ReleaseDialog();
+                modelConfiguration.Focus();
             }
         }
 
