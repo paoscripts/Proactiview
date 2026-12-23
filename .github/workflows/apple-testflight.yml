@@ -94,16 +94,6 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
-      - name: Import Apple development certificate
-        if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
-        with:
-          keychain: signing_temp
-          create-keychain: false
-          keychain-password: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
-          p12-file-base64: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_BASE64 }}
-          p12-password: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD }}
-
       - name: Isolate Apple signing keychain
         if: ${{ inputs.existing_build_number == '' }}
         shell: bash
@@ -113,39 +103,6 @@ jobs:
           security unlock-keychain -p "$SIGNING_KEYCHAIN_PASSWORD" signing_temp.keychain
           security list-keychains -d user -s signing_temp.keychain
           security find-identity -v -p codesigning signing_temp.keychain
-
-      - name: Download iOS app provisioning profile
-        id: ios-app-profile
-        if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
-        with:
-          bundle-id: pl.proactivelive.app
-          profile-type: IOS_APP_STORE
-          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
-          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
-          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-
-      - name: Download iOS widget provisioning profile
-        id: ios-widget-profile
-        if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
-        with:
-          bundle-id: pl.proactivelive.app.widget
-          profile-type: IOS_APP_STORE
-          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
-          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
-          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-
-      - name: Download macOS app provisioning profile
-        id: mac-app-profile
-        if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
-        with:
-          bundle-id: pl.proactivelive.app
-          profile-type: MAC_APP_STORE
-          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
-          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
-          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
 
       - name: Restore App Store Connect API key
         shell: bash
@@ -157,6 +114,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/appstoreconnect/private_keys"
           printf '%s' "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
           chmod 600 "$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+
+      - name: Ensure Apple distribution profiles
+        id: distribution-profiles
+        if: ${{ inputs.existing_build_number == '' }}
+        shell: bash
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_PATH: ${{ runner.temp }}/appstoreconnect/private_keys/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8
+        run: |
+          certificate_sha1="$(security find-certificate -c 'Apple Distribution' -Z signing_temp.keychain | awk '/SHA-1 hash:/{print $3; exit}')"
+          test -n "$certificate_sha1"
+          APPLE_DISTRIBUTION_CERTIFICATE_SHA1="$certificate_sha1" \
+            ruby .github/scripts/ensure_apple_distribution_profiles.rb
 
       - name: Generate Xcode project
         if: ${{ inputs.existing_build_number == '' }}
@@ -170,21 +141,19 @@ jobs:
         shell: bash
         env:
           DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
-          IOS_APP_PROFILES: ${{ steps.ios-app-profile.outputs.profiles }}
-          IOS_WIDGET_PROFILES: ${{ steps.ios-widget-profile.outputs.profiles }}
-          MAC_APP_PROFILES: ${{ steps.mac-app-profile.outputs.profiles }}
+          IOS_APP_PROFILE_NAME: ${{ steps.distribution-profiles.outputs.ios_app_profile_name }}
+          IOS_WIDGET_PROFILE_NAME: ${{ steps.distribution-profiles.outputs.ios_widget_profile_name }}
+          MAC_APP_PROFILE_NAME: ${{ steps.distribution-profiles.outputs.mac_app_profile_name }}
         run: |
-          ios_app_name="$(jq -er '.[0].name' <<<"$IOS_APP_PROFILES")"
-          ios_widget_name="$(jq -er '.[0].name' <<<"$IOS_WIDGET_PROFILES")"
-          mac_app_name="$(jq -er '.[0].name' <<<"$MAC_APP_PROFILES")"
+          test -n "$IOS_APP_PROFILE_NAME"
+          test -n "$IOS_WIDGET_PROFILE_NAME"
+          test -n "$MAC_APP_PROFILE_NAME"
           {
-            echo "IOS_APP_PROFILE_NAME=$ios_app_name"
-            echo "IOS_WIDGET_PROFILE_NAME=$ios_widget_name"
-            echo "MAC_APP_PROFILE_NAME=$mac_app_name"
+            echo "IOS_APP_PROFILE_NAME=$IOS_APP_PROFILE_NAME"
+            echo "IOS_WIDGET_PROFILE_NAME=$IOS_WIDGET_PROFILE_NAME"
+            echo "MAC_APP_PROFILE_NAME=$MAC_APP_PROFILE_NAME"
           } >> "$GITHUB_ENV"
-          DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" IOS_APP_PROFILE_NAME="$ios_app_name" \
-            IOS_WIDGET_PROFILE_NAME="$ios_widget_name" MAC_APP_PROFILE_NAME="$mac_app_name" \
-            python3 - <<'PY'
+          python3 - <<'PY'
           import os
           import plistlib
           from pathlib import Path
@@ -194,12 +163,17 @@ jobs:
               "destination": "upload",
               "method": "app-store-connect",
               "signingCertificate": "Apple Distribution",
-              "signingStyle": "automatic",
+              "signingStyle": "manual",
               "teamID": os.environ["DEVELOPMENT_TEAM"],
               "uploadSymbols": True,
           }
-          ios = dict(common)
-          mac = dict(common)
+          ios = dict(common, provisioningProfiles={
+              "pl.proactivelive.app": os.environ["IOS_APP_PROFILE_NAME"],
+              "pl.proactivelive.app.widget": os.environ["IOS_WIDGET_PROFILE_NAME"],
+          })
+          mac = dict(common, provisioningProfiles={
+              "pl.proactivelive.app": os.environ["MAC_APP_PROFILE_NAME"],
+          })
           with (root / "ExportOptions-iOS.plist").open("wb") as handle:
               plistlib.dump(ios, handle)
           with (root / "ExportOptions-macOS.plist").open("wb") as handle:
