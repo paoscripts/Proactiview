@@ -85,15 +85,6 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
-      - name: Make the private Mac development identity available
-        if: ${{ inputs.existing_build_number == '' && (github.ref_type == 'tag' || inputs.runner == 'self-hosted') }}
-        shell: bash
-        run: |
-          temporary_keychain="$(security default-keychain -d user | tr -d '"')"
-          login_keychain="$HOME/Library/Keychains/login.keychain-db"
-          security list-keychains -d user -s "$temporary_keychain" "$login_keychain"
-          security find-identity -v -p codesigning "$login_keychain" | grep -q 'Apple Development:'
-
       - name: Restore App Store Connect API key
         shell: bash
         env:
@@ -177,6 +168,7 @@ jobs:
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             MARKETING_VERSION="$MARKETING_VERSION" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
             archive
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
