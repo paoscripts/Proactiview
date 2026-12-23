@@ -1,0 +1,34 @@
+name: Create Apple installer certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    environment: app-store-testflight
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore App Store Connect API key
+        env:
+          KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+        run: |
+          printf '%s' "$KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
+      - name: Create encrypted installer certificate
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_PATH: ${{ runner.temp }}/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_INSTALLER_CERTIFICATE_PASSWORD }}
+          CERTIFICATE_PATH: ${{ runner.temp }}/installer.p12
+        run: ruby .github/scripts/create_mac_installer_certificate.rb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-mac-installer-certificate
+          path: ${{ runner.temp }}/installer.p12
+          retention-days: 1

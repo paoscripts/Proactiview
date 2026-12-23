@@ -94,6 +94,16 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
+      - name: Import Mac installer distribution certificate
+        if: ${{ inputs.existing_build_number == '' }}
+        uses: Apple-Actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
+        with:
+          keychain: signing_temp
+          create-keychain: false
+          keychain-password: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
+          p12-file-base64: ${{ secrets.APPLE_INSTALLER_CERTIFICATE_BASE64 }}
+          p12-password: ${{ secrets.APPLE_INSTALLER_CERTIFICATE_PASSWORD }}
+
       - name: Isolate Apple signing keychain
         if: ${{ inputs.existing_build_number == '' }}
         shell: bash
