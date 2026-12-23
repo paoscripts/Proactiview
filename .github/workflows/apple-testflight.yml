@@ -113,6 +113,9 @@ jobs:
           security unlock-keychain -p "$SIGNING_KEYCHAIN_PASSWORD" signing_temp.keychain
           security list-keychains -d user -s signing_temp.keychain
           security find-identity -v -p codesigning signing_temp.keychain
+          installer_sha1="$(security find-certificate -c '3rd Party Mac Developer Installer' -Z signing_temp.keychain | awk '/SHA-1 hash:/{print $3; exit}')"
+          test -n "$installer_sha1"
+          echo "MAC_INSTALLER_CERTIFICATE_SHA1=$installer_sha1" >> "$GITHUB_ENV"
 
       - name: Restore App Store Connect API key
         shell: bash
@@ -184,7 +187,7 @@ jobs:
           mac = dict(common, provisioningProfiles={
               "pl.proactivelive.app": os.environ["MAC_APP_PROFILE_NAME"],
           })
-          mac["installerSigningCertificate"] = "Mac Installer Distribution"
+          mac["installerSigningCertificate"] = os.environ["MAC_INSTALLER_CERTIFICATE_SHA1"]
           with (root / "ExportOptions-iOS.plist").open("wb") as handle:
               plistlib.dump(ios, handle)
           with (root / "ExportOptions-macOS.plist").open("wb") as handle:
