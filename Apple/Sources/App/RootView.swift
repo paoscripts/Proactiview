@@ -152,18 +152,21 @@ struct RootView: View {
         .navigationTitle("")
 #if os(iOS)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            NavigationLink {
-                SettingsView()
-            } label: {
-                Label(L("home.settings"), systemImage: "gear")
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .contentShape(Rectangle())
-                    .foregroundStyle(Color.primary)
+            VStack(spacing: 0) {
+                Divider()
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Label(L("home.settings"), systemImage: "gear")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                        .foregroundStyle(Color.primary)
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal)
+                .padding(.vertical, 8)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal)
-            .padding(.vertical, 8)
-            .background(.regularMaterial)
+            .background(Color(uiColor: .systemBackground))
         }
 #endif
     }
