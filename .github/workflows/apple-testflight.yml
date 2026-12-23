@@ -170,17 +170,12 @@ jobs:
               "destination": "upload",
               "method": "app-store-connect",
               "signingCertificate": "Apple Distribution",
-              "signingStyle": "manual",
+              "signingStyle": "automatic",
               "teamID": os.environ["DEVELOPMENT_TEAM"],
               "uploadSymbols": True,
           }
-          ios = dict(common, provisioningProfiles={
-              "pl.proactivelive.app": os.environ["IOS_APP_PROFILE_NAME"],
-              "pl.proactivelive.app.widget": os.environ["IOS_WIDGET_PROFILE_NAME"],
-          })
-          mac = dict(common, provisioningProfiles={
-              "pl.proactivelive.app": os.environ["MAC_APP_PROFILE_NAME"],
-          })
+          ios = dict(common)
+          mac = dict(common)
           with (root / "ExportOptions-iOS.plist").open("wb") as handle:
               plistlib.dump(ios, handle)
           with (root / "ExportOptions-macOS.plist").open("wb") as handle:
