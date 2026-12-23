@@ -85,6 +85,15 @@ jobs:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
+      - name: Make the private Mac development identity available
+        if: ${{ inputs.existing_build_number == '' && (github.ref_type == 'tag' || inputs.runner == 'self-hosted') }}
+        shell: bash
+        run: |
+          temporary_keychain="$(security default-keychain -d user | tr -d '"')"
+          login_keychain="$HOME/Library/Keychains/login.keychain-db"
+          security list-keychains -d user -s "$temporary_keychain" "$login_keychain"
+          security find-identity -v -p codesigning "$login_keychain" | grep -q 'Apple Development:'
+
       - name: Restore App Store Connect API key
         shell: bash
         env:
@@ -156,17 +165,18 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: |
           KEY_PATH="$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
-          # Sign for distribution at export without creating a development certificate on this runner.
           xcodebuild -project Proactiview.xcodeproj \
             -scheme Proactiview-iOS \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
             -derivedDataPath "$RUNNER_TEMP/Proactiview-DerivedData" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             MARKETING_VERSION="$MARKETING_VERSION" \
-            CODE_SIGN_IDENTITY=- \
-            AD_HOC_CODE_SIGNING_ALLOWED=YES \
             archive
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
