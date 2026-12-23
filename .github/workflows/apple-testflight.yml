@@ -20,6 +20,10 @@ on:
         type: choice
         options: [self-hosted, xcode-27, macos-26]
         default: self-hosted
+      validate_only:
+        description: Archive and validate signing without uploading
+        type: boolean
+        default: false
   push:
     tags:
       - "v*"
@@ -81,20 +85,43 @@ jobs:
       - name: Import Apple distribution certificate
         id: import-distribution-certificate
         if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/import-codesign-certs@95e84a1a18f2bdbc5c6ab9b7f4429372e4b13a8b
+        uses: Apple-Actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
         with:
           p12-file-base64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_PASSWORD }}
 
-      - name: Import Apple development certificate
+      - name: Download iOS app provisioning profile
+        id: ios-app-profile
         if: ${{ inputs.existing_build_number == '' }}
-        uses: Apple-Actions/import-codesign-certs@95e84a1a18f2bdbc5c6ab9b7f4429372e4b13a8b
+        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
         with:
-          keychain: signing_temp
-          create-keychain: false
-          keychain-password: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
-          p12-file-base64: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_BASE64 }}
-          p12-password: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD }}
+          bundle-id: pl.proactivelive.app
+          profile-type: IOS_APP_STORE
+          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+
+      - name: Download iOS widget provisioning profile
+        id: ios-widget-profile
+        if: ${{ inputs.existing_build_number == '' }}
+        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
+        with:
+          bundle-id: pl.proactivelive.app.widget
+          profile-type: IOS_APP_STORE
+          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+
+      - name: Download macOS app provisioning profile
+        id: mac-app-profile
+        if: ${{ inputs.existing_build_number == '' }}
+        uses: Apple-Actions/download-provisioning-profiles@233aa54e59082c0e8a8cf8b0b02c72dea2422ef9
+        with:
+          bundle-id: pl.proactivelive.app
+          profile-type: MAC_APP_STORE
+          issuer-id: ${{ vars.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ vars.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
 
       - name: Restore App Store Connect API key
         shell: bash
@@ -107,25 +134,58 @@ jobs:
           printf '%s' "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
           chmod 600 "$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
 
-      - name: Generate Xcode project and export configuration
+      - name: Generate Xcode project
+        if: ${{ inputs.existing_build_number == '' }}
+        shell: bash
+        run: |
+          cd Apple
+          xcodegen generate
+
+      - name: Select provisioning profiles and export configuration
         if: ${{ inputs.existing_build_number == '' }}
         shell: bash
         env:
           DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
+          IOS_APP_PROFILES: ${{ steps.ios-app-profile.outputs.profiles }}
+          IOS_WIDGET_PROFILES: ${{ steps.ios-widget-profile.outputs.profiles }}
+          MAC_APP_PROFILES: ${{ steps.mac-app-profile.outputs.profiles }}
         run: |
-          cd Apple
-          xcodegen generate
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict>
-            <key>destination</key><string>upload</string>
-            <key>method</key><string>app-store-connect</string>
-            <key>signingStyle</key><string>automatic</string>
-            <key>teamID</key><string>${DEVELOPMENT_TEAM}</string>
-            <key>uploadSymbols</key><true/>
-          </dict></plist>
-          PLIST
+          ios_app_name="$(jq -er '.[0].name' <<<"$IOS_APP_PROFILES")"
+          ios_widget_name="$(jq -er '.[0].name' <<<"$IOS_WIDGET_PROFILES")"
+          mac_app_name="$(jq -er '.[0].name' <<<"$MAC_APP_PROFILES")"
+          {
+            echo "IOS_APP_PROFILE_NAME=$ios_app_name"
+            echo "IOS_WIDGET_PROFILE_NAME=$ios_widget_name"
+            echo "MAC_APP_PROFILE_NAME=$mac_app_name"
+          } >> "$GITHUB_ENV"
+          DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" IOS_APP_PROFILE_NAME="$ios_app_name" \
+            IOS_WIDGET_PROFILE_NAME="$ios_widget_name" MAC_APP_PROFILE_NAME="$mac_app_name" \
+            python3 - <<'PY'
+          import os
+          import plistlib
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          common = {
+              "destination": "upload",
+              "method": "app-store-connect",
+              "signingCertificate": "Apple Distribution",
+              "signingStyle": "manual",
+              "teamID": os.environ["DEVELOPMENT_TEAM"],
+              "uploadSymbols": True,
+          }
+          ios = dict(common, provisioningProfiles={
+              "pl.proactivelive.app": os.environ["IOS_APP_PROFILE_NAME"],
+              "pl.proactivelive.app.widget": os.environ["IOS_WIDGET_PROFILE_NAME"],
+          })
+          mac = dict(common, provisioningProfiles={
+              "pl.proactivelive.app": os.environ["MAC_APP_PROFILE_NAME"],
+          })
+          with (root / "ExportOptions-iOS.plist").open("wb") as handle:
+              plistlib.dump(ios, handle)
+          with (root / "ExportOptions-macOS.plist").open("wb") as handle:
+              plistlib.dump(mac, handle)
+          PY
 
       - name: Select build and marketing versions
         shell: bash
@@ -165,6 +225,7 @@ jobs:
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          VALIDATE_ONLY: ${{ inputs.validate_only }}
         run: |
           KEY_PATH="$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
           xcodebuild -project Proactiview.xcodeproj \
@@ -179,15 +240,19 @@ jobs:
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             MARKETING_VERSION="$MARKETING_VERSION" \
+            IOS_APP_PROFILE_NAME="$IOS_APP_PROFILE_NAME" \
+            IOS_WIDGET_PROFILE_NAME="$IOS_WIDGET_PROFILE_NAME" \
             archive
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
-            -exportPath "$RUNNER_TEMP/Proactiview-iOS-upload" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
-            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          if [[ "$VALIDATE_ONLY" != "true" ]]; then
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/Proactiview-iOS.xcarchive" \
+              -exportPath "$RUNNER_TEMP/Proactiview-iOS-upload" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions-iOS.plist" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          fi
 
       - name: Archive and upload macOS
         if: ${{ inputs.existing_build_number == '' }}
@@ -195,6 +260,7 @@ jobs:
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          VALIDATE_ONLY: ${{ inputs.validate_only }}
         run: |
           KEY_PATH="$RUNNER_TEMP/appstoreconnect/private_keys/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
           xcodebuild -project Proactiview.xcodeproj \
@@ -209,17 +275,21 @@ jobs:
             -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             MARKETING_VERSION="$MARKETING_VERSION" \
+            MAC_APP_PROFILE_NAME="$MAC_APP_PROFILE_NAME" \
             archive
-          xcodebuild -exportArchive \
-            -archivePath "$RUNNER_TEMP/Proactiview-macOS.xcarchive" \
-            -exportPath "$RUNNER_TEMP/Proactiview-macOS-upload" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
-            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          if [[ "$VALIDATE_ONLY" != "true" ]]; then
+            xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/Proactiview-macOS.xcarchive" \
+              -exportPath "$RUNNER_TEMP/Proactiview-macOS-upload" \
+              -exportOptionsPlist "$RUNNER_TEMP/ExportOptions-macOS.plist" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          fi
 
       - name: Assign builds to TestFlight groups
+        if: ${{ !inputs.validate_only }}
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -230,6 +300,7 @@ jobs:
         run: ruby .github/scripts/assign_testflight_builds.rb
 
       - name: Summarize TestFlight delivery
+        if: ${{ !inputs.validate_only }}
         shell: bash
         run: |
           {

@@ -66,6 +66,10 @@ targets:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.debug
           PROACTIVIEW_URL_SCHEME: proactiview-debug
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: "$(IOS_APP_PROFILE_NAME)"
     dependencies:
       - target: ProactiviewWidget
         embed: true
@@ -99,6 +103,10 @@ targets:
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app.debug.widget
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: "$(IOS_WIDGET_PROFILE_NAME)"
 
   Proactiview-macOS:
     type: application
@@ -125,6 +133,11 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: pl.proactivelive.app
         PRODUCT_NAME: Proactiview
         CODE_SIGN_ENTITLEMENTS: Supporting/Proactiview-macOS.entitlements
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: "$(MAC_APP_PROFILE_NAME)"
     scheme: {}
 
   Proactiview-iOSTests:
