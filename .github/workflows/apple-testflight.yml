@@ -82,6 +82,10 @@ jobs:
         if: ${{ inputs.existing_build_number == '' }}
         run: bash .github/scripts/prepare_apple_runner.sh build
 
+      - name: Preserve Apple keychain search list
+        if: ${{ inputs.existing_build_number == '' }}
+        run: security list-keychains -d user > "$RUNNER_TEMP/proactiview-keychains.txt"
+
       - name: Import Apple distribution certificate
         id: import-distribution-certificate
         if: ${{ inputs.existing_build_number == '' }}
@@ -99,6 +103,16 @@ jobs:
           keychain-password: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
           p12-file-base64: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.APPLE_DEVELOPMENT_CERTIFICATE_PASSWORD }}
+
+      - name: Isolate Apple signing keychain
+        if: ${{ inputs.existing_build_number == '' }}
+        shell: bash
+        env:
+          SIGNING_KEYCHAIN_PASSWORD: ${{ steps.import-distribution-certificate.outputs.keychain-password }}
+        run: |
+          security unlock-keychain -p "$SIGNING_KEYCHAIN_PASSWORD" signing_temp.keychain
+          security list-keychains -d user -s signing_temp.keychain
+          security find-identity -v -p codesigning signing_temp.keychain
 
       - name: Download iOS app provisioning profile
         id: ios-app-profile
@@ -318,6 +332,25 @@ jobs:
             echo
             cat "$RUNNER_TEMP/release-notes.txt"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore Apple keychain search list
+        if: always() && inputs.existing_build_number == ''
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          saved = Path(os.environ["RUNNER_TEMP"]) / "proactiview-keychains.txt"
+          if saved.exists():
+              keychains = [line.strip().strip('"') for line in saved.read_text().splitlines() if line.strip()]
+              if keychains:
+                  subprocess.run(
+                      ["security", "list-keychains", "-d", "user", "-s", *keychains],
+                      check=True,
+                  )
+          PY
 
       - name: Clean isolated Apple runner resources
         if: always() && inputs.existing_build_number == ''
