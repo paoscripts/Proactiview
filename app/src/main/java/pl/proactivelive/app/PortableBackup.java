@@ -23,7 +23,9 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
         Boolean friendlyCaptureNames, Boolean captureNameDateTime, Boolean allowGoogleSearch,
         String openAiApiKey, String liveProvider, String openAiVoice, Boolean allowOpenAiSearch,
         CallShortcuts callShortcutsMobile, String openAiSystemInstruction, List<String> modelOrder,
-        Boolean duplexUseGemini, String duplexApiKey, String duplexSystemInstruction, Boolean allowDuplexSearch, String duplexVoice) {
+        Boolean duplexUseGemini, String duplexApiKey, String duplexSystemInstruction, Boolean allowDuplexSearch, String duplexVoice,
+        Boolean saveHistory, Boolean liveUseGemini, String liveApiKey, String liveSystemInstruction,
+        Boolean allowLiveSearch, String liveVoice) {
     record CallShortcuts(String firstAction, String secondAction, String firstMessage, String secondMessage) {}
 
     PortableBackup(String apiKey, String voice, boolean echoProtection, String language,
@@ -62,6 +64,12 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
         if (duplexSystemInstruction != null) settings.put("duplexSystemInstruction", duplexSystemInstruction);
         if (duplexVoice != null) settings.put("duplexVoice", duplexVoice);
         if (allowDuplexSearch != null) settings.put("allowDuplexSearch", allowDuplexSearch);
+        if (saveHistory != null) settings.put("saveHistory", saveHistory);
+        if (liveUseGemini != null) settings.put("liveUseGemini", liveUseGemini);
+        if (liveApiKey != null) settings.put("liveApiKey", liveApiKey);
+        if (liveSystemInstruction != null) settings.put("liveSystemInstruction", liveSystemInstruction);
+        if (liveVoice != null) settings.put("liveVoice", liveVoice);
+        if (allowLiveSearch != null) settings.put("allowLiveSearch", allowLiveSearch);
         if (openAiSystemInstruction != null) settings.put("openAiSystemInstruction", openAiSystemInstruction);
         if (friendlyCaptureNames != null) settings.put("friendlyCaptureNames", friendlyCaptureNames);
         if (captureNameDateTime != null) settings.put("captureNameDateTime", captureNameDateTime);
@@ -150,7 +158,13 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
                 settings.has("duplexApiKey") ? string(settings, "duplexApiKey") : null,
                 settings.has("duplexSystemInstruction") ? string(settings, "duplexSystemInstruction") : null,
                 settings.has("allowDuplexSearch") ? bool(settings, "allowDuplexSearch") : null,
-                settings.has("duplexVoice") ? string(settings, "duplexVoice") : null);
+                settings.has("duplexVoice") ? string(settings, "duplexVoice") : null,
+                settings.has("saveHistory") ? bool(settings, "saveHistory") : null,
+                settings.has("liveUseGemini") ? bool(settings, "liveUseGemini") : null,
+                settings.has("liveApiKey") ? string(settings, "liveApiKey") : null,
+                settings.has("liveSystemInstruction") ? string(settings, "liveSystemInstruction") : null,
+                settings.has("allowLiveSearch") ? bool(settings, "allowLiveSearch") : null,
+                settings.has("liveVoice") ? string(settings, "liveVoice") : null);
     }
 
     private static List<String> readOrder(JSONArray array) throws JSONException {
@@ -158,7 +172,7 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
         List<String> result = new ArrayList<>();
         for (int i = 0; i < array.length(); i++) {
             String id = array.getString(i);
-            if (List.of("gemini", "openai", "duplex").contains(id) && !result.contains(id)) result.add(id);
+            if (List.of("gemini", "openai", "duplex", "live").contains(id) && !result.contains(id)) result.add(id);
         }
         return result;
     }

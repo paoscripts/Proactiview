@@ -54,6 +54,7 @@ final class AppModel: ObservableObject {
     let store: ConversationStore
     let keyStore: APIKeyStore
     let duplexKeyStore = APIKeyStore(duplex: true)
+    let liveKeyStore = APIKeyStore(live: true)
     let openAiKeyStore = APIKeyStore(openAi: true)
     let settingsStore: AppSettingsStore
     private let transport: GeminiLiveTransport
@@ -72,7 +73,8 @@ final class AppModel: ObservableObject {
     private var callID = UUID()
     private var usesOpenAi = false
     @Published private var activeProvider = "gemini"
-    private var savesHistory = true
+    private(set) var savesHistory = true
+    private var commandSpeech = ""
     private var changingCamera = false
     private let log = DiagnosticLog.shared
     private var connectionStart = ProcessInfo.processInfo.systemUptime
@@ -89,7 +91,7 @@ final class AppModel: ObservableObject {
     }
     private var attempts = 1
     private var sessionReady = false
-    private var availableProviders: [String] = []
+    @Published private(set) var availableProviders: [String] = []
     private var switchingModel = false
     private var sessionOptions: AppSettings.LiveOptions?
     private var previousOptions: AppSettings.LiveOptions?
@@ -457,6 +459,9 @@ final class AppModel: ObservableObject {
         if value.modelOrder != settings.modelOrder || value.duplexUseGemini != settings.duplexUseGemini
             || value.allowOpenAiSearch != settings.allowOpenAiSearch
             || value.allowGoogleSearch != settings.allowGoogleSearch
+            || value.allowLiveSearch != settings.allowLiveSearch
+            || value.liveUseGemini != settings.liveUseGemini
+            || value.saveHistory != settings.saveHistory
             || value.allowDuplexSearch != settings.allowDuplexSearch {
             flushSettings()
             return
@@ -546,6 +551,12 @@ final class AppModel: ObservableObject {
                 allowGoogleSearch: settings.allowGoogleSearch,
                 prompts: [settings.languageCode: settings.systemInstruction],
                 modelOrder: settings.modelOrder,
+                liveVoice: settings.liveVoice,
+                liveApiKey: includeAPIKey ? try liveKeyStore.read() : nil,
+                liveUseGemini: settings.liveUseGemini,
+                liveSystemInstruction: settings.liveSystemInstruction,
+                allowLiveSearch: settings.allowLiveSearch,
+                saveHistory: settings.saveHistory,
                 duplexVoice: settings.duplexVoice,
                 duplexApiKey: includeAPIKey ? try duplexKeyStore.read() : nil,
                 duplexUseGemini: settings.duplexUseGemini,
@@ -580,6 +591,7 @@ final class AppModel: ObservableObject {
             let archive = try await store.importArchive(data)
             if let key = archive.settings.apiKey, !key.isEmpty { try keyStore.save(key) }
             if let key = archive.settings.duplexApiKey, !key.isEmpty { try duplexKeyStore.save(key) }
+            if let key = archive.settings.liveApiKey, !key.isEmpty { try liveKeyStore.save(key) }
             if let key = archive.settings.openAiApiKey, !key.isEmpty { try openAiKeyStore.save(key) }
             var importedSettings = settings
             importedSettings.welcomeCompleted = true
@@ -589,6 +601,13 @@ final class AppModel: ObservableObject {
                     preferred: archive.settings.liveProvider ?? "gemini")
                 importedSettings.liveProvider = importedSettings.modelOrder[0]
             }
+            if let voice = archive.settings.liveVoice {
+                importedSettings.liveVoice = voice
+            }
+            importedSettings.liveUseGemini = archive.settings.liveUseGemini ?? importedSettings.liveUseGemini
+            importedSettings.liveSystemInstruction = archive.settings.liveSystemInstruction ?? importedSettings.liveSystemInstruction
+            importedSettings.allowLiveSearch = archive.settings.allowLiveSearch ?? importedSettings.allowLiveSearch
+            importedSettings.saveHistory = archive.settings.saveHistory ?? importedSettings.saveHistory
             if let voice = archive.settings.duplexVoice {
                 importedSettings.duplexVoice = voice
             }
@@ -647,6 +666,7 @@ final class AppModel: ObservableObject {
     private func credentials(for provider: String) -> APIKeyStore {
         switch provider {
         case "duplex": settings.duplexUseGemini ? keyStore : duplexKeyStore
+        case "live": settings.liveUseGemini ? keyStore : liveKeyStore
         case "openai": openAiKeyStore
         default: keyStore
         }
@@ -782,17 +802,18 @@ final class AppModel: ObservableObject {
 
     @discardableResult
     func startConversation(continuing conversation: Conversation? = nil, switchTo: String? = nil,
-                           saveHistory: Bool = true) async -> Bool {
+                           preferredProvider: String? = nil, saveHistory: Bool? = nil) async -> Bool {
+        flushSettings()
+        let shouldSave = saveHistory ?? settings.saveHistory
         guard didLoad, !isCallActive || switchTo != nil else { return false }
-        if switchTo == nil && saveHistory && historyReadFailed {
+        if switchTo == nil && shouldSave && historyReadFailed {
             presentedError = L("history.error")
             return false
         }
-        flushSettings()
         stopVoicePreview()
         let id = UUID()
         callID = id
-        prepareConversation(continuing: conversation, switching: switchTo != nil, saveHistory: saveHistory)
+        prepareConversation(continuing: conversation, switching: switchTo != nil, saveHistory: shouldSave)
         if switchTo == nil {
             sessionOptions = nil
             previousOptions = nil
@@ -835,7 +856,11 @@ final class AppModel: ObservableObject {
         let key: String
         do {
             refreshKeys()
-            activeProvider = switchTo ?? availableProviders.first ?? "gemini"
+            if let preferredProvider, !availableProviders.contains(preferredProvider) {
+                presentedError = L("home.no_key")
+                return false
+            }
+            activeProvider = switchTo ?? preferredProvider ?? availableProviders.first ?? "gemini"
             log.record(usesDuplex ? .geminiLiveDuplex1 : activeProvider == "openai" ? .gptLive12 : .gemini4Live)
             usesOpenAi = activeProvider == "openai"
             echoMonitor = EchoMonitor()
@@ -910,13 +935,14 @@ final class AppModel: ObservableObject {
                 instruction: options.instruction,
                 voiceName: options.voice,
                 history: conversation?.transcript ?? [],
-                videoEnabled: isCameraRequestedEnabled || Self.screenSharingIsAvailable,
-                lightControlEnabled: isCameraRequestedEnabled && camera.hasTorch,
+                videoEnabled: isCameraRequestedEnabled || shakeRestoreState?.camera == true || Self.screenSharingIsAvailable,
+                lightControlEnabled: (isCameraRequestedEnabled || shakeRestoreState?.camera == true) && camera.hasTorch,
                 screenSharingAvailable: Self.screenSharingIsAvailable,
-                photoCaptureAvailable: isCameraRequestedEnabled,
+                photoCaptureAvailable: isCameraRequestedEnabled || shakeRestoreState?.camera == true,
                 allowGoogleSearch: options.search,
                 useOpenAi: usesOpenAi,
-                useDuplex: activeProvider == "duplex"
+                useDuplex: activeProvider == "duplex",
+                useLiveOne: activeProvider == "live"
             )
             log.record(configuration.allowGoogleSearch ? .searchOn : .searchOff)
 #if os(iOS)
@@ -943,7 +969,7 @@ final class AppModel: ObservableObject {
     }
 
     var callStatusDescription: String {
-        callState == .connected ? activeModelDescription : callState.accessibilityDescription
+        isCallActive ? activeModelDescription : callState.accessibilityDescription
     }
 
     var activeModelDescription: String {
@@ -951,7 +977,7 @@ final class AppModel: ObservableObject {
     }
 
     func switchModel(automatic: Bool = false) async {
-        guard ((!isShakePaused && !isMediaSuspended) || automatic), canSwitchModel, !switchingModel,
+        guard (!isMediaSuspended || automatic), canSwitchModel, !switchingModel,
               let index = availableProviders.firstIndex(of: activeProvider) else { return }
         log.record(automatic ? .automaticSwitch : .switchModel)
         let other = availableProviders[(index + 1) % availableProviders.count]
@@ -1036,7 +1062,14 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func endConversation() async {
+    func endConversation(saveHistory: Bool? = nil) async {
+        if let saveHistory {
+            guard !saveHistory || !historyReadFailed else {
+                presentedError = L("history.error")
+                return
+            }
+            savesHistory = saveHistory
+        }
         log.record(.callEnd)
         switchingModel = false
         refreshAfterConnect = false
@@ -1711,6 +1744,7 @@ final class AppModel: ObservableObject {
                 await finishWithError(error)
                 return
             }
+            if isShakePaused { await transport.setReplyPaused(true) }
             if isCameraRequestedEnabled && !isShakePaused && !isMediaSuspended {
                 let id = callID
                 Task { [weak self] in
@@ -1735,8 +1769,11 @@ final class AppModel: ObservableObject {
             guard !isShakePaused, !isMediaSuspended else { return }
             diagnostic("transkrypcja wejścia znaki=\(text.count)")
             if canSearch { webSearch.hear(text) }
+            if !usesDuplex && !usesOpenAi && isMicrophoneEnabled && commandSpeech.count < 512 {
+                commandSpeech += text
+            }
             appendTranscript(gemini: false, text: text)
-            if usesDuplex && isMicrophoneEnabled && connectionCuePlayed {
+            if usesDuplex && isMicrophoneEnabled && sessionReady {
                 await handleSpokenCommand(text)
             }
         case let .outputTranscript(text):
@@ -1767,7 +1804,12 @@ final class AppModel: ObservableObject {
         case .replyFinished:
             endReply()
         case .turnComplete:
-            if pendingSearch == nil { webSearch.reset() }
+            webSearch.completeTurn()
+            let command = commandSpeech
+            commandSpeech = ""
+            if !command.isEmpty && !usesDuplex && !usesOpenAi && isMicrophoneEnabled && !isShakePaused && !isMediaSuspended {
+                await handleSpokenCommand(command)
+            }
             if !usesDuplex { endReply() }
             diagnostic("koniec tury")
             activeTranscriptSpeaker = nil
@@ -1818,9 +1860,10 @@ final class AppModel: ObservableObject {
                 startSearch(id: call.id, query: query, quote: quote)
                 return
             }
+            if call.name == "end_call" || call.name == "set_device_light" { commandSpeech = "" }
             if call.name == "end_call" {
                 let canEndByVoice = isMicrophoneEnabled
-                    && connectionCuePlayed
+                    && sessionReady
                     && (callState == .connected || callState == .reconnecting)
                 if canEndByVoice {
                     try? await transport.sendToolResponse(
@@ -1882,7 +1925,7 @@ final class AppModel: ObservableObject {
                 return
             }
             do {
-                guard call.name == "set_device_light" else {
+                guard call.name == "set_device_light", isMicrophoneEnabled, sessionReady else {
                     throw LiveCameraError.cannotConfigure
                 }
                 if let target = call.target,
@@ -1965,10 +2008,11 @@ final class AppModel: ObservableObject {
 
     private var canSearch: Bool {
         isCallActive && !usesDuplex && !usesOpenAi && isMicrophoneEnabled && !isShakePaused
-            && !isMediaSuspended && sessionOptions?.search == true && settings.allowGoogleSearch
+            && !isMediaSuspended && sessionOptions?.search == true && settings.liveOptions(for: activeProvider).search
     }
 
     private func cancelSearch() {
+        commandSpeech = ""
         pendingSearch?.cancel()
         pendingSearch = nil
         searchID = nil
@@ -1993,7 +2037,7 @@ final class AppModel: ObservableObject {
                 if attempt > 0 { try? await Task.sleep(for: .milliseconds(200)) }
                 guard !Task.isCancelled, self.callID == session, self.canSearch else { return }
                 if self.sentAudio && self.webSearch.authorize(spokenRequest: quote) {
-                    if let key = try? self.keyStore.read(), !key.isEmpty {
+                    if let key = try? self.credentials(for: self.activeProvider).read(), !key.isEmpty {
                         response = await self.webSearch.search(apiKey: key, query: query)
                     }
                     break
@@ -2134,11 +2178,11 @@ final class AppModel: ObservableObject {
         guard !spoken.isEmpty else { return }
         if [normalized(L("call.end")), "rozłącz się", "zakończ połączenie", "hang up", "end the call"].contains(spoken) {
             await endConversation()
-        } else if [normalized(L("call.light_enable")), "turn on the flashlight"].contains(spoken) {
+        } else if [normalized(L("call.light_enable")), "turn on the flashlight", "włącz latarkę", "włącz flesz", "włącz flash"].contains(spoken) {
             if !duplicateDuplexAction("light_on", tool: false) && !isLightEnabled { try? await setLight(enabled: true) }
-        } else if [normalized(L("call.light_disable")), "turn off the flashlight"].contains(spoken) {
+        } else if [normalized(L("call.light_disable")), "turn off the flashlight", "wyłącz latarkę", "wyłącz flesz", "wyłącz flash"].contains(spoken) {
             if !duplicateDuplexAction("light_off", tool: false) && isLightEnabled { try? await setLight(enabled: false) }
-        } else if spoken == normalized(L("call.photo")) && !duplicateDuplexAction("take_photo", tool: false) {
+        } else if usesDuplex && spoken == normalized(L("call.photo")) && !duplicateDuplexAction("take_photo", tool: false) {
             _ = await takePhoto(announceFailure: false)
         }
     }

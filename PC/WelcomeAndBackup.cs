@@ -23,13 +23,23 @@ internal sealed partial class MainWindow
         var originalOpenAiKey = settings.KeyFor(true);
         var gemini = AddProviderKey(content, false, settings.ApiKey);
         var openAi = AddProviderKey(content, true, originalOpenAiKey);
+        var liveShared = SettingsCheckBox(content, "duplex_shared", settings.LiveUseGemini);
+        var liveSharedLabel = ModelName("live") + ". " + strings["duplex_shared"];
+        liveShared.Content = new TextBlock { Text = liveSharedLabel, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetName(liveShared, liveSharedLabel);
+        var liveCustom = Column();
+        content.Children.Add(liveCustom);
+        var live = AddGeminiKey(liveCustom, "live");
+        void UpdateLive() => liveCustom.Visibility = liveShared.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
+        liveShared.Click += (_, _) => UpdateLive();
+        UpdateLive();
         var shared = SettingsCheckBox(content, "duplex_shared", settings.DuplexUseGemini);
         var sharedLabel = DuplexLive.Name + ". " + strings["duplex_shared"];
         shared.Content = new TextBlock { Text = sharedLabel, TextWrapping = TextWrapping.Wrap };
         AutomationProperties.SetName(shared, sharedLabel);
         var custom = Column();
         content.Children.Add(custom);
-        var duplex = AddDuplexKey(custom);
+        var duplex = AddGeminiKey(custom, "duplex");
         void UpdateDuplex() => custom.Visibility = shared.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
         shared.Click += (_, _) => UpdateDuplex();
         UpdateDuplex();
@@ -38,20 +48,23 @@ internal sealed partial class MainWindow
             var geminiKey = NormalizeKey(gemini.Text);
             var openAiKey = NormalizeKey(openAi.Text);
             var duplexKey = shared.IsChecked == true ? OpenAiCredential.Read(settings.ProtectedDuplexKey) : NormalizeKey(duplex.Text);
-            foreach (var (editor, key) in new[] { (gemini, geminiKey), (openAi, openAiKey), (duplex, duplexKey) })
+            var liveKey = liveShared.IsChecked == true ? OpenAiCredential.Read(settings.ProtectedLiveKey) : NormalizeKey(live.Text);
+            foreach (var (editor, key) in new[] { (gemini, geminiKey), (openAi, openAiKey), (duplex, duplexKey), (live, liveKey) })
             {
                 if (IsKeyFormat(key)) continue;
                 Announce("key_invalid");
                 editor.Focus();
                 return;
             }
-            if (geminiKey.Length == 0 && openAiKey.Length == 0 && (shared.IsChecked == true || duplexKey.Length == 0))
+            if (geminiKey.Length == 0 && openAiKey.Length == 0 && (shared.IsChecked == true || duplexKey.Length == 0)
+                && (liveShared.IsChecked == true || liveKey.Length == 0))
             {
                 Announce("key_missing");
                 var firstEditor = order[0].Value switch
                 {
                     "openai" => openAi,
                     "duplex" when shared.IsChecked != true => duplex,
+                    "live" when liveShared.IsChecked != true => live,
                     _ => gemini
                 };
                 firstEditor.Focus();
@@ -63,9 +76,10 @@ internal sealed partial class MainWindow
                 WindowsLiveProvider = order[0].Value,
                 ModelOrder = order.Select(item => item.Value).ToArray(),
                 DuplexUseGemini = shared.IsChecked == true,
+                LiveUseGemini = liveShared.IsChecked == true,
                 WelcomeCompleted = true
             };
-            if (!SaveCredentials(draft, openAiKey, originalOpenAiKey, duplexKey)) return;
+            if (!SaveCredentials(draft, openAiKey, originalOpenAiKey, duplexKey, liveKey)) return;
             var conversation = pendingConversation;
             var favorites = pendingFavorites;
             ShowHome();

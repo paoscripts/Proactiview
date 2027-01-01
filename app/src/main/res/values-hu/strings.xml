@@ -218,4 +218,10 @@
     <string name="call_pause">Beszélgetés szüneteltetése</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Beszéljen egy választott modellel</string>
+    <string name="save_this_history">Mentse el ezt a beszélgetést az előzményekben</string>
+    <string name="save_history">Mentse a beszélgetéseket az előzményekbe</string>
+    <string name="using_glasses">a Ray-Ban Meta kamerával</string>
+    <string name="end_without_history">Mentés nélkül fejezze be a beszélgetést</string>
+    <string name="end_with_history">Fejezze be és mentse el ezt a beszélgetést az előzményekben</string>
 </resources>

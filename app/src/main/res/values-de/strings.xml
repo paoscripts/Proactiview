@@ -218,4 +218,10 @@
     <string name="call_pause">Gespräch pausieren</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Sprechen Sie mit einem Model Ihrer Wahl</string>
+    <string name="save_this_history">Speichern Sie dieses Gespräch im Verlauf</string>
+    <string name="save_history">Speichern Sie Gespräche im Verlauf</string>
+    <string name="using_glasses">mit der Ray-Ban Meta-Kamera</string>
+    <string name="end_without_history">Beenden Sie das Gespräch ohne zu speichern</string>
+    <string name="end_with_history">Beenden Sie dieses Gespräch und speichern Sie es im Verlauf</string>
 </resources>

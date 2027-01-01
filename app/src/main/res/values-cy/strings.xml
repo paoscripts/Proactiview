@@ -218,4 +218,10 @@
     <string name="call_pause">Oedi’r sgwrs</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Siaradwch â model o\'ch dewis</string>
+    <string name="save_this_history">Cadw\'r sgwrs hon mewn hanes</string>
+    <string name="save_history">Cadw sgyrsiau mewn hanes</string>
+    <string name="using_glasses">defnyddio camera Ray-Ban Meta</string>
+    <string name="end_without_history">Gorffennwch y sgwrs heb arbed</string>
+    <string name="end_with_history">Gorffen a chadw\'r sgwrs hon mewn hanes</string>
 </resources>

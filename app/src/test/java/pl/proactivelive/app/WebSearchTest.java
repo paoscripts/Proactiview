@@ -41,6 +41,20 @@ public final class WebSearchTest {
         }
     }
 
+    @Test public void poleceniePoZakonczeniuTuryWymagaAktualnegoCytatu() {
+        var search = new WebSearch(() -> 1000L);
+        search.hear("Wyszukaj w Google");
+        search.completeTurn();
+        assertTrue(search.authorize("Wyszukaj w Google"));
+        assertFalse(search.authorize("Wyszukaj w Google"));
+        search.hear("Sprawdź w sieci");
+        search.completeTurn();
+        search.hear("Nowa wypowiedź");
+        assertFalse(search.authorize("Sprawdź w sieci"));
+        assertEquals("allowLiveSearch", MainActivity.searchPreference("live", false));
+        assertEquals("allow_google_search", MainActivity.searchPreference("live", true));
+    }
+
     @Test public void tylkoAktualnaProsbaZMikrofonuUpowazniaDoJednegoWyszukania() {
         var search = new WebSearch(() -> time);
         String quote = "sprawdź w internecie";

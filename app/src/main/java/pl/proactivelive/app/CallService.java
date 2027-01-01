@@ -216,13 +216,14 @@ public final class CallService extends Service implements ActiveCall.Listener {
     }
 
     private void persist(ActiveCall source) {
-        if (source == null || !source.keepsHistory()) return;
+        if (source == null || (!source.keepsHistory() && !source.discardChanges())) return;
         List<HistoryStore.Entry> changes = source.takeChanges();
-        if (changes.isEmpty()) return;
+        if (changes.isEmpty() && !source.discardChanges()) return;
         ProactiviewApp app = (ProactiviewApp) getApplication();
         app.storage.execute(() -> {
             try {
-                app.history.save(source.id, source.startedAt, changes);
+                if (source.discardChanges()) app.history.discardChanges(source.id, source.firstNewPosition());
+                else app.history.save(source.id, source.startedAt, changes);
             } catch (RuntimeException error) {
                 app.record(DiagnosticLog.Event.HISTORY_ERROR);
                 main.post(() -> {

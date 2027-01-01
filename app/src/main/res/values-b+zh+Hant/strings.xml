@@ -218,4 +218,10 @@
     <string name="call_pause">暫停對話</string>
     <string name="provider_action">%1$s（%2$s）</string>
     <string name="model_option">%1$s。%2$s</string>
+    <string name="choose_model">與您選擇的模特兒交談</string>
+    <string name="save_this_history">將此對話保存在歷史記錄中</string>
+    <string name="save_history">儲存歷史對話</string>
+    <string name="using_glasses">使用雷朋 Meta 相機</string>
+    <string name="end_without_history">結束對話而不儲存</string>
+    <string name="end_with_history">結束此對話並將其保存在歷史記錄中</string>
 </resources>

@@ -218,4 +218,10 @@
     <string name="call_pause">Паузирај разговор</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Разговарајте са моделом по вашем избору</string>
+    <string name="save_this_history">Сачувајте овај разговор у историји</string>
+    <string name="save_history">Сачувајте разговоре у историји</string>
+    <string name="using_glasses">користећи Раи-Бан Мета камеру</string>
+    <string name="end_without_history">Завршите разговор без чувања</string>
+    <string name="end_with_history">Завршите и сачувајте овај разговор у историји</string>
 </resources>

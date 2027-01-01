@@ -218,4 +218,10 @@
     <string name="call_pause">Призупинити розмову</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Поговоріть з обраною моделлю</string>
+    <string name="save_this_history">Зберегти цю розмову в історії</string>
+    <string name="save_history">Зберігайте розмови в історії</string>
+    <string name="using_glasses">за допомогою камери Ray-Ban Meta</string>
+    <string name="end_without_history">Завершити розмову без збереження</string>
+    <string name="end_with_history">Завершіть і збережіть цю розмову в історії</string>
 </resources>

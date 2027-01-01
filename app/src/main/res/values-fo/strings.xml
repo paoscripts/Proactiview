@@ -218,4 +218,10 @@
     <string name="call_pause">Steðga samrøðuni fyribils</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Tosa við eina modell eftir tínum ynski</string>
+    <string name="save_this_history">Goym hesa samrøðuna í søguni</string>
+    <string name="save_history">Goym samrøður í søguni</string>
+    <string name="using_glasses">við at brúka Ray-Ban Meta myndatólið</string>
+    <string name="end_without_history">Enda samrøðuna uttan at goyma</string>
+    <string name="end_with_history">Enda og goym hesa samrøðuna í søguni</string>
 </resources>

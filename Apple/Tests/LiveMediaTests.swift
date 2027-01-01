@@ -121,6 +121,31 @@ final class LiveMediaTests: XCTestCase {
         XCTAssertFalse(model.isScreenSharing)
     }
 
+    func testLiveOneAndSearchAfterTurn() throws {
+        var settings = AppSettings()
+        settings.allowGoogleSearch = false
+        XCTAssertFalse(settings.liveOptions(for: "live").search)
+        settings.liveUseGemini = false
+        settings.allowLiveSearch = true
+        XCTAssertTrue(settings.liveOptions(for: "live").search)
+        let config = GeminiLiveConfiguration(instruction: "", voiceName: "", history: [],
+                                             videoEnabled: true, useLiveOne: true)
+        let root = try XCTUnwrap(JSONSerialization.jsonObject(with: config.setupMessage()) as? [String: Any])
+        let setup = try XCTUnwrap(root["setup"] as? [String: Any])
+        XCTAssertEqual(setup["model"] as? String, "models/gemini-live-1")
+        XCTAssertEqual((setup["proactivity"] as? [String: Bool])?["proactiveVideo"], true)
+
+        let search = WebSearchService(clock: { 100 })
+        search.hear("Sprawdź w sieci")
+        search.completeTurn()
+        XCTAssertTrue(search.authorize(spokenRequest: "Sprawdź w sieci"))
+        XCTAssertFalse(search.authorize(spokenRequest: "Sprawdź w sieci"))
+        search.hear("Wyszukaj w Google")
+        search.completeTurn()
+        search.hear("Następna wypowiedź")
+        XCTAssertFalse(search.authorize(spokenRequest: "Wyszukaj w Google"))
+    }
+
     func testZgodaNaWyszukiwanieDotyczyTylkoBiezacejProsby() {
         var now = 123.0
         let search = WebSearchService(clock: { now })

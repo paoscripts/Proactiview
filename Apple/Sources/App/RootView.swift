@@ -13,6 +13,11 @@ struct RootView: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = "home_tab"
+    @State private var choosingModel = false
+    @State private var saveSelectedConversation = true
+#if os(iOS)
+    @ObservedObject private var glasses = RayBan.shared
+#endif
     @State private var areMoreControlsExpanded = false
 #if os(iOS)
     @State private var shakeDetector = ShakeDetector()
@@ -181,24 +186,8 @@ struct RootView: View {
                             .accessibilityLabel(notice)
                     }
 
-                    Button {
-                        Task { await model.startConversation() }
-                    } label: {
-                        HomeNavigationLabel(
-                            title: L("home.start"),
-                            systemImage: "waveform",
-                            prominent: true
-                        )
-                    }
-                    .accessibilityHint(L("call.start_hint"))
-                    .accessibilityActions {
-                        Button(L("start_without_history"), action: startWithoutHistory)
-                    }
-                    .contextMenu {
-                        if !voiceOver {
-                            Button(L("start_without_history"), action: startWithoutHistory)
-                        }
-                    }
+                    startButton(choose: false)
+                    startButton(choose: true)
 
                     NavigationLink {
                         HistoryView(favoritesOnly: true)
@@ -233,14 +222,60 @@ struct RootView: View {
                 }
             }
         .navigationTitle("")
+        .confirmationDialog(L("choose_model"), isPresented: $choosingModel, titleVisibility: .visible) {
+            ForEach(model.availableProviders, id: \.self) { provider in
+                Button(AppSettings.modelName(provider)) {
+                    Task { await model.startConversation(preferredProvider: provider, saveHistory: saveSelectedConversation) }
+                }
+            }
+            Button(L("common.cancel"), role: .cancel) {}
+        }
+#if os(iOS)
+        .task(id: scenePhase) {
+            guard scenePhase == .active, glasses.enabled else { return }
+            glasses.refresh()
+            if glasses.registered { await glasses.checkCamera() }
+        }
+#endif
     }
 
     private var isCallActive: Bool {
         model.isCallActive
     }
 
-    private func startWithoutHistory() {
-        Task { await model.startConversation(saveHistory: false) }
+    private var startTitle: String {
+#if os(iOS)
+        if glasses.cameraAvailable { return L("home.start") + ", " + L("using_glasses") }
+#endif
+        return L("home.start")
+    }
+
+    private func startButton(choose: Bool) -> some View {
+        let save = model.settings.saveHistory
+        let alternate = L(save ? "start_without_history" : "save_this_history")
+        return Button {
+            start(choose: choose, save: save)
+        } label: {
+            HomeNavigationLabel(title: choose ? L("choose_model") : startTitle,
+                                systemImage: choose ? "list.bullet" : "waveform", prominent: !choose)
+        }
+        .accessibilityHint(L("call.start_hint"))
+        .accessibilityActions {
+            Button(alternate) { start(choose: choose, save: !save) }
+        }
+        .contextMenu {
+            if !voiceOver { Button(alternate) { start(choose: choose, save: !save) } }
+        }
+    }
+
+    private func start(choose: Bool, save: Bool) {
+        if choose {
+            model.refreshKeys()
+            saveSelectedConversation = save
+            choosingModel = true
+        } else {
+            Task { await model.startConversation(saveHistory: save) }
+        }
     }
 
 #if os(iOS)
@@ -289,6 +324,7 @@ private struct WelcomeView: View {
     @State private var gemini = ""
     @State private var openAi = ""
     @State private var duplex = ""
+    @State private var live = ""
     @State private var draft = AppSettings()
     @State private var loadedDraft = false
     @State private var importing = false
@@ -304,6 +340,11 @@ private struct WelcomeView: View {
                 if !draft.duplexUseGemini {
                     ProviderKeyField(title: L("settings.api_key") + " (" + DuplexProtocol.name + ")",
                                      key: $duplex, openAi: false, duplex: true)
+                }
+                Toggle("Gemini Live 1. " + L("duplex_shared"), isOn: $draft.liveUseGemini)
+                if !draft.liveUseGemini {
+                    ProviderKeyField(title: L("settings.api_key") + " (Gemini Live 1)",
+                                     key: $live, openAi: false, live: true)
                 }
                 Button(L("welcome_start")) { save() }
                 Button(L("settings.import")) { importing = true }
@@ -329,11 +370,12 @@ private struct WelcomeView: View {
         let google = normalKey(gemini)
         let gpt = normalKey(openAi)
         let separate = draft.duplexUseGemini ? "" : normalKey(duplex)
-        guard validKey(google), validKey(gpt), validKey(separate) else {
+        let liveKey = draft.liveUseGemini ? "" : normalKey(live)
+        guard validKey(google), validKey(gpt), validKey(separate), validKey(liveKey) else {
             model.presentedError = L("settings.key_invalid")
             return
         }
-        guard !google.isEmpty || !gpt.isEmpty || !separate.isEmpty else {
+        guard !google.isEmpty || !gpt.isEmpty || !separate.isEmpty || !liveKey.isEmpty else {
             model.presentedError = L("settings.key_empty")
             return
         }
@@ -341,6 +383,7 @@ private struct WelcomeView: View {
             if !google.isEmpty { try model.keyStore.save(google) }
             if !gpt.isEmpty { try model.openAiKeyStore.save(gpt) }
             if !separate.isEmpty { try model.duplexKeyStore.save(separate) }
+            if !liveKey.isEmpty { try model.liveKeyStore.save(liveKey) }
             var settings = draft
             settings.welcomeCompleted = true
             Task {
@@ -355,6 +398,7 @@ private struct ProviderKeyField: View {
     @Binding var key: String
     let openAi: Bool
     var duplex = false
+    var live = false
     var didPaste: (() -> Void)? = nil
     var removeKey: (() -> Void)? = nil
     @FocusState private var keyFocused: Bool
@@ -380,7 +424,7 @@ private struct ProviderKeyField: View {
                 .contentShape([.interaction, .accessibility], Rectangle())
 #endif
         }
-        ProviderKeyActions(key: $key, openAi: openAi, duplex: duplex, didPaste: didPaste, removeKey: removeKey)
+        ProviderKeyActions(key: $key, openAi: openAi, duplex: duplex, live: live, didPaste: didPaste, removeKey: removeKey)
     }
 }
 
@@ -389,10 +433,11 @@ private struct ProviderKeyActions: View {
     @Binding var key: String
     let openAi: Bool
     let duplex: Bool
+    let live: Bool
     let didPaste: (() -> Void)?
     let removeKey: (() -> Void)?
 
-    private var provider: String { duplex ? "Gemini Live Duplex 1" : openAi ? "OpenAI" : "Gemini" }
+    private var provider: String { live ? "Gemini Live 1" : duplex ? "Gemini Live Duplex 1" : openAi ? "OpenAI" : "Gemini" }
 
     var body: some View {
         if normalKey(key).isEmpty {
@@ -546,6 +591,7 @@ private struct CallView: View {
     @EnvironmentObject private var model: AppModel
     @Binding var areMoreControlsExpanded: Bool
     @State private var showsMessageComposer = false
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     var body: some View {
         ScrollView {
@@ -560,6 +606,18 @@ private struct CallView: View {
                 }
                 .frame(minHeight: 44)
                 .keyboardShortcut(.cancelAction)
+                .accessibilityActions {
+                    Button(L(model.savesHistory ? "end_without_history" : "end_with_history")) {
+                        Task { await model.endConversation(saveHistory: !model.savesHistory) }
+                    }
+                }
+                .contextMenu {
+                    if !voiceOver {
+                        Button(L(model.savesHistory ? "end_without_history" : "end_with_history")) {
+                            Task { await model.endConversation(saveHistory: !model.savesHistory) }
+                        }
+                    }
+                }
 
                 controls.disabled(model.isMediaSuspended)
 
@@ -1171,6 +1229,7 @@ private struct SettingsView: View {
                     Text("\(L("settings.language")): \(languageName(draft.languageCode))")
                 }
 
+                Toggle(L("save_history"), isOn: $draft.saveHistory)
                 Toggle(L("settings.echo_protection"), isOn: $draft.echoProtection)
                 Text(L("settings.echo_protection_info"))
                     .font(.footnote)
@@ -1316,6 +1375,10 @@ private struct SettingsView: View {
             if draft.openAiSystemInstruction.trimmingCharacters(in: .whitespacesAndNewlines)
                 == AppSettings.defaultSystemInstruction(for: oldLanguage) {
                 draft.openAiSystemInstruction = AppSettings.defaultSystemInstruction(for: newLanguage)
+            }
+            if draft.liveSystemInstruction.trimmingCharacters(in: .whitespacesAndNewlines)
+                == AppSettings.defaultSystemInstruction(for: oldLanguage) {
+                draft.liveSystemInstruction = AppSettings.defaultSystemInstruction(for: newLanguage)
             }
             if draft.duplexSystemInstruction.trimmingCharacters(in: .whitespacesAndNewlines)
                 == AppSettings.defaultSystemInstruction(for: oldLanguage) {
@@ -1588,11 +1651,14 @@ private struct ModelSettingsView: View {
     @State private var openAiKey = ""
     @State private var duplexKey = ""
     @State private var deletingDuplex = false
+    @State private var liveKey = ""
+    @State private var deletingLive = false
     @State private var deletingOpenAi: Bool?
     @State private var didLoadKeys = false
     @State private var showsGeminiVoicePicker = false
     @State private var showsOpenAiVoicePicker = false
     @State private var showsDuplexVoicePicker = false
+    @State private var showsLiveVoicePicker = false
     @State private var selectedSettingsProvider = "gemini"
 
     var body: some View {
@@ -1603,15 +1669,18 @@ private struct ModelSettingsView: View {
                 Text("Gemini").tag("gemini")
                 Text("OpenAI").tag("openai")
                 Text("Gemini Live Duplex 1").tag("duplex")
+                Text("Gemini Live 1").tag("live")
             }
             .pickerStyle(.segmented)
             if selectedSettingsProvider == "duplex" { duplexSettings }
+            else if selectedSettingsProvider == "live" { liveSettings }
             else if selectedSettingsProvider == "openai" { openAiSettings }
             else { geminiSettings }
 #else
             geminiSettings
             openAiSettings
             duplexSettings
+            liveSettings
 #endif
         }
 #if os(iOS)
@@ -1623,6 +1692,7 @@ private struct ModelSettingsView: View {
             geminiKey = (try? model.keyStore.read()) ?? ""
             openAiKey = (try? model.openAiKeyStore.read()) ?? ""
             duplexKey = (try? model.duplexKeyStore.read()) ?? ""
+            liveKey = (try? model.liveKeyStore.read()) ?? ""
             selectedSettingsProvider = draft.liveProvider
             didLoadKeys = true
         }
@@ -1630,6 +1700,17 @@ private struct ModelSettingsView: View {
             saveKey(openAi: false)
             saveKey(openAi: true)
             saveDuplexKey()
+            saveLiveKey()
+        }
+        .confirmationDialog(L("settings.delete_key") + " · Gemini Live 1", isPresented: $deletingLive) {
+            Button(L("settings.delete_key"), role: .destructive) {
+                do {
+                    try model.liveKeyStore.delete()
+                    liveKey = ""
+                    model.refreshKeys()
+                } catch { model.presentedError = error.localizedDescription }
+            }
+            Button(L("common.cancel"), role: .cancel) {}
         }
         .confirmationDialog(L("settings.delete_key") + " · Gemini Live Duplex 1", isPresented: $deletingDuplex) {
             Button(L("settings.delete_key"), role: .destructive) {
@@ -1659,6 +1740,10 @@ private struct ModelSettingsView: View {
             VoicePickerView(selection: $draft.voiceName, useOpenAi: false, apiKey: normalKey(geminiKey))
                 .environmentObject(model)
         }
+        .sheet(isPresented: $showsLiveVoicePicker) {
+            VoicePickerView(selection: $draft.liveVoice, useOpenAi: false, apiKey: normalKey(liveKey))
+                .environmentObject(model)
+        }
         .sheet(isPresented: $showsDuplexVoicePicker) {
             VoicePickerView(selection: $draft.duplexVoice, useOpenAi: false, apiKey: normalKey(duplexKey))
                 .environmentObject(model)
@@ -1667,6 +1752,34 @@ private struct ModelSettingsView: View {
             VoicePickerView(selection: $draft.openAiVoice, useOpenAi: true, apiKey: normalKey(openAiKey))
                 .environmentObject(model)
         }
+    }
+
+    private var liveSettings: some View {
+        Section("Gemini Live 1") {
+            Toggle(L("duplex_shared"), isOn: $draft.liveUseGemini)
+            if !draft.liveUseGemini {
+                ProviderKeyField(title: L("settings.api_key") + " (Gemini Live 1)", key: $liveKey, openAi: false, live: true,
+                                 didPaste: saveLiveKey, removeKey: { deletingLive = true })
+                Button("\(L("settings.voice")) Gemini Live 1: \(draft.liveVoice.isEmpty ? L("settings.voice_auto") : draft.liveVoice)") {
+                    Task {
+                        await model.loadAssistantVoices(languageCode: draft.languageCode, draftKey: normalKey(liveKey))
+                        showsLiveVoicePicker = true
+                    }
+                }
+                Toggle(L("settings.allow_google_search"), isOn: $draft.allowLiveSearch)
+                systemInstruction($draft.liveSystemInstruction, provider: "Gemini Live 1")
+            }
+        }
+    }
+
+    private func saveLiveKey() {
+        let key = normalKey(liveKey)
+        guard !key.isEmpty else { return }
+        guard validKey(key) else { model.presentedError = L("settings.key_invalid"); return }
+        do {
+            if try model.liveKeyStore.read() != key { try model.liveKeyStore.save(key) }
+            model.refreshKeys()
+        } catch { model.presentedError = error.localizedDescription }
     }
 
     private var duplexSettings: some View {
@@ -1783,6 +1896,14 @@ private struct ModelOrderView: View {
                     selected = draft.modelOrder.firstIndex(of: id) ?? 0
                     showingActions = true
                 }
+                .accessibilityActions {
+                    if id != draft.modelOrder.first {
+                        Button(L("move_up")) { move(-1, id: id) }
+                    }
+                    if id != draft.modelOrder.last {
+                        Button(L("move_down")) { move(1, id: id) }
+                    }
+                }
             }
         }
         .navigationTitle(L("model_order"))
@@ -1793,7 +1914,11 @@ private struct ModelOrderView: View {
         }
     }
 
-    private func move(_ step: Int) {
+    private func move(_ step: Int, id: String? = nil) {
+        if let id {
+            guard let index = draft.modelOrder.firstIndex(of: id) else { return }
+            selected = index
+        }
         let target = selected + step
         guard draft.modelOrder.indices.contains(target) else { return }
         var reordered = draft

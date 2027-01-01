@@ -218,4 +218,10 @@
     <string name="call_pause">Pausar a conversa</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Fale cun modelo da túa elección</string>
+    <string name="save_this_history">Garda esta conversa no historial</string>
+    <string name="save_history">Garda conversas no historial</string>
+    <string name="using_glasses">usando a cámara Ray-Ban Meta</string>
+    <string name="end_without_history">Finaliza a conversa sen gardar</string>
+    <string name="end_with_history">Finaliza e garda esta conversa no historial</string>
 </resources>

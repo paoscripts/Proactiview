@@ -218,4 +218,10 @@
     <string name="call_pause">Sett samtalen på pause</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Snakk med en modell du velger</string>
+    <string name="save_this_history">Lagre denne samtalen i loggen</string>
+    <string name="save_history">Lagre samtaler i historien</string>
+    <string name="using_glasses">ved å bruke Ray-Ban Meta-kameraet</string>
+    <string name="end_without_history">Avslutt samtalen uten å lagre</string>
+    <string name="end_with_history">Avslutt og lagre denne samtalen i loggen</string>
 </resources>

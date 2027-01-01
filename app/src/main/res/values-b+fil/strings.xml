@@ -218,4 +218,10 @@
     <string name="call_pause">I-pause ang pag-uusap</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Makipag-usap sa isang modelo na iyong pinili</string>
+    <string name="save_this_history">I-save ang pag-uusap na ito sa kasaysayan</string>
+    <string name="save_history">I-save ang mga pag-uusap sa kasaysayan</string>
+    <string name="using_glasses">gamit ang Ray-Ban Meta camera</string>
+    <string name="end_without_history">Tapusin ang pag-uusap nang hindi nagse-save</string>
+    <string name="end_with_history">Tapusin at i-save ang pag-uusap na ito sa kasaysayan</string>
 </resources>

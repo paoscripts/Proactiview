@@ -28,6 +28,28 @@ public sealed class CallControlsTests
 
     // Testujemy drzewo WPF w pamięci, bez Show, uruchamiania rozmowy lub edytora poczty.
     [Fact]
+    public void LiveOneAndSearchAfterTurn()
+    {
+        var settings = new Settings { ApiKey = "test", ModelOrder = ["openai", "gemini", "duplex"] };
+        Assert.Equal(new[] { "openai", "gemini", "duplex", "live" }, settings.Order);
+        Assert.Equal("test", settings.KeyFor("live"));
+        Assert.Empty((settings with { LiveUseGemini = false }).KeyFor("live"));
+        var live = new GeminiLive("test", "", "", [], liveOne: true);
+        var setup = System.Text.Json.JsonSerializer.SerializeToElement(live.Setup(null, false)).GetProperty("setup");
+        Assert.Equal("models/gemini-live-1", setup.GetProperty("model").GetString());
+        Assert.True(setup.GetProperty("proactivity").GetProperty("proactiveVideo").GetBoolean());
+        var search = new WebSearch();
+        search.Hear("Sprawdź w sieci");
+        search.CompleteTurn();
+        Assert.True(search.Authorize("Sprawdź w sieci"));
+        Assert.False(search.Authorize("Sprawdź w sieci"));
+        search.Hear("Wyszukaj w Google");
+        search.CompleteTurn();
+        search.Hear("Następna wypowiedź");
+        Assert.False(search.Authorize("Wyszukaj w Google"));
+    }
+
+    [Fact]
     public Task AccessibleActionsAndPrivateSessionOnAllModels()
     {
         var result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -121,7 +143,7 @@ public sealed class CallControlsTests
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             var showCall = typeof(MainWindow).GetMethod("ShowCall", flags)!;
             var transcript = typeof(LiveCall).GetMethod("SetTranscript", flags)!;
-            foreach (var provider in new[] { "gemini", "openai", "duplex" })
+            foreach (var provider in new[] { "gemini", "openai", "duplex", "live" })
             {
                 var call = new LiveCall(Dispatcher.CurrentDispatcher, store, settings with { WindowsLiveProvider = provider },
                     output, "test", "", conversation, 0);
@@ -129,7 +151,7 @@ public sealed class CallControlsTests
                 var grid = Assert.IsType<Grid>(page.Content);
                 var label = Assert.IsType<TextBlock>(Assert.IsType<StackPanel>(grid.Children[0]).Children[0]);
                 Assert.True(label.Focusable && KeyboardNavigation.GetIsTabStop(label));
-                var name = provider switch { "openai" => OpenAiLiveProtocol.Name, "duplex" => DuplexLive.Name, _ => "Gemini 4 Live" };
+                var name = provider switch { "openai" => OpenAiLiveProtocol.Name, "duplex" => DuplexLive.Name, "live" => "Gemini Live 1", _ => "Gemini 4 Live" };
                 Assert.Equal($"Rozmawiasz z {name}.", new TextBlockAutomationPeer(label).GetName());
                 transcript.Invoke(call, [false, "TEST_PRYWATNY"]);
                 conversation = call.Conversation;
@@ -137,7 +159,7 @@ public sealed class CallControlsTests
                 call.End();
                 Assert.Empty(store.ReadConversations());
             }
-            Assert.Equal(3, conversation.Transcript.Count);
+            Assert.Equal(4, conversation.Transcript.Count);
             Assert.DoesNotContain("TEST_PRYWATNY", File.ReadAllText(Path.Combine(folder, "settings.json")));
         }
         finally

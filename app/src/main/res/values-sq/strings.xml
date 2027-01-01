@@ -218,4 +218,10 @@
     <string name="call_pause">Pezullo bisedën</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Bisedoni me një model të zgjedhjes suaj</string>
+    <string name="save_this_history">Ruaje këtë bisedë në histori</string>
+    <string name="save_history">Ruani bisedat në histori</string>
+    <string name="using_glasses">duke përdorur kamerën Ray-Ban Meta</string>
+    <string name="end_without_history">Përfundoni bisedën pa e ruajtur</string>
+    <string name="end_with_history">Përfundojeni dhe ruajeni këtë bisedë në histori</string>
 </resources>

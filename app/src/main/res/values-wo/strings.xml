@@ -218,4 +218,10 @@
     <string name="call_pause">Taxawal waxtaan wi ab diir</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Waxtaan ak model bi nga bëgg</string>
+    <string name="save_this_history">Sanc waxtaan wii ci jaar-jaar</string>
+    <string name="save_history">Sanc waxtaan yi ci jaar-jaar</string>
+    <string name="using_glasses">jëfandikoo kamera Meta Ray-Ban</string>
+    <string name="end_without_history">Jeexal waxtaan wi te doo denc</string>
+    <string name="end_with_history">Jeexal te denc waxtaan wii ci jaar-jaar bi</string>
 </resources>

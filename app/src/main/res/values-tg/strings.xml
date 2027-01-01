@@ -218,4 +218,10 @@
     <string name="call_pause">Суҳбатро муваққатан боздоред</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Бо модели интихобкардаатон сӯҳбат кунед</string>
+    <string name="save_this_history">Ин сӯҳбатро дар таърих захира кунед</string>
+    <string name="save_history">Сӯҳбатҳоро дар таърих захира кунед</string>
+    <string name="using_glasses">бо истифода аз камераи Meta Ray-Ban</string>
+    <string name="end_without_history">Сӯҳбатро бидуни захира анҷом диҳед</string>
+    <string name="end_with_history">Ин сӯҳбатро хотима диҳед ва дар таърих захира кунед</string>
 </resources>

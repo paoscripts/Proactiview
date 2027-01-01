@@ -218,4 +218,10 @@
     <string name="call_pause">Suhbatni pauza qilish</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Siz tanlagan model bilan gaplashing</string>
+    <string name="save_this_history">Ushbu suhbatni tarixda saqlang</string>
+    <string name="save_history">Suhbatlarni tarixga saqlang</string>
+    <string name="using_glasses">Ray-Ban Meta kamerasidan foydalanish</string>
+    <string name="end_without_history">Saqlamasdan suhbatni tugating</string>
+    <string name="end_with_history">Ushbu suhbatni tugating va tarixga saqlang</string>
 </resources>

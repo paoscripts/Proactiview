@@ -218,4 +218,10 @@
     <string name="call_pause">ውይይቱን ለአፍታ አቁም</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s – %2$s</string>
+    <string name="choose_model">ከመረጡት ሞዴል ጋር ይነጋገሩ</string>
+    <string name="save_this_history">ይህንን ውይይት በታሪክ ውስጥ ያስቀምጡ</string>
+    <string name="save_history">በታሪክ ውስጥ ንግግሮችን አስቀምጥ</string>
+    <string name="using_glasses">የ Ray-Ban Meta ካሜራ በመጠቀም</string>
+    <string name="end_without_history">ሳታስቀምጥ ውይይቱን ጨርስ</string>
+    <string name="end_with_history">ይህን ውይይት ጨርሰው በታሪክ ውስጥ አስቀምጠው</string>
 </resources>

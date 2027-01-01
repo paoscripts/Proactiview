@@ -218,4 +218,10 @@
     <string name="call_pause">Interrumper il discurs</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Discurra cun in model da tia tscherna</string>
+    <string name="save_this_history">Memorisescha questa conversaziun en la cronologia</string>
+    <string name="save_history">Memorisescha las conversaziuns en la cronologia</string>
+    <string name="using_glasses">cun la camera Ray-Ban Meta</string>
+    <string name="end_without_history">Terminescha la conversaziun senza memorisar</string>
+    <string name="end_with_history">Terminescha e memorisescha questa conversaziun en la cronologia</string>
 </resources>

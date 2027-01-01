@@ -218,4 +218,10 @@
     <string name="call_pause">Keskeytä keskustelu</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Keskustele valitsemasi mallin kanssa</string>
+    <string name="save_this_history">Tallenna tämä keskustelu historiaan</string>
+    <string name="save_history">Tallenna keskustelut historiaan</string>
+    <string name="using_glasses">käyttämällä Ray-Ban Meta -kameraa</string>
+    <string name="end_without_history">Lopeta keskustelu tallentamatta</string>
+    <string name="end_with_history">Lopeta ja tallenna tämä keskustelu historiaan</string>
 </resources>

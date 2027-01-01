@@ -78,7 +78,9 @@ final class ActiveCall implements GeminiLive.Listener {
     private final PhoneFlashlight flashlight;
     private volatile boolean echoProtection;
     private final List<HistoryStore.Entry> transcript;
-    private final CallChanges changes;
+    private CallChanges changes;
+    private final int firstNewPosition;
+    private boolean discardChanges;
     private final StringBuilder userText = new StringBuilder();
     private final StringBuilder geminiText = new StringBuilder();
     private int userPosition = -1;
@@ -137,6 +139,7 @@ final class ActiveCall implements GeminiLive.Listener {
         id = conversation == null ? UUID.randomUUID().toString() : conversation.id();
         startedAt = conversation == null ? System.currentTimeMillis() : conversation.startedAt();
         transcript = new ArrayList<>(history);
+        firstNewPosition = history.isEmpty() ? 0 : history.get(history.size() - 1).position() + 1;
         changes = new CallChanges(keepHistory);
         microphoneState = microphoneAllowed ? MediaState.STARTING : MediaState.OFF;
         cameraState = cameraAllowed ? MediaState.STARTING : MediaState.OFF;
@@ -149,7 +152,7 @@ final class ActiveCall implements GeminiLive.Listener {
         return switch (model.id) {
             case "openai" -> new OpenAiLive(context, model.instruction, model.voice, transcript, model.webSearch, this);
             case "duplex" -> new DuplexLive(model, transcript, this);
-            default -> new GeminiLive(model.instruction, model.voice, transcript, model.webSearch, this);
+            default -> new GeminiLive(model.instruction, model.voice, transcript, model.webSearch, this, model.id.equals("live"));
         };
     }
 
@@ -175,6 +178,19 @@ final class ActiveCall implements GeminiLive.Listener {
 
     boolean keepsHistory() { return changes.keepsHistory(); }
 
+    void reverseHistoryChoice() {
+        discardChanges = keepsHistory();
+        changes = new CallChanges(!discardChanges);
+        if (!discardChanges) {
+            for (HistoryStore.Entry entry : transcript) {
+                if (entry.position() >= firstNewPosition) changes.update(entry);
+            }
+        }
+    }
+
+    boolean discardChanges() { return discardChanges; }
+    int firstNewPosition() { return firstNewPosition; }
+
     boolean canSwitchModel() { return models.size() > (modelIndex < 0 ? 0 : 1); }
 
     boolean echoProtection() { return echoProtection; }
@@ -188,7 +204,7 @@ final class ActiveCall implements GeminiLive.Listener {
     void switchModel() { switchModel(0); }
 
     private void switchModel(int cause) {
-        if (closed || !canSwitchModel() || (cause == 0 && isMediaPaused())) return;
+        if (closed || !canSwitchModel() || (cause == 0 && isMediaPaused() && !manuallyPaused())) return;
         app.record(Event.SWITCH_MODEL);
         modelIndex = (modelIndex + 1) % models.size();
         replaceSession(models.get(modelIndex), cause, true);
@@ -956,9 +972,9 @@ final class ActiveCall implements GeminiLive.Listener {
                 || spoken.equals("rozłącz się") || spoken.equals("zakończ połączenie")
                 || spoken.equals("hang up") || spoken.equals("end the call")) return "end_call";
         if (spoken.equals(normalizeCommand(context.getString(R.string.flashlight_enable)))
-                || spoken.equals("turn on the flashlight")) return "light_on";
+                || spoken.equals("turn on the flashlight") || spoken.equals("włącz latarkę") || spoken.equals("włącz flesz") || spoken.equals("włącz flash")) return "light_on";
         if (spoken.equals(normalizeCommand(context.getString(R.string.flashlight_disable)))
-                || spoken.equals("turn off the flashlight")) return "light_off";
+                || spoken.equals("turn off the flashlight") || spoken.equals("wyłącz latarkę") || spoken.equals("wyłącz flesz") || spoken.equals("wyłącz flash")) return "light_off";
         if (spoken.equals(normalizeCommand(context.getString(R.string.call_photo)))) return "take_photo";
         return null;
     }

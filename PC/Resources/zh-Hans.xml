@@ -164,7 +164,7 @@
     <string name="whats_new">更新内容</string>
     <string name="whats_new_version">{0} 版更新内容</string>
     <string name="help_voice_examples">“结束这次通话。”&#10;“现在拍张照片。”&#10;“等我的整张脸都在画面里时拍照。”&#10;“截屏。”&#10;“屏幕亮起来时告诉我。”&#10;“在网上查一下哪里可以买到这样的东西。”</string>
-    <string name="release_notes">5.3.4 (11)&#10;&#10;在 Apple 设备上，应用会保留模型顺序和搜索设置。暂时无法访问对话历史时，应用会防止覆盖已有记录。导入和导出按钮的名称现与 Android 一致。&#10;&#10;TalkBack, VoiceOver · 输入 API 密钥后，屏幕阅读器仍能读出输入框的标签。&#10;&#10;Android, iPhone, iPad · 降低了所有级别的摇动灵敏度。&#10;&#10;Android · 如果你已关闭 OpenAI 网页搜索，更新后该设置会保持关闭。&#10;&#10;5.3.4 (10)&#10;&#10;Android, iOS, macOS · 更多对话控制 → 显示实时转写 / 隐藏实时转写&#10;也可以通过 TalkBack 和旁白操作显示或隐藏实时转写。&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · 改进了 Google 搜索。&#10;Android, iOS · 更换声音后，在其他标签页首次摇动设备时会听到恢复对话的提示音。&#10;&#10;Android, iOS · 连接到 Meta 后，设置说明会自动隐藏。视频稳定后，眼镜摄像头会显示为当前摄像头。&#10;已授予眼镜相机访问权限。&#10;VoiceOver · 提供眼镜 → 雷朋眼镜相机&#10;&#10;5.3.4 (9)&#10;&#10;Android, iOS · 在任意标签页摇动设备，即可继续或暂停对话。&#10;TalkBack, VoiceOver · 继续对话 / 暂停对话&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · 改进了 Google 搜索。&#10;Android · 现在更容易打断 Duplex 的回答。&#10;&#10;Android, iOS · 设置与 Meta 眼镜的连接&#10;&#10;Android, iOS, macOS · 对话时显示标签页&#10;切换到其他标签页时，对话会自动暂停。返回首页后，对话会继续。&#10;&#10;Android · 摇动手机时，TalkBack 不再中断回答。&#10;&#10;iPhone, iPad · 快捷指令和小组件&#10;“快捷指令”中已有三个 Proactiview 快捷指令。选择“开始对话”即可开始。快捷指令 1 和 2 仅在对话中可用，其操作可在 Proactiview 设置中更改。&#10;&#10;Gemini Live Duplex 现在可以更可靠地处理语音命令。尝试说“结束对话”或“拍照”。在 Android 和 iOS 上，您还可以说“打开手电筒”或“关闭手电筒”。&#10;&#10;在 iPhone 上，Gemini Live Duplex 现在使用 WebRTC 来减少音频延迟。在 iOS 和 Android 上，您可以在“设置”中连接 Ray-Ban Meta 眼镜并在通话期间使用其相机。访问需要获得元测试版邀请。 感谢 Guliwer777 为 Gemini Live Duplex 实现了 WebRTC，并支持 iOS 上的 Ray-Ban Meta 眼镜。&#10;&#10;长按开始对话按钮、打开上下文菜单或使用屏幕阅读器的操作，即可开始不保存到历史记录的对话。切换模型或重新连接时仍然有效。下次正常开始的对话会照常保存。&#10;&#10;对话界面的第一项显示当前模型名称。在 Android、iPhone 和 iPad 上，一个按钮即可切换摄像头，按钮名称会提示将切换到哪个摄像头。&#10;&#10;可在帮助中报告问题。输入描述后可选择是否附上日志和设置。在 Mac 和 Windows 上，会根据你的选择打开附带文本文件或仅包含描述的邮件草稿。你可以检查内容后再决定是否发送。&#10;&#10;本地日志最多保留 24 小时，大小不超过 1 MB，可查看回声保护的实际运行情况。日期按 UTC 每天显示一次，时间精确到秒。日志不包含 API 密钥、对话内容或录音。&#10;&#10;在 Apple 设备上改进了旁白导航、标签名称显示和使用 Duplex 后的对话重命名功能。在 Mac 上重新打开应用时会恢复窗口。&#10;&#10;版本号、构建号和开发者信息已移至“帮助和联系方式”。Android 版的对话历史现在有独立的标签页。Windows 版可检测同一版本的更新构建。</string>
+    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。&amp;#10;&amp;#10;添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。&amp;#10;&amp;#10;改进了 Gemini 的 Google 搜索和语音命令。</string>
     <string name="call_message">给模特留言</string>
     <string name="call_message_send">发送</string>
     <string name="call_message_error">无法发送消息。</string>
@@ -207,4 +207,9 @@
     <string name="switch_to_back">切换到后置摄像头</string>
     <string name="tips">使用技巧</string>
     <string name="duplex_shared">使用 Gemini 4 Live 的设置</string>
+    <string name="choose_model">与您选择的模特交谈</string>
+    <string name="save_this_history">将此对话保存在历史记录中</string>
+    <string name="save_history">保存历史对话</string>
+    <string name="end_without_history">结束对话而不保存</string>
+    <string name="end_with_history">结束此对话并将其保存在历史记录中</string>
 </resources>

@@ -1,17 +1,5 @@
-Proactiview 5.3.4 (11)
-
-Kolejność modeli i wyszukiwanie
-W ustawieniach zmień kolejność modeli i wyłącz wyszukiwanie w internecie dla wybranych modeli. Wyjdź z ustawień, a potem uruchom aplikację ponownie. Czy kolejność i przełączniki pozostały bez zmian? Jeśli korzystasz ze skrótu lub przycisku czynności na iPhonie, zacznij tak rozmowę i sprawdź, z którym modelem rozmawiasz.
-
-Historia i ustawienia
-Sprawdź, czy po aktualizacji widzisz swoje wcześniejsze rozmowy. Na iPhonie lub iPadzie zablokuj i odblokuj ekran, a potem wróć do historii. Jeśli pojawi się komunikat o braku dostępu, odczekaj chwilę. Jeśli nadal go widzisz, wybierz „Spróbuj ponownie”. Daj nam znać, kiedy wystąpił problem i czy lista wróciła.
-
-W ustawieniach znajdź „Zaimportuj historię i ustawienia” oraz „Wyeksportuj historię i ustawienia”. Nazwy są takie same jak na Androidzie. Do tej próby wystarczy odszukać oba przyciski.
-
-Etykiety kluczy API
-Przejdź z VoiceOver po wypełnionych polach Gemini i OpenAI. Jeśli używasz osobnego klucza Gemini Live Duplex 1, sprawdź też to pole. Czy słyszysz właściwą nazwę raz, bez osobnego przystanku na podpisie? Nie musisz zmieniać kluczy.
-
-Potrząśnięcie na iPhonie i iPadzie
-Włącz „Gest potrząśnięcia podczas rozmowy”. Czułość obniżyliśmy na każdym poziomie. Podczas rozmowy przejdź kilka kroków i odłóż urządzenie. Czy rozmowa trwa nadal? Potrząśnij celowo, odczekaj dwie sekundy i potrząśnij ponownie. Sprawdź, czy rozmowa najpierw się wstrzymała, a potem wznowiła.
-
-W zgłoszeniu podaj urządzenie, wersję systemu i kroki prowadzące do problemu. Przy potrząsaniu podaj wybrany poziom czułości. Nie przesyłaj kluczy API, rozmów ani plików kopii zapasowej.
+- Na ekranie głównym wybierz model do następnej rozmowy. Gemini Live 1 obsługuje proaktywne wideo. Może korzystać z ustawień Gemini 4 Live albo z własnego klucza API, głosu, instrukcji i ustawień wyszukiwania.
+- W ustawieniach wybierz, czy zapisywać rozmowy w historii. Na obu przyciskach rozpoczynania rozmowy i na przycisku kończenia możesz zmienić tę decyzję dla pojedynczej rozmowy.
+- Zmieniaj kolejność modeli za pomocą czynności czytnika ekranu. Możesz też przełączyć model w trakcie pauzy i wznowić rozmowę z poprzednimi ustawieniami mikrofonu i obrazu.
+- Usprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini. Na iPhonie i iPadzie ekran rozmowy od początku podaje nazwę modelu.
+- Na Androidzie i iOS przycisk rozpoczęcia rozmowy informuje o dostępności kamery Ray-Ban Meta.

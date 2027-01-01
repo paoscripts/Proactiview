@@ -259,13 +259,13 @@ internal sealed partial class MainWindow : Window
         heading.Inlines.Add(new Run(description) { FontSize = 16, FontWeight = FontWeights.Normal });
         AutomationProperties.SetName(heading, $"Proactiview. {description}");
         content.Children.Add(heading);
-        var start = Button("start_call", () => StartConversation());
-        start.ContextMenu = new ContextMenu { FlowDirection = page.FlowDirection };
-        start.ContextMenu.Items.Add(MenuItem("start_without_history",
-            () => StartConversation(Conversation.New(keepHistory: false))));
-        AutomationProperties.SetHelpText(start, "Shift+F10 · " + strings["start_without_history"]);
+        var start = StartButton(choose: false);
         var hasKey = settings.HasAnyKey;
-        if (hasKey) content.Children.Add(start);
+        if (hasKey)
+        {
+            content.Children.Add(start);
+            content.Children.Add(StartButton(choose: true));
+        }
         content.Children.Add(Button("history", () => ShowHistory(false)));
         content.Children.Add(Button("favorites", () => ShowHistory(true)));
         var settingsButton = Button("settings", () => ShowSettings());
@@ -275,6 +275,35 @@ internal sealed partial class MainWindow : Window
         Display(Scroll(content), hasKey ? start : settingsButton, null);
         escape = null;
         if (releaseNotesPending) ShowWhatsNew(true);
+    }
+
+    private Button StartButton(bool choose)
+    {
+        var save = settings.SaveHistory;
+        var action = save ? "start_without_history" : "save_this_history";
+        Button start = null!;
+        start = Button(choose ? "choose_model" : "start_call", () => Start(save));
+        start.ContextMenu = new ContextMenu { FlowDirection = page.FlowDirection };
+        start.ContextMenu.Items.Add(MenuItem(action, () => Start(!save)));
+        AutomationProperties.SetHelpText(start, "Shift+F10 · " + strings[action]);
+        return start;
+
+        void Start(bool keepHistory)
+        {
+            if (!choose)
+            {
+                StartConversation(Conversation.New(keepHistory));
+                return;
+            }
+            var menu = new ContextMenu { PlacementTarget = start, FlowDirection = page.FlowDirection };
+            foreach (var provider in settings.Available)
+            {
+                var item = new MenuItem { Header = ModelName(provider) };
+                item.Click += (_, _) => StartConversation(Conversation.New(keepHistory), provider: provider);
+                menu.Items.Add(item);
+            }
+            menu.IsOpen = true;
+        }
     }
 
     private void ShowHelp() => ShowHelpPage(false);
@@ -444,7 +473,7 @@ internal sealed partial class MainWindow : Window
 
     private void StartConversation(Conversation? previous = null, bool favorites = false, string? provider = null,
         LiveCall.MediaState? media = null, int attempts = 1, bool? continuing = null,
-        bool? echoProtection = null)
+        bool? echoProtection = null, Conversation? original = null, LiveCall.MediaState? paused = null)
     {
         if (activeCall is not null) return;
         if (echoProtection is null)
@@ -475,14 +504,21 @@ internal sealed partial class MainWindow : Window
         }
         preview.Stop();
         outputIdle.Stop();
-        var instruction = callSettings.UsesDuplex && !settings.DuplexUseGemini ? settings.DuplexSystemInstruction ?? strings["assistant_instruction"]
+        var instruction = callSettings.UsesLive && !settings.LiveUseGemini ? settings.LiveSystemInstruction ?? strings["assistant_instruction"]
+            : callSettings.UsesDuplex && !settings.DuplexUseGemini ? settings.DuplexSystemInstruction ?? strings["assistant_instruction"]
             : callSettings.UsesOpenAi
             ? settings.OpenAiSystemInstruction ?? strings["assistant_instruction"]
             : settings.Prompts.GetValueOrDefault(strings.Language) ?? strings["assistant_instruction"];
+        var isContinuation = continuing ?? previous is { KeepHistory: true };
+        if (continuing is null && previous is not null && previous.Transcript.Count != 0)
+        {
+            original = previous;
+            previous = previous with { KeepHistory = settings.SaveHistory };
+        }
         var call = new LiveCall(Dispatcher, store, callSettings, output, key, instruction, previous,
-            new WindowInteropHelper(this).Handle, media);
+            new WindowInteropHelper(this).Handle, media, original, paused);
         activeCall = call;
-        ShowCall(call, continuing ?? previous is { KeepHistory: true }, favorites, attempts, provider != null);
+        ShowCall(call, isContinuation && original is not null, favorites, attempts, media != null);
         _ = call.RunAsync();
     }
 
@@ -511,6 +547,10 @@ internal sealed partial class MainWindow : Window
         controls.Children.Add(model);
         var actions = new WrapPanel();
         var end = Button("call_end", () => call.End());
+        var historyAction = call.Conversation.KeepHistory ? "end_without_history" : "end_with_history";
+        end.ContextMenu = new ContextMenu { FlowDirection = page.FlowDirection };
+        end.ContextMenu.Items.Add(MenuItem(historyAction, call.EndWithAlternateHistory));
+        AutomationProperties.SetHelpText(end, "Shift+F10 · " + strings[historyAction]);
         var microphone = Button("mic_mute", call.ToggleMicrophone);
         var camera = Button("camera_disable", call.ToggleCamera);
         var photo = Button("call_photo", () => _ = call.TakePhotoAsync());
@@ -628,11 +668,13 @@ internal sealed partial class MainWindow : Window
                 store.Diagnostics.Record(switchRequested ? DiagnosticEvent.SwitchModel : DiagnosticEvent.AutomaticSwitch);
                 var next = available[(Array.IndexOf(available, call.Provider) + 1) % available.Length];
                 StartConversation(call.Conversation, favorites, next, call.Media, switchRequested ? 1 : tried + 1,
-                    continuing: continuing, echoProtection: call.EchoProtection);
+                    continuing: continuing, echoProtection: call.EchoProtection,
+                    original: call.OriginalConversation, paused: call.PausedMedia);
                 return;
             }
             outputIdle.Start();
-            if (continuing && !returnHome) ShowConversation(call.Conversation, favorites);
+            if (continuing && !returnHome)
+                ShowConversation(call.Conversation.KeepHistory ? call.Conversation : call.OriginalConversation!, favorites);
             else ShowHome();
             SetStatus(string.Join(" ", new[] { message == "call_ended" ? "" : strings.ForProvider(message, openAi),
                 saveFailed ? strings["history_error"] : "" }.Where(text => text.Length != 0)));

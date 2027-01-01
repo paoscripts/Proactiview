@@ -11,7 +11,7 @@ final class PortableArchiveTests: XCTestCase {
 
     private var customOrder: AppSettings {
         var saved = AppSettings()
-        saved.modelOrder = ["duplex", "openai", "gemini"]
+        saved.modelOrder = ["duplex", "openai", "gemini", "live"]
         saved.liveProvider = "duplex"
         saved.allowGoogleSearch = false
         saved.allowOpenAiSearch = false

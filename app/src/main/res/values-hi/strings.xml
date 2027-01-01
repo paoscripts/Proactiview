@@ -218,4 +218,10 @@
     <string name="call_pause">बातचीत रोकें</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">अपनी पसंद के किसी मॉडल से बात करें</string>
+    <string name="save_this_history">इस बातचीत को इतिहास में सहेजें</string>
+    <string name="save_history">वार्तालापों को इतिहास में सहेजें</string>
+    <string name="using_glasses">रे-बैन मेटा कैमरे का उपयोग करना</string>
+    <string name="end_without_history">बिना सहेजे बातचीत समाप्त करें</string>
+    <string name="end_with_history">इस वार्तालाप को समाप्त करें और इतिहास में सहेजें</string>
 </resources>

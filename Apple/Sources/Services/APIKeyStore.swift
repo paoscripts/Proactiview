@@ -5,8 +5,8 @@ struct APIKeyStore: Sendable {
     private let service = "pl.proactivelive.app"
     private let account: String
 
-    init(openAi: Bool = false, duplex: Bool = false) {
-        account = duplex ? "duplex-api-key" : openAi ? "openai-api-key" : "gemini-api-key"
+    init(openAi: Bool = false, duplex: Bool = false, live: Bool = false) {
+        account = live ? "live-api-key" : duplex ? "duplex-api-key" : openAi ? "openai-api-key" : "gemini-api-key"
     }
 
     func read() throws -> String? {

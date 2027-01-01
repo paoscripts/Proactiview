@@ -218,4 +218,10 @@
     <string name="call_pause">Petear ûnderbrekke</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Praat mei in model fan jo kar</string>
+    <string name="save_this_history">Bewarje dit petear yn skiednis</string>
+    <string name="save_history">Bewarje petearen yn skiednis</string>
+    <string name="using_glasses">mei help fan de Ray-Ban Meta kamera</string>
+    <string name="end_without_history">Beëinigje it petear sûnder opslaan</string>
+    <string name="end_with_history">Beëinigje en bewarje dit petear yn skiednis</string>
 </resources>

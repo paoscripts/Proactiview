@@ -164,7 +164,7 @@
     <string name="whats_new">新機能</string>
     <string name="whats_new_version">バージョン {0} の新機能</string>
     <string name="help_voice_examples">「この通話を終了して」&#10;「今すぐ写真を撮って」&#10;「私の顔全体が画面に入ったら写真を撮って」&#10;「スクリーンショットを撮って」&#10;「画面が明るくなったら教えて」&#10;「インターネットでこれと似たものが買える場所を調べて」</string>
-    <string name="release_notes">5.3.4 (11)&#10;&#10;Apple 製デバイスでモデルの順序と検索設定が保持されるように修正しました。履歴にアクセスできない間は上書きを防ぎます。読み込みと書き出しのボタン名を Android と統一しました。&#10;&#10;TalkBack, VoiceOver · API キーを入力した後も、スクリーンリーダーで入力欄のラベルを確認できます。&#10;&#10;Android, iPhone, iPad · すべての段階でシェイクの感度を下げました。&#10;&#10;Android · OpenAI のウェブ検索をオフにしている場合、アップデート後もオフのままです。&#10;&#10;5.3.4 (10)&#10;&#10;Android, iOS, macOS · その他の会話操作 → リアルタイムの文字起こしを表示 / リアルタイムの文字起こしを非表示&#10;TalkBack と VoiceOver のアクションからも、文字起こしの表示と非表示を切り替えられます。&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · Google 検索を改善しました。&#10;Android, iOS · 音声を変更した後、別のタブで最初に端末を振ったときに会話の再開音が鳴ります。&#10;&#10;Android, iOS · Meta に接続すると設定手順が非表示になります。映像が安定すると、メガネのカメラが使用中と表示されます。&#10;メガネカメラへのアクセスが許可されました。&#10;VoiceOver · メガネもご利用いただけます → レイバンのメガネ型カメラ&#10;&#10;5.3.4 (9)&#10;&#10;Android, iOS · どのタブでも、端末を振って会話を再開したり一時停止したりできます。&#10;TalkBack, VoiceOver · 会話を再開 / 会話を一時停止&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · Google 検索を改善しました。&#10;Android · Duplex の応答中に話しかけやすくなりました。&#10;&#10;Android, iOS · Metaグラスの接続設定&#10;&#10;Android, iOS, macOS · 会話中にタブを表示&#10;別のタブに切り替えると会話が自動的に一時停止し、ホームに戻ると再開します。&#10;&#10;Android · スマートフォンを振っても、TalkBack が回答を途中で止めることはなくなりました。&#10;&#10;iPhone, iPad · ショートカットとウィジェット&#10;「ショートカット」にProactiviewのショートカットが3つあります。「会話を始める」で開始できます。1と2は会話中に使えます。動作はProactiviewの設定で変更できます。&#10;&#10;Gemini Live Duplex は、音声コマンドをより確実に処理できるようになりました。 「会話を終了して」または「写真を撮って」と言ってみてください。 Android および iOS では、「懐中電灯をオンにして」または「懐中電灯をオフにして」と言うこともできます。&#10;&#10;iPhone では、Gemini Live Duplex が WebRTC を使用して音声遅延を削減するようになりました。 iOS および Android では、[設定] で Ray-Ban Meta メガネを接続し、通話中にカメラを使用できます。アクセスするにはメタベータへの招待が必要です。 Gemini Live Duplex の WebRTC を実装し、iOS で Ray-Ban Meta メガネをサポートした Guliwer777 に感謝します。&#10;&#10;開始ボタンの長押し、コンテキストメニュー、またはスクリーンリーダーのアクションから、履歴に残さず会話を始められます。モデルを変更したり再接続したりしても設定は続き、次の通常の会話は保存されます。&#10;&#10;会話画面の先頭に現在のモデル名が表示されます。Android、iPhone、iPadではカメラ切り替えボタンが1つになり、切り替え先がわかります。&#10;&#10;ヘルプから問題を報告できます。説明を入力し、ログと設定を含めるかどうかを選べます。MacとWindowsでは、選択に応じてテキストファイルを添付したメールの下書き、または説明だけの下書きが開きます。内容を確認してから送信できます。&#10;&#10;端末内のログは最大24時間、1 MBまでです。エコー対策の動作を確認できます。日付はUTCで1日1回、時刻は秒単位で表示します。APIキーや会話の内容、録音は含みません。&#10;&#10;Apple製品ではVoiceOverでの操作、タブ名の表示、Duplex使用後の会話名の変更を改善しました。Macではアプリを開き直すとウインドウが復元されます。&#10;&#10;アプリのバージョン、ビルド番号、開発者情報は「ヘルプと連絡先」に移動しました。Androidでは会話履歴が独立したタブになりました。Windowsでは同じバージョンの新しいビルドも検出できます。</string>
+    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;次の会話のモデルを選択し、履歴に保存するかどうかを決定します。&amp;#10;&amp;#10;Gemini Live 1、モデルの順序を変更するための新しいアクション、および一時停止中のモデルの切り替えのサポートが追加されました。&amp;#10;&amp;#10;Gemini の Google 検索と音声コマンドが改善されました。</string>
     <string name="call_message">モデルさんへのメッセージ</string>
     <string name="call_message_send">送信</string>
     <string name="call_message_error">メッセージを送信できませんでした。</string>
@@ -207,4 +207,9 @@
     <string name="switch_to_back">背面カメラに切り替える</string>
     <string name="tips">使い方のヒント</string>
     <string name="duplex_shared">Gemini 4 Live の設定を使用する</string>
+    <string name="choose_model">お好みのモデルに相談してください</string>
+    <string name="save_this_history">この会話を履歴に保存する</string>
+    <string name="save_history">会話を履歴に保存する</string>
+    <string name="end_without_history">保存せずに会話を終了する</string>
+    <string name="end_with_history">この会話を終了して履歴に保存します</string>
 </resources>

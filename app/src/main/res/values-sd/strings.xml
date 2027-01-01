@@ -218,4 +218,10 @@
     <string name="call_pause">گفتگو عارضي طور روڪيو</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s، %2$s</string>
+    <string name="choose_model">توهان جي پسند جي ماڊل سان ڳالهايو</string>
+    <string name="save_this_history">هن گفتگو کي تاريخ ۾ محفوظ ڪريو</string>
+    <string name="save_history">تاريخ ۾ گفتگو محفوظ ڪريو</string>
+    <string name="using_glasses">Ray-Ban Meta ڪئميرا استعمال ڪندي</string>
+    <string name="end_without_history">بغير بچاء جي گفتگو ختم ڪريو</string>
+    <string name="end_with_history">ختم ڪريو ۽ هن گفتگو کي تاريخ ۾ محفوظ ڪريو</string>
 </resources>

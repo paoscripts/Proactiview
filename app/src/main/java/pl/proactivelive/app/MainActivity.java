@@ -164,12 +164,18 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private ApiKeyStore keys;
     private ApiKeyStore openAiKeys;
     private ApiKeyStore duplexKeys;
+    private ApiKeyStore liveKeys;
+    private static final String LIVE_SHARED = "liveUseGemini";
+    private static final String LIVE_PROMPT = "liveSystemInstruction";
+    private static final String LIVE_VOICE = "liveVoice";
+    private static final String LIVE_SEARCH = "allowLiveSearch";
+    private static final String SAVE_HISTORY = "saveHistory";
     private static final String SHARED = "duplexUseGemini";
     private static final String ORDER = "modelOrder";
     private static final String DUPLEX_PROMPT = "duplexSystemInstruction";
     private static final String DUPLEX_VOICE = "duplexVoice";
     private static final String DUPLEX_SEARCH = "allowDuplexSearch";
-    private static final List<String> PROVIDERS = List.of("gemini", "openai", "duplex");
+    private static final List<String> PROVIDERS = List.of("gemini", "openai", "duplex", "live");
 
     private List<String> modelOrder() {
         String stored = preferences.getString(ORDER, preferences.getString(LIVE_PROVIDER, "gemini"));
@@ -183,6 +189,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return switch (id) {
             case "openai" -> OpenAiLive.NAME;
             case "duplex" -> DuplexLive.NAME;
+            case "live" -> "Gemini Live 1";
             default -> "Gemini 4 Live";
         };
     }
@@ -192,7 +199,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private boolean hasKeys() {
-        return keys.hasKey() || openAiKeys.hasKey() || !preferences.getBoolean(SHARED, true) && duplexKeys.hasKey();
+        return keys.hasKey() || openAiKeys.hasKey() || !preferences.getBoolean(SHARED, true) && duplexKeys.hasKey()
+                || !preferences.getBoolean(LIVE_SHARED, true) && liveKeys.hasKey();
     }
     private SharedPreferences preferences;
     private HistoryStore history;
@@ -256,6 +264,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     };
     private HistoryStore.Conversation pendingConversation;
     private boolean pendingWithoutHistory;
+    private String pendingProvider;
+    private Button homeStart;
     private List<HistoryStore.Conversation> historyItems = Collections.emptyList();
     private boolean favoritesOnly;
     private boolean selectingHistory;
@@ -300,6 +310,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         keys = new ApiKeyStore(this);
         openAiKeys = new ApiKeyStore(this, true);
         duplexKeys = new ApiKeyStore(this, "duplex");
+        liveKeys = new ApiKeyStore(this, "live");
         voiceCache = new VoiceCache(new File(getCacheDir(), "voices"));
         voicePreview = new VoicePreview(voiceCache, voiceRequests);
         contentReports = new ContentReportClient(main);
@@ -313,6 +324,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         restoreCallTranscript = state != null && state.getBoolean("callTranscriptExpanded");
         restoreOtherTab = state != null && state.getBoolean("outsideCallTab");
         pendingWithoutHistory = state != null && state.getBoolean("pendingWithoutHistory");
+        pendingProvider = state == null ? null : state.getString("pendingProvider");
         restoreMessageDraft = state == null ? null : state.getString("callMessageDraft");
         restoreMessageSession = state == null ? null : state.getString("callMessageSession");
         screenShareRequest = state == null ? null : state.getString("screenShareRequest");
@@ -413,6 +425,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     @Override
     protected void onPostResume() {
         super.onPostResume();
+        refreshHomeCamera();
         if (glassesDialog != null) refreshGlasses();
         applyScreenConsent();
         if (callPermissionsReady) connect();
@@ -453,6 +466,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         state.putBoolean("startAfterKey", startAfterKey);
         state.putBoolean("glassesOpen", glassesDialog != null);
         state.putBoolean("pendingWithoutHistory", pendingWithoutHistory);
+        state.putString("pendingProvider", pendingProvider);
         state.putBoolean("favoritesOnly", favoritesOnly);
         state.putBoolean("automaticReleaseNotes", automaticReleaseNotes);
         state.putString("screenShareRequest", screenShareRequest);
@@ -676,17 +690,10 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         addKeyActions(key, false);
         EditText openAiKey = addKeyEditor(R.string.api_settings, "OpenAI", 12);
         addKeyActions(openAiKey, true);
-        Switch shared = settingsSwitch(R.string.duplex_shared, preferences.getBoolean(SHARED, true), 12);
-        shared.setText(getString(R.string.model_option, DuplexLive.NAME, getString(R.string.duplex_shared)));
-        LinearLayout outer = content;
-        LinearLayout custom = column();
-        add(outer, custom, 0);
-        content = custom;
-        EditText duplex = addKeyEditor(R.string.key_field, DuplexLive.NAME, 4);
-        addKeyActions(duplex, "duplex");
-        content = outer;
-        shared.setOnCheckedChangeListener((view, checked) -> custom.setVisibility(checked ? View.GONE : View.VISIBLE));
-        custom.setVisibility(shared.isChecked() ? View.GONE : View.VISIBLE);
+        Switch shared = welcomeShared("duplex", SHARED);
+        EditText duplex = welcomeModelKey("duplex", shared);
+        Switch liveShared = welcomeShared("live", LIVE_SHARED);
+        EditText live = welcomeModelKey("live", liveShared);
         Button useKey = button(R.string.welcome_start, ButtonStyle.PRIMARY, null);
         useKey.setOnClickListener(view -> {
             if (backupBusy) return;
@@ -694,12 +701,15 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             String valueOpenAi = normalizeKey(openAiKey.getText());
             boolean useShared = shared.isChecked();
             String valueDuplex = useShared ? "" : normalizeKey(duplex.getText());
+            boolean useLiveShared = liveShared.isChecked();
+            String valueLive = useLiveShared ? "" : normalizeKey(live.getText());
             EditText invalid = !validOptionalKey(value) ? key : !validOptionalKey(valueOpenAi) ? openAiKey
-                    : !validOptionalKey(valueDuplex) ? duplex : null;
-            if (invalid == null && value.isEmpty() && valueOpenAi.isEmpty() && valueDuplex.isEmpty()) {
+                    : !validOptionalKey(valueDuplex) ? duplex : !validOptionalKey(valueLive) ? live : null;
+            if (invalid == null && value.isEmpty() && valueOpenAi.isEmpty() && valueDuplex.isEmpty() && valueLive.isEmpty()) {
                 invalid = switch (order.get(0)) {
                     case "openai" -> openAiKey;
                     case "duplex" -> useShared ? key : duplex;
+                    case "live" -> useLiveShared ? key : live;
                     default -> key;
                 };
             }
@@ -715,6 +725,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 editor.putString(ORDER, String.join(",", selectedOrder)).putString(LIVE_PROVIDER, selectedOrder.get(0));
                 editor.putBoolean(SHARED, useShared);
                 if (!useShared) duplexKeys.update(editor, valueDuplex);
+                editor.putBoolean(LIVE_SHARED, useLiveShared);
+                if (!useLiveShared) liveKeys.update(editor, valueLive);
                 keys.update(editor, value);
                 openAiKeys.update(editor, valueOpenAi);
                 if (!editor.commit()) throw new IOException("Could not save credentials");
@@ -910,6 +922,25 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         } else showHelp();
     }
 
+    private Switch welcomeShared(String id, String preference) {
+        Switch shared = settingsSwitch(R.string.duplex_shared, preferences.getBoolean(preference, true), 12);
+        shared.setText(getString(R.string.model_option, providerName(id), getString(R.string.duplex_shared)));
+        return shared;
+    }
+
+    private EditText welcomeModelKey(String id, Switch shared) {
+        LinearLayout outer = content;
+        LinearLayout custom = column();
+        add(outer, custom, 0);
+        content = custom;
+        EditText key = addKeyEditor(R.string.key_field, providerName(id), 4);
+        addKeyActions(key, id);
+        content = outer;
+        shared.setOnCheckedChangeListener((view, checked) -> custom.setVisibility(checked ? View.GONE : View.VISIBLE));
+        custom.setVisibility(shared.isChecked() ? View.GONE : View.VISIBLE);
+        return key;
+    }
+
     private void showHome(int message) {
         if (call != null) {
             if (flushSettingsKey != null) flushSettingsKey.run();
@@ -920,40 +951,82 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         homeNotice = message;
         screen(Screen.HOME, R.string.app_name, false);
         if (message != 0) setNotice(message);
-        if (hasKeys()) add(content, startButton(), 22);
+        if (hasKeys()) {
+            homeStart = startButton(false);
+            add(content, homeStart, 22);
+            add(content, startButton(true), 10);
+            homeStart.post(this::refreshHomeCamera);
+        }
         add(content, button(R.string.favorites, ButtonStyle.SECONDARY, () -> showHistory(true, 0)), 10);
         add(content, button(R.string.capture_open, ButtonStyle.SECONDARY, this::openCaptures), 10);
         if (!pendingShortcut && releaseNotesPending) showWhatsNew(true);
     }
 
-    private Button startButton() {
-        Button start = button(R.string.start_call, ButtonStyle.PRIMARY, this::requestCall);
-        start.setOnLongClickListener(view -> {
-            requestCall(null, true);
+    private void refreshHomeCamera() {
+        Button start = homeStart;
+        if (screen != Screen.HOME || start == null || !start.isAttachedToWindow()) return;
+        start.setText(R.string.start_call);
+        if (Build.VERSION.SDK_INT < 29 || RayBan.status(this) != R.string.rayban_ready) return;
+        RayBan.checkCamera(granted -> {
+            if (Boolean.TRUE.equals(granted) && screen == Screen.HOME && homeStart == start
+                    && RayBan.status(this) == R.string.rayban_ready) {
+                start.setText(getString(R.string.start_call) + ", " + getString(R.string.using_glasses));
+            }
+        });
+    }
+
+    private Button startButton(boolean choose) {
+        boolean save = preferences.getBoolean(SAVE_HISTORY, true);
+        Runnable start = () -> startFromHome(choose, !save);
+        Button button = button(choose ? R.string.choose_model : R.string.start_call,
+                choose ? ButtonStyle.SECONDARY : ButtonStyle.PRIMARY, start);
+        return historyAction(button, save ? R.string.start_without_history : R.string.save_this_history,
+                () -> startFromHome(choose, save));
+    }
+
+    private void startFromHome(boolean choose, boolean withoutHistory) {
+        if (!choose) {
+            requestCall(null, withoutHistory);
+            return;
+        }
+        load(this::readModels, models -> {
+            if (screen != Screen.HOME || !visible || starting || call != null) return;
+            if (models.isEmpty()) {
+                showSettings(true, R.string.key_missing);
+                return;
+            }
+            String[] labels = models.stream().map(model -> providerName(model.id())).toArray(String[]::new);
+            new AlertDialog.Builder(this).setTitle(R.string.choose_model).setItems(labels, (dialog, index) ->
+                    requestCall(null, withoutHistory, models.get(index).id()))
+                    .setNegativeButton(R.string.cancel, null).show();
+        }, () -> setNotice(R.string.key_missing));
+    }
+
+    private Button historyAction(Button button, int label, Runnable action) {
+        button.setOnLongClickListener(view -> {
+            action.run();
             return true;
         });
-        start.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+        button.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
             public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
-                // Jedno nazwane działanie w TalkBack, bez drugiego „przytrzymaj”.
                 info.removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK);
                 info.setLongClickable(false);
                 info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
-                        R.id.start_without_history, getText(R.string.start_without_history)));
+                        R.id.start_without_history, getText(label)));
             }
 
             @Override
-            public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
-                if (action == R.id.start_without_history) {
-                    if (screen != Screen.HOME || !host.isAttachedToWindow()) return false;
-                    requestCall(null, true);
+            public boolean performAccessibilityAction(View host, int id, Bundle arguments) {
+                if (id == R.id.start_without_history && host.isAttachedToWindow()) {
+                    action.run();
                     return true;
                 }
-                return super.performAccessibilityAction(host, action, arguments);
+                return super.performAccessibilityAction(host, id, arguments);
             }
         });
-        return start;
+        return button;
     }
 
     private void showSettings(boolean continueToCall, int message) {
@@ -973,6 +1046,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             add(content, button(R.string.start_call, ButtonStyle.PRIMARY, () -> leaveSettings(true)), 8);
         }
 
+        settingsSwitch(R.string.save_history, SAVE_HISTORY, true, 20);
         settingsSwitch(R.string.echo_protection, ECHO_PROTECTION_PREFERENCE, false, 20);
         add(content, label(R.string.echo_protection_info, 15), 0);
 
@@ -1219,7 +1293,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
         Button geminiVoice = button(0, ButtonStyle.SECONDARY, null);
         setVoiceChoice(geminiVoice, preferences.getString(VOICE_PREFERENCE, ""));
-        geminiVoice.setOnClickListener(view -> chooseVoice(geminiVoice, normalizeKey(key.getText()), false));
+        geminiVoice.setOnClickListener(view -> chooseVoice(geminiVoice, normalizeKey(key.getText()), VOICE_PREFERENCE));
         add(content, geminiVoice, 8);
         settingsSwitch(R.string.allow_google_search, ALLOW_GOOGLE_SEARCH, true, 8);
         addSystemPrompt(false);
@@ -1234,39 +1308,46 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         Button openAiVoice = button(0, ButtonStyle.SECONDARY, null);
         setVoiceChoice(openAiVoice, preferences.getString(OPEN_AI_VOICE, "marin"));
         openAiVoice.setOnClickListener(view ->
-                showVoicePicker(openAiVoice, normalizeKey(openAiKey.getText()), List.of(), true, false));
+                showVoicePicker(openAiVoice, normalizeKey(openAiKey.getText()), List.of(), true, OPEN_AI_VOICE));
         add(content, openAiVoice, 8);
         settingsSwitch(R.string.allow_openai_search, OPEN_AI_SEARCH, true, 8);
         addSystemPrompt(true);
 
-        add(content, heading("Gemini Live Duplex 1", 20), 20);
-        Switch shared = settingsSwitch(R.string.duplex_shared, preferences.getBoolean(SHARED, true), 8);
+        addGeminiSettings("duplex", duplexKeys, SHARED, DUPLEX_PROMPT, DUPLEX_VOICE, DUPLEX_SEARCH);
+        addGeminiSettings("live", liveKeys, LIVE_SHARED, LIVE_PROMPT, LIVE_VOICE, LIVE_SEARCH);
+        bindSettingsKey(key, paste, remove, geminiVoice, keys);
+        bindSettingsKey(openAiKey, openAiPaste, removeOpenAi, openAiVoice, openAiKeys);
+    }
+
+    private void addGeminiSettings(String id, ApiKeyStore store, String sharedKey,
+                                   String promptKey, String voiceKey, String searchKey) {
+        String name = providerName(id);
+        add(content, heading(name, 20), 20);
+        Switch shared = settingsSwitch(R.string.duplex_shared, preferences.getBoolean(sharedKey, true), 8);
         LinearLayout outer = content;
         LinearLayout custom = new LinearLayout(this);
         custom.setOrientation(LinearLayout.VERTICAL);
         add(outer, custom, 0);
         content = custom;
-        EditText duplex = addKeyEditor(R.string.key_field, DuplexLive.NAME, 4);
-        Button duplexPaste = addKeyActions(duplex, "duplex");
-        Button removeDuplex = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
-        add(content, removeDuplex, 4);
-        Button duplexVoice = button(0, ButtonStyle.SECONDARY, null);
-        setVoiceChoice(duplexVoice, preferences.getString(DUPLEX_VOICE, ""));
-        duplexVoice.setOnClickListener(view -> chooseVoice(duplexVoice, normalizeKey(duplex.getText()), true));
-        add(content, duplexVoice, 8);
-        settingsSwitch(R.string.allow_google_search, DUPLEX_SEARCH, true, 8);
-        addSystemPrompt(DUPLEX_PROMPT, "Gemini Live Duplex 1");
+        EditText key = addKeyEditor(R.string.key_field, name, 4);
+        Button paste = addKeyActions(key, id);
+        Button remove = button(R.string.key_remove, ButtonStyle.SECONDARY, null);
+        add(content, remove, 4);
+        Button voice = button(0, ButtonStyle.SECONDARY, null);
+        setVoiceChoice(voice, preferences.getString(voiceKey, ""));
+        voice.setOnClickListener(view -> chooseVoice(voice, normalizeKey(key.getText()), voiceKey));
+        add(content, voice, 8);
+        settingsSwitch(R.string.allow_google_search, searchKey, true, 8);
+        addSystemPrompt(promptKey, name);
         content = outer;
         Runnable update = () -> custom.setVisibility(shared.isChecked() ? View.GONE : View.VISIBLE);
         shared.setOnCheckedChangeListener((view, checked) -> {
-            preferences.edit().putBoolean(SHARED, checked).apply();
-            pauseForSearchChange(SHARED);
+            preferences.edit().putBoolean(sharedKey, checked).apply();
+            pauseForSearchChange(sharedKey);
             update.run();
         });
         update.run();
-        bindSettingsKey(duplex, duplexPaste, removeDuplex, null, duplexKeys);
-        bindSettingsKey(key, paste, remove, geminiVoice, keys);
-        bindSettingsKey(openAiKey, openAiPaste, removeOpenAi, openAiVoice, openAiKeys);
+        bindSettingsKey(key, paste, remove, null, store);
     }
 
     private void showModelOrder() {
@@ -1288,18 +1369,42 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 String[] labels = commands.stream().map(this::getString).toArray(String[]::new);
                 new AlertDialog.Builder(this).setTitle(providerName(order.get(index)))
                         .setItems(labels, (dialog, selected) -> {
-                            int target = index + (commands.get(selected) == R.string.move_up ? -1 : 1);
-                            Collections.swap(order, index, target);
-                            if (saveImmediately) saveOrder(order);
-                            for (int j = 0; j < order.size(); j++) rows.get(j).setText(providerName(order.get(j)));
-                            rows.get(target).requestFocus();
-                            rows.get(target).sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);
+                            moveModel(order, rows, index, commands.get(selected) == R.string.move_up ? -1 : 1, saveImmediately);
                         }).setNegativeButton(R.string.cancel, null).show();
+            });
+            row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                @Override
+                public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                    super.onInitializeAccessibilityNodeInfo(host, info);
+                    if (index > 0) info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
+                            R.id.model_up, getText(R.string.move_up)));
+                    if (index + 1 < order.size()) info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
+                            R.id.model_down, getText(R.string.move_down)));
+                }
+
+                @Override
+                public boolean performAccessibilityAction(View host, int action, Bundle arguments) {
+                    if (action == R.id.model_up || action == R.id.model_down) {
+                        return moveModel(order, rows, index, action == R.id.model_up ? -1 : 1, saveImmediately);
+                    }
+                    return super.performAccessibilityAction(host, action, arguments);
+                }
             });
             row.setText(providerName(order.get(i)));
             rows.add(row);
             add(content, row, 8);
         }
+    }
+
+    private boolean moveModel(List<String> order, List<Button> rows, int index, int delta, boolean saveImmediately) {
+        int target = index + delta;
+        if (target < 0 || target >= order.size()) return false;
+        Collections.swap(order, index, target);
+        if (saveImmediately) saveOrder(order);
+        for (int j = 0; j < order.size(); j++) rows.get(j).setText(providerName(order.get(j)));
+        rows.get(target).requestFocus();
+        rows.get(target).performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+        return true;
     }
 
     private void addSystemPrompt(boolean openAi) {
@@ -1605,8 +1710,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     private void pauseForSearchChange(String preference) {
         if (call == null || !call.outsideCallTab()) return;
-        String current = searchPreference(call.modelId(), preferences.getBoolean(SHARED, true));
-        if (preference.equals(current) || (call.usesDuplex() && preference.equals(SHARED))) {
+        String sharedKey = call.modelId().equals("live") ? LIVE_SHARED : SHARED;
+        String current = searchPreference(call.modelId(), preferences.getBoolean(sharedKey, true));
+        if (preference.equals(current) || ((call.usesDuplex() || call.modelId().equals("live")) && preference.equals(sharedKey))) {
             ++resumeRequest;
             if (!call.isMediaPaused()) call.pauseForTab();
         }
@@ -1616,6 +1722,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return switch (provider) {
             case "openai" -> OPEN_AI_SEARCH;
             case "duplex" -> shared ? ALLOW_GOOGLE_SEARCH : DUPLEX_SEARCH;
+            case "live" -> shared ? ALLOW_GOOGLE_SEARCH : LIVE_SEARCH;
             default -> ALLOW_GOOGLE_SEARCH;
         };
     }
@@ -1829,12 +1936,16 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                         preferences.getString(CallShortcut.messageKey(false), "")),
                 preferences.getString(OPEN_AI_SYSTEM_INSTRUCTION, null), modelOrder(),
                 preferences.getBoolean(SHARED, true), includeApiKey ? duplexKeys.read() : null,
-                preferences.getString(DUPLEX_PROMPT, null), preferences.getBoolean(DUPLEX_SEARCH, true), preferences.getString(DUPLEX_VOICE, ""));
+                preferences.getString(DUPLEX_PROMPT, null), preferences.getBoolean(DUPLEX_SEARCH, true), preferences.getString(DUPLEX_VOICE, ""),
+                preferences.getBoolean(SAVE_HISTORY, true), preferences.getBoolean(LIVE_SHARED, true),
+                includeApiKey ? liveKeys.read() : null, preferences.getString(LIVE_PROMPT, null),
+                preferences.getBoolean(LIVE_SEARCH, true), preferences.getString(LIVE_VOICE, ""));
     }
 
     private void importBackup(PortableBackup backup) throws Exception {
         String key = backup.apiKey();
         String openAiKey = backup.openAiApiKey();
+        if (backup.liveApiKey() != null && !validOptionalKey(backup.liveApiKey())) throw new IOException("Invalid key");
         if (backup.duplexApiKey() != null && !validOptionalKey(backup.duplexApiKey())) throw new IOException("Invalid key");
         if (openAiKey != null && !validOptionalKey(openAiKey)) throw new IOException("Invalid key");
         if ((key != null && !key.isEmpty() && !KEY_FORMAT.matcher(key).matches())
@@ -1851,6 +1962,12 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (backup.allowGoogleSearch() != null) editor.putBoolean(ALLOW_GOOGLE_SEARCH, backup.allowGoogleSearch());
         if (backup.modelOrder() != null) editor.putString(ORDER, String.join(",", backup.modelOrder()));
         else if (backup.liveProvider() != null) editor.remove(ORDER);
+        if (backup.saveHistory() != null) editor.putBoolean(SAVE_HISTORY, backup.saveHistory());
+        if (backup.liveUseGemini() != null) editor.putBoolean(LIVE_SHARED, backup.liveUseGemini());
+        if (backup.liveApiKey() != null) liveKeys.update(editor, backup.liveApiKey());
+        if (backup.liveSystemInstruction() != null) editor.putString(LIVE_PROMPT, backup.liveSystemInstruction());
+        if (backup.liveVoice() != null) editor.putString(LIVE_VOICE, backup.liveVoice());
+        if (backup.allowLiveSearch() != null) editor.putBoolean(LIVE_SEARCH, backup.allowLiveSearch());
         if (backup.duplexUseGemini() != null) editor.putBoolean(SHARED, backup.duplexUseGemini());
         if (backup.duplexApiKey() != null) duplexKeys.update(editor, backup.duplexApiKey());
         if (backup.duplexSystemInstruction() != null) editor.putString(DUPLEX_PROMPT, backup.duplexSystemInstruction());
@@ -1859,7 +1976,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         if (backup.allowOpenAiSearch() != null) editor.putBoolean(OPEN_AI_SEARCH, backup.allowOpenAiSearch());
         if (backup.openAiSystemInstruction() != null)
             editor.putString(OPEN_AI_SYSTEM_INSTRUCTION, backup.openAiSystemInstruction());
-        if ("openai".equals(backup.liveProvider()) || "gemini".equals(backup.liveProvider()))
+        if (backup.liveProvider() != null && PROVIDERS.contains(backup.liveProvider()))
             editor.putString(LIVE_PROVIDER, backup.liveProvider());
         if (java.util.Arrays.asList(OpenAiLive.VOICES).contains(backup.openAiVoice()))
             editor.putString(OPEN_AI_VOICE, backup.openAiVoice());
@@ -1908,7 +2025,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         return value == null ? "" : KEY_BOUNDARY.matcher(value).replaceAll("");
     }
 
-    private void chooseVoice(Button button, String key, boolean duplex) {
+    private void chooseVoice(Button button, String key, String voiceKey) {
         String apiKey = KEY_FORMAT.matcher(key).matches() ? key : "";
         button.setEnabled(false);
         if (!apiKey.isEmpty()) setNotice(R.string.voice_catalog_loading);
@@ -1917,18 +2034,18 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             button.setEnabled(true);
             if (visible && !backupBusy && !leavingSettings) {
                 setNotice(!apiKey.isEmpty() && voices.isEmpty() ? R.string.voice_catalog_empty : 0);
-                showVoicePicker(button, apiKey, voices, false, duplex);
+                showVoicePicker(button, apiKey, voices, false, voiceKey);
             } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
         }, () -> {
             button.setEnabled(true);
             if (visible && !backupBusy && !leavingSettings) {
                 setNotice(R.string.voice_catalog_error);
-                showVoicePicker(button, apiKey, Collections.emptyList(), false, duplex);
+                showVoicePicker(button, apiKey, Collections.emptyList(), false, voiceKey);
             } else if (notice.getText().equals(getText(R.string.voice_catalog_loading))) setNotice(0);
         });
     }
 
-    private void showVoicePicker(Button button, String key, List<GeminiVoices.Voice> voices, boolean openAi, boolean duplex) {
+    private void showVoicePicker(Button button, String key, List<GeminiVoices.Voice> voices, boolean openAi, String voiceKey) {
         String current = (String) button.getTag();
         Map<String, String> options = new LinkedHashMap<>();
         if (openAi) {
@@ -1977,7 +2094,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             ++resumeRequest;
             String id = ids.get(index);
             setVoiceChoice(button, id, choices.get(index));
-            preferences.edit().putString(duplex ? DUPLEX_VOICE : openAi ? OPEN_AI_VOICE : VOICE_PREFERENCE, id).apply();
+            preferences.edit().putString(voiceKey, id).apply();
             voicePreview.stop();
             if (call != null && !call.isMediaPaused()) call.pauseForTab();
             if (call != null && !call.canToggleInTab()) return;
@@ -2029,10 +2146,14 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     }
 
     private void requestCall(HistoryStore.Conversation conversation) {
-        requestCall(conversation, false);
+        requestCall(conversation, !preferences.getBoolean(SAVE_HISTORY, true));
     }
 
     private void requestCall(HistoryStore.Conversation conversation, boolean withoutHistory) {
+        requestCall(conversation, withoutHistory, null);
+    }
+
+    private void requestCall(HistoryStore.Conversation conversation, boolean withoutHistory, String provider) {
         if (!visible || call != null || starting || historyBusy || backupBusy) return;
         if (callService == null) {
             setNotice(R.string.call_background_error);
@@ -2040,6 +2161,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         }
         pendingConversation = conversation;
         pendingWithoutHistory = withoutHistory;
+        pendingProvider = provider;
         if (!hasKeys()) {
             if (needsWelcome()) showWelcome(true, R.string.key_missing);
             else showSettings(true, R.string.key_missing);
@@ -2076,22 +2198,23 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private List<ActiveCall.Model> readModels() throws java.security.GeneralSecurityException, IOException {
         List<ActiveCall.Model> models = new ArrayList<>();
         String prompt = getString(R.string.assistant_instruction);
-        boolean shared = preferences.getBoolean(SHARED, true);
         for (String id : modelOrder()) {
+            boolean shared = preferences.getBoolean(id.equals("live") ? LIVE_SHARED : SHARED, true);
             String key = switch (id) {
                 case "openai" -> openAiKeys.read();
                 case "duplex" -> shared ? keys.read() : duplexKeys.read();
+                case "live" -> shared ? keys.read() : liveKeys.read();
                 default -> keys.read();
             };
             if (key == null || key.isEmpty()) continue;
-            boolean custom = id.equals("duplex") && !shared;
+            boolean custom = (id.equals("duplex") || id.equals("live")) && !shared;
             boolean search = preferences.getBoolean(searchPreference(id, shared), true);
             models.add(switch (id) {
                 case "openai" -> new ActiveCall.Model(id, key, preferences.getString(OPEN_AI_VOICE, "marin"),
                         search, preferences.getString(OPEN_AI_SYSTEM_INSTRUCTION, prompt));
-                default -> new ActiveCall.Model(id, key, preferences.getString(custom ? DUPLEX_VOICE : VOICE_PREFERENCE, ""),
+                default -> new ActiveCall.Model(id, key, preferences.getString(custom ? (id.equals("live") ? LIVE_VOICE : DUPLEX_VOICE) : VOICE_PREFERENCE, ""),
                         search,
-                        preferences.getString(custom ? DUPLEX_PROMPT : systemPromptKey(), prompt));
+                        preferences.getString(custom ? (id.equals("live") ? LIVE_PROMPT : DUPLEX_PROMPT) : systemPromptKey(), prompt));
             });
         }
         return models;
@@ -2110,6 +2233,16 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 starting = false;
                 showSettings(true, R.string.key_missing);
             } else if (conversation == null) {
+                if (pendingProvider != null) {
+                    int selected = 0;
+                    while (selected < models.size() && !models.get(selected).id().equals(pendingProvider)) selected++;
+                    if (selected == models.size()) {
+                        starting = false;
+                        setNotice(R.string.key_missing);
+                        return;
+                    }
+                    Collections.rotate(models, -selected);
+                }
                 startCall(models, null, Collections.emptyList());
             } else {
                 load(() -> history.entries(conversation.id()), entries -> {
@@ -2137,6 +2270,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         call = callService == null ? null
                 : callService.begin(models, echoProtection, !pendingWithoutHistory, conversation, entries);
         pendingWithoutHistory = false;
+        pendingProvider = null;
         if (call == null) {
             starting = false;
             setNotice(R.string.call_background_error);
@@ -2250,7 +2384,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         transcriptPanel.setVisibility(View.GONE);
         add(content, transcriptPanel, 16);
         LinearLayout footer = column();
-        add(footer, button(R.string.call_end, ButtonStyle.DANGER, () -> finishCall(R.string.call_ended)), 0);
+        ActiveCall current = call;
+        Button end = button(R.string.call_end, ButtonStyle.DANGER, () -> finishCall(R.string.call_ended));
+        add(footer, historyAction(end, current.keepsHistory() ? R.string.end_without_history : R.string.end_with_history, () -> {
+            if (call != current) return;
+            current.reverseHistoryChoice();
+            finishCall(R.string.call_ended);
+        }), 0);
         pinActions(footer, false);
         onStateChanged();
         if (restoreCallTranscript || call.transcriptExpanded) {
@@ -2341,7 +2481,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             finishCall(R.string.call_ended);
         }));
         if (call.canSwitchModel()) options.add(new CallOption(R.id.call_option_model, R.string.switch_model,
-                R.string.switch_model, available, () -> {
+                R.string.switch_model, available || call.manuallyPaused(), () -> {
                     if (callControlsMenu != null) callControlsMenu.dismiss();
                     call.switchModel();
                 }));

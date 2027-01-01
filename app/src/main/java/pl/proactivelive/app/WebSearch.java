@@ -59,13 +59,14 @@ final class WebSearch {
     private static final long REQUEST_WINDOW_MS = 5_000;
     private long lastSpeech;
     private boolean used;
+    private boolean completed;
 
     WebSearch() { this(SystemClock::elapsedRealtime); }
     WebSearch(LongSupplier clock) { this.clock = clock; }
 
     void hear(String text) {
         long now = clock.getAsLong();
-        if (used || now - lastSpeech > REQUEST_WINDOW_MS) reset();
+        if (completed || used || now - lastSpeech > REQUEST_WINDOW_MS) reset();
         lastSpeech = now;
         if (speech.length() <= 2_000) speech.append(text);
     }
@@ -78,10 +79,16 @@ final class WebSearch {
         return true;
     }
 
+    void completeTurn() {
+        // The tool call may arrive in the next WebSocket message, after turnComplete.
+        completed = true;
+    }
+
     void reset() {
         speech.setLength(0);
         lastSpeech = 0;
         used = false;
+        completed = false;
     }
 
     private static String normalizeSpeech(String text) {

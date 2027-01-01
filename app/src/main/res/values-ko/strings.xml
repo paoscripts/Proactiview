@@ -218,4 +218,10 @@
     <string name="call_pause">대화 일시 중지</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">원하는 모델과 대화하세요</string>
+    <string name="save_this_history">이 대화를 기록에 저장하세요</string>
+    <string name="save_history">대화 내용을 기록에 저장</string>
+    <string name="using_glasses">Ray-Ban Meta 카메라를 사용하여</string>
+    <string name="end_without_history">저장하지 않고 대화 종료</string>
+    <string name="end_with_history">이 대화를 종료하고 기록에 저장하세요.</string>
 </resources>

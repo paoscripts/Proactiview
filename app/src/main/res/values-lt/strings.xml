@@ -218,4 +218,10 @@
     <string name="call_pause">Pristabdyti pokalbį</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Pasikalbėkite su pasirinktu modeliu</string>
+    <string name="save_this_history">Išsaugoti šį pokalbį istorijoje</string>
+    <string name="save_history">Išsaugokite pokalbius istorijoje</string>
+    <string name="using_glasses">naudojant Ray-Ban Meta kamerą</string>
+    <string name="end_without_history">Užbaikite pokalbį neišsaugoję</string>
+    <string name="end_with_history">Užbaikite ir išsaugokite šį pokalbį istorijoje</string>
 </resources>

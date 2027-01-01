@@ -218,4 +218,10 @@
     <string name="call_pause">কথোপকথন সাময়িকভাবে থামান</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">আপনার পছন্দের মডেলের সাথে কথা বলুন</string>
+    <string name="save_this_history">এই কথোপকথনটি ইতিহাসে সংরক্ষণ করুন</string>
+    <string name="save_history">ইতিহাসে কথোপকথন সংরক্ষণ করুন</string>
+    <string name="using_glasses">রে-ব্যান মেটা ক্যামেরা ব্যবহার করে</string>
+    <string name="end_without_history">সংরক্ষণ না করে কথোপকথন শেষ করুন</string>
+    <string name="end_with_history">এই কথোপকথনটি শেষ করুন এবং ইতিহাসে সংরক্ষণ করুন</string>
 </resources>

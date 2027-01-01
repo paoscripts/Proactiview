@@ -218,4 +218,10 @@
     <string name="call_pause">Onderbreek gesprek</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Praat met \'n model van jou keuse</string>
+    <string name="save_this_history">Stoor hierdie gesprek in geskiedenis</string>
+    <string name="save_history">Stoor gesprekke in geskiedenis</string>
+    <string name="using_glasses">met behulp van die Ray-Ban Meta-kamera</string>
+    <string name="end_without_history">Beëindig die gesprek sonder om te stoor</string>
+    <string name="end_with_history">Beëindig en stoor hierdie gesprek in geskiedenis</string>
 </resources>

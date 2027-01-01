@@ -218,4 +218,10 @@
     <string name="call_pause">Sitisha mazungumzo</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Ongea na mfano wa chaguo lako</string>
+    <string name="save_this_history">Hifadhi mazungumzo haya katika historia</string>
+    <string name="save_history">Hifadhi mazungumzo katika historia</string>
+    <string name="using_glasses">kwa kutumia kamera ya Ray-Ban Meta</string>
+    <string name="end_without_history">Maliza mazungumzo bila kuhifadhi</string>
+    <string name="end_with_history">Maliza na uhifadhi mazungumzo haya katika historia</string>
 </resources>

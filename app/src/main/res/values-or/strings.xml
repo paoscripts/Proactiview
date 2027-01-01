@@ -218,4 +218,10 @@
     <string name="call_pause">କଥାବାର୍ତ୍ତା ସାମୟିକ ଭାବେ ରୋକନ୍ତୁ</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">ତୁମର ପସନ୍ଦର ଏକ ମଡେଲ ସହିତ କଥା ହୁଅ |</string>
+    <string name="save_this_history">ଏହି ବାର୍ତ୍ତାଳାପକୁ ଇତିହାସରେ ସଂରକ୍ଷଣ କରନ୍ତୁ |</string>
+    <string name="save_history">ଇତିହାସରେ ବାର୍ତ୍ତାଳାପ ସଞ୍ଚୟ କରନ୍ତୁ |</string>
+    <string name="using_glasses">ରେ-ବ୍ୟାନ୍ ମେଟା କ୍ୟାମେରା ବ୍ୟବହାର କରି |</string>
+    <string name="end_without_history">ସଞ୍ଚୟ ନକରି ବାର୍ତ୍ତାଳାପକୁ ସମାପ୍ତ କରନ୍ତୁ |</string>
+    <string name="end_with_history">ଇତିହାସରେ ଏହି ବାର୍ତ୍ତାଳାପକୁ ଶେଷ ଏବଂ ସଂରକ୍ଷଣ କର |</string>
 </resources>

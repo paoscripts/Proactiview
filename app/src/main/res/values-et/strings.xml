@@ -218,4 +218,10 @@
     <string name="call_pause">Peata vestlus ajutiselt</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Rääkige oma valitud mudeliga</string>
+    <string name="save_this_history">Salvestage see vestlus ajalukku</string>
+    <string name="save_history">Salvestage vestlused ajalukku</string>
+    <string name="using_glasses">kasutades Ray-Ban Meta kaamerat</string>
+    <string name="end_without_history">Lõpetage vestlus ilma salvestamata</string>
+    <string name="end_with_history">Lõpetage ja salvestage see vestlus ajalukku</string>
 </resources>

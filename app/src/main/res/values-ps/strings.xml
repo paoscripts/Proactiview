@@ -218,4 +218,10 @@
     <string name="call_pause">خبرې لنډ مهال ودروئ</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s۔ %2$s</string>
+    <string name="choose_model">د خپلې خوښې موډل سره خبرې وکړئ</string>
+    <string name="save_this_history">دا خبرې په تاریخ کې خوندي کړئ</string>
+    <string name="save_history">خبرې اترې په تاریخ کې خوندي کړئ</string>
+    <string name="using_glasses">د Ray-بان میټا کیمرې کارول</string>
+    <string name="end_without_history">د خوندي کولو پرته خبرې پای ته ورسوئ</string>
+    <string name="end_with_history">دا خبرې پای ته ورسوئ او په تاریخ کې یې وساتئ</string>
 </resources>

@@ -218,4 +218,10 @@
     <string name="call_pause">কথোপকথন সাময়িকভাৱে বন্ধ কৰক</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">আপোনাৰ পছন্দৰ মডেলৰ লগত কথা পাতক</string>
+    <string name="save_this_history">এই কথোপকথন ইতিহাসত সংৰক্ষণ কৰক</string>
+    <string name="save_history">ইতিহাসত কথোপকথন সংৰক্ষণ কৰক</string>
+    <string name="using_glasses">ৰে-বেন মেটা কেমেৰা ব্যৱহাৰ কৰি</string>
+    <string name="end_without_history">সঞ্চয় নকৰাকৈয়ে কথা-বতৰা শেষ কৰক</string>
+    <string name="end_with_history">এই কথা-বতৰা শেষ কৰি ইতিহাসত সংৰক্ষণ কৰক</string>
 </resources>

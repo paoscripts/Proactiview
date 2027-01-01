@@ -218,4 +218,10 @@
     <string name="call_pause">Întrerupe temporar conversația</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Discutați cu un model la alegere</string>
+    <string name="save_this_history">Salvați această conversație în istorie</string>
+    <string name="save_history">Salvați conversațiile în istorie</string>
+    <string name="using_glasses">folosind camera Ray-Ban Meta</string>
+    <string name="end_without_history">Încheiați conversația fără a salva</string>
+    <string name="end_with_history">Încheiați și salvați această conversație în istorie</string>
 </resources>

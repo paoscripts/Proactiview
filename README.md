@@ -1,6 +1,6 @@
 # Proactiview
 
-Proactiview helps blind and low-vision people understand their surroundings through live voice conversations with an AI assistant. Ask about what the camera sees, hear descriptions and get guidance on how to frame an object. Proactiview runs on Android, Windows, iPhone, iPad and Mac. It supports Google’s Gemini 4 Live and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
+Proactiview helps blind and low-vision people understand their surroundings through live voice conversations with an AI assistant. Ask about what the camera sees, hear descriptions and get guidance on how to frame an object. Proactiview runs on Android, Windows, iPhone, iPad and Mac. It supports Google’s Gemini 4 Live, Gemini Live 1 and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
 
 ## Privacy and support
 
@@ -24,19 +24,25 @@ The Windows GitHub build checks for updates at startup, including newer builds o
 2. Select **Start conversation** and allow access to the microphone and camera. Both are on at the start of a call. Proactiview selects a rear camera when one is available and no other camera has been selected.
 3. Wait for the connection sound. You can mute the microphone, turn the camera off, or switch cameras during the call. Open the live transcript to read the conversation as it happens. To hang up by voice, say “End this call.”
 
+Choose **Talk to a model of your choice** on the home screen to select a model for one conversation. The normal start button uses your saved model order. On Android and iOS, its label includes the Ray-Ban Meta camera when the glasses are connected and camera access is granted.
+
+**Save conversations in history** is on by default. Use the screen reader actions on either start button or on the end button to change the choice for a single call. On Windows, press **Shift+F10** on the button. Ending a continued call without saving keeps the earlier history intact.
+
 Open a saved conversation and select **Continue conversation** to give the selected model the latest portion of its transcript. New turns are added to the same entry.
 
 ## Choose and switch models
 
-All three models accept live audio and camera input. To use GPT-Live-1.2, enter an OpenAI Platform project key with access to GPT-Live. On Windows, GPT-Live uses Microsoft Edge WebView2 Runtime. [GPT-Live-1.2 documentation](https://developers.openai.com/api/docs/models/gpt-live-1.2) · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+All four models accept live audio and camera input. To use GPT-Live-1.2, enter an OpenAI Platform project key with access to GPT-Live. On Windows, GPT-Live uses Microsoft Edge WebView2 Runtime. [GPT-Live-1.2 documentation](https://developers.openai.com/api/docs/models/gpt-live-1.2) · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
-In **Settings > Models and API key configuration > Model order**, put your preferred model first. Select a model to move it up or down. On Windows, focus the list and use **Shift+Up** or **Shift+Down**, then save Settings. Proactiview skips models without credentials and tries the next configured model if a connection fails or the provider reports a quota limit. **Switch model** moves to the next configured model during a call and passes recent messages as context.
+In **Settings > Models and API key configuration > Model order**, put your preferred model first. Use **Move up** or **Move down** in the screen reader actions on a model. You can also select it to open the menu. On Windows, focus the list and use **Shift+Up** or **Shift+Down**, then save Settings. Proactiview skips models without credentials and tries the next configured model if a connection fails or the provider reports a quota limit. **Switch model** moves to the next configured model during a call and passes recent messages as context.
+
+Gemini Live 1 supports proactive video. Gemini Live 1 and Gemini Live Duplex 1 can each use Gemini 4 Live settings or a separate API key, voice, instruction and search preference. You can switch models during a manual pause. Resume the call to restore the previous media settings. [Gemini Live 1](https://aistudio.google.com/docs/models/gemini-live-1) · [Proactive video](https://aistudio.google.com/docs/live-api/capabilities#proactive-video)
 
 ## Conversation controls
 
 Use **Share conversation** to send a saved transcript as plain text. Open **Help and contact** for voice commands, release notes and support. On Windows, use **Help** on the home screen.
 
-For Gemini 4 Live and GPT-Live, choose **Write a message** under **More conversation controls** on Android, iPhone, iPad or Mac. Android also offers a screen reader action and pauses video while the message editor is open. On Windows, use the message field and press Enter or select **Send**.
+For Gemini 4 Live, Gemini Live 1 and GPT-Live, choose **Write a message** under **More conversation controls** on Android, iPhone, iPad or Mac. Android also offers a screen reader action and pauses video while the message editor is open. On Windows, use the message field and press Enter or select **Send**.
 
 When web search is enabled, ask “Search the web for where I can buy something like this.” The active model can use the camera view to identify the item. In **Settings > Models and API key configuration**, change **Allow web search** for the model you use. On Windows, select **Save** to apply the change. Turning off search may reduce response time.
 
@@ -83,7 +89,7 @@ During a call, the app sends microphone audio and frames from the active video s
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
-- `settings` contains preferences such as `modelOrder`, `duplexUseGemini`, `voice` for Gemini, `openAiVoice` for GPT-Live, `duplexVoice` for Gemini Live Duplex 1, and `language`. The `prompts` object maps language tags to system instructions. An export with credentials can contain `apiKey` for Gemini, `openAiApiKey` for OpenAI and `duplexApiKey` for Gemini Live Duplex 1.
+- `settings` contains preferences such as `modelOrder`, `saveHistory`, `liveUseGemini`, `duplexUseGemini`, `voice` for Gemini, `openAiVoice` for GPT-Live, `duplexVoice` for Gemini Live Duplex 1, and `language`. The `prompts` object maps language tags to system instructions. An export with credentials can contain `apiKey` for Gemini, `openAiApiKey` for OpenAI `liveApiKey` for Gemini Live 1 and `duplexApiKey` for Gemini Live Duplex 1.
 - Mobile exports can also contain `callShortcutsMobile`. It stores both shortcut assignments and preset messages. Windows and Mac preserve it when importing and exporting the file.
 - Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
 
