@@ -2,7 +2,7 @@ import Foundation
 
 /// Do dziennika trafiają wyłącznie kody zdarzeń i czas. Błędy z sieci mogą zawierać dane użytkownika.
 enum DiagnosticEvent: String, Sendable {
-    case appStart, gemini4Live, geminiLiveDuplex1, gptLive12
+    case appStart, gemini4Live, geminiLive1, geminiLiveDuplex1, gptLive12
     case connectedMs, firstAudioAfterConnectMs, reconnecting, switchModel, automaticSwitch
     case callEnd, interrupted, phonePause, phoneResume, microphoneStreaming, microphoneOn, microphoneOff
     case tabPause, tabResume
@@ -53,6 +53,7 @@ struct DiagnosticSettings: Sendable {
             switch $0 {
             case "openai": "GPT Live"
             case "duplex": "Duplex"
+            case "live": "Gemini Live 1"
             default: "Gemini"
             }
         }.joined(separator: ", ")

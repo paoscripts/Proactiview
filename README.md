@@ -89,7 +89,7 @@ During a call, the app sends microphone audio and frames from the active video s
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
-- `settings` contains preferences such as `modelOrder`, `saveHistory`, `liveUseGemini`, `duplexUseGemini`, `voice` for Gemini, `openAiVoice` for GPT-Live, `duplexVoice` for Gemini Live Duplex 1, and `language`. The `prompts` object maps language tags to system instructions. An export with credentials can contain `apiKey` for Gemini, `openAiApiKey` for OpenAI `liveApiKey` for Gemini Live 1 and `duplexApiKey` for Gemini Live Duplex 1.
+- `settings` contains preferences such as `modelOrder`, `saveHistory`, `liveUseGemini`, `duplexUseGemini`, `voice` for Gemini, `openAiVoice` for GPT-Live, `duplexVoice` for Gemini Live Duplex 1, and `language`. The `prompts` object maps language tags to system instructions. An export with credentials can contain `apiKey` for Gemini, `openAiApiKey` for OpenAI, `liveApiKey` for Gemini Live 1 and `duplexApiKey` for Gemini Live Duplex 1.
 - Mobile exports can also contain `callShortcutsMobile`. It stores both shortcut assignments and preset messages. Windows and Mac preserve it when importing and exporting the file.
 - Each conversation contains `id` (UUID), `updatedAt` (Unix milliseconds), `name`, `favorite`, and `transcript`. Each transcript entry has `gemini` and `text`. Entries are stored in conversation order.
 

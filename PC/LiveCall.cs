@@ -181,7 +181,8 @@ internal sealed class LiveCall
     public async Task RunAsync()
     {
         store.Diagnostics.Record(settings.UsesDuplex ? DiagnosticEvent.GeminiLiveDuplex1
-            : settings.UsesOpenAi ? DiagnosticEvent.GptLive12 : DiagnosticEvent.Gemini4Live);
+            : settings.UsesOpenAi ? DiagnosticEvent.GptLive12
+            : settings.UsesLive ? DiagnosticEvent.GeminiLive1 : DiagnosticEvent.Gemini4Live);
         store.Diagnostics.Record(echoProtection ? DiagnosticEvent.ECHO_CALL_ON : DiagnosticEvent.ECHO_CALL_OFF);
         if (settings.UsesDuplex) store.Diagnostics.Record(DiagnosticEvent.ECHO_BYPASS_DUPLEX);
         var search = settings.UsesOpenAi ? settings.AllowOpenAiSearch

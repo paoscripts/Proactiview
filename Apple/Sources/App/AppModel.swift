@@ -861,7 +861,7 @@ final class AppModel: ObservableObject {
                 return false
             }
             activeProvider = switchTo ?? preferredProvider ?? availableProviders.first ?? "gemini"
-            log.record(usesDuplex ? .geminiLiveDuplex1 : activeProvider == "openai" ? .gptLive12 : .gemini4Live)
+            log.record(usesDuplex ? .geminiLiveDuplex1 : activeProvider == "openai" ? .gptLive12 : activeProvider == "live" ? .geminiLive1 : .gemini4Live)
             usesOpenAi = activeProvider == "openai"
             echoMonitor = EchoMonitor()
             log.record(callEchoProtection ? .echoCallOn : .echoCallOff)

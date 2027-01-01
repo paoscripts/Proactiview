@@ -163,6 +163,7 @@ final class ActiveCall implements GeminiLive.Listener {
         app.record(switch (model.id) {
             case "openai" -> Event.GPT_LIVE_1_2;
             case "duplex" -> Event.GEMINI_LIVE_DUPLEX_1;
+            case "live" -> Event.GEMINI_LIVE_1;
             default -> Event.GEMINI_4_LIVE;
         });
         app.record(echoProtection ? Event.ECHO_CALL_ON : Event.ECHO_CALL_OFF);

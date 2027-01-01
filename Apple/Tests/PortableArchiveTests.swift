@@ -614,7 +614,7 @@ final class PortableArchiveTests: XCTestCase {
     func testKolejnoscModeliUsuwaDuplikatyIUzupełniaBraki() {
         XCTAssertEqual(
             AppSettings.normalizedOrder(["openai", "openai", "nieznany"], preferred: "gemini"),
-            ["openai", "gemini", "duplex"]
+            ["openai", "gemini", "duplex", "live"]
         )
     }
 }

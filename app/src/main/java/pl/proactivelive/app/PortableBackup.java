@@ -32,7 +32,8 @@ record PortableBackup(String apiKey, String voice, boolean echoProtection, Strin
             String windowsCameraId, Map<String, String> prompts, List<SavedConversation> conversations,
             Boolean friendlyCaptureNames, Boolean captureNameDateTime, Boolean allowGoogleSearch) {
         this(apiKey, voice, echoProtection, language, windowsCameraId, prompts, conversations,
-                friendlyCaptureNames, captureNameDateTime, allowGoogleSearch, null, null, null, null, null, null, null, null, null, null, null, null);
+                friendlyCaptureNames, captureNameDateTime, allowGoogleSearch, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null, null, null);
     }
     private static final String FORMAT = "Proactiview";
     private static final int MAX_BYTES = 32 * 1024 * 1024;
