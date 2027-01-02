@@ -48,6 +48,7 @@ final class AccessibilityAuditTests: XCTestCase {
         app = XCUIApplication()
         app.launchEnvironment["PROACTIVIEW_UI_LANGUAGE"] = "pl"
         app.launchArguments += [
+            "-ProactiviewAppLanguage", "pl",
             "-AppleLanguages",
             "(pl)",
             "-AppleLocale",

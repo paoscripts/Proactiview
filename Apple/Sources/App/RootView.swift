@@ -354,6 +354,7 @@ private struct WelcomeView: View {
                     .accessibilityAddTraits(.isHeader)
             }
         }
+        .tint(.primary)
         .onAppear {
             guard !loadedDraft else { return }
             draft = model.settings
@@ -411,7 +412,7 @@ private struct ProviderKeyField: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .accessibilityRepresentation { EmptyView() }
             TextField("", text: $key)
                 .accessibilityLabel(Text(title))
