@@ -27,7 +27,7 @@ jobs:
           CERTIFICATE_PASSWORD: ${{ secrets.APPLE_INSTALLER_CERTIFICATE_PASSWORD }}
           CERTIFICATE_PATH: ${{ runner.temp }}/installer.p12
         run: ruby .github/scripts/create_mac_installer_certificate.rb
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: encrypted-mac-installer-certificate
           path: ${{ runner.temp }}/installer.p12
