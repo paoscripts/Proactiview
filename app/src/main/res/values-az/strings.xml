@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta kamerasından istifadə etməklə</string>
     <string name="end_without_history">Yadda saxlamadan söhbəti bitirin</string>
     <string name="end_with_history">Bu söhbəti bitirin və tarixdə yadda saxlayın</string>
-    <string name="duplex_key_missing">Gemini Live Duplex-də API açarı yoxdur. Paylaşılan Əkizlər açarınızı və ya Model konfiqurasiyasında ayrıca Dupleks açarınızı yoxlayın.</string>
-    <string name="duplex_start_error">Gemini Live Duplex qoşula bilmədi. Əkizlər bürcü açarını və şəbəkə bağlantınızı yoxlayın. Başqa model başlamadı.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex Google kvotasına və ya faktura probleminə görə qoşula bilmədi. Başqa model başlamadı.</string>
     <string name="rayban_test">Zəng etmədən eynək kamerasını yoxlayın</string>
     <string name="rayban_test_waiting">Eynəkdən görüntü gözləyir. Süni intellektə heç nə göndərilmir.</string>
     <string name="rayban_test_ok">Eynəkdən görüntü alındı.</string>

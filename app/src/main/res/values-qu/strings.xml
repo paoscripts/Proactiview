@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta nisqa cámara nisqawan</string>
     <string name="end_without_history">Mana waqaychaspa rimayta tukuchiy</string>
     <string name="end_with_history">Kay rimanakuyta tukuchiy, historiapi waqaychay</string>
-    <string name="duplex_key_missing">Gemini Live Duplex mana API llaveyuqchu. Rakisqa Gemini llaveykita utaq sapaq Duplex llaveykita Modelo ruwaypi qhaway.</string>
-    <string name="duplex_start_error">Gemini Live Duplex mana tinkiyta atirqanchu. Gemini llaveykita chaymanta llika tinkiyta qhaway. Mana huk modelota qallarirqankuchu.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex mana tinkiyta atirqachu Google cuota utaq facturación sasachakuyrayku. Mana huk modelota qallarirqankuchu.</string>
     <string name="rayban_test">Prueba lentes cámara mana waqyasqa</string>
     <string name="rayban_test_waiting">Lentesmanta huk rikchayta suyaspa. Mana imapas AI nisqaman apachisqachu.</string>
     <string name="rayban_test_ok">Lentesmanta huk rikchayta chaskisqa.</string>

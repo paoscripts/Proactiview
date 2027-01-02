@@ -224,9 +224,6 @@
     <string name="using_glasses">mei help fan de Ray-Ban Meta kamera</string>
     <string name="end_without_history">Beëinigje it petear sûnder opslaan</string>
     <string name="end_with_history">Beëinigje en bewarje dit petear yn skiednis</string>
-    <string name="duplex_key_missing">Gemini Live Duplex hat gjin API-kaai. Kontrolearje jo dielde Gemini-kaai of aparte Duplex-kaai yn Modelkonfiguraasje.</string>
-    <string name="duplex_start_error">Gemini Live Duplex koe gjin ferbining meitsje. Kontrolearje jo Gemini-kaai en netwurkferbining. Gjin oar model waard begûn.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex koe gjin ferbining meitsje fanwegen in Google-kwota of faktuerprobleem. Gjin oar model waard begûn.</string>
     <string name="rayban_test">Test bril kamera sûnder in oprop</string>
     <string name="rayban_test_waiting">Wachtsje op in byld fan de bril. Neat wurdt stjoerd nei AI.</string>
     <string name="rayban_test_ok">Krige in ôfbylding fan de bril.</string>

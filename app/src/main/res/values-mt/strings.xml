@@ -224,9 +224,6 @@
     <string name="using_glasses">bl-użu tal-kamera Ray-Ban Meta</string>
     <string name="end_without_history">Ittemm il-konversazzjoni mingħajr ma ssalva</string>
     <string name="end_with_history">Ittemm u ssalva din il-konversazzjoni fl-istorja</string>
-    <string name="duplex_key_missing">Gemini Live Duplex m\'għandu l-ebda ċavetta API. Iċċekkja ċ-ċavetta Gemini kondiviża tiegħek jew iċ-ċavetta Duplex separata fil-konfigurazzjoni tal-Mudell.</string>
-    <string name="duplex_start_error">Gemini Live Duplex ma setgħetx tikkonnettja. Iċċekkja ċ-ċavetta Gemini tiegħek u l-konnessjoni tan-netwerk. Ma nbeda l-ebda mudell ieħor.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex ma setgħetx tikkonnettja minħabba kwistjoni ta\' kwota jew kontijiet ta\' Google. Ma nbeda l-ebda mudell ieħor.</string>
     <string name="rayban_test">Ittestja l-kamera tan-nuċċalijiet mingħajr sejħa</string>
     <string name="rayban_test_waiting">Stennija għal immaġni mill-nuċċalijiet. Xejn ma jintbagħat lill-AI.</string>
     <string name="rayban_test_ok">Irċieva immaġni mill-nuċċalijiet.</string>

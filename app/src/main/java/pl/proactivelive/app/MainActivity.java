@@ -2262,13 +2262,11 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             return;
         }
         HistoryStore.Conversation conversation = pendingConversation;
-        boolean duplexFirst = "duplex".equals(pendingProvider)
-                || (pendingProvider == null && "duplex".equals(modelOrder().get(0)));
         load(this::readModels, models -> {
             if (!visible || !starting) return;
-            if (models.isEmpty() || (duplexFirst && ActiveCall.indexOfModel(models, "duplex") < 0)) {
+            if (models.isEmpty()) {
                 starting = false;
-                showSettings(true, duplexFirst ? R.string.duplex_key_missing : R.string.key_missing);
+                showSettings(true, R.string.key_missing);
             } else if (conversation == null) {
                 if (pendingProvider != null) {
                     int selected = 0;

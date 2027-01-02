@@ -223,9 +223,6 @@
     <string name="using_glasses">using the Ray-Ban Meta camera</string>
     <string name="end_without_history">End the conversation without saving</string>
     <string name="end_with_history">End and save this conversation in history</string>
-    <string name="duplex_key_missing">Gemini Live Duplex has no API key. Check your shared Gemini key or separate Duplex key in Model configuration.</string>
-    <string name="duplex_start_error">Gemini Live Duplex could not connect. Check your Gemini key and network connection. No other model was started.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex could not connect because of a Google quota or billing issue. No other model was started.</string>
     <string name="rayban_test">Test glasses camera without a call</string>
     <string name="rayban_test_waiting">Waiting for an image from the glasses. Nothing is sent to AI.</string>
     <string name="rayban_test_ok">Received an image from the glasses.</string>

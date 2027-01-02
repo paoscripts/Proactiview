@@ -224,9 +224,6 @@
     <string name="using_glasses">使用雷朋 Meta 相機</string>
     <string name="end_without_history">結束對話而不儲存</string>
     <string name="end_with_history">結束此對話並將其保存在歷史記錄中</string>
-    <string name="duplex_key_missing">Gemini Live Duplex 沒有 API 金鑰。检查模型配置中的共享 Gemini 密钥或单独的 Duplex 密钥。</string>
-    <string name="duplex_start_error">Gemini Live Duplex 無法連線。檢查您的 Gemini 金鑰和網路連線。沒有啟動其他模型。</string>
-    <string name="duplex_start_quota">由于 Google 配额或结算问题，Gemini Live Duplex 无法连接。沒有啟動其他模型。</string>
     <string name="rayban_test">無需通話即可測試眼鏡鏡頭</string>
     <string name="rayban_test_waiting">等待眼鏡發出的圖像。沒有任何內容發送給 AI。</string>
     <string name="rayban_test_ok">收到來自眼鏡的圖像。</string>

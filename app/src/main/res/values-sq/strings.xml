@@ -224,9 +224,6 @@
     <string name="using_glasses">duke përdorur kamerën Ray-Ban Meta</string>
     <string name="end_without_history">Përfundoni bisedën pa e ruajtur</string>
     <string name="end_with_history">Përfundojeni dhe ruajeni këtë bisedë në histori</string>
-    <string name="duplex_key_missing">Gemini Live Duplex nuk ka asnjë çelës API. Kontrolloni çelësin tuaj të përbashkët Gemini ose çelësin e veçantë Duplex në konfigurimin e Modelit.</string>
-    <string name="duplex_start_error">Gemini Live Duplex nuk mund të lidhej. Kontrolloni çelësin tuaj Gemini dhe lidhjen e rrjetit. Asnjë model tjetër nuk filloi.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex nuk mund të lidhej për shkak të një problemi me kuotën e Google ose faturimin. Asnjë model tjetër nuk filloi.</string>
     <string name="rayban_test">Provoni kamerën e syzeve pa telefonatë</string>
     <string name="rayban_test_waiting">Në pritje të një imazhi nga syzet. Asgjë nuk i dërgohet AI.</string>
     <string name="rayban_test_ok">Mori një imazh nga syzet.</string>

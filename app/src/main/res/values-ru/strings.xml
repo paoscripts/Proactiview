@@ -224,9 +224,6 @@
     <string name="using_glasses">с помощью камеры Ray-Ban Meta</string>
     <string name="end_without_history">Завершить разговор без сохранения</string>
     <string name="end_with_history">Завершите и сохраните этот разговор в истории</string>
-    <string name="duplex_key_missing">Gemini Live Duplex не имеет ключа API. Проверьте свой общий ключ Gemini или отдельный ключ Duplex в конфигурации модели.</string>
-    <string name="duplex_start_error">Gemini Live Duplex не удалось подключиться. Проверьте свой ключ Gemini и сетевое соединение. Никакая другая модель не запускалась.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex не удалось подключиться из-за квоты Google или проблем с выставлением счетов. Никакая другая модель не запускалась.</string>
     <string name="rayban_test">Тест камеры очков без звонка</string>
     <string name="rayban_test_waiting">Жду изображения с очков. В AI ничего не отправляется.</string>
     <string name="rayban_test_ok">Получил изображение с очков.</string>

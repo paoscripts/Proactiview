@@ -224,9 +224,6 @@
     <string name="using_glasses">lilo kamẹra Ray-Ban Meta</string>
     <string name="end_without_history">Pari ibaraẹnisọrọ laisi fifipamọ</string>
     <string name="end_with_history">Pari ati fi ibaraẹnisọrọ yii pamọ sinu itan-akọọlẹ</string>
-    <string name="duplex_key_missing">Gemini Live Duplex ko ni bọtini API. Ṣayẹwo bọtini Gemini ti o pin tabi bọtini Duplex lọtọ ni iṣeto ni Awoṣe.</string>
-    <string name="duplex_start_error">Gemini Live Duplex ko le sopọ. Ṣayẹwo bọtini Gemini rẹ ati asopọ nẹtiwọki. Ko si awoṣe miiran ti a bẹrẹ.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex ko le sopọ nitori ipin Google kan tabi ọran ìdíyelé. Ko si awoṣe miiran ti a bẹrẹ.</string>
     <string name="rayban_test">Idanwo awọn gilaasi kamẹra laisi ipe kan</string>
     <string name="rayban_test_waiting">Nduro fun aworan lati awọn gilaasi. Ko si ohun ti a firanṣẹ si AI.</string>
     <string name="rayban_test_ok">Gba aworan kan lati awọn gilaasi.</string>

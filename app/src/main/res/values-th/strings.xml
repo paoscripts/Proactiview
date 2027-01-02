@@ -224,9 +224,6 @@
     <string name="using_glasses">โดยใช้กล้อง Ray-Ban Meta</string>
     <string name="end_without_history">จบการสนทนาโดยไม่บันทึก</string>
     <string name="end_with_history">สิ้นสุดและบันทึกการสนทนานี้ไว้ในประวัติ</string>
-    <string name="duplex_key_missing">Gemini Live Duplex ไม่มีคีย์ API ตรวจสอบคีย์ Gemini ที่ใช้ร่วมกันของคุณหรือคีย์ Duplex แยกต่างหากในการกำหนดค่าโมเดล</string>
-    <string name="duplex_start_error">Gemini Live Duplex ไม่สามารถเชื่อมต่อได้ ตรวจสอบรหัสราศีเมถุนและการเชื่อมต่อเครือข่ายของคุณ ไม่มีการเริ่มต้นรุ่นอื่น</string>
-    <string name="duplex_start_quota">Gemini Live Duplex ไม่สามารถเชื่อมต่อได้เนื่องจากโควต้า Google หรือปัญหาการเรียกเก็บเงิน ไม่มีการเริ่มต้นรุ่นอื่น</string>
     <string name="rayban_test">ทดสอบกล้องแว่นตาโดยไม่ต้องโทร</string>
     <string name="rayban_test_waiting">รอภาพจากแว่นครับ ไม่มีอะไรถูกส่งไปยัง AI</string>
     <string name="rayban_test_ok">ได้รับภาพจากแว่นตา</string>

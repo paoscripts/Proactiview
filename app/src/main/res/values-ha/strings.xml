@@ -224,9 +224,6 @@
     <string name="using_glasses">ta amfani da kyamarar Ray-Ban Meta</string>
     <string name="end_without_history">Karshen magana ba tare da yin ajiya ba</string>
     <string name="end_with_history">Ƙare kuma ajiye wannan tattaunawar a cikin tarihi</string>
-    <string name="duplex_key_missing">Gemini Live Duplex ba shi da maɓallin API. Bincika maɓallin Gemini da aka raba ko raba maɓallin Duplex a cikin Tsarin Samfura.</string>
-    <string name="duplex_start_error">Gemini Live Duplex ya kasa haɗi. Duba maɓallin Gemini da haɗin cibiyar sadarwar ku. Ba a fara wani samfurin ba.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex ba zai iya haɗawa ba saboda keɓancewar Google ko batun biyan kuɗi. Ba a fara wani samfurin ba.</string>
     <string name="rayban_test">Gwada kyamarar tabarau ba tare da kira ba</string>
     <string name="rayban_test_waiting">Ana jiran hoto daga tabarau. Babu wani abu da aka aika zuwa AI.</string>
     <string name="rayban_test_ok">An karɓi hoto daga tabarau.</string>

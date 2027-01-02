@@ -224,9 +224,6 @@
     <string name="using_glasses">koristeći Ray-Ban Meta kameru</string>
     <string name="end_without_history">Završite razgovor bez spremanja</string>
     <string name="end_with_history">Završite i sačuvajte ovaj razgovor u historiji</string>
-    <string name="duplex_key_missing">Gemini Live Duplex nema API ključ. Provjerite svoj zajednički Gemini ključ ili poseban Duplex ključ u konfiguraciji modela.</string>
-    <string name="duplex_start_error">Gemini Live Duplex se nije mogao povezati. Provjerite svoj Gemini ključ i mrežnu vezu. Nijedan drugi model nije pokrenut.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex se nije mogao povezati zbog Google kvote ili problema s naplatom. Nijedan drugi model nije pokrenut.</string>
     <string name="rayban_test">Testirajte kameru za naočare bez poziva</string>
     <string name="rayban_test_waiting">Čeka se slika sa naočara. Ništa se ne šalje AI.</string>
     <string name="rayban_test_ok">Dobio sliku sa naočara.</string>

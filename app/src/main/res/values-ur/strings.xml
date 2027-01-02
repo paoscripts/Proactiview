@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta کیمرے کا استعمال کرتے ہوئے</string>
     <string name="end_without_history">محفوظ کیے بغیر گفتگو ختم کریں۔</string>
     <string name="end_with_history">اس گفتگو کو ختم کریں اور تاریخ میں محفوظ کریں۔</string>
-    <string name="duplex_key_missing">Gemini Live Duplex میں کوئی API کلید نہیں ہے۔ ماڈل کنفیگریشن میں اپنی مشترکہ جیمنی کلید یا علیحدہ ڈوپلیکس کلید چیک کریں۔</string>
-    <string name="duplex_start_error">Gemini Live Duplex منسلک نہیں ہو سکا۔ اپنی جیمنی کلید اور نیٹ ورک کنکشن چیک کریں۔ کوئی دوسرا ماڈل شروع نہیں ہوا۔</string>
-    <string name="duplex_start_quota">Gemini Live Duplex Google کوٹہ یا بلنگ کے مسئلے کی وجہ سے منسلک نہیں ہو سکا۔ کوئی دوسرا ماڈل شروع نہیں ہوا۔</string>
     <string name="rayban_test">بغیر کال کے کیمرے کے شیشے کی جانچ کریں۔</string>
     <string name="rayban_test_waiting">عینک سے تصویر کا انتظار۔ AI کو کچھ بھی نہیں بھیجا جاتا ہے۔</string>
     <string name="rayban_test_ok">شیشے سے ایک تصویر موصول ہوئی۔</string>

@@ -224,9 +224,6 @@
     <string name="using_glasses">રે-બાન મેટા કેમેરાનો ઉપયોગ કરીને</string>
     <string name="end_without_history">સાચવ્યા વિના વાતચીત સમાપ્ત કરો</string>
     <string name="end_with_history">આ વાર્તાલાપને ઇતિહાસમાં સમાપ્ત કરો અને સાચવો</string>
-    <string name="duplex_key_missing">Gemini Live Duplex પાસે કોઈ API કી નથી. મોડલ ગોઠવણીમાં તમારી શેર કરેલી જેમિની કી અથવા અલગ ડુપ્લેક્સ કી તપાસો.</string>
-    <string name="duplex_start_error">Gemini Live Duplex કનેક્ટ થઈ શક્યું નથી. તમારી જેમિની કી અને નેટવર્ક કનેક્શન તપાસો. અન્ય કોઈ મોડલ શરૂ કરવામાં આવ્યું ન હતું.</string>
-    <string name="duplex_start_quota">Google ક્વોટા અથવા બિલિંગ સમસ્યાને કારણે Gemini Live Duplex કનેક્ટ થઈ શક્યું નથી. અન્ય કોઈ મોડલ શરૂ કરવામાં આવ્યું ન હતું.</string>
     <string name="rayban_test">કૉલ વિના ચશ્મા કૅમેરાનું પરીક્ષણ કરો</string>
     <string name="rayban_test_waiting">ચશ્મામાંથી છબીની રાહ જોવી. AI ને કંઈ મોકલવામાં આવતું નથી.</string>
     <string name="rayban_test_ok">ચશ્મામાંથી એક છબી મળી.</string>

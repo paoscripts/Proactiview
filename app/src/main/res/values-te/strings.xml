@@ -224,9 +224,6 @@
     <string name="using_glasses">రే-బాన్ మెటా కెమెరాను ఉపయోగించడం</string>
     <string name="end_without_history">సేవ్ చేయకుండానే సంభాషణను ముగించండి</string>
     <string name="end_with_history">ఈ సంభాషణను ముగించి, చరిత్రలో సేవ్ చేయండి</string>
-    <string name="duplex_key_missing">జెమిని లైవ్ డ్యూప్లెక్స్‌లో API కీ లేదు. మోడల్ కాన్ఫిగరేషన్‌లో మీ షేర్డ్ జెమిని కీ లేదా ప్రత్యేక డ్యూప్లెక్స్ కీని తనిఖీ చేయండి.</string>
-    <string name="duplex_start_error">జెమిని లైవ్ డ్యూప్లెక్స్ కనెక్ట్ కాలేదు. మీ జెమిని కీ మరియు నెట్‌వర్క్ కనెక్షన్‌ని తనిఖీ చేయండి. మరే ఇతర మోడల్ ప్రారంభించబడలేదు.</string>
-    <string name="duplex_start_quota">Google కోటా లేదా బిల్లింగ్ సమస్య కారణంగా Gemini Live Duplex కనెక్ట్ కాలేదు. మరే ఇతర మోడల్ ప్రారంభించబడలేదు.</string>
     <string name="rayban_test">కాల్ లేకుండా గ్లాసెస్ కెమెరాను పరీక్షించండి</string>
     <string name="rayban_test_waiting">అద్దాల నుండి చిత్రం కోసం వేచి ఉంది. AIకి ఏదీ పంపబడదు.</string>
     <string name="rayban_test_ok">అద్దాల నుండి ఒక చిత్రం అందుకుంది.</string>

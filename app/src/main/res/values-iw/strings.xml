@@ -224,9 +224,6 @@
     <string name="using_glasses">באמצעות מצלמת Ray-Ban Meta</string>
     <string name="end_without_history">סיים את השיחה מבלי לשמור</string>
     <string name="end_with_history">סיים ושמור את השיחה הזו בהיסטוריה</string>
-    <string name="duplex_key_missing">ל-Gemini Live Duplex אין מפתח API. בדוק את מפתח Gemini המשותף או מפתח דופלקס נפרד בתצורת הדגם.</string>
-    <string name="duplex_start_error">Gemini Live Duplex לא הצליח להתחבר. בדוק את מפתח Gemini ואת חיבור הרשת שלך. לא הופעל דגם אחר.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex לא הצליח להתחבר בגלל מכסה או בעיית חיוב של Google. לא הופעל דגם אחר.</string>
     <string name="rayban_test">בדיקת מצלמת משקפיים ללא שיחה</string>
     <string name="rayban_test_waiting">מחכה לתמונה מהמשקפיים. שום דבר לא נשלח ל-AI.</string>
     <string name="rayban_test_ok">קיבל תמונה מהמשקפיים.</string>

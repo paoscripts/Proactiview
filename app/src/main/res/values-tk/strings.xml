@@ -224,9 +224,6 @@
     <string name="using_glasses">“Ray-Ban Meta” kamerasyny ulanyp</string>
     <string name="end_without_history">Gepleşigi tygşytlamazdan tamamlaň</string>
     <string name="end_with_history">Bu söhbetdeşligi taryhda saklaň</string>
-    <string name="duplex_key_missing">Gemini Live Duplex-de API açary ýok. Model konfigurasiýasynda umumy Gemini açaryny ýa-da aýratyn Duplex düwmesini barlaň.</string>
-    <string name="duplex_start_error">Gemini Live Duplex birigip bilmedi. Gemini açaryny we tor birikmesini barlaň. Başga hiç bir model başlamady.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex, Google kwotasy ýa-da töleg meselesi sebäpli birigip bilmedi. Başga hiç bir model başlamady.</string>
     <string name="rayban_test">Çagyryşsyz äýnek kamerasyny barlaň</string>
     <string name="rayban_test_waiting">Esýnekden surata garaşmak. AI-e hiç zat iberilmeýär.</string>
     <string name="rayban_test_ok">Esýnekden şekil aldy.</string>

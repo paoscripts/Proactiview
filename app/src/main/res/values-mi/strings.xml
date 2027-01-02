@@ -224,9 +224,6 @@
     <string name="using_glasses">te whakamahi i te kamera Ray-Ban Meta</string>
     <string name="end_without_history">Whakamutua te korerorero me te kore e penapena</string>
     <string name="end_with_history">Whakamutua ka tiakina tenei korero ki te hitori</string>
-    <string name="duplex_key_missing">Gemini Live Duplex kahore he matua API. Tirohia to taviri Gemini tiritiri, taviri Matarua wehe ranei i te whirihoranga Tauira.</string>
-    <string name="duplex_start_error">Kaore i taea e Gemini Live Duplex te hono. Tirohia to Gemini matua me to hononga whatunga. Kaore he tauira i timatahia.</string>
-    <string name="duplex_start_quota">Kaore i taea e Gemini Live Duplex te hono na te mea he motunga a Google, he take nama ranei. Kaore he tauira i timatahia.</string>
     <string name="rayban_test">Kamera mohiti whakamatautau kaore he waea</string>
     <string name="rayban_test_waiting">E tatari ana mo tetahi ahua mai i nga karaihe. Kaore he mea ka tukuna ki AI.</string>
     <string name="rayban_test_ok">I whiwhi whakaahua mai i nga karaihe.</string>

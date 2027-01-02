@@ -224,9 +224,6 @@
     <string name="using_glasses">রে-ব্যান মেটা ক্যামেরা ব্যবহার করে</string>
     <string name="end_without_history">সংরক্ষণ না করে কথোপকথন শেষ করুন</string>
     <string name="end_with_history">এই কথোপকথনটি শেষ করুন এবং ইতিহাসে সংরক্ষণ করুন</string>
-    <string name="duplex_key_missing">Gemini Live Duplex এর কোন API কী নেই। মডেল কনফিগারেশনে আপনার শেয়ার করা জেমিনি কী বা আলাদা ডুপ্লেক্স কী চেক করুন।</string>
-    <string name="duplex_start_error">Gemini Live Duplex সংযোগ করতে পারেনি। আপনার মিথুন কী এবং নেটওয়ার্ক সংযোগ পরীক্ষা করুন। অন্য কোনো মডেল শুরু হয়নি।</string>
-    <string name="duplex_start_quota">Google কোটা বা বিলিং সমস্যার কারণে Gemini Live Duplex সংযোগ করতে পারেনি৷ অন্য কোনো মডেল শুরু হয়নি।</string>
     <string name="rayban_test">একটি কল ছাড়া চশমা পরীক্ষা ক্যামেরা</string>
     <string name="rayban_test_waiting">চশমা থেকে একটি ছবির জন্য অপেক্ষা করছি. AI তে কিছুই পাঠানো হয় না।</string>
     <string name="rayban_test_ok">চশমা থেকে একটি ছবি প্রাপ্ত.</string>

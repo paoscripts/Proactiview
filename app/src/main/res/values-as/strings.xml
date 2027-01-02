@@ -224,9 +224,6 @@
     <string name="using_glasses">ৰে-বেন মেটা কেমেৰা ব্যৱহাৰ কৰি</string>
     <string name="end_without_history">সঞ্চয় নকৰাকৈয়ে কথা-বতৰা শেষ কৰক</string>
     <string name="end_with_history">এই কথা-বতৰা শেষ কৰি ইতিহাসত সংৰক্ষণ কৰক</string>
-    <string name="duplex_key_missing">জেমিনি লাইভ ডুপ্লেক্সৰ কোনো এপিআই কি নাই। আপোনাৰ অংশীদাৰী মিথুন কি\' বা পৃথক ডুপ্লেক্স চাবি আৰ্হি বিন্যাসত নিৰীক্ষণ কৰক।</string>
-    <string name="duplex_start_error">মিথুন লাইভ ডুপ্লেক্স সংযোগ কৰিব পৰা নাছিল। আপোনাৰ মিথুন চাবি আৰু নে\'টৱৰ্ক সংযোগ পৰীক্ষা কৰক। আন কোনো মডেল আৰম্ভ কৰা হোৱা নাছিল।</string>
-    <string name="duplex_start_quota">গুগলৰ কোটা বা বিলিং সমস্যাৰ বাবে জেমিনি লাইভ ডুপ্লেক্স সংযোগ কৰিব পৰা নাছিল। আন কোনো মডেল আৰম্ভ কৰা হোৱা নাছিল।</string>
     <string name="rayban_test">ফোন নকৰাকৈ চশমাৰ কেমেৰা পৰীক্ষা কৰক</string>
     <string name="rayban_test_waiting">চশমাৰ পৰা ছবি এখনৰ বাবে অপেক্ষা কৰি আছে। এআইলৈ একো পঠোৱা নহয়।</string>
     <string name="rayban_test_ok">চশমাৰ পৰা এটা ছবি পাইছিলোঁ।</string>

@@ -224,9 +224,6 @@
     <string name="using_glasses">користећи Раи-Бан Мета камеру</string>
     <string name="end_without_history">Завршите разговор без чувања</string>
     <string name="end_with_history">Завршите и сачувајте овај разговор у историји</string>
-    <string name="duplex_key_missing">Гемини Ливе Дуплек нема АПИ кључ. Проверите свој дељени кључ Гемини или посебан дуплекс кључ у конфигурацији модела.</string>
-    <string name="duplex_start_error">Гемини Ливе Дуплек није могао да се повеже. Проверите свој Гемини кључ и мрежну везу. Ниједан други модел није покренут.</string>
-    <string name="duplex_start_quota">Гемини Ливе Дуплек није могао да се повеже због Гоогле квоте или проблема са обрачуном. Ниједан други модел није покренут.</string>
     <string name="rayban_test">Тестирајте камеру за наочаре без позива</string>
     <string name="rayban_test_waiting">Чека се слика са наочара. Ништа се не шаље АИ.</string>
     <string name="rayban_test_ok">Добио сам слику са наочара.</string>

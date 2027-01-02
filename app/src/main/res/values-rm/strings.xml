@@ -224,9 +224,6 @@
     <string name="using_glasses">cun la camera Ray-Ban Meta</string>
     <string name="end_without_history">Terminescha la conversaziun senza memorisar</string>
     <string name="end_with_history">Terminescha e memorisescha questa conversaziun en la cronologia</string>
-    <string name="duplex_key_missing">Per Gemini Live Duplex manca la clav API. Controllescha la clav communabla da Gemini u la clav separada da Duplex en la configuraziun dals models.</string>
-    <string name="duplex_start_error">Gemini Live Duplex n’ha betg pudì sa connectar. Controllescha la clav da Gemini e la connexiun cun la rait. Nagìn auter model è vegnì lantschà.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex n’ha betg pudì sa connectar pervia da la quota u da la facturaziun da Google. Nagìn auter model è vegnì lantschà.</string>
     <string name="rayban_test">Testar la camera dals egliers senza conversaziun</string>
     <string name="rayban_test_waiting">Spetg sin in maletg dals egliers. I na vegn tramess nagut a l’intelligenza artifiziala.</string>
     <string name="rayban_test_ok">Maletg dals egliers retschavì.</string>

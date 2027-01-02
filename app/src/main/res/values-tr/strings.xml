@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta kamerayı kullanma</string>
     <string name="end_without_history">Konuşmayı kaydetmeden sonlandır</string>
     <string name="end_with_history">Bu görüşmeyi sonlandırın ve geçmişe kaydedin</string>
-    <string name="duplex_key_missing">Gemini Live Duplex\'in API anahtarı yoktur. Paylaşılan Gemini anahtarınızı veya Model yapılandırmasındaki ayrı Çift Yönlü anahtarınızı kontrol edin.</string>
-    <string name="duplex_start_error">Gemini Live Duplex\'e bağlanılamadı. Gemini anahtarınızı ve ağ bağlantınızı kontrol edin. Başka bir model başlatılmadı.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex, Google kotası veya faturalandırma sorunu nedeniyle bağlanamadı. Başka bir model başlatılmadı.</string>
     <string name="rayban_test">Gözlük kamerasını aramadan test edin</string>
     <string name="rayban_test_waiting">Gözlükten görüntü bekleniyor. Yapay zekaya hiçbir şey gönderilmez.</string>
     <string name="rayban_test_ok">Gözlüklerden bir görüntü alındı.</string>

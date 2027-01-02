@@ -224,9 +224,6 @@
     <string name="using_glasses">kaameraa Ray-Ban Meta fayyadamuun</string>
     <string name="end_without_history">Osoo hin qusatin haasawa xumuri</string>
     <string name="end_with_history">Dubbii kana xumuraa seenaa keessatti qusadhaa</string>
-    <string name="duplex_key_missing">Gemini Live Duplex furtuu API hin qabu. Furtuu Gemini qooddame kee ykn furtuu Duplex adda ta\'e qindeessaa Moodeela keessatti ilaali.</string>
-    <string name="duplex_start_error">Gemini Live Duplex wal qunnamsiisuu hin dandeenye. Furtuu Gemini fi walitti hidhamiinsa networkii keessan ilaalaa. Moodeelli biraa hin jalqabamne.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex sababa kootaa Google ykn dhimma kaffaltiitiin wal qunnamsiisuu hin dandeenye. Moodeelli biraa hin jalqabamne.</string>
     <string name="rayban_test">Bilbila malee kaameeraa koobilii yaali</string>
     <string name="rayban_test_waiting">Suuraa koochoo irraa eeguu. Wanti gara AItti ergamu hin jiru.</string>
     <string name="rayban_test_ok">Suuraa koochoo irraa argate.</string>

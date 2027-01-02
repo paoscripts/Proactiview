@@ -224,9 +224,6 @@
     <string name="using_glasses">रे-ब्यान मेटा क्यामेरा प्रयोग गर्दै</string>
     <string name="end_without_history">बचत नगरीकन कुराकानी अन्त्य गर्नुहोस्</string>
     <string name="end_with_history">अन्त्य गर्नुहोस् र इतिहासमा यो कुराकानी बचत गर्नुहोस्</string>
-    <string name="duplex_key_missing">Gemini Live Duplex सँग कुनै API कुञ्जी छैन। मोडेल कन्फिगरेसनमा आफ्नो साझा मिथुन कुञ्जी वा छुट्टै डुप्लेक्स कुञ्जी जाँच गर्नुहोस्।</string>
-    <string name="duplex_start_error">Gemini Live Duplex जडान हुन सकेन। आफ्नो मिथुन कुञ्जी र नेटवर्क जडान जाँच गर्नुहोस्। अर्को मोडल सुरु भएको छैन।</string>
-    <string name="duplex_start_quota">Google कोटा वा बिलिङ समस्याको कारण जेमिनी लाइभ डुप्लेक्स जडान हुन सकेन। अर्को मोडल सुरु भएको छैन।</string>
     <string name="rayban_test">कल बिना चश्मा क्यामेरा परीक्षण गर्नुहोस्</string>
     <string name="rayban_test_waiting">चश्माबाट छविको लागि पर्खँदै। AI लाई केहि पनि पठाइएको छैन।</string>
     <string name="rayban_test_ok">चश्माबाट एउटा छवि प्राप्त भयो।</string>

@@ -7,7 +7,7 @@
 - Move models up or down using screen reader actions. Switch models while inputs are paused and resume with the previous media settings.
 - Improved Google search and spoken commands in Gemini. On iPhone and iPad, the call screen identifies the active model from the start.
 - On Android and iOS, the start button indicates when the Ray-Ban Meta camera is available.
-- On Android, Gemini Live Duplex 1 now uses WebRTC and releases the microphone when muted. A failed initial connection reports the problem instead of starting another model.
+- On Android, Gemini Live Duplex 1 now uses WebRTC and releases the microphone when muted.
 - Test the Ray-Ban Meta camera locally on Android. The app tries to restore the glasses feed before switching to the phone camera.
 - Thanks to Guliwer777 for the Android improvements and Hordiiko for reviewing the Ukrainian translation across all platforms.
 
@@ -18,6 +18,6 @@
 - Zmieniaj kolejność modeli za pomocą czynności czytnika ekranu. Możesz też przełączyć model w trakcie pauzy i wznowić rozmowę z poprzednimi ustawieniami mikrofonu i obrazu.
 - Usprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini. Na iPhonie i iPadzie ekran rozmowy od początku podaje nazwę modelu.
 - Na Androidzie i iOS przycisk rozpoczęcia rozmowy informuje o dostępności kamery Ray-Ban Meta.
-- Na Androidzie Gemini Live Duplex 1 korzysta z WebRTC i zwalnia mikrofon po wyciszeniu. Gdy nie uda się rozpocząć rozmowy, aplikacja zgłasza problem i nie uruchamia innego modelu.
+- Na Androidzie Gemini Live Duplex 1 korzysta z WebRTC i zwalnia mikrofon po wyciszeniu.
 - Na Androidzie możesz sprawdzić kamerę Ray-Ban Meta bez rozmowy. Po utracie obrazu aplikacja próbuje go odzyskać, zanim przełączy się na kamerę telefonu.
 - Dziękujemy Guliwer777 za poprawki na Androidzie i Hordiiko za przegląd ukraińskiego tłumaczenia na wszystkich platformach.

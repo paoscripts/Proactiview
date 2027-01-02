@@ -224,9 +224,6 @@
     <string name="using_glasses">a Ray-Ban Meta kamerával</string>
     <string name="end_without_history">Mentés nélkül fejezze be a beszélgetést</string>
     <string name="end_with_history">Fejezze be és mentse el ezt a beszélgetést az előzményekben</string>
-    <string name="duplex_key_missing">A Gemini Live Duplexnek nincs API-kulcsa. Ellenőrizze a megosztott Gemini kulcsot vagy a különálló Duplex kulcsot a Modell konfigurációjában.</string>
-    <string name="duplex_start_error">A Gemini Live Duplex nem tudott csatlakozni. Ellenőrizze a Gemini kulcsot és a hálózati kapcsolatot. Más modellt nem indítottak el.</string>
-    <string name="duplex_start_quota">A Gemini Live Duplex nem tudott csatlakozni egy Google-kvóta vagy számlázási probléma miatt. Más modellt nem indítottak el.</string>
     <string name="rayban_test">Tesztelje a szemüvegkamerát hívás nélkül</string>
     <string name="rayban_test_waiting">Várja a képet a szemüvegről. Semmit sem küldenek az AI-nak.</string>
     <string name="rayban_test_ok">Kapott egy képet a szemüvegből.</string>

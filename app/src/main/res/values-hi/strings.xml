@@ -224,9 +224,6 @@
     <string name="using_glasses">रे-बैन मेटा कैमरे का उपयोग करना</string>
     <string name="end_without_history">बिना सहेजे बातचीत समाप्त करें</string>
     <string name="end_with_history">इस वार्तालाप को समाप्त करें और इतिहास में सहेजें</string>
-    <string name="duplex_key_missing">जेमिनी लाइव डुप्लेक्स में कोई एपीआई कुंजी नहीं है। मॉडल कॉन्फ़िगरेशन में अपनी साझा की गई जेमिनी कुंजी या अलग डुप्लेक्स कुंजी की जांच करें।</string>
-    <string name="duplex_start_error">जेमिनी लाइव डुप्लेक्स कनेक्ट नहीं हो सका. अपनी जेमिनी कुंजी और नेटवर्क कनेक्शन की जाँच करें। कोई अन्य मॉडल शुरू नहीं किया गया.</string>
-    <string name="duplex_start_quota">Google कोटा या बिलिंग समस्या के कारण जेमिनी लाइव डुप्लेक्स कनेक्ट नहीं हो सका। कोई अन्य मॉडल शुरू नहीं किया गया.</string>
     <string name="rayban_test">बिना कॉल के चश्मे के कैमरे का परीक्षण करें</string>
     <string name="rayban_test_waiting">चश्मे से एक छवि की प्रतीक्षा कर रहा हूँ. एआई को कुछ भी नहीं भेजा जाता है।</string>
     <string name="rayban_test_ok">चश्मे से एक छवि प्राप्त हुई।</string>

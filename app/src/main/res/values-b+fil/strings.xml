@@ -224,9 +224,6 @@
     <string name="using_glasses">gamit ang Ray-Ban Meta camera</string>
     <string name="end_without_history">Tapusin ang pag-uusap nang hindi nagse-save</string>
     <string name="end_with_history">Tapusin at i-save ang pag-uusap na ito sa kasaysayan</string>
-    <string name="duplex_key_missing">Walang API key ang Gemini Live Duplex. Suriin ang iyong nakabahaging Gemini key o hiwalay na Duplex key sa configuration ng Modelo.</string>
-    <string name="duplex_start_error">Hindi makakonekta ang Gemini Live Duplex. Suriin ang iyong Gemini key at koneksyon sa network. Walang ibang modelo ang nasimulan.</string>
-    <string name="duplex_start_quota">Hindi makakonekta ang Gemini Live Duplex dahil sa isang Google quota o isyu sa pagsingil. Walang ibang modelo ang nasimulan.</string>
     <string name="rayban_test">Subukan ang camera ng baso nang walang tawag</string>
     <string name="rayban_test_waiting">Naghihintay ng isang imahe mula sa salamin. Walang ipinapadala sa AI.</string>
     <string name="rayban_test_ok">Nakatanggap ng imahe mula sa salamin.</string>

@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta kamera erabiliz</string>
     <string name="end_without_history">Amaitu elkarrizketa gorde gabe</string>
     <string name="end_with_history">Amaitu eta gorde elkarrizketa hau historian</string>
-    <string name="duplex_key_missing">Gemini Live Duplex-ek ez du API gakorik. Egiaztatu partekatutako Gemini gako edo bereizitako Duplex gako ereduaren konfigurazioan.</string>
-    <string name="duplex_start_error">Gemini Live Duplex ezin izan da konektatu. Egiaztatu Gemini gakoa eta sareko konexioa. Ez zen beste eredurik hasi.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex ezin izan da konektatu Google-ren kuota edo fakturazio arazo batengatik. Ez zen beste eredurik hasi.</string>
     <string name="rayban_test">Probatu betaurrekoen kamera deirik gabe</string>
     <string name="rayban_test_waiting">Betaurrekoetatik irudi baten zain. Ez da ezer bidaltzen AIra.</string>
     <string name="rayban_test_ok">Betaurrekoetatik irudi bat jaso du.</string>

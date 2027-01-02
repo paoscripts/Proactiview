@@ -224,9 +224,6 @@
     <string name="using_glasses">Ray-Ban Meta ڪئميرا استعمال ڪندي</string>
     <string name="end_without_history">بغير بچاء جي گفتگو ختم ڪريو</string>
     <string name="end_with_history">ختم ڪريو ۽ هن گفتگو کي تاريخ ۾ محفوظ ڪريو</string>
-    <string name="duplex_key_missing">Gemini Live Duplex وٽ ڪا به API ڪيئي ناهي. چيڪ ڪريو پنھنجي شيئر ڪيل Gemini Key يا الڳ Duplex Key in Model configuration.</string>
-    <string name="duplex_start_error">Gemini Live Duplex ڳنڍجي نه سگهيو. پنھنجي Gemini ڪي ۽ نيٽ ورڪ ڪنيڪشن چيڪ ڪريو. ٻيو ڪو به نمونو شروع نه ڪيو ويو.</string>
-    <string name="duplex_start_quota">Gemini Live Duplex گوگل ڪوٽا يا بلنگ جي مسئلي جي ڪري ڳنڍجي نه سگهيو. ٻيو ڪو به نمونو شروع نه ڪيو ويو.</string>
     <string name="rayban_test">ٽيسٽ شيشي ڪيمرا بغير ڪال جي</string>
     <string name="rayban_test_waiting">شيشي مان تصوير ڪڍڻ جو انتظار. AI ڏانهن ڪجھ به نه موڪليو ويو آهي.</string>
     <string name="rayban_test_ok">چشمي مان هڪ تصوير حاصل ڪئي.</string>

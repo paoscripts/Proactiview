@@ -1060,11 +1060,6 @@ final class ActiveCall implements GeminiLive.Listener {
             replaceSession(rollback, 0, false);
             return;
         }
-        if (failed && !sessionReady && !wasConnected && usesDuplex()) {
-            listener.onCallEnded(status == R.string.call_quota_error
-                    ? R.string.duplex_start_quota : R.string.duplex_start_error);
-            return;
-        }
         if (failed && !refreshingModel && (!sessionReady || status == R.string.call_quota_error) && attempts < models.size()) {
             attempts++;
             switchModel(status);
