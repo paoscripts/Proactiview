@@ -11,7 +11,7 @@
     <string name="help_voice">Ɛnne ahyɛde bere a wɔrefrɛ no</string>
     <string name="help_voice_examples">“Fa ɔfrɛ yi ba awiei.”\n“Twa mfonini mprempren.”\n“Twa mfonini bere a m’anim nyinaa wɔ frame no mu no.”\n“Twa mfonini a ɛwɔ screen so.”\n“Ka kyerɛ me bere a screen no hyerɛn.”\n“Hwehwɛ baabi a metumi atɔ biribi te sɛ eyi wɔ wɛbsaet no so.”</string>
     <string name="help_voice_light">“Dan kanea a wɔde tow tow no.”\n“Dum kanea a wɔde tow tow no.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nPaw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.\\n\\nWɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.\\n\\nGoogle hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nPaw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.\n\nWɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.\n\nGoogle hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.</string>
     <string name="call_message_open">Kyerɛw nkrasɛm bi</string>
     <string name="call_message">Nkrasɛm a wɔde kɔma model no</string>
     <string name="call_message_send">Mane</string>

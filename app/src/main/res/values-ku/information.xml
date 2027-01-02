@@ -11,7 +11,7 @@
     <string name="help_voice">Di dema bangekê de fermanên deng</string>
     <string name="help_voice_examples">\"Dawî li vê bangê bînin.\"\n\"Niha wêneyek bikişînin.\"\n\"Gava ku tevahiya rûyê min di çarçoveyê de ye wêneyek bigire.\"\n\"Screenshotek bikişîne.\"\n\"Kengî ekran ronî bibe ji min re bêje.\"\n\"Ji bo ku ez dikarim tiştek bi vî rengî bikirim li tevnê bigerim.\"</string>
     <string name="help_voice_light">\"Fronê veke.\"\n\"Fronê veke.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nJi bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.\\n\\nGemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.\\n\\nLêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.</string>
+    <string name="release_notes">5.3.4 (12)\n\nJi bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.\n\nGemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.\n\nLêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.</string>
     <string name="call_message_open">Peyamek binivîse</string>
     <string name="call_message">Peyam ji modelê re</string>
     <string name="call_message_send">Şandin</string>

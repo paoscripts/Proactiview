@@ -166,7 +166,7 @@
     <string name="whats_new">He aha te mea hou</string>
     <string name="whats_new_version">He aha nga mea hou i roto i te {0}</string>
     <string name="help_voice_examples">"Whakamutua tenei waea."&#10;"Tangohia he whakaahua inaianei."&#10;"Tangohia he whakaahua ina ko toku mata katoa kei roto i te anga."&#10;“Hopukina he whakaahua o te mata.”&#10;"Korero mai ki ahau ina whiti te mata."&#10;"Rapuhia te paetukutuku mo te waahi ka taea e au te hoko i tetahi mea penei."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Whiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.&amp;#10;&amp;#10;Kua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.&amp;#10;&amp;#10;Kua pai ake te rapu a Google me nga whakahau reo mo Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Whiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.&#10;&#10;Kua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.&#10;&#10;Kua pai ake te rapu a Google me nga whakahau reo mo Gemini.</string>
     <string name="call_message">Karere ki te tauira</string>
     <string name="call_message_send">Tukua</string>
     <string name="call_message_error">Kāore i taea te tuku te karere.</string>

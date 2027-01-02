@@ -194,7 +194,7 @@
 "openai_api_key" = "Kī API";
 "welcome_start" = "Kia tīmata tātou";
 "call.options" = "He maha atu nga mana whakahaere korero";
-"release_notes" = "5.3.4 (12)\\n\\nWhiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.\\n\\nKua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.\\n\\nKua pai ake te rapu a Google me nga whakahau reo mo Gemini.";
+"release_notes" = "5.3.4 (12)\n\nWhiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.\n\nKua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.\n\nKua pai ake te rapu a Google me nga whakahau reo mo Gemini.";
 "welcome.description" = "Kōrero mataora ki tētahi kaiāwhina, ka whakarongo ki ngā whakamārama o tā te kāmera e kite ana. I runga i te tauira, ka rongo ano koe mo nga huringa nui me te kore patai.";
 "call.toggle_microphone" = "Wahangu hopuoro / Whakakā anō i te hopuoro";
 "call.toggle_camera" = "Whakakāhia te kāmera / Whakawetohia te kamera";

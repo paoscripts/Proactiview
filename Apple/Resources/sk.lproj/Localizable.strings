@@ -194,7 +194,7 @@
 "openai_api_key" = "API kľúč";
 "welcome_start" = "Začíname";
 "call.options" = "Viac ovládacích prvkov konverzácie";
-"release_notes" = "5.3.4 (12)\\n\\nVyberte si model pre ďalšiu konverzáciu a rozhodnite sa, či ho uložíte do histórie.\\n\\nPridané Gemini Live 1, nové akcie na zmenu poradia modelov a podpora prepínania modelov počas pozastavenia.\\n\\nVylepšené vyhľadávanie Google a hlasové príkazy pre Gemini.";
+"release_notes" = "5.3.4 (12)\n\nVyberte si model pre ďalšiu konverzáciu a rozhodnite sa, či ho uložíte do histórie.\n\nPridané Gemini Live 1, nové akcie na zmenu poradia modelov a podpora prepínania modelov počas pozastavenia.\n\nVylepšené vyhľadávanie Google a hlasové príkazy pre Gemini.";
 "welcome.description" = "Rozprávajte sa naživo s asistentom a vypočujte si opis toho, čo vidí kamera. V závislosti od modelu môžete bez opýtania počuť aj dôležité zmeny.";
 "call.toggle_microphone" = "Stlmiť mikrofón / Zapnúť mikrofón";
 "call.toggle_camera" = "Zapnite fotoaparát / Vypnite fotoaparát";

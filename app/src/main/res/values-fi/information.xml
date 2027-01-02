@@ -11,7 +11,7 @@
     <string name="help_voice">Äänikomennot puhelun aikana</string>
     <string name="help_voice_examples">”Lopeta puhelu.”\n”Ota kuva nyt.”\n”Ota kuva, kun koko kasvoni näkyvät kuvassa.”\n”Ota kuvakaappaus.”\n”Kerro, kun näyttö syttyy.”\n”Etsi netistä, mistä voisin ostaa jotain tällaista.”</string>
     <string name="help_voice_light">\"Kytke taskulamppu päälle.\"\n\"Sammuta taskulamppu.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nValitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.\\n\\nLisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.\\n\\nParannettu Google-haku ja äänikomennot Geminille.</string>
+    <string name="release_notes">5.3.4 (12)\n\nValitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.\n\nLisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.\n\nParannettu Google-haku ja äänikomennot Geminille.</string>
     <string name="call_message_open">Kirjoita viesti</string>
     <string name="call_message">Viesti mallille</string>
     <string name="call_message_send">Lähetä</string>

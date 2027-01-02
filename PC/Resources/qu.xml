@@ -166,7 +166,7 @@
     <string name="whats_new">Imataq musuq</string>
     <string name="whats_new_version">Imataq musuq kachkan {0} nisqapi</string>
     <string name="help_voice_examples">“Kay waqyakuyta tukuchiy”.&#10;“Kunanqa fotota horqoy”, nispa.&#10;“Lliw uyay marcopi kachkaptin fotota hurquy”.&#10;“Pantallapa fotonta hurquy.”&#10;“Pantalla k’anchariqtin willaway”, nispa.&#10;“Web nisqapi maskhay maymantachus kay hinata rantiyman chayta”.</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Qatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.&amp;#10;&amp;#10;Gemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.&amp;#10;&amp;#10;Google maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Qatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.&#10;&#10;Gemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.&#10;&#10;Google maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.</string>
     <string name="call_message">Modeloman willakuy</string>
     <string name="call_message_send">Apachiy</string>
     <string name="call_message_error">Chay willakuytaqa manam apachiyta atirqakuchu.</string>

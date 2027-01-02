@@ -11,7 +11,7 @@
     <string name="help_voice">Qo\'ng\'iroq paytida ovozli buyruqlar</string>
     <string name="help_voice_examples">\"Ushbu qo\'ng\'iroqni tugating.\"\n\"Hozir suratga oling.\"\n\"Mening butun yuzim ramkada bo\'lganda suratga oling.\"\n\"Skrinshot oling.\"\n\"Ekran qachon yonadi, menga ayting.\"\n\"Shunday narsalarni qaerdan sotib olishim mumkinligini Internetda qidiring.\"</string>
     <string name="help_voice_light">\"Chiroqni yoqing.\"\n\"Chiroqni o\'chiring.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nKeyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.\\n\\nGemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.\\n\\nGemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.</string>
+    <string name="release_notes">5.3.4 (12)\n\nKeyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.\n\nGemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.\n\nGemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.</string>
     <string name="call_message_open">Xabar yozing</string>
     <string name="call_message">Modelga xabar</string>
     <string name="call_message_send">Yuborish</string>

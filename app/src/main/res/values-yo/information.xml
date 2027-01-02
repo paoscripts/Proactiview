@@ -11,7 +11,7 @@
     <string name="help_voice">Awọn pipaṣẹ ohun nigba ipe kan</string>
     <string name="help_voice_examples">\"Pari ipe yii.\"\n\"Ya fọto ni bayi.\"\n“Ya fọ́tò nígbà tí gbogbo ojú mi bá hàn nínú àwòrán.”\n\"Ya sikirinifoto.\"\n\"Sọ fun mi nigbati iboju ba tan.\"\n\"Ṣawari aaye ayelujara fun ibiti mo ti le ra nkan bii eyi.\"</string>
     <string name="help_voice_light">\"Tan flashlight.\"\n\"Pa ina filaṣi naa.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nYan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.\\n\\nGemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.\\n\\nIlọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nYan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.\n\nGemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.\n\nIlọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.</string>
     <string name="call_message_open">Kọ ifiranṣẹ kan</string>
     <string name="call_message">Ifiranṣẹ si awoṣe</string>
     <string name="call_message_send">Firanṣẹ</string>

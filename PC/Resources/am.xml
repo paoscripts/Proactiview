@@ -166,7 +166,7 @@
     <string name="whats_new">ምን አዲስ ነገር አለ</string>
     <string name="whats_new_version">በ{0} ውስጥ ምን አዲስ ነገር አለ?</string>
     <string name="help_voice_examples">"ይህን ጥሪ ጨርስ።"&#10;"አሁን ፎቶ አንሳ"&#10;"ፊቴ በሙሉ ፍሬም ውስጥ ሲሆን ፎቶ አንሳ።"&#10;"ቅጽበታዊ ገጽ እይታ ያንሱ።"&#10;"ስክሪኑ ሲበራ ንገረኝ"&#10;"እንዲህ ያለ ነገር የት እንደምገዛ ድሩን ፈልግ።"</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;ለቀጣይ ንግግርህ ሞዴል ምረጥ እና በታሪክ ውስጥ ማስቀመጥ አለመቻልህን ወስን።&amp;#10;&amp;#10;Gemini Live 1 ታክሏል፣ የሞዴል ትዕዛዙን ለመለወጥ አዳዲስ እርምጃዎች እና ሞዴሎችን ለመቀያየር ባለበት ቆመ።&amp;#10;&amp;#10;ለጌሚኒ የተሻሻለ የጉግል ፍለጋ እና የድምጽ ትዕዛዞች።</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;ለቀጣይ ንግግርህ ሞዴል ምረጥ እና በታሪክ ውስጥ ማስቀመጥ አለመቻልህን ወስን።&#10;&#10;Gemini Live 1 ታክሏል፣ የሞዴል ትዕዛዙን ለመለወጥ አዳዲስ እርምጃዎች እና ሞዴሎችን ለመቀያየር ባለበት ቆመ።&#10;&#10;ለጌሚኒ የተሻሻለ የጉግል ፍለጋ እና የድምጽ ትዕዛዞች።</string>
     <string name="call_message">ለአምሳያው መልእክት</string>
     <string name="call_message_send">ላክ</string>
     <string name="call_message_error">መልእክቱ መላክ አልተቻለም።</string>

@@ -166,7 +166,7 @@
     <string name="whats_new">Maaltu haaraa</string>
     <string name="whats_new_version">{0} keessatti maaltu haaraa ta’e</string>
     <string name="help_voice_examples">“Waamicha kana xumuraa.”&#10;“Amma suuraa kaasi.”&#10;“Fuulli koo guutuun suuraa keessatti yoo mul’ate, suuraa kaasi.”&#10;“Suuraa iskiriinii fudhadhu.”&#10;“Yommuu iskiriiniin ibsu natti himi.”&#10;“Eessaa akkan waan akkanaa bitachuu danda’u weebsaayitii irratti barbaadaa.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Haasaa itti aanuuf moodeela filadhuutii seenaa keessatti qusachuu fi dhiisuu murteessii.&amp;#10;&amp;#10;Gemini Live 1, gochoota haaraa tartiiba moodeela jijjiiruuf fi deeggarsa moodeelota jijjiiruuf yeroo dhaabbatan dabalameera.&amp;#10;&amp;#10;Barbaacha Google fi ajaja sagalee fooyya'e Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Haasaa itti aanuuf moodeela filadhuutii seenaa keessatti qusachuu fi dhiisuu murteessii.&#10;&#10;Gemini Live 1, gochoota haaraa tartiiba moodeela jijjiiruuf fi deeggarsa moodeelota jijjiiruuf yeroo dhaabbatan dabalameera.&#10;&#10;Barbaacha Google fi ajaja sagalee fooyya'e Gemini.</string>
     <string name="call_message">Ergaa moodeelaaf</string>
     <string name="call_message_send">Erguu</string>
     <string name="call_message_error">Ergaan ergamuu hin dandeenye.</string>

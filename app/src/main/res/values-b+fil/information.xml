@@ -11,7 +11,7 @@
     <string name="help_voice">Mga voice command habang tumatawag</string>
     <string name="help_voice_examples">\"Tapusin mo ang tawag na ito.\"\n\"Kumuha ng litrato ngayon.\"\n\"Kumuha ng larawan kapag ang buong mukha ko ay nasa frame.\"\n\"Kumuha ng screenshot.\"\n\"Sabihin mo sa akin kapag umilaw ang screen.\"\n\"Hanapin sa web kung saan ako makakabili ng ganito.\"</string>
     <string name="help_voice_light">\"I-on ang flashlight.\"\n\"I-off ang flashlight.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nPumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.\\n\\nIdinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.\\n\\nPinahusay na paghahanap sa Google at mga voice command para sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nPumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.\n\nIdinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.\n\nPinahusay na paghahanap sa Google at mga voice command para sa Gemini.</string>
     <string name="call_message_open">Sumulat ng mensahe</string>
     <string name="call_message">Mensahe sa modelo</string>
     <string name="call_message_send">Ipadala</string>

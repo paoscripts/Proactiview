@@ -194,7 +194,7 @@
 "openai_api_key" = "API açary";
 "welcome_start" = "Başlalyň";
 "call.options" = "Has köp gepleşik dolandyryşlary";
-"release_notes" = "5.3.4 (12)\\n\\nIndiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.\\n\\nGemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.\\n\\nGemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.";
+"release_notes" = "5.3.4 (12)\n\nIndiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.\n\nGemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.\n\nGemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.";
 "welcome.description" = "Kömekçi bilen göni gürleşiň we kameranyň görýän zatlarynyň düşündirişini diňläň. Modeliň görnüşine baglylykda, möhüm üýtgeşmeler hakda soraman hem eşidip bilersiňiz.";
 "call.toggle_microphone" = "Mikrofony öçüriň / Mikrofony täzeden açyň";
 "call.toggle_camera" = "Kamerany açyň / Kamerany öçüriň";

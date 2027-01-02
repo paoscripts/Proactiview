@@ -11,7 +11,7 @@
     <string name="help_voice">Sprachbefehle während eines Gesprächs</string>
     <string name="help_voice_examples">„Beende das Gespräch.“\n„Mach jetzt ein Foto.“\n„Mach ein Foto, sobald mein ganzes Gesicht im Bild ist.“\n„Mach einen Screenshot.“\n„Sag mir Bescheid, sobald der Bildschirm heller wird.“\n„Suche im Internet, wo ich so etwas kaufen kann.“</string>
     <string name="help_voice_light">„Schalte die Taschenlampe ein.“\n„Schalte die Taschenlampe aus.“</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nWählen Sie ein Modell für Ihr nächstes Gespräch und entscheiden Sie, ob Sie es im Verlauf speichern möchten.\\n\\nGemini Live 1 hinzugefügt, neue Aktionen zum Ändern der Modellreihenfolge und Unterstützung für das Wechseln von Modellen während der Pause.\\n\\nVerbesserte Google-Suche und Sprachbefehle für Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nWählen Sie ein Modell für Ihr nächstes Gespräch und entscheiden Sie, ob Sie es im Verlauf speichern möchten.\n\nGemini Live 1 hinzugefügt, neue Aktionen zum Ändern der Modellreihenfolge und Unterstützung für das Wechseln von Modellen während der Pause.\n\nVerbesserte Google-Suche und Sprachbefehle für Gemini.</string>
     <string name="call_message_open">Nachricht schreiben</string>
     <string name="call_message">Nachricht an das Modell</string>
     <string name="call_message_send">Senden</string>

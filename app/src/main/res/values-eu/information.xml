@@ -11,7 +11,7 @@
     <string name="help_voice">Ahots-aginduak dei batean zehar</string>
     <string name="help_voice_examples">\"Amaitu dei hau\".\n\"Atera argazki bat orain\".\n\"Atera argazki bat nire aurpegi osoa markoan dagoenean\".\n\"Hartu pantaila-argazkia\".\n\"Esadazu pantaila noiz pizten den\".\n\"Bilatu sarean non erosi dezakedan horrelako zerbait\".</string>
     <string name="help_voice_light">\"Piztu linterna.\"\n\"Itzali linterna.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nAukeratu zure hurrengo elkarrizketarako eredu bat eta erabaki historian gorde nahi duzun.\\n\\nGemini Live 1 gehitu da, ereduaren ordena aldatzeko ekintza berriak eta pausatutako bitartean ereduak aldatzeko laguntza.\\n\\nGeminirako Google bilaketa eta ahots komandoak hobetu dira.</string>
+    <string name="release_notes">5.3.4 (12)\n\nAukeratu zure hurrengo elkarrizketarako eredu bat eta erabaki historian gorde nahi duzun.\n\nGemini Live 1 gehitu da, ereduaren ordena aldatzeko ekintza berriak eta pausatutako bitartean ereduak aldatzeko laguntza.\n\nGeminirako Google bilaketa eta ahots komandoak hobetu dira.</string>
     <string name="call_message_open">Idatzi mezu bat</string>
     <string name="call_message">Mezua ereduari</string>
     <string name="call_message_send">Bidali</string>

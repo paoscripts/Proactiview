@@ -194,7 +194,7 @@
 "openai_api_key" = "API kaai";
 "welcome_start" = "Litte wy begjinne";
 "call.options" = "Mear konversaasjekontrôles";
-"release_notes" = "5.3.4 (12)\\n\\nKies in model foar jo folgjende konversaasje en beslute as jo it yn 'e skiednis bewarje wolle.\\n\\nGemini Live 1 tafoege, nije aksjes foar it feroarjen fan 'e modelfolchoarder en stipe foar it wikseljen fan modellen wylst it pauze is.\\n\\nFerbettere Google sykjen en stimkommando's foar Gemini.";
+"release_notes" = "5.3.4 (12)\n\nKies in model foar jo folgjende konversaasje en beslute as jo it yn 'e skiednis bewarje wolle.\n\nGemini Live 1 tafoege, nije aksjes foar it feroarjen fan 'e modelfolchoarder en stipe foar it wikseljen fan modellen wylst it pauze is.\n\nFerbettere Google sykjen en stimkommando's foar Gemini.";
 "welcome.description" = "Petearje live mei in assistint en harkje nei beskriuwingen fan wat de kamera sjocht. Ofhinklik fan it model kinne jo ek hearre oer wichtige feroarings sûnder te freegjen.";
 "call.toggle_microphone" = "Dempe mikrofoan / Skeakelje de mikrofoan wer yn";
 "call.toggle_camera" = "Kamera oansette / Kamera útsette";

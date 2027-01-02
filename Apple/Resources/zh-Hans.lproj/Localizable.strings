@@ -213,7 +213,7 @@
 "openai_api_key" = "API密钥";
 "welcome_start" = "开始使用";
 "call.options" = "更多对话控制";
-"release_notes" = "5.3.4 (12)\\n\\n为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。\\n\\n添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。\\n\\n改进了 Gemini 的 Google 搜索和语音命令。";
+"release_notes" = "5.3.4 (12)\n\n为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。\n\n添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。\n\n改进了 Gemini 的 Google 搜索和语音命令。";
 "welcome.description" = "与助手实时对话，并听取对摄像头所见内容的描述。助手还可以主动描述画面中的重要变化，无需你提问。";
 "call.toggle_microphone" = "将麦克风静音 / 取消麦克风静音";
 "call.toggle_camera" = "开启摄像头 / 关闭摄像头";

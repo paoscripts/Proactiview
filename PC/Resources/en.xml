@@ -167,7 +167,7 @@
     <string name="whats_new">What’s new</string>
     <string name="whats_new_version">What’s new in {0}</string>
     <string name="help_voice_examples">“End this call.”&#10;“Take a photo now.”&#10;“Take a photo when my whole face is in the frame.”&#10;“Take a screenshot.”&#10;“Tell me when the screen lights up.”&#10;“Search the web for where I can buy something like this.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Choose a model for your next conversation and decide whether to save it in history.&amp;#10;&amp;#10;Added Gemini Live 1, new actions for changing the model order and support for switching models while paused.&amp;#10;&amp;#10;Improved Google search and voice commands for Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Choose a model for your next conversation and decide whether to save it in history.&#10;&#10;Added Gemini Live 1, new actions for changing the model order and support for switching models while paused.&#10;&#10;Improved Google search and voice commands for Gemini.</string>
     <string name="call_message">Message to the model</string>
     <string name="call_message_send">Send</string>
     <string name="call_message_error">The message could not be sent.</string>

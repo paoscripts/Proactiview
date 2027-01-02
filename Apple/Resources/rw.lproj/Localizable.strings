@@ -194,7 +194,7 @@
 "openai_api_key" = "Urufunguzo rwa API";
 "welcome_start" = "Dutangiye";
 "call.options" = "Ibiganiro byinshi bigenzura";
-"release_notes" = "5.3.4 (12)\\n\\nHitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.\\n\\nWongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.\\n\\nKunoza Google gushakisha hamwe namajwi ya Gemini.";
+"release_notes" = "5.3.4 (12)\n\nHitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.\n\nWongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.\n\nKunoza Google gushakisha hamwe namajwi ya Gemini.";
 "welcome.description" = "Ganira ako kanya n’umufasha maze wumve ibisobanuro by'ibyo kamera ibona. Ukurikije icyitegererezo, urashobora kandi kumva kubyerekeye impinduka zingenzi utabajije.";
 "call.toggle_microphone" = "Zimya mikoro / Ongera ufungure mikoro";
 "call.toggle_camera" = "Fungura kamera / Zimya kamera";

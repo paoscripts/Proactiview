@@ -166,7 +166,7 @@
     <string name="whats_new">Wat is er nieuw</string>
     <string name="whats_new_version">Wat is er nieuw in de {0}</string>
     <string name="help_voice_examples">“Beëindig dit gesprek.”&#10;“Maak nu een foto.”&#10;“Maak een foto zodra mijn hele gezicht in beeld is.”&#10;“Maak een schermafbeelding.”&#10;“Laat het me weten als het scherm oplicht.”&#10;“Zoek op internet waar ik zoiets kan kopen.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Kies een model voor uw volgende gesprek en beslis of u het in de geschiedenis wilt opslaan.&amp;#10;&amp;#10;Gemini Live 1 toegevoegd, nieuwe acties voor het wijzigen van de modelvolgorde en ondersteuning voor het wisselen van model terwijl het gepauzeerd is.&amp;#10;&amp;#10;Verbeterde Google-zoekopdrachten en spraakopdrachten voor Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Kies een model voor uw volgende gesprek en beslis of u het in de geschiedenis wilt opslaan.&#10;&#10;Gemini Live 1 toegevoegd, nieuwe acties voor het wijzigen van de modelvolgorde en ondersteuning voor het wisselen van model terwijl het gepauzeerd is.&#10;&#10;Verbeterde Google-zoekopdrachten en spraakopdrachten voor Gemini.</string>
     <string name="call_message">Bericht aan het model</string>
     <string name="call_message_send">Versturen</string>
     <string name="call_message_error">Het bericht kon niet worden verzonden.</string>

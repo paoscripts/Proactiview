@@ -166,7 +166,7 @@
     <string name="whats_new">Šta ima novo</string>
     <string name="whats_new_version">Šta je novo u {0}</string>
     <string name="help_voice_examples">"Završi ovaj poziv."&#10;“Uslikaj sada.”&#10;“Fotografiraj kada mi je cijelo lice u kadru.”&#10;"Napravi snimak ekrana."&#10;"Reci mi kada se ekran upali."&#10;“Potražite na webu gdje mogu kupiti ovako nešto.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Odaberite model za svoj sljedeći razgovor i odlučite hoćete li ga sačuvati u historiji.&amp;#10;&amp;#10;Dodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.&amp;#10;&amp;#10;Poboljšana Google pretraga i glasovne komande za Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Odaberite model za svoj sljedeći razgovor i odlučite hoćete li ga sačuvati u historiji.&#10;&#10;Dodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.&#10;&#10;Poboljšana Google pretraga i glasovne komande za Gemini.</string>
     <string name="call_message">Poruka modelu</string>
     <string name="call_message_send">Pošalji</string>
     <string name="call_message_error">Poruka nije mogla biti poslana.</string>

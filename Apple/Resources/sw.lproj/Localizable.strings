@@ -194,7 +194,7 @@
 "openai_api_key" = "Kitufe cha API";
 "welcome_start" = "Tuanze";
 "call.options" = "Vidhibiti zaidi vya mazungumzo";
-"release_notes" = "5.3.4 (12)\\n\\nChagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.\\n\\nImeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.\\n\\nUtafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.";
+"release_notes" = "5.3.4 (12)\n\nChagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.\n\nImeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.\n\nUtafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.";
 "welcome.description" = "Zungumza moja kwa moja na msaidizi na usikilize maelezo ya kile kamera inachoona. Kulingana na mfano, unaweza pia kusikia kuhusu mabadiliko muhimu bila kuuliza.";
 "call.toggle_microphone" = "Zima maikrofoni / Washa maikrofoni";
 "call.toggle_camera" = "Washa kamera / Zima kamera";

@@ -11,7 +11,7 @@
     <string name="help_voice">Mga voice command atol sa tawag</string>
     <string name="help_voice_examples">\"Tapusa kini nga tawag.\"\n“Pagkuha ug litrato karon.”\n\"Pagkuha og litrato kung ang akong tibuuk nga nawong naa sa frame.\"\n“Pagkuha ug screenshot.”\n“Sultihi ko kon mosiga na ang screen.”\n“Pangitaa sa web kon asa ko makapalit ug sama niini.”</string>
     <string name="help_voice_light">“I-on ang flashlight.”\n“Palonga ang flashlight.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nPagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.\\n\\nGidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.\\n\\nGipaayo ang Google search ug voice commands para sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nPagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.\n\nGidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.\n\nGipaayo ang Google search ug voice commands para sa Gemini.</string>
     <string name="call_message_open">Pagsulat og mensahe</string>
     <string name="call_message">Mensahe sa modelo</string>
     <string name="call_message_send">Ipadala</string>

@@ -11,7 +11,7 @@
     <string name="help_voice">Raddskipanir meðan á símtali stendur</string>
     <string name="help_voice_examples">\"Ljúktu þessu símtali.\"\n\"Taktu mynd núna.\"\n\"Taktu mynd þegar allt andlit mitt er í rammanum.\"\n\"Taktu skjáskot.\"\n\"Segðu mér þegar skjárinn kviknar.\"\n\"Leitaðu á vefnum að því hvar ég get keypt eitthvað eins og þetta.\"</string>
     <string name="help_voice_light">\"Kveiktu á vasaljósinu.\"\n\"Slökktu á vasaljósinu.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVeldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.\\n\\nBætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.\\n\\nBætt Google leit og raddskipanir fyrir Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVeldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.\n\nBætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.\n\nBætt Google leit og raddskipanir fyrir Gemini.</string>
     <string name="call_message_open">Skrifaðu skilaboð</string>
     <string name="call_message">Skilaboð til fyrirsætunnar</string>
     <string name="call_message_send">Senda</string>

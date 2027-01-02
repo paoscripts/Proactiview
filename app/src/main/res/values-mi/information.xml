@@ -11,7 +11,7 @@
     <string name="help_voice">Nga tono reo i te wa e waea ana</string>
     <string name="help_voice_examples">\"Whakamutua tenei waea.\"\n\"Tangohia he whakaahua inaianei.\"\n\"Tangohia he whakaahua ina ko toku mata katoa kei roto i te anga.\"\n“Hopukina he whakaahua o te mata.”\n\"Korero mai ki ahau ina whiti te mata.\"\n\"Rapuhia te paetukutuku mo te waahi ka taea e au te hoko i tetahi mea penei.\"</string>
     <string name="help_voice_light">“Kia te rama rama.”\n\"Whakawetohia te rama rama.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nWhiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.\\n\\nKua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.\\n\\nKua pai ake te rapu a Google me nga whakahau reo mo Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nWhiriwhiria he tauira mo to korero ka whai ake ka whakatau mena ka tiakina ki te hitori.\n\nKua taapirihia a Gemini Live 1, nga mahi hou mo te whakarereke i te raupapa tauira me te tautoko mo te huri tauira i te wa e tatari ana.\n\nKua pai ake te rapu a Google me nga whakahau reo mo Gemini.</string>
     <string name="call_message_open">Tuhia he karere</string>
     <string name="call_message">Karere ki te tauira</string>
     <string name="call_message_send">Tukua</string>

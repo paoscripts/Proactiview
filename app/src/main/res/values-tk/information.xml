@@ -11,7 +11,7 @@
     <string name="help_voice">Çagyryş wagtynda ses buýruklary</string>
     <string name="help_voice_examples">\"Bu jaňy bes ediň.\"\n\"Indi surata düşüň\"\n\"Faceüzüm çarçuwada bolanda surata düşüň.\"\n\"Skrinshot alyň.\"\n\"Ekranyň ýakylanda aýdyň.\"\n\"Şuňa meňzeş zady satyn alyp boljak ýerimi internetden gözläň.\"</string>
     <string name="help_voice_light">Elçyrany ýakyň. \"\nElçyrany öçüriň. \"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nIndiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.\\n\\nGemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.\\n\\nGemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.</string>
+    <string name="release_notes">5.3.4 (12)\n\nIndiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.\n\nGemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.\n\nGemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.</string>
     <string name="call_message_open">Habar ýazyň</string>
     <string name="call_message">Modeliň habary</string>
     <string name="call_message_send">Iber</string>

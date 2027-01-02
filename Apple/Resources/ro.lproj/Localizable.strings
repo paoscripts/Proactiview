@@ -194,7 +194,7 @@
 "openai_api_key" = "cheie API";
 "welcome_start" = "Să începem";
 "call.options" = "Mai multe controale pentru conversație";
-"release_notes" = "5.3.4 (12)\\n\\nAlegeți un model pentru următoarea conversație și decideți dacă îl salvați în istoric.\\n\\nS-au adăugat Gemini Live 1, noi acțiuni pentru modificarea ordinii modelului și suport pentru schimbarea modelelor în pauză.\\n\\nCăutare Google și comenzi vocale îmbunătățite pentru Gemeni.";
+"release_notes" = "5.3.4 (12)\n\nAlegeți un model pentru următoarea conversație și decideți dacă îl salvați în istoric.\n\nS-au adăugat Gemini Live 1, noi acțiuni pentru modificarea ordinii modelului și suport pentru schimbarea modelelor în pauză.\n\nCăutare Google și comenzi vocale îmbunătățite pentru Gemeni.";
 "welcome.description" = "Vorbește în timp real cu un asistent și ascultă descrieri ale lucrurilor pe care le vede camera. În funcție de model, puteți auzi și despre schimbări importante fără să întrebați.";
 "call.toggle_microphone" = "Dezactivați microfonul / Activați microfonul";
 "call.toggle_camera" = "Porniți camera / Opriți camera";

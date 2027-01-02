@@ -164,7 +164,7 @@
     <string name="whats_new">新機能</string>
     <string name="whats_new_version">バージョン {0} の新機能</string>
     <string name="help_voice_examples">「この通話を終了して」&#10;「今すぐ写真を撮って」&#10;「私の顔全体が画面に入ったら写真を撮って」&#10;「スクリーンショットを撮って」&#10;「画面が明るくなったら教えて」&#10;「インターネットでこれと似たものが買える場所を調べて」</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;次の会話のモデルを選択し、履歴に保存するかどうかを決定します。&amp;#10;&amp;#10;Gemini Live 1、モデルの順序を変更するための新しいアクション、および一時停止中のモデルの切り替えのサポートが追加されました。&amp;#10;&amp;#10;Gemini の Google 検索と音声コマンドが改善されました。</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;次の会話のモデルを選択し、履歴に保存するかどうかを決定します。&#10;&#10;Gemini Live 1、モデルの順序を変更するための新しいアクション、および一時停止中のモデルの切り替えのサポートが追加されました。&#10;&#10;Gemini の Google 検索と音声コマンドが改善されました。</string>
     <string name="call_message">モデルさんへのメッセージ</string>
     <string name="call_message_send">送信</string>
     <string name="call_message_error">メッセージを送信できませんでした。</string>

@@ -49,6 +49,26 @@ def quality_issues(path, base, localized, check_english=False):
     return issues
 
 
+def check_release_notes():
+    # XML decodes Windows character references once. Android and Apple
+    # interpret the backslash escapes when compiling their resources.
+    for pattern, separator in (
+        ("app/src/main/res/values*/information.xml", r"\n"),
+        ("Apple/Resources/*.lproj/Localizable.strings", r"\n"),
+        ("PC/Resources/*.xml", "\n"),
+    ):
+        for path in sorted(ROOT.glob(pattern)):
+            entries = apple_entries(path) if path.suffix == ".strings" else android_entries(path)
+            notes = entries.get("release_notes")
+            if notes is None:
+                continue
+            if r"\\n" in notes or "&#10;" in notes or "&#xA;" in notes:
+                raise SystemExit(f"{path}: double-escaped line break in release_notes")
+            if separator not in notes:
+                raise SystemExit(f"{path}: missing line break in release_notes")
+
+
+check_release_notes()
 missing_by_file = {}
 quality = []
 android_base = android_entries(ROOT / "app/src/main/res/values/strings.xml")

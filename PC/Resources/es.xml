@@ -164,7 +164,7 @@
     <string name="whats_new">Novedades</string>
     <string name="whats_new_version">Novedades de la versión {0}</string>
     <string name="help_voice_examples">«Termina esta llamada».&#10;«Haz una foto ahora».&#10;«Haz una foto cuando aparezca toda mi cara».&#10;«Haz una captura de pantalla».&#10;«Avísame cuando se ilumine la pantalla».&#10;«Busca en Internet dónde puedo comprar algo así».</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Elija un modelo para su próxima conversación y decida si desea guardarlo en el historial.&amp;#10;&amp;#10;Se agregó Gemini Live 1, nuevas acciones para cambiar el orden de los modelos y soporte para cambiar de modelo mientras está en pausa.&amp;#10;&amp;#10;Búsqueda de Google mejorada y comandos de voz para Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Elija un modelo para su próxima conversación y decida si desea guardarlo en el historial.&#10;&#10;Se agregó Gemini Live 1, nuevas acciones para cambiar el orden de los modelos y soporte para cambiar de modelo mientras está en pausa.&#10;&#10;Búsqueda de Google mejorada y comandos de voz para Gemini.</string>
     <string name="call_message">Mensaje a la modelo.</string>
     <string name="call_message_send">Enviar</string>
     <string name="call_message_error">No se pudo enviar el mensaje.</string>

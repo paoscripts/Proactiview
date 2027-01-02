@@ -194,7 +194,7 @@
 "openai_api_key" = "API sleutel";
 "welcome_start" = "Kom ons begin";
 "call.options" = "Meer gesprekkontroles";
-"release_notes" = "5.3.4 (12)\\n\\nKies 'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.\\n\\nBygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.\\n\\nVerbeterde Google-soektog en stemopdragte vir Tweeling.";
+"release_notes" = "5.3.4 (12)\n\nKies 'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.\n\nBygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.\n\nVerbeterde Google-soektog en stemopdragte vir Tweeling.";
 "welcome.description" = "Gesels regstreeks met 'n assistent en hoor beskrywings van wat die kamera sien. Afhangende van die model, kan jy ook hoor van belangrike veranderinge sonder om te vra.";
 "call.toggle_microphone" = "Demp mikrofoon / Ontdemp mikrofoon";
 "call.toggle_camera" = "Skakel kamera aan / Skakel kamera af";

@@ -166,7 +166,7 @@
     <string name="whats_new">Kini tuntun</string>
     <string name="whats_new_version">Kini tuntun ni {0}</string>
     <string name="help_voice_examples">"Pari ipe yii."&#10;"Ya fọto ni bayi."&#10;“Ya fọ́tò nígbà tí gbogbo ojú mi bá hàn nínú àwòrán.”&#10;"Ya sikirinifoto."&#10;"Sọ fun mi nigbati iboju ba tan."&#10;"Ṣawari aaye ayelujara fun ibiti mo ti le ra nkan bii eyi."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Yan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.&amp;#10;&amp;#10;Gemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.&amp;#10;&amp;#10;Ilọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Yan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.&#10;&#10;Gemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.&#10;&#10;Ilọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.</string>
     <string name="call_message">Ifiranṣẹ si awoṣe</string>
     <string name="call_message_send">Firanṣẹ</string>
     <string name="call_message_error">A ko le fi ifiranṣẹ ranṣẹ.</string>

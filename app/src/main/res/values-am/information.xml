@@ -11,7 +11,7 @@
     <string name="help_voice">በጥሪ ጊዜ የድምፅ ትዕዛዞች</string>
     <string name="help_voice_examples">\"ይህን ጥሪ ጨርስ።\"\n\"አሁን ፎቶ አንሳ\"\n\"ፊቴ በሙሉ ፍሬም ውስጥ ሲሆን ፎቶ አንሳ።\"\n\"ቅጽበታዊ ገጽ እይታ ያንሱ።\"\n\"ስክሪኑ ሲበራ ንገረኝ\"\n\"እንዲህ ያለ ነገር የት እንደምገዛ ድሩን ፈልግ።\"</string>
     <string name="help_voice_light">\"የባትሪ መብራቱን አብራ።\"\n\"የባትሪ መብራቱን ያጥፉ።\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nለቀጣይ ንግግርህ ሞዴል ምረጥ እና በታሪክ ውስጥ ማስቀመጥ አለመቻልህን ወስን።\\n\\nGemini Live 1 ታክሏል፣ የሞዴል ትዕዛዙን ለመለወጥ አዳዲስ እርምጃዎች እና ሞዴሎችን ለመቀያየር ባለበት ቆመ።\\n\\nለጌሚኒ የተሻሻለ የጉግል ፍለጋ እና የድምጽ ትዕዛዞች።</string>
+    <string name="release_notes">5.3.4 (12)\n\nለቀጣይ ንግግርህ ሞዴል ምረጥ እና በታሪክ ውስጥ ማስቀመጥ አለመቻልህን ወስን።\n\nGemini Live 1 ታክሏል፣ የሞዴል ትዕዛዙን ለመለወጥ አዳዲስ እርምጃዎች እና ሞዴሎችን ለመቀያየር ባለበት ቆመ።\n\nለጌሚኒ የተሻሻለ የጉግል ፍለጋ እና የድምጽ ትዕዛዞች።</string>
     <string name="call_message_open">መልእክት ጻፍ</string>
     <string name="call_message">ለአምሳያው መልእክት</string>
     <string name="call_message_send">ላክ</string>

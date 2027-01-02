@@ -11,7 +11,7 @@
     <string name="help_voice">Kmandi bil-vuċi waqt sejħa</string>
     <string name="help_voice_examples">\"Itemm din is-sejħa.\"\n\"Ħu ritratt issa.\"\n\"Ħu ritratt meta wiċċi kollu jkun fil-qafas.\"\n\"Ħu screenshot.\"\n\"Għidli meta l-iskrin jixgħel.\"\n\"Fittex fuq il-web fejn nista\' nixtri xi ħaġa bħal din.\"</string>
     <string name="help_voice_light">\"Ixgħel il-flashlight.\"\n\"Itfi l-flashlight.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nAgħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.\\n\\nMiżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.\\n\\nTfittxija mtejba Google u kmandi bil-vuċi għal Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nAgħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.\n\nMiżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.\n\nTfittxija mtejba Google u kmandi bil-vuċi għal Gemini.</string>
     <string name="call_message_open">Ikteb messaġġ</string>
     <string name="call_message">Messaġġ lill-mudell</string>
     <string name="call_message_send">Ibgħat</string>

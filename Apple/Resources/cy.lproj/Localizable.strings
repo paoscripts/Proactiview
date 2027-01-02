@@ -194,7 +194,7 @@
 "openai_api_key" = "Allwedd API";
 "welcome_start" = "Dechreuwn";
 "call.options" = "Mwy o reolaethau sgwrs";
-"release_notes" = "5.3.4 (12)\\n\\nDewiswch fodel ar gyfer eich sgwrs nesaf a phenderfynwch a ydych am ei gadw mewn hanes.\\n\\nYchwanegwyd Gemini Live 1, camau gweithredu newydd ar gyfer newid trefn y model a chefnogaeth ar gyfer newid modelau tra'n oedi.\\n\\nGwell chwiliad Google a gorchmynion llais ar gyfer Gemini.";
+"release_notes" = "5.3.4 (12)\n\nDewiswch fodel ar gyfer eich sgwrs nesaf a phenderfynwch a ydych am ei gadw mewn hanes.\n\nYchwanegwyd Gemini Live 1, camau gweithredu newydd ar gyfer newid trefn y model a chefnogaeth ar gyfer newid modelau tra'n oedi.\n\nGwell chwiliad Google a gorchmynion llais ar gyfer Gemini.";
 "welcome.description" = "Sgwrsiwch yn fyw â chynorthwyydd a gwrandewch ar ddisgrifiadau o'r hyn y mae'r camera'n ei weld. Yn dibynnu ar y model, gallwch hefyd glywed am newidiadau pwysig heb ofyn.";
 "call.toggle_microphone" = "Tewi meicroffon / Dad-dewi meicroffon";
 "call.toggle_camera" = "Trowch y camera ymlaen / Trowch y camera i ffwrdd";

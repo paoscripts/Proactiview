@@ -166,7 +166,7 @@
     <string name="whats_new">什麼是新的</string>
     <string name="whats_new_version">{0} 的新功能</string>
     <string name="help_voice_examples">「結束通話。」&#10;「現在拍一張照片。」&#10;「等我的整張臉都入鏡時再拍照。」&#10;「擷取螢幕畫面。」&#10;「螢幕亮起時告訴我。」&#10;「上網查一下哪裡能買到類似的東西。」</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;為您的下一次對話選擇一個模型，並決定是否將其保存在歷史記錄中。&amp;#10;&amp;#10;新增了 Gemini Live 1、更改模型順序的新操作以及暫停時切換模型的支援。&amp;#10;&amp;#10;改進了 Gemini 的 Google 搜尋和語音命令。</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;為您的下一次對話選擇一個模型，並決定是否將其保存在歷史記錄中。&#10;&#10;新增了 Gemini Live 1、更改模型順序的新操作以及暫停時切換模型的支援。&#10;&#10;改進了 Gemini 的 Google 搜尋和語音命令。</string>
     <string name="call_message">給模特兒留言</string>
     <string name="call_message_send">傳送</string>
     <string name="call_message_error">訊息無法發送。</string>

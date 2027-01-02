@@ -194,7 +194,7 @@
 "openai_api_key" = "Khóa API";
 "welcome_start" = "Bắt đầu";
 "call.options" = "Nhiều điều khiển cuộc trò chuyện hơn";
-"release_notes" = "5.3.4 (12)\\n\\nChọn một mô hình cho cuộc trò chuyện tiếp theo của bạn và quyết định xem có lưu nó vào lịch sử hay không.\\n\\nĐã thêm Gemini Live 1, các hành động mới để thay đổi thứ tự mô hình và hỗ trợ chuyển đổi mô hình khi bị tạm dừng.\\n\\nCải thiện tính năng tìm kiếm và ra lệnh bằng giọng nói của Google cho Gemini.";
+"release_notes" = "5.3.4 (12)\n\nChọn một mô hình cho cuộc trò chuyện tiếp theo của bạn và quyết định xem có lưu nó vào lịch sử hay không.\n\nĐã thêm Gemini Live 1, các hành động mới để thay đổi thứ tự mô hình và hỗ trợ chuyển đổi mô hình khi bị tạm dừng.\n\nCải thiện tính năng tìm kiếm và ra lệnh bằng giọng nói của Google cho Gemini.";
 "welcome.description" = "Trò chuyện trực tiếp với trợ lý và nghe mô tả những gì camera nhìn thấy. Tùy thuộc vào kiểu máy, bạn cũng có thể nghe về những thay đổi quan trọng mà không cần hỏi.";
 "call.toggle_microphone" = "Tắt tiếng micrô / Bật tiếng micrô";
 "call.toggle_camera" = "Bật máy ảnh / Tắt máy ảnh";

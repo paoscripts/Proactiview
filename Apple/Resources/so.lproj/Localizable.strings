@@ -194,7 +194,7 @@
 "openai_api_key" = "Furaha API";
 "welcome_start" = "Aan bilowno";
 "call.options" = "Koontaroolada wada hadalka oo badan";
-"release_notes" = "5.3.4 (12)\\n\\nU dooro tusaalaha sheekadaada xigta oo go'aanso inaad taariikhda ku kaydiso iyo in kale.\\n\\nGemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.\\n\\nRaadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.";
+"release_notes" = "5.3.4 (12)\n\nU dooro tusaalaha sheekadaada xigta oo go'aanso inaad taariikhda ku kaydiso iyo in kale.\n\nGemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.\n\nRaadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.";
 "welcome.description" = "Si toos ah ula hadal kaaliye oo dhegayso sharraxaadda waxa kamaraddu aragto. Iyadoo ku xiran qaabka, waxaad sidoo kale maqli kartaa isbeddellada muhiimka ah adigoon weydiin.";
 "call.toggle_microphone" = "Aamus makarafoonka / Daar makarafoonka mar kale";
 "call.toggle_camera" = "Daar kamarada / Dami kamarada";

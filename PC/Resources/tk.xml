@@ -166,7 +166,7 @@
     <string name="whats_new">Täzelik</string>
     <string name="whats_new_version">{0}-de täzelik</string>
     <string name="help_voice_examples">"Bu jaňy bes ediň."&#10;"Indi surata düşüň"&#10;"Faceüzüm çarçuwada bolanda surata düşüň."&#10;"Skrinshot alyň."&#10;"Ekranyň ýakylanda aýdyň."&#10;"Şuňa meňzeş zady satyn alyp boljak ýerimi internetden gözläň."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Indiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.&amp;#10;&amp;#10;Gemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.&amp;#10;&amp;#10;Gemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Indiki söhbetdeşligiňiz üçin bir model saýlaň we ony taryhda ýatda saklamalydygyňyzy kesgitläň.&#10;&#10;Gemini Live 1, model tertibini üýtgetmek üçin täze hereketler we duruzylanda modelleri çalyşmak üçin goldaw goşuldy.&#10;&#10;Gemini üçin Google gözleg we ses buýruklaryny gowulandyrdy.</string>
     <string name="call_message">Modeliň habary</string>
     <string name="call_message_send">Iber</string>
     <string name="call_message_error">Habar iberilip bilinmedi</string>

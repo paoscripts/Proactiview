@@ -194,7 +194,7 @@
 "openai_api_key" = "API bọtini";
 "welcome_start" = "Ẹ jẹ́ ká bẹ̀rẹ̀";
 "call.options" = "Awọn iṣakoso ibaraẹnisọrọ diẹ sii";
-"release_notes" = "5.3.4 (12)\\n\\nYan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.\\n\\nGemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.\\n\\nIlọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.";
+"release_notes" = "5.3.4 (12)\n\nYan awoṣe fun ibaraẹnisọrọ atẹle ki o pinnu boya o fipamọ sinu itan-akọọlẹ.\n\nGemini Live 1 ti a ṣafikun, awọn iṣe tuntun fun yiyipada aṣẹ awoṣe ati atilẹyin fun yiyipada awọn awoṣe lakoko ti o da duro.\n\nIlọsiwaju wiwa Google ati awọn pipaṣẹ ohun fun Gemini.";
 "welcome.description" = "Bá olùrànlọ́wọ́ sọ̀rọ̀ lójú ẹsẹ̀, kí o sì gbọ́ àpèjúwe ohun tí kámẹ́rà rí. Ti o da lori awoṣe, o tun le gbọ nipa awọn ayipada pataki lai beere.";
 "call.toggle_microphone" = "Pa gbohungbohun dakẹ / Tan gbohungbohun padà";
 "call.toggle_camera" = "Tan kamẹra / Pa kamẹra kuro";

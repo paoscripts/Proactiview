@@ -194,7 +194,7 @@
 "openai_api_key" = "Clav API";
 "welcome_start" = "Cumenzain";
 "call.options" = "Elements supplementars per diriger il discurs";
-"release_notes" = "5.3.4 (12)\\n\\nTscherna in model per tia proxima conversaziun e decida sche ti vuls memorisar ella en la cronologia.\\n\\nAgiuntà Gemini Live 1, acziuns per midar la successiun dals models e la pussaivladad da midar model durant ina pausa.\\n\\nMegliurà la tschertga cun Google ed ils cumonds da vusch per Gemini.";
+"release_notes" = "5.3.4 (12)\n\nTscherna in model per tia proxima conversaziun e decida sche ti vuls memorisar ella en la cronologia.\n\nAgiuntà Gemini Live 1, acziuns per midar la successiun dals models e la pussaivladad da midar model durant ina pausa.\n\nMegliurà la tschertga cun Google ed ils cumonds da vusch per Gemini.";
 "welcome.description" = "Discurra directamain cun in assistent e ta lascha descriver quai che la camera vesa. Tut tenor il model audas ti era da midadas impurtantas senza dumandar.";
 "call.toggle_microphone" = "Deactivar il microfon / Activar il microfon";
 "call.toggle_camera" = "Envidar la camera. / Envidai la camera.";

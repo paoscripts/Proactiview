@@ -194,7 +194,7 @@
 "openai_api_key" = "API-avain";
 "welcome_start" = "Aloitetaan";
 "call.options" = "Lisää keskustelun ohjausta";
-"release_notes" = "5.3.4 (12)\\n\\nValitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.\\n\\nLisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.\\n\\nParannettu Google-haku ja äänikomennot Geminille.";
+"release_notes" = "5.3.4 (12)\n\nValitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.\n\nLisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.\n\nParannettu Google-haku ja äänikomennot Geminille.";
 "welcome.description" = "Keskustele reaaliajassa avustajan kanssa ja kuuntele kuvauksia siitä, mitä kamera näkee. Mallista riippuen voit kuulla tärkeistä muutoksista myös kysymättä.";
 "call.toggle_microphone" = "Mykistä mikrofoni / Poista mikrofonin mykistys";
 "call.toggle_camera" = "Kytke kamera päälle / Sammuta kamera";

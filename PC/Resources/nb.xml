@@ -166,7 +166,7 @@
     <string name="whats_new">Hva er nytt</string>
     <string name="whats_new_version">Hva er nytt i {0}</string>
     <string name="help_voice_examples">“Avslutt samtalen.”&#10;“Ta et bilde nå.”&#10;“Ta et bilde når hele ansiktet mitt er med i bildet.”&#10;“Ta et skjermbilde.”&#10;“Si fra når skjermen lyser opp.”&#10;“Søk på nettet etter hvor jeg kan kjøpe noe lignende.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Velg en modell for din neste samtale, og bestem om du vil lagre den i loggen.&amp;#10;&amp;#10;Lagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.&amp;#10;&amp;#10;Forbedret Google-søk og talekommandoer for Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Velg en modell for din neste samtale, og bestem om du vil lagre den i loggen.&#10;&#10;Lagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.&#10;&#10;Forbedret Google-søk og talekommandoer for Gemini.</string>
     <string name="call_message">Melding til modellen</string>
     <string name="call_message_send">Sende</string>
     <string name="call_message_error">Meldingen kunne ikke sendes.</string>

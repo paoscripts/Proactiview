@@ -11,7 +11,7 @@
     <string name="help_voice">Komandat zanore gjatë një telefonate</string>
     <string name="help_voice_examples">\"Përfundoni këtë telefonatë.\"\n\"Bëni një foto tani.\"\n\"Bëni një foto kur e gjithë fytyra ime është në kornizë.\"\n\"Bëni një pamje nga ekrani.\"\n\"Më thuaj kur të ndizet ekrani.\"\n\"Kërko në ueb se ku mund të blej diçka të tillë.\"</string>
     <string name="help_voice_light">\"Ndizni elektrik dore.\"\n\"Fike elektrik dore.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nZgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.\\n\\nU shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.\\n\\nKërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.</string>
+    <string name="release_notes">5.3.4 (12)\n\nZgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.\n\nU shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.\n\nKërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.</string>
     <string name="call_message_open">Shkruani një mesazh</string>
     <string name="call_message">Mesazh modeles</string>
     <string name="call_message_send">Dërgo</string>

@@ -11,7 +11,7 @@
     <string name="help_voice">פקודות קוליות במהלך שיחה</string>
     <string name="help_voice_examples">“סיים את השיחה.”\n“צלם עכשיו.”\n“צלם כשכל הפנים שלי בתמונה.”\n“צלם את המסך.”\n“תגיד לי כשהמסך נדלק.”\n“חפש באינטרנט איפה אפשר לקנות משהו כזה.”</string>
     <string name="help_voice_light">\"תדליק את הפנס.\"\n\"תכבה את הפנס.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nבחר דגם לשיחה הבאה שלך והחליט אם לשמור אותו בהיסטוריה.\\n\\nנוסף Gemini Live 1, פעולות חדשות לשינוי סדר הדגם ותמיכה בהחלפת דגמים בזמן השהיה.\\n\\nחיפוש ופקודות קוליות משופרות של Google עבור תאומים.</string>
+    <string name="release_notes">5.3.4 (12)\n\nבחר דגם לשיחה הבאה שלך והחליט אם לשמור אותו בהיסטוריה.\n\nנוסף Gemini Live 1, פעולות חדשות לשינוי סדר הדגם ותמיכה בהחלפת דגמים בזמן השהיה.\n\nחיפוש ופקודות קוליות משופרות של Google עבור תאומים.</string>
     <string name="call_message_open">כתוב הודעה</string>
     <string name="call_message">הודעה לדוגמנית</string>
     <string name="call_message_send">לִשְׁלוֹחַ</string>

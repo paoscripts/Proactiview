@@ -194,7 +194,7 @@
 "openai_api_key" = "Tasti API";
 "welcome_start" = "Le të fillojmë";
 "call.options" = "Më shumë kontrolle bisedash";
-"release_notes" = "5.3.4 (12)\\n\\nZgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.\\n\\nU shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.\\n\\nKërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.";
+"release_notes" = "5.3.4 (12)\n\nZgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.\n\nU shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.\n\nKërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.";
 "welcome.description" = "Bisedo në kohë reale me një asistent dhe dëgjo përshkrime të asaj që sheh kamera. Në varësi të modelit, mund të dëgjoni edhe për ndryshime të rëndësishme pa pyetur.";
 "call.toggle_microphone" = "Çaktivizo mikrofonin / Riaktivizo mikrofonin";
 "call.toggle_camera" = "Aktivizo kamerën / Fike kamerën";

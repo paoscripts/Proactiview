@@ -11,7 +11,7 @@
     <string name="help_voice">Hlasové príkazy počas hovoru</string>
     <string name="help_voice_examples">„Ukonči hovor.“\n„Odfoť to teraz.“\n„Urob fotku, keď bude celá moja tvár v zábere.“\n„Urob snímku obrazovky.“\n„Daj mi vedieť, keď sa rozsvieti obrazovka.“\n„Nájdi na internete, kde sa dá kúpiť niečo podobné.“</string>
     <string name="help_voice_light">\"Zapni baterku.\"\n\"Vypni baterku.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVyberte si model pre ďalšiu konverzáciu a rozhodnite sa, či ho uložíte do histórie.\\n\\nPridané Gemini Live 1, nové akcie na zmenu poradia modelov a podpora prepínania modelov počas pozastavenia.\\n\\nVylepšené vyhľadávanie Google a hlasové príkazy pre Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVyberte si model pre ďalšiu konverzáciu a rozhodnite sa, či ho uložíte do histórie.\n\nPridané Gemini Live 1, nové akcie na zmenu poradia modelov a podpora prepínania modelov počas pozastavenia.\n\nVylepšené vyhľadávanie Google a hlasové príkazy pre Gemini.</string>
     <string name="call_message_open">Napíšte správu</string>
     <string name="call_message">Správa pre modelku</string>
     <string name="call_message_send">Odoslať</string>

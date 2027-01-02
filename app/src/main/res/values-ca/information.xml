@@ -11,7 +11,7 @@
     <string name="help_voice">Ordres de veu durant una trucada</string>
     <string name="help_voice_examples">«Acaba la trucada.»\n«Fes una foto ara.»\n«Fes una foto quan se’m vegi tota la cara a la imatge.»\n«Fes una captura de pantalla.»\n«Avisa’m quan s’encengui la pantalla.»\n«Busca a Internet on puc comprar una cosa semblant.»</string>
     <string name="help_voice_light">\"Enceneu la llanterna\".\n\"Apaga la llanterna\".</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nTrieu un model per a la vostra propera conversa i decidiu si voleu desar-lo a l\'historial.\\n\\nS\'ha afegit Gemini Live 1, noves accions per canviar l\'ordre del model i suport per canviar de model mentre està en pausa.\\n\\nCerca de Google i ordres de veu millorades per a Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nTrieu un model per a la vostra propera conversa i decidiu si voleu desar-lo a l\'historial.\n\nS\'ha afegit Gemini Live 1, noves accions per canviar l\'ordre del model i suport per canviar de model mentre està en pausa.\n\nCerca de Google i ordres de veu millorades per a Gemini.</string>
     <string name="call_message_open">Escriu un missatge</string>
     <string name="call_message">Missatge al model</string>
     <string name="call_message_send">Enviar</string>

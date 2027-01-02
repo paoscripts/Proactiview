@@ -194,7 +194,7 @@
 "openai_api_key" = "Furtuu API";
 "welcome_start" = "Haa jalqabnu";
 "call.options" = "To’annoo haasawa dabalataa";
-"release_notes" = "5.3.4 (12)\\n\\nHaasaa itti aanuuf moodeela filadhuutii seenaa keessatti qusachuu fi dhiisuu murteessii.\\n\\nGemini Live 1, gochoota haaraa tartiiba moodeela jijjiiruuf fi deeggarsa moodeelota jijjiiruuf yeroo dhaabbatan dabalameera.\\n\\nBarbaacha Google fi ajaja sagalee fooyya'e Gemini.";
+"release_notes" = "5.3.4 (12)\n\nHaasaa itti aanuuf moodeela filadhuutii seenaa keessatti qusachuu fi dhiisuu murteessii.\n\nGemini Live 1, gochoota haaraa tartiiba moodeela jijjiiruuf fi deeggarsa moodeelota jijjiiruuf yeroo dhaabbatan dabalameera.\n\nBarbaacha Google fi ajaja sagalee fooyya'e Gemini.";
 "welcome.description" = "gargaaraa waliin kallattiin haasa’i, ibsa waan kaameraan argus dhaggeeffadhu. Moodeela irratti hundaa’uun jijjiirama barbaachisaa ta’es osoo hin gaafatin dhaga’uu dandeessu.";
 "call.toggle_microphone" = "Sagalee maaykiroofoonii cufi / Sagalee maaykiroofoonii deebisii bani";
 "call.toggle_camera" = "Kaameeraa ibsi / Kaameeraa cufaa";

@@ -11,7 +11,7 @@
     <string name="help_voice">Llamada kachkaptin kunkawan kamachiykuna</string>
     <string name="help_voice_examples">“Kay waqyakuyta tukuchiy”.\n“Kunanqa fotota horqoy”, nispa.\n“Lliw uyay marcopi kachkaptin fotota hurquy”.\n“Pantallapa fotonta hurquy.”\n“Pantalla k’anchariqtin willaway”, nispa.\n“Web nisqapi maskhay maymantachus kay hinata rantiyman chayta”.</string>
     <string name="help_voice_light">“Linternata llank’achiy”.\n“Linternata wañuchiy”, nispa.</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nQatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.\\n\\nGemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.\\n\\nGoogle maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.</string>
+    <string name="release_notes">5.3.4 (12)\n\nQatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.\n\nGemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.\n\nGoogle maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.</string>
     <string name="call_message_open">Huk willakuyta qillqay</string>
     <string name="call_message">Modeloman willakuy</string>
     <string name="call_message_send">Apachiy</string>

@@ -194,7 +194,7 @@
 "openai_api_key" = "API llave";
 "welcome_start" = "Qallarisun";
 "call.options" = "Aswan rimanakuy kamachiy";
-"release_notes" = "5.3.4 (12)\\n\\nQatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.\\n\\nGemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.\\n\\nGoogle maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.";
+"release_notes" = "5.3.4 (12)\n\nQatiqnin rimanaykipaq huk modelota akllay hinaspa tanteay historiapi waqaychanaykipaq icha manachu.\n\nGemini Live 1 yapasqa, musuq ruwaykuna modelo kamachiyta tikranapaq chaymanta yanapakuy modelokuna tikraypaq sayasqa kachkaptin.\n\nGoogle maskana allinchasqa chaymanta kunka kamachiykuna Gemini kaqpaq.";
 "welcome.description" = "yanapakuqwan kikin pachapi rimay, hinaspa imatachus cámara rikun chaypa willakuyninta uyariy. Modeloman hinataqmi uyariwaq importante cambiokunamanta mana tapuspalla.";
 "call.toggle_microphone" = "Micrófono upallachiy / Micrófonota mana upallachiy";
 "call.toggle_camera" = "Camarata llank’achiy / Camarata wañuchiy";

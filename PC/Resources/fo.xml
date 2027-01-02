@@ -166,7 +166,7 @@
     <string name="whats_new">Hvat er nýtt</string>
     <string name="whats_new_version">Hvat er nýtt í {0}</string>
     <string name="help_voice_examples">„Enda hetta samrøðuna.“&#10;„Tak eina mynd nú.“&#10;“Tak eina mynd, tá alt andlitið hjá mær er í rammuni.”&#10;„Tak eina skermmynd.“&#10;„Sig mær, tá skermurin tendrar.“&#10;“Leita á netinum eftir, hvar eg kann keypa okkurt sovorðið.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Vel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.&amp;#10;&amp;#10;Lagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.&amp;#10;&amp;#10;Betrað Google leitan og talskipanir til Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Vel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.&#10;&#10;Lagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.&#10;&#10;Betrað Google leitan og talskipanir til Gemini.</string>
     <string name="call_message">Boð til fyrimyndina</string>
     <string name="call_message_send">Senda</string>
     <string name="call_message_error">Boðini kundu ikki sendast.</string>

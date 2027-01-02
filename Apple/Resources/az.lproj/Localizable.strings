@@ -194,7 +194,7 @@
 "openai_api_key" = "API açarı";
 "welcome_start" = "Başlayaq";
 "call.options" = "Daha çox söhbət nəzarəti";
-"release_notes" = "5.3.4 (12)\\n\\nNövbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.\\n\\nƏlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.\\n\\nƏkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.";
+"release_notes" = "5.3.4 (12)\n\nNövbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.\n\nƏlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.\n\nƏkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.";
 "welcome.description" = "köməkçi ilə canlı danışın və kameranın gördüklərinin təsvirini dinləyin. Modeldən asılı olaraq, vacib dəyişiklikləri soruşmadan da eşidə bilərsiniz.";
 "call.toggle_microphone" = "Mikrofonu susdur / Mikrofonun səsini açın";
 "call.toggle_camera" = "Kameranı yandırın / Kameranı söndürün";

@@ -194,7 +194,7 @@
 "openai_api_key" = "API lykill";
 "welcome_start" = "Byrjum";
 "call.options" = "Fleiri samtalsstýringar";
-"release_notes" = "5.3.4 (12)\\n\\nVeldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.\\n\\nBætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.\\n\\nBætt Google leit og raddskipanir fyrir Gemini.";
+"release_notes" = "5.3.4 (12)\n\nVeldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.\n\nBætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.\n\nBætt Google leit og raddskipanir fyrir Gemini.";
 "welcome.description" = "Talaðu í beinni við aðstoðarmann og fáðu lýsingar á því sem myndavélin sér. Það fer eftir líkaninu, þú getur líka heyrt um mikilvægar breytingar án þess að spyrja.";
 "call.toggle_microphone" = "Slökkva á hljóðnema / Kveikja á hljóðnema";
 "call.toggle_camera" = "Kveiktu á myndavélinni / Slökktu á myndavélinni";

@@ -194,7 +194,7 @@
 "openai_api_key" = "Senotlolo sa API";
 "welcome_start" = "A re simololeng";
 "call.options" = "Ditaolo tse dingwe tsa motlotlo";
-"release_notes" = "5.3.4 (12)\\n\\nTlhopha sekao sa motlotlo wa gago o o latelang mme o dire tshwetso ya gore a o tla se boloka mo hisitoring.\\n\\nGo tsentswe Gemini Live 1, ditiro tse dišwa tsa go fetola tatelano ya sekao le tshegetso ya go fetola dikai fa di emisitswe.\\n\\nGo tokafatsa patlo ya Google le ditaelo tsa lentswe tsa Gemini.";
+"release_notes" = "5.3.4 (12)\n\nTlhopha sekao sa motlotlo wa gago o o latelang mme o dire tshwetso ya gore a o tla se boloka mo hisitoring.\n\nGo tsentswe Gemini Live 1, ditiro tse dišwa tsa go fetola tatelano ya sekao le tshegetso ya go fetola dikai fa di emisitswe.\n\nGo tokafatsa patlo ya Google le ditaelo tsa lentswe tsa Gemini.";
 "welcome.description" = "Bua ka tlhamalalo le mothusi mme o reetse tlhaloso ya se khamera e se bonang. Go ikaegile ka sekao, o ka utlwa gape ka diphetogo tsa botlhokwa ntle le go botsa.";
 "call.toggle_microphone" = "Didimatsa maekerofouno / Busetsa modumo wa maekerofouno";
 "call.toggle_camera" = "Tobetsa khamera / Tima khamera";

@@ -213,7 +213,7 @@
 "openai_api_key" = "Kunci API";
 "welcome_start" = "Mari mulai";
 "call.options" = "Kontrol percakapan lainnya";
-"release_notes" = "5.3.4 (12)\\n\\nPilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.\\n\\nMenambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.\\n\\nPeningkatan pencarian Google dan perintah suara untuk Gemini.";
+"release_notes" = "5.3.4 (12)\n\nPilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.\n\nMenambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.\n\nPeningkatan pencarian Google dan perintah suara untuk Gemini.";
 "welcome.description" = "Ngobrol langsung dengan asisten dan dengarkan deskripsi yang dilihat kamera. Tergantung pada modelnya, Anda juga dapat mendengar perubahan penting tanpa bertanya.";
 "call.toggle_microphone" = "Bisukan mikrofon / Aktifkan mikrofon";
 "call.toggle_camera" = "Aktifkan kamera / Nonaktifkan kamera";

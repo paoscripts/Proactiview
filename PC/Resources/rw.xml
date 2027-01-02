@@ -166,7 +166,7 @@
     <string name="whats_new">Ni iki gishya</string>
     <string name="whats_new_version">Niki gishya muri {0}</string>
     <string name="help_voice_examples">“Kurangiza umuhamagaro.”&#10;“Fata ifoto ubu.”&#10;“Fata ifoto mugihe isura yanjye yose iri murwego.”&#10;“Fata ifoto y’ibiri kuri ecran.”&#10;“Mbwira igihe ecran yaka.”&#10;“Shakisha ku rubuga aho nshobora kugura ikintu nk'iki.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Hitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.&amp;#10;&amp;#10;Wongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.&amp;#10;&amp;#10;Kunoza Google gushakisha hamwe namajwi ya Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Hitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.&#10;&#10;Wongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.&#10;&#10;Kunoza Google gushakisha hamwe namajwi ya Gemini.</string>
     <string name="call_message">Ubutumwa kuri moderi</string>
     <string name="call_message_send">Ohereza</string>
     <string name="call_message_error">Ubutumwa ntibushobora koherezwa.</string>

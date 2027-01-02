@@ -166,7 +166,7 @@
     <string name="whats_new">X'hemm ġdid</string>
     <string name="whats_new_version">X'hemm ġdid f'{0}</string>
     <string name="help_voice_examples">"Itemm din is-sejħa."&#10;"Ħu ritratt issa."&#10;"Ħu ritratt meta wiċċi kollu jkun fil-qafas."&#10;"Ħu screenshot."&#10;"Għidli meta l-iskrin jixgħel."&#10;"Fittex fuq il-web fejn nista' nixtri xi ħaġa bħal din."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Agħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.&amp;#10;&amp;#10;Miżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.&amp;#10;&amp;#10;Tfittxija mtejba Google u kmandi bil-vuċi għal Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Agħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.&#10;&#10;Miżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.&#10;&#10;Tfittxija mtejba Google u kmandi bil-vuċi għal Gemini.</string>
     <string name="call_message">Messaġġ lill-mudell</string>
     <string name="call_message_send">Ibgħat</string>
     <string name="call_message_error">Il-messaġġ ma setax jintbagħat.</string>

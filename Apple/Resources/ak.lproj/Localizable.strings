@@ -194,7 +194,7 @@
 "openai_api_key" = "API safoa no";
 "welcome_start" = "Yɛnhyɛ ase";
 "call.options" = "Nkɔmmɔbɔ so tumidi pii";
-"release_notes" = "5.3.4 (12)\\n\\nPaw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.\\n\\nWɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.\\n\\nGoogle hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.";
+"release_notes" = "5.3.4 (12)\n\nPaw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.\n\nWɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.\n\nGoogle hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.";
 "welcome.description" = "Wo ne ɔboafo nkasa tẽẽ na tie nea mfoninitwa mfiri no hu ho nkyerɛkyerɛmu. Ɛdenam nhwɛso no so no, wubetumi ate nsakrae a ɛho hia nso ho asɛm a wummisa.";
 "call.toggle_microphone" = "Fa afiri a wɔde kasa no yɛ mum / Sɔ afiri a wɔde kasa no bio";
 "call.toggle_camera" = "Dane mfoninitwa afiri no / Dum mfoninitwa afiri no";

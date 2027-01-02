@@ -164,7 +164,7 @@
     <string name="whats_new">Yang baru</string>
     <string name="whats_new_version">Yang baru di versi {0}</string>
     <string name="help_voice_examples">“Akhiri panggilan ini.”&#10;“Ambil foto sekarang.”&#10;“Ambil foto saat seluruh wajah saya terlihat.”&#10;“Ambil tangkapan layar.”&#10;“Beri tahu saya saat layar menyala.”&#10;“Cari di internet tempat membeli barang seperti ini.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Pilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.&amp;#10;&amp;#10;Menambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.&amp;#10;&amp;#10;Peningkatan pencarian Google dan perintah suara untuk Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Pilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.&#10;&#10;Menambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.&#10;&#10;Peningkatan pencarian Google dan perintah suara untuk Gemini.</string>
     <string name="call_message">Pesan untuk model</string>
     <string name="call_message_send">Kirim</string>
     <string name="call_message_error">Pesan tidak dapat dikirim.</string>

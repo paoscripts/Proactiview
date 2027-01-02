@@ -194,7 +194,7 @@
 "openai_api_key" = "API anahtarı";
 "welcome_start" = "Başlayalım";
 "call.options" = "Daha fazla konuşma kontrolü";
-"release_notes" = "5.3.4 (12)\\n\\nBir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.\\n\\nGemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.\\n\\nGemini için geliştirilmiş Google arama ve sesli komutlar.";
+"release_notes" = "5.3.4 (12)\n\nBir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.\n\nGemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.\n\nGemini için geliştirilmiş Google arama ve sesli komutlar.";
 "welcome.description" = "Bir asistanla canlı konuşun ve kameranın gördüklerinin açıklamasını dinleyin. Modele bağlı olarak önemli değişiklikleri sormadan da duyabilirsiniz.";
 "call.toggle_microphone" = "Mikrofonun sesini kapat / Mikrofonun sesini aç";
 "call.toggle_camera" = "Kamerayı aç / Kamerayı kapat";

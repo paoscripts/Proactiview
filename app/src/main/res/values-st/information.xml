@@ -11,7 +11,7 @@
     <string name="help_voice">Litaelo tsa lentsoe nakong ea mohala</string>
     <string name="help_voice_examples">\"Khaola mohala ona.\"\n\"Nka senepe hona joale.\"\n\"Nka senepe ha sefahleho sa ka kaofela se le foreiming.\"\n\"Nka skrini.\"\n\"Mpolelle ha skrine e khantša.\"\n“Batla tepong moo nka rekang ntho e kang ena.”</string>
     <string name="help_voice_light">“Laeta toche.”\n“Tima toche.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nKhetha mohlala oa puisano ea hau e latelang \'me u nke qeto ea hore na u tla e boloka historing.\\n\\nE kentse Gemini Live 1, liketso tse ncha tsa ho fetola tatellano ea mohlala le tšehetso ea ho fetola mefuta ha e emisitsoe.\\n\\nLipatlisiso tse ntlafalitsoeng tsa Google le litaelo tsa lentsoe bakeng sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nKhetha mohlala oa puisano ea hau e latelang \'me u nke qeto ea hore na u tla e boloka historing.\n\nE kentse Gemini Live 1, liketso tse ncha tsa ho fetola tatellano ea mohlala le tšehetso ea ho fetola mefuta ha e emisitsoe.\n\nLipatlisiso tse ntlafalitsoeng tsa Google le litaelo tsa lentsoe bakeng sa Gemini.</string>
     <string name="call_message_open">Ngola molaetsa</string>
     <string name="call_message">Molaetsa ho mohlala</string>
     <string name="call_message_send">Romela</string>

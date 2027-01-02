@@ -166,7 +166,7 @@
     <string name="whats_new">Wat is nuut</string>
     <string name="whats_new_version">Wat is nuut in {0}</string>
     <string name="help_voice_examples">"Beëindig hierdie oproep."&#10;"Neem nou 'n foto."&#10;"Neem 'n foto wanneer my hele gesig in die raam is."&#10;"Neem 'n skermskoot."&#10;"Sê vir my wanneer die skerm lig."&#10;"Soek op die web waar ek so iets kan koop."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Kies 'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.&amp;#10;&amp;#10;Bygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.&amp;#10;&amp;#10;Verbeterde Google-soektog en stemopdragte vir Tweeling.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Kies 'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.&#10;&#10;Bygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.&#10;&#10;Verbeterde Google-soektog en stemopdragte vir Tweeling.</string>
     <string name="call_message">Boodskap aan die model</string>
     <string name="call_message_send">Stuur</string>
     <string name="call_message_error">Die boodskap kon nie gestuur word nie.</string>

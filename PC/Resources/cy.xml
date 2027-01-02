@@ -166,7 +166,7 @@
     <string name="whats_new">Beth sy'n newydd</string>
     <string name="whats_new_version">Beth sy'n newydd yn {0}</string>
     <string name="help_voice_examples">“Dod â’r alwad hon i ben.”&#10;“Tynnwch lun nawr.”&#10;“Tynnwch lun pan fydd fy wyneb cyfan yn y ffrâm.”&#10;“Cymerwch sgrinlun.”&#10;“Dywedwch wrthyf pan fydd y sgrin yn goleuo.”&#10;“Chwiliwch ar y we am le alla i brynu rhywbeth fel hyn.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Dewiswch fodel ar gyfer eich sgwrs nesaf a phenderfynwch a ydych am ei gadw mewn hanes.&amp;#10;&amp;#10;Ychwanegwyd Gemini Live 1, camau gweithredu newydd ar gyfer newid trefn y model a chefnogaeth ar gyfer newid modelau tra'n oedi.&amp;#10;&amp;#10;Gwell chwiliad Google a gorchmynion llais ar gyfer Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Dewiswch fodel ar gyfer eich sgwrs nesaf a phenderfynwch a ydych am ei gadw mewn hanes.&#10;&#10;Ychwanegwyd Gemini Live 1, camau gweithredu newydd ar gyfer newid trefn y model a chefnogaeth ar gyfer newid modelau tra'n oedi.&#10;&#10;Gwell chwiliad Google a gorchmynion llais ar gyfer Gemini.</string>
     <string name="call_message">Neges i'r model</string>
     <string name="call_message_send">Anfon</string>
     <string name="call_message_error">Nid oedd modd anfon y neges.</string>

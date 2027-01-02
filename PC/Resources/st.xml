@@ -166,7 +166,7 @@
     <string name="whats_new">Tse ncha ke life</string>
     <string name="whats_new_version">Ke eng e ncha ho {0}</string>
     <string name="help_voice_examples">"Khaola mohala ona."&#10;"Nka senepe hona joale."&#10;"Nka senepe ha sefahleho sa ka kaofela se le foreiming."&#10;"Nka skrini."&#10;"Mpolelle ha skrine e khantša."&#10;“Batla tepong moo nka rekang ntho e kang ena.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Khetha mohlala oa puisano ea hau e latelang 'me u nke qeto ea hore na u tla e boloka historing.&amp;#10;&amp;#10;E kentse Gemini Live 1, liketso tse ncha tsa ho fetola tatellano ea mohlala le tšehetso ea ho fetola mefuta ha e emisitsoe.&amp;#10;&amp;#10;Lipatlisiso tse ntlafalitsoeng tsa Google le litaelo tsa lentsoe bakeng sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Khetha mohlala oa puisano ea hau e latelang 'me u nke qeto ea hore na u tla e boloka historing.&#10;&#10;E kentse Gemini Live 1, liketso tse ncha tsa ho fetola tatellano ea mohlala le tšehetso ea ho fetola mefuta ha e emisitsoe.&#10;&#10;Lipatlisiso tse ntlafalitsoeng tsa Google le litaelo tsa lentsoe bakeng sa Gemini.</string>
     <string name="call_message">Molaetsa ho mohlala</string>
     <string name="call_message_send">Romela</string>
     <string name="call_message_error">Molaetsa ha oa khona ho romelloa.</string>

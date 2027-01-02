@@ -11,7 +11,7 @@
     <string name="help_voice">Voice commands during a call</string>
     <string name="help_voice_examples">“End this call.”\n“Take a photo now.”\n“Take a photo when my whole face is in the frame.”\n“Take a screenshot.”\n“Tell me when the screen lights up.”\n“Search the web for where I can buy something like this.”</string>
     <string name="help_voice_light">“Turn the flashlight on.”\n“Turn the flashlight off.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nChoose a model for your next conversation and decide whether to save it in history.\\n\\nAdded Gemini Live 1, new actions for changing the model order and support for switching models while paused.\\n\\nImproved Google search and voice commands for Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nChoose a model for your next conversation and decide whether to save it in history.\n\nAdded Gemini Live 1, new actions for changing the model order and support for switching models while paused.\n\nImproved Google search and voice commands for Gemini.</string>
     <string name="call_message_open">Write a message</string>
     <string name="call_message">Message to the model</string>
     <string name="call_message_send">Send</string>

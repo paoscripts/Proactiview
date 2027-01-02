@@ -11,7 +11,7 @@
     <string name="help_voice">通话中的语音指令</string>
     <string name="help_voice_examples">“结束这次通话。”\n“现在拍张照片。”\n“等我的整张脸都在画面里时拍照。”\n“截屏。”\n“屏幕亮起来时告诉我。”\n“在网上查一下哪里可以买到这样的东西。”</string>
     <string name="help_voice_light">“打开手电筒。”\n“关闭手电筒。”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\n为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。\\n\\n添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。\\n\\n改进了 Gemini 的 Google 搜索和语音命令。</string>
+    <string name="release_notes">5.3.4 (12)\n\n为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。\n\n添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。\n\n改进了 Gemini 的 Google 搜索和语音命令。</string>
     <string name="call_message_open">撰写消息</string>
     <string name="call_message">给模特留言</string>
     <string name="call_message_send">发送</string>

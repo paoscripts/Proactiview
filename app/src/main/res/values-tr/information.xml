@@ -11,7 +11,7 @@
     <string name="help_voice">Arama sırasında sesli komutlar</string>
     <string name="help_voice_examples">“Bu görüşmeyi bitir.”\n“Şimdi bir fotoğraf çek.”\n“Yüzümün tamamı kadraja girince fotoğraf çek.”\n“Ekran görüntüsü al.”\n“Ekran aydınlanınca bana haber ver.”\n“Buna benzer bir şeyi nereden alabileceğimi internette ara.”</string>
     <string name="help_voice_light">\"El fenerini aç.\"\n\"El fenerini kapat.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nBir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.\\n\\nGemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.\\n\\nGemini için geliştirilmiş Google arama ve sesli komutlar.</string>
+    <string name="release_notes">5.3.4 (12)\n\nBir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.\n\nGemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.\n\nGemini için geliştirilmiş Google arama ve sesli komutlar.</string>
     <string name="call_message_open">Bir mesaj yaz</string>
     <string name="call_message">Modele mesaj</string>
     <string name="call_message_send">Göndermek</string>

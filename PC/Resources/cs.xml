@@ -166,7 +166,7 @@
     <string name="whats_new">Co je nového</string>
     <string name="whats_new_version">Co je nového v {0}</string>
     <string name="help_voice_examples">„Ukonči hovor.“&#10;„Vyfoť to teď.“&#10;„Pořiď fotku, až bude celý můj obličej v záběru.“&#10;„Pořiď snímek obrazovky.“&#10;„Dej mi vědět, až se rozsvítí obrazovka.“&#10;„Najdi na internetu, kde se dá koupit něco podobného.“</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Vyberte si model pro svou příští konverzaci a rozhodněte se, zda jej chcete uložit do historie.&amp;#10;&amp;#10;Přidána Gemini Live 1, nové akce pro změnu pořadí modelu a podpora pro přepínání modelů při pozastavení.&amp;#10;&amp;#10;Vylepšené vyhledávání Google a hlasové příkazy pro Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Vyberte si model pro svou příští konverzaci a rozhodněte se, zda jej chcete uložit do historie.&#10;&#10;Přidána Gemini Live 1, nové akce pro změnu pořadí modelu a podpora pro přepínání modelů při pozastavení.&#10;&#10;Vylepšené vyhledávání Google a hlasové příkazy pro Gemini.</string>
     <string name="call_message">Zpráva pro modelku</string>
     <string name="call_message_send">Poslat</string>
     <string name="call_message_error">Zprávu nebylo možné odeslat.</string>

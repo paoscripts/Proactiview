@@ -11,7 +11,7 @@
     <string name="help_voice">Comandi vocali durante una chiamata</string>
     <string name="help_voice_examples">«Termina la chiamata.»\n«Scatta una foto adesso.»\n«Scatta una foto quando il mio viso è interamente nell’inquadratura.»\n«Fai uno screenshot.»\n«Avvisami quando si accende lo schermo.»\n«Cerca su Internet dove posso comprare qualcosa del genere.»</string>
     <string name="help_voice_light">\"Accendi la torcia.\"\n\"Spegni la torcia.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nScegli un modello per la tua prossima conversazione e decidi se salvarlo nella cronologia.\\n\\nAggiunto Gemini Live 1, nuove azioni per modificare l\'ordine dei modelli e supporto per cambiare modello durante la pausa.\\n\\nRicerca Google e comandi vocali migliorati per Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nScegli un modello per la tua prossima conversazione e decidi se salvarlo nella cronologia.\n\nAggiunto Gemini Live 1, nuove azioni per modificare l\'ordine dei modelli e supporto per cambiare modello durante la pausa.\n\nRicerca Google e comandi vocali migliorati per Gemini.</string>
     <string name="call_message_open">Scrivi un messaggio</string>
     <string name="call_message">Messaggio al modello</string>
     <string name="call_message_send">Inviare</string>

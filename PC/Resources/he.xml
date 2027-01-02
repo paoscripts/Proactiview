@@ -166,7 +166,7 @@
     <string name="whats_new">מה חדש</string>
     <string name="whats_new_version">מה חדש ב-{0}</string>
     <string name="help_voice_examples">“סיים את השיחה.”&#10;“צלם עכשיו.”&#10;“צלם כשכל הפנים שלי בתמונה.”&#10;“צלם את המסך.”&#10;“תגיד לי כשהמסך נדלק.”&#10;“חפש באינטרנט איפה אפשר לקנות משהו כזה.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;בחר דגם לשיחה הבאה שלך והחליט אם לשמור אותו בהיסטוריה.&amp;#10;&amp;#10;נוסף Gemini Live 1, פעולות חדשות לשינוי סדר הדגם ותמיכה בהחלפת דגמים בזמן השהיה.&amp;#10;&amp;#10;חיפוש ופקודות קוליות משופרות של Google עבור תאומים.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;בחר דגם לשיחה הבאה שלך והחליט אם לשמור אותו בהיסטוריה.&#10;&#10;נוסף Gemini Live 1, פעולות חדשות לשינוי סדר הדגם ותמיכה בהחלפת דגמים בזמן השהיה.&#10;&#10;חיפוש ופקודות קוליות משופרות של Google עבור תאומים.</string>
     <string name="call_message">הודעה לדוגמנית</string>
     <string name="call_message_send">לִשְׁלוֹחַ</string>
     <string name="call_message_error">לא ניתן היה לשלוח את ההודעה.</string>

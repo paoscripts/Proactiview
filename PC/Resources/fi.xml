@@ -166,7 +166,7 @@
     <string name="whats_new">Mitä uutta</string>
     <string name="whats_new_version">Mitä uutta {0}:ssä</string>
     <string name="help_voice_examples">”Lopeta puhelu.”&#10;”Ota kuva nyt.”&#10;”Ota kuva, kun koko kasvoni näkyvät kuvassa.”&#10;”Ota kuvakaappaus.”&#10;”Kerro, kun näyttö syttyy.”&#10;”Etsi netistä, mistä voisin ostaa jotain tällaista.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Valitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.&amp;#10;&amp;#10;Lisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.&amp;#10;&amp;#10;Parannettu Google-haku ja äänikomennot Geminille.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Valitse malli seuraavaa keskustelua varten ja päätä, tallennetaanko se historiaan.&#10;&#10;Lisätty Gemini Live 1, uusia toimintoja mallien järjestyksen muuttamiseen ja tuki mallin vaihtamiseen tauon aikana.&#10;&#10;Parannettu Google-haku ja äänikomennot Geminille.</string>
     <string name="call_message">Viesti mallille</string>
     <string name="call_message_send">Lähetä</string>
     <string name="call_message_error">Viestiä ei voitu lähettää.</string>

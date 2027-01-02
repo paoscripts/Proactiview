@@ -166,7 +166,7 @@
     <string name="whats_new">Nea ɛyɛ foforo</string>
     <string name="whats_new_version">Nea ɛyɛ foforo wɔ {0} mu</string>
     <string name="help_voice_examples">“Fa ɔfrɛ yi ba awiei.”&#10;“Twa mfonini mprempren.”&#10;“Twa mfonini bere a m’anim nyinaa wɔ frame no mu no.”&#10;“Twa mfonini a ɛwɔ screen so.”&#10;“Ka kyerɛ me bere a screen no hyerɛn.”&#10;“Hwehwɛ baabi a metumi atɔ biribi te sɛ eyi wɔ wɛbsaet no so.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Paw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.&amp;#10;&amp;#10;Wɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.&amp;#10;&amp;#10;Google hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Paw nhwɛsode bi ma wo nkɔmmɔbɔ a edi hɔ no na si gyinae sɛ ebia wode besie wɔ abakɔsɛm mu anaa.&#10;&#10;Wɔde Gemini Live 1 kaa ho, nneyɛe foforo a wɔde sesa model nhyehyɛe ne mmoa a wɔde sesa mfonini bere a wɔagyina kakra.&#10;&#10;Google hwehwɛ ne nne ahyɛde a wɔatu mpɔn ama Gemini.</string>
     <string name="call_message">Nkrasɛm a wɔde kɔma model no</string>
     <string name="call_message_send">Mane</string>
     <string name="call_message_error">Wɔantumi amfa nkrasɛm no ankɔ.</string>

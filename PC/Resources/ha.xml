@@ -166,7 +166,7 @@
     <string name="whats_new">Me ke faruwa</string>
     <string name="whats_new_version">Menene sabo a cikin {0}</string>
     <string name="help_voice_examples">"Karshen wannan kiran."&#10;"Dauki hoto yanzu."&#10;"Ɗauki hoto lokacin da gaba ɗaya fuskata ke cikin firam."&#10;"Dauki screenshot."&#10;"Fada min lokacin da allon ya haskaka."&#10;"Bincika gidan yanar gizon inda zan iya siyan wani abu kamar wannan."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Zaɓi samfurin don tattaunawar ku ta gaba kuma ku yanke shawarar ko za ku ajiye ta a tarihi.&amp;#10;&amp;#10;Ƙara Gemini Live 1, sabbin ayyuka don canza tsarin ƙirar da goyan baya don sauya ƙira yayin da aka dakatar.&amp;#10;&amp;#10;Ingantattun binciken Google da umarnin murya don Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Zaɓi samfurin don tattaunawar ku ta gaba kuma ku yanke shawarar ko za ku ajiye ta a tarihi.&#10;&#10;Ƙara Gemini Live 1, sabbin ayyuka don canza tsarin ƙirar da goyan baya don sauya ƙira yayin da aka dakatar.&#10;&#10;Ingantattun binciken Google da umarnin murya don Gemini.</string>
     <string name="call_message">Saƙo ga samfurin</string>
     <string name="call_message_send">Aika</string>
     <string name="call_message_error">Ba a iya aika saƙon ba.</string>

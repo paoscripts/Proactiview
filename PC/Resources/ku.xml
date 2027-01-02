@@ -166,7 +166,7 @@
     <string name="whats_new">Çi nû ye</string>
     <string name="whats_new_version">Di {0} de çi nû ye</string>
     <string name="help_voice_examples">"Dawî li vê bangê bînin."&#10;"Niha wêneyek bikişînin."&#10;"Gava ku tevahiya rûyê min di çarçoveyê de ye wêneyek bigire."&#10;"Screenshotek bikişîne."&#10;"Kengî ekran ronî bibe ji min re bêje."&#10;"Ji bo ku ez dikarim tiştek bi vî rengî bikirim li tevnê bigerim."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Ji bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.&amp;#10;&amp;#10;Gemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.&amp;#10;&amp;#10;Lêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Ji bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.&#10;&#10;Gemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.&#10;&#10;Lêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.</string>
     <string name="call_message">Peyam ji modelê re</string>
     <string name="call_message_send">Şandin</string>
     <string name="call_message_error">Peyam nehat şandin.</string>

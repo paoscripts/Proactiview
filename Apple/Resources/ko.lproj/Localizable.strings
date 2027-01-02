@@ -194,7 +194,7 @@
 "openai_api_key" = "API 키";
 "welcome_start" = "시작하기";
 "call.options" = "더 많은 대화 제어 기능";
-"release_notes" = "5.3.4 (12)\\n\\n다음 대화를 위한 모델을 선택하고 기록에 저장할지 여부를 결정하세요.\\n\\nGemini Live 1, 모델 순서 변경을 위한 새로운 작업 및 일시 중지된 동안 모델 전환 지원이 추가되었습니다.\\n\\nGemini에 대한 Google 검색 및 음성 명령이 개선되었습니다.";
+"release_notes" = "5.3.4 (12)\n\n다음 대화를 위한 모델을 선택하고 기록에 저장할지 여부를 결정하세요.\n\nGemini Live 1, 모델 순서 변경을 위한 새로운 작업 및 일시 중지된 동안 모델 전환 지원이 추가되었습니다.\n\nGemini에 대한 Google 검색 및 음성 명령이 개선되었습니다.";
 "welcome.description" = "도우미와 실시간으로 대화하고 카메라에 보이는 장면에 대한 설명을 들어 보세요. 모델에 따라 중요한 변경 사항을 묻지 않고도 들을 수도 있습니다.";
 "call.toggle_microphone" = "마이크 음소거 / 마이크 음소거 해제";
 "call.toggle_camera" = "카메라 켜기 / 카메라 끄기";

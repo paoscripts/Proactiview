@@ -166,7 +166,7 @@
     <string name="whats_new">Què hi ha de nou</string>
     <string name="whats_new_version">Novetats a {0}</string>
     <string name="help_voice_examples">«Acaba la trucada.»&#10;«Fes una foto ara.»&#10;«Fes una foto quan se’m vegi tota la cara a la imatge.»&#10;«Fes una captura de pantalla.»&#10;«Avisa’m quan s’encengui la pantalla.»&#10;«Busca a Internet on puc comprar una cosa semblant.»</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Trieu un model per a la vostra propera conversa i decidiu si voleu desar-lo a l'historial.&amp;#10;&amp;#10;S'ha afegit Gemini Live 1, noves accions per canviar l'ordre del model i suport per canviar de model mentre està en pausa.&amp;#10;&amp;#10;Cerca de Google i ordres de veu millorades per a Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Trieu un model per a la vostra propera conversa i decidiu si voleu desar-lo a l'historial.&#10;&#10;S'ha afegit Gemini Live 1, noves accions per canviar l'ordre del model i suport per canviar de model mentre està en pausa.&#10;&#10;Cerca de Google i ordres de veu millorades per a Gemini.</string>
     <string name="call_message">Missatge al model</string>
     <string name="call_message_send">Enviar</string>
     <string name="call_message_error">No s'ha pogut enviar el missatge.</string>

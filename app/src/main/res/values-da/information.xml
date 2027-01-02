@@ -11,7 +11,7 @@
     <string name="help_voice">Stemmekommandoer under et opkald</string>
     <string name="help_voice_examples">“Afslut opkaldet.”\n“Tag et billede nu.”\n“Tag et billede, når hele mit ansigt er med på billedet.”\n“Tag et skærmbillede.”\n“Sig til, når skærmen lyser op.”\n“Find ud af på nettet, hvor jeg kan købe noget lignende.”</string>
     <string name="help_voice_light">\"Tænd lommelygten.\"\n\"Sluk lommelygten.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVælg en model til din næste samtale, og beslut om du vil gemme den i historikken.\\n\\nTilføjet Gemini Live 1, nye handlinger til at ændre modelrækkefølgen og support til at skifte model, mens den er sat på pause.\\n\\nForbedret Google-søgning og stemmekommandoer til Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVælg en model til din næste samtale, og beslut om du vil gemme den i historikken.\n\nTilføjet Gemini Live 1, nye handlinger til at ændre modelrækkefølgen og support til at skifte model, mens den er sat på pause.\n\nForbedret Google-søgning og stemmekommandoer til Gemini.</string>
     <string name="call_message_open">Skriv en besked</string>
     <string name="call_message">Besked til modellen</string>
     <string name="call_message_send">Sende</string>

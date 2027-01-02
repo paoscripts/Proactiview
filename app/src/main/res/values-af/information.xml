@@ -11,7 +11,7 @@
     <string name="help_voice">Stemopdragte tydens \'n oproep</string>
     <string name="help_voice_examples">\"Beëindig hierdie oproep.\"\n\"Neem nou \'n foto.\"\n\"Neem \'n foto wanneer my hele gesig in die raam is.\"\n\"Neem \'n skermskoot.\"\n\"Sê vir my wanneer die skerm lig.\"\n\"Soek op die web waar ek so iets kan koop.\"</string>
     <string name="help_voice_light">“Skakel die flitslig aan.”\n“Skakel die flitslig af.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nKies \'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.\\n\\nBygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.\\n\\nVerbeterde Google-soektog en stemopdragte vir Tweeling.</string>
+    <string name="release_notes">5.3.4 (12)\n\nKies \'n model vir jou volgende gesprek en besluit of jy dit in die geskiedenis wil stoor.\n\nBygevoeg Gemini Live 1, nuwe aksies om die modelvolgorde te verander en ondersteuning om modelle te wissel terwyl dit onderbreek word.\n\nVerbeterde Google-soektog en stemopdragte vir Tweeling.</string>
     <string name="call_message_open">Skryf \'n boodskap</string>
     <string name="call_message">Boodskap aan die model</string>
     <string name="call_message_send">Stuur</string>

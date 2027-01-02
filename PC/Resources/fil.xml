@@ -166,7 +166,7 @@
     <string name="whats_new">Ano ang bago</string>
     <string name="whats_new_version">Ano ang bago sa {0}</string>
     <string name="help_voice_examples">"Tapusin mo ang tawag na ito."&#10;"Kumuha ng litrato ngayon."&#10;"Kumuha ng larawan kapag ang buong mukha ko ay nasa frame."&#10;"Kumuha ng screenshot."&#10;"Sabihin mo sa akin kapag umilaw ang screen."&#10;"Hanapin sa web kung saan ako makakabili ng ganito."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Pumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.&amp;#10;&amp;#10;Idinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.&amp;#10;&amp;#10;Pinahusay na paghahanap sa Google at mga voice command para sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Pumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.&#10;&#10;Idinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.&#10;&#10;Pinahusay na paghahanap sa Google at mga voice command para sa Gemini.</string>
     <string name="call_message">Mensahe sa modelo</string>
     <string name="call_message_send">Ipadala</string>
     <string name="call_message_error">Hindi maipadala ang mensahe.</string>

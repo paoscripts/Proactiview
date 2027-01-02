@@ -166,7 +166,7 @@
     <string name="whats_new">Unsa ang bag-o</string>
     <string name="whats_new_version">Unsa ang bag-o sa {0}</string>
     <string name="help_voice_examples">"Tapusa kini nga tawag."&#10;“Pagkuha ug litrato karon.”&#10;"Pagkuha og litrato kung ang akong tibuuk nga nawong naa sa frame."&#10;“Pagkuha ug screenshot.”&#10;“Sultihi ko kon mosiga na ang screen.”&#10;“Pangitaa sa web kon asa ko makapalit ug sama niini.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Pagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.&amp;#10;&amp;#10;Gidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.&amp;#10;&amp;#10;Gipaayo ang Google search ug voice commands para sa Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Pagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.&#10;&#10;Gidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.&#10;&#10;Gipaayo ang Google search ug voice commands para sa Gemini.</string>
     <string name="call_message">Mensahe sa modelo</string>
     <string name="call_message_send">Ipadala</string>
     <string name="call_message_error">Ang mensahe dili mapadala.</string>

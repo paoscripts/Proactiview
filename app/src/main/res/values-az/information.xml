@@ -11,7 +11,7 @@
     <string name="help_voice">Zəng zamanı səsli əmrlər</string>
     <string name="help_voice_examples">\"Bu zəngi bitir.\"\n\"İndi şəkil çəkdirin.\"\n“Üzümün hər yeri kadrda görünəndə şəkil çək.”\n\"Skrinşot çəkin.\"\n\"Ekran işıqlananda mənə deyin.\"\n\"Belə bir şey ala biləcəyim yer üçün internetdə axtarın.\"</string>
     <string name="help_voice_light">\"Fənəri yandırın.\"\n\"Fənəri söndürün.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nNövbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.\\n\\nƏlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.\\n\\nƏkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.</string>
+    <string name="release_notes">5.3.4 (12)\n\nNövbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.\n\nƏlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.\n\nƏkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.</string>
     <string name="call_message_open">Mesaj yazın</string>
     <string name="call_message">Modelə mesaj</string>
     <string name="call_message_send">Göndər</string>

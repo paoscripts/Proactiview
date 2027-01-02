@@ -11,7 +11,7 @@
     <string name="help_voice">Amabwiriza yijwi mugihe cyo guhamagara</string>
     <string name="help_voice_examples">“Kurangiza umuhamagaro.”\n“Fata ifoto ubu.”\n“Fata ifoto mugihe isura yanjye yose iri murwego.”\n“Fata ifoto y’ibiri kuri ecran.”\n“Mbwira igihe ecran yaka.”\n“Shakisha ku rubuga aho nshobora kugura ikintu nk\'iki.”</string>
     <string name="help_voice_light">“Zimya itara.”\n“Zimya itara.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nHitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.\\n\\nWongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.\\n\\nKunoza Google gushakisha hamwe namajwi ya Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nHitamo icyitegererezo mubiganiro bitaha hanyuma uhitemo niba uzigama mumateka.\n\nWongeyeho Gemini Live 1, ibikorwa bishya byo guhindura gahunda yicyitegererezo hamwe ninkunga yo guhindura moderi mugihe uhagaze.\n\nKunoza Google gushakisha hamwe namajwi ya Gemini.</string>
     <string name="call_message_open">Andika ubutumwa</string>
     <string name="call_message">Ubutumwa kuri moderi</string>
     <string name="call_message_send">Ohereza</string>

@@ -166,7 +166,7 @@
     <string name="whats_new">Nima yangiliklar</string>
     <string name="whats_new_version">{0}-da nima yangiliklar</string>
     <string name="help_voice_examples">"Ushbu qo'ng'iroqni tugating."&#10;"Hozir suratga oling."&#10;"Mening butun yuzim ramkada bo'lganda suratga oling."&#10;"Skrinshot oling."&#10;"Ekran qachon yonadi, menga ayting."&#10;"Shunday narsalarni qaerdan sotib olishim mumkinligini Internetda qidiring."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Keyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.&amp;#10;&amp;#10;Gemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.&amp;#10;&amp;#10;Gemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Keyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.&#10;&#10;Gemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.&#10;&#10;Gemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.</string>
     <string name="call_message">Modelga xabar</string>
     <string name="call_message_send">Yuborish</string>
     <string name="call_message_error">Xabarni jo‘natib bo‘lmadi.</string>

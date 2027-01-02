@@ -194,7 +194,7 @@
 "openai_api_key" = "API ključ";
 "welcome_start" = "Počnimo";
 "call.options" = "Više kontrola razgovora";
-"release_notes" = "5.3.4 (12)\\n\\nOdaberite model za svoj sljedeći razgovor i odlučite hoćete li ga spremiti u povijest.\\n\\nDodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.\\n\\nPoboljšano Google pretraživanje i glasovne naredbe za Gemini.";
+"release_notes" = "5.3.4 (12)\n\nOdaberite model za svoj sljedeći razgovor i odlučite hoćete li ga spremiti u povijest.\n\nDodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.\n\nPoboljšano Google pretraživanje i glasovne naredbe za Gemini.";
 "welcome.description" = "Razgovarajte uživo s asistentom i slušajte opise onoga što kamera vidi. Ovisno o modelu, o važnim promjenama možete čuti i bez pitanja.";
 "call.toggle_microphone" = "Isključi mikrofon / Uključi mikrofon";
 "call.toggle_camera" = "Uključi kameru / Isključite kameru";

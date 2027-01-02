@@ -166,7 +166,7 @@
     <string name="whats_new">Tge è nov?</string>
     <string name="whats_new_version">Tge è nov tar {0}?</string>
     <string name="help_voice_examples">«Terminescha quest discurs.»&#10;«Fa ussa ina fotografia.»&#10;«Fa ina fotografia cur che mia fatscha è dal tuttafatg visibla en il maletg.»&#10;«Fa in maletg dal visur.»&#10;«Di a mai cur ch’il visur s’envida.»&#10;«Tschertga en l’internet nua che jau poss cumprar insatge sumegliant.»</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Tscherna in model per tia proxima conversaziun e decida sche ti vuls memorisar ella en la cronologia.&amp;#10;&amp;#10;Agiuntà Gemini Live 1, acziuns per midar la successiun dals models e la pussaivladad da midar model durant ina pausa.&amp;#10;&amp;#10;Megliurà la tschertga cun Google ed ils cumonds da vusch per Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Tscherna in model per tia proxima conversaziun e decida sche ti vuls memorisar ella en la cronologia.&#10;&#10;Agiuntà Gemini Live 1, acziuns per midar la successiun dals models e la pussaivladad da midar model durant ina pausa.&#10;&#10;Megliurà la tschertga cun Google ed ils cumonds da vusch per Gemini.</string>
     <string name="call_message">Messadi al model</string>
     <string name="call_message_send">Emissiuns</string>
     <string name="call_message_error">Il messadi n’è betg vegnì emess.</string>

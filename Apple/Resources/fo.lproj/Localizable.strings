@@ -194,7 +194,7 @@
 "openai_api_key" = "API lykil";
 "welcome_start" = "Lat okkum byrja";
 "call.options" = "Fleiri samrøðustýringar";
-"release_notes" = "5.3.4 (12)\\n\\nVel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.\\n\\nLagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.\\n\\nBetrað Google leitan og talskipanir til Gemini.";
+"release_notes" = "5.3.4 (12)\n\nVel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.\n\nLagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.\n\nBetrað Google leitan og talskipanir til Gemini.";
 "welcome.description" = "Tosa beinleiðis við ein hjálpara og hoyr lýsingar av tí, sum myndatólið sær. Alt eftir modellinum ber eisini til at hoyra um týðandi broytingar uttan at spyrja.";
 "call.toggle_microphone" = "Sløkk mikrofonina / Tendra mikrofonina aftur";
 "call.toggle_camera" = "Tendra myndatólið / Sløkk myndatólið";

@@ -11,7 +11,7 @@
     <string name="help_voice">Glasovne naredbe tijekom poziva</string>
     <string name="help_voice_examples">„Završi poziv.”\n„Fotografiraj sada.”\n„Fotografiraj kad mi cijelo lice bude u kadru.”\n„Napravi snimku zaslona.”\n„Javi mi kad se zaslon upali.”\n„Potraži na internetu gdje mogu kupiti nešto slično.”</string>
     <string name="help_voice_light">\"Uključi svjetiljku.\"\n\"Isključi svjetiljku.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nOdaberite model za svoj sljedeći razgovor i odlučite hoćete li ga spremiti u povijest.\\n\\nDodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.\\n\\nPoboljšano Google pretraživanje i glasovne naredbe za Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nOdaberite model za svoj sljedeći razgovor i odlučite hoćete li ga spremiti u povijest.\n\nDodan Gemini Live 1, nove akcije za promjenu redoslijeda modela i podrška za promjenu modela dok je pauziran.\n\nPoboljšano Google pretraživanje i glasovne naredbe za Gemini.</string>
     <string name="call_message_open">Napiši poruku</string>
     <string name="call_message">Poruka modelu</string>
     <string name="call_message_send">Poslati</string>

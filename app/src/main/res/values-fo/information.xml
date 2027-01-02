@@ -11,7 +11,7 @@
     <string name="help_voice">Talskipanir undir samrøðu</string>
     <string name="help_voice_examples">„Enda hetta samrøðuna.“\n„Tak eina mynd nú.“\n“Tak eina mynd, tá alt andlitið hjá mær er í rammuni.”\n„Tak eina skermmynd.“\n„Sig mær, tá skermurin tendrar.“\n“Leita á netinum eftir, hvar eg kann keypa okkurt sovorðið.”</string>
     <string name="help_voice_light">„Tendra vasaljósina.“\n„Sløkk vasaljósina.“</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.\\n\\nLagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.\\n\\nBetrað Google leitan og talskipanir til Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVel eitt fyrimynd til tína næstu samrøðu og ger av, um tú skalt goyma tað í søguni.\n\nLagt Gemini Live 1 afturat, nýggjar handlingar til at broyta modellskipanina og stuðul til at skifta modell meðan steðgur er.\n\nBetrað Google leitan og talskipanir til Gemini.</string>
     <string name="call_message_open">Skriva eini boð</string>
     <string name="call_message">Boð til fyrimyndina</string>
     <string name="call_message_send">Senda</string>

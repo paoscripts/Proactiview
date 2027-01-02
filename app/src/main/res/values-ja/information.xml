@@ -11,7 +11,7 @@
     <string name="help_voice">通話中の音声コマンド</string>
     <string name="help_voice_examples">「この通話を終了して」\n「今すぐ写真を撮って」\n「私の顔全体が画面に入ったら写真を撮って」\n「スクリーンショットを撮って」\n「画面が明るくなったら教えて」\n「インターネットでこれと似たものが買える場所を調べて」</string>
     <string name="help_voice_light">「ライトをつけて」\n「ライトを消して」</string>
-    <string name="release_notes">5.3.4 (12)\\n\\n次の会話のモデルを選択し、履歴に保存するかどうかを決定します。\\n\\nGemini Live 1、モデルの順序を変更するための新しいアクション、および一時停止中のモデルの切り替えのサポートが追加されました。\\n\\nGemini の Google 検索と音声コマンドが改善されました。</string>
+    <string name="release_notes">5.3.4 (12)\n\n次の会話のモデルを選択し、履歴に保存するかどうかを決定します。\n\nGemini Live 1、モデルの順序を変更するための新しいアクション、および一時停止中のモデルの切り替えのサポートが追加されました。\n\nGemini の Google 検索と音声コマンドが改善されました。</string>
     <string name="call_message_open">メッセージを書く</string>
     <string name="call_message">モデルさんへのメッセージ</string>
     <string name="call_message_send">送信</string>

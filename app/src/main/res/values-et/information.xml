@@ -11,7 +11,7 @@
     <string name="help_voice">Häälkäsklused kõne ajal</string>
     <string name="help_voice_examples">„Lõpeta kõne.“\n„Tee kohe foto.“\n„Tee foto, kui kogu mu nägu on kaadris.“\n„Tee ekraanipilt.“\n„Anna teada, kui ekraan süttib.“\n„Otsi veebist, kust ma saaksin midagi sarnast osta.“</string>
     <string name="help_voice_light">\"Turn the taskulamp sisse.\"\n\"Turn the taskulamp välja.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nValige järgmise vestluse jaoks mudel ja otsustage, kas soovite selle ajalukku salvestada.\\n\\nLisatud Gemini Live 1, uued toimingud mudelite järjestuse muutmiseks ja toetus mudelite vahetamiseks pausi ajal.\\n\\nTäiustatud Google\'i otsing ja häälkäsklused Gemini jaoks.</string>
+    <string name="release_notes">5.3.4 (12)\n\nValige järgmise vestluse jaoks mudel ja otsustage, kas soovite selle ajalukku salvestada.\n\nLisatud Gemini Live 1, uued toimingud mudelite järjestuse muutmiseks ja toetus mudelite vahetamiseks pausi ajal.\n\nTäiustatud Google\'i otsing ja häälkäsklused Gemini jaoks.</string>
     <string name="call_message_open">Kirjutage sõnum</string>
     <string name="call_message">Sõnum modellile</string>
     <string name="call_message_send">Saada</string>

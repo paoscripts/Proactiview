@@ -194,7 +194,7 @@
 "openai_api_key" = "Mifteya API";
 "welcome_start" = "Dest pê bikin";
 "call.options" = "Zêdetir kontrolên danûstendinê";
-"release_notes" = "5.3.4 (12)\\n\\nJi bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.\\n\\nGemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.\\n\\nLêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.";
+"release_notes" = "5.3.4 (12)\n\nJi bo danûstendina xweya paşîn modelek hilbijêrin û biryar bidin ka hûn wê di dîrokê de hilînin.\n\nGemini Live 1 lê zêde kir, çalakiyên nû ji bo guhertina rêzika modelê û piştgirî ji bo guheztina modelan di dema sekinandinê de.\n\nLêgerîna Google û fermanên deng ji bo Gemini çêtir kirin.";
 "welcome.description" = "Bi alîkarekî re zindî biaxive û guhdarî ravekirina tiştên ku kamera dibîne bike. Bi modelê ve girêdayî, hûn dikarin bêyî pirsê li ser guhertinên girîng jî bibihîzin.";
 "call.toggle_microphone" = "Mîkrofonê qut bike / Mîkrofonê vekin";
 "call.toggle_camera" = "Kamera veke / Kamera vemirînin";

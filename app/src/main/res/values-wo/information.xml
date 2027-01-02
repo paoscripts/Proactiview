@@ -11,7 +11,7 @@
     <string name="help_voice">Komàndu baat ci biir woote</string>
     <string name="help_voice_examples">\"Jeexal woote bii.\"\n\"Defal benn nataal leegi.\"\n\"Defal foto bi sama kanam yépp nekk ci kaadar bi.\"\n\"Jëlal ab nataalu ekraŋ.\"\n\"Wax ma kañ la ekraŋ bi leer.\"\n\"Seetal ci net bi fan laa mëna jëndee lu mel nii.\"</string>
     <string name="help_voice_light">\"Taalal làmp-tors bi.\"\n\"Fay làmp-tors bi.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nTannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.\\n\\nYokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.\\n\\nSeetug Google bu gëna baax ak ndigalu baat ngir Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nTannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.\n\nYokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.\n\nSeetug Google bu gëna baax ak ndigalu baat ngir Gemini.</string>
     <string name="call_message_open">Bindal ab mesaas</string>
     <string name="call_message">mesaas ci model bi</string>
     <string name="call_message_send">Yónnee</string>

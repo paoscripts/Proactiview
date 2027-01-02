@@ -11,7 +11,7 @@
     <string name="help_voice">Codka amarrada inta lagu jiro wicitaanka</string>
     <string name="help_voice_examples">\"Dhamee wicitaankan.\"\n\"Hadda sawir qaad.\"\n\"Sawir ka qaad marka wejigayga oo dhan uu ku dhex jiro qaabka.\"\n“Ka qaad sawir shaashadda.”\n\"Ii sheeg marka ay shaashadu iftiimiso.\"\n\"Ka raadi shabakada meesha aan ka iibsan karo wax sidan oo kale ah.\"</string>
     <string name="help_voice_light">\"Daar tooshashka.\"\n\"Dami tooshashka.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nU dooro tusaalaha sheekadaada xigta oo go\'aanso inaad taariikhda ku kaydiso iyo in kale.\\n\\nGemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.\\n\\nRaadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nU dooro tusaalaha sheekadaada xigta oo go\'aanso inaad taariikhda ku kaydiso iyo in kale.\n\nGemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.\n\nRaadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.</string>
     <string name="call_message_open">Qor fariin</string>
     <string name="call_message">Fariinta ku socota qaabka</string>
     <string name="call_message_send">Dir</string>

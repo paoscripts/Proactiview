@@ -11,7 +11,7 @@
     <string name="help_voice">Amri za sauti wakati wa simu</string>
     <string name="help_voice_examples">“Katisha simu hii.”\n\"Piga picha sasa.\"\n\"Piga picha uso wangu wote ukiwa kwenye fremu.\"\n\"Piga picha ya skrini.\"\n\"Niambie wakati skrini inawaka.\"\n\"Tafuta kwenye wavuti mahali naweza kununua kitu kama hiki.\"</string>
     <string name="help_voice_light">\"Washa tochi.\"\n\"Zima tochi.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nChagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.\\n\\nImeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.\\n\\nUtafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nChagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.\n\nImeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.\n\nUtafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.</string>
     <string name="call_message_open">Andika ujumbe</string>
     <string name="call_message">Ujumbe kwa mfano</string>
     <string name="call_message_send">Tuma</string>

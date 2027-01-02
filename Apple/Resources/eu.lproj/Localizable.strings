@@ -194,7 +194,7 @@
 "openai_api_key" = "API gakoa";
 "welcome_start" = "Has gaitezen";
 "call.options" = "Elkarrizketa-kontrol gehiago";
-"release_notes" = "5.3.4 (12)\\n\\nAukeratu zure hurrengo elkarrizketarako eredu bat eta erabaki historian gorde nahi duzun.\\n\\nGemini Live 1 gehitu da, ereduaren ordena aldatzeko ekintza berriak eta pausatutako bitartean ereduak aldatzeko laguntza.\\n\\nGeminirako Google bilaketa eta ahots komandoak hobetu dira.";
+"release_notes" = "5.3.4 (12)\n\nAukeratu zure hurrengo elkarrizketarako eredu bat eta erabaki historian gorde nahi duzun.\n\nGemini Live 1 gehitu da, ereduaren ordena aldatzeko ekintza berriak eta pausatutako bitartean ereduak aldatzeko laguntza.\n\nGeminirako Google bilaketa eta ahots komandoak hobetu dira.";
 "welcome.description" = "Hitz egin zuzenean laguntzaile batekin eta entzun kamerak ikusten duenaren deskribapena. Ereduaren arabera, aldaketa garrantzitsuen berri ere entzun dezakezu galdetu gabe.";
 "call.toggle_microphone" = "Isilarazi mikrofonoa / Aktibatu mikrofonoa berriro";
 "call.toggle_camera" = "Piztu kamera / Itzali kamera";

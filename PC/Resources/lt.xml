@@ -166,7 +166,7 @@
     <string name="whats_new">Kas naujo</string>
     <string name="whats_new_version">Kas naujo {0}</string>
     <string name="help_voice_examples">„Baik skambutį.“&#10;„Nufotografuok dabar.“&#10;„Nufotografuok, kai kadre bus visas mano veidas.“&#10;„Padaryk ekrano nuotrauką.“&#10;„Pranešk, kai ekranas įsijungs.“&#10;„Paieškok internete, kur galėčiau nusipirkti ką nors panašaus.“</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Pasirinkite kito pokalbio modelį ir nuspręskite, ar išsaugoti jį istorijoje.&amp;#10;&amp;#10;Pridėta „Gemini Live 1“, nauji modelių eilės keitimo veiksmai ir palaikymas modelių perjungimui pristabdžius.&amp;#10;&amp;#10;Patobulinta „Google“ paieška ir balso komandos Dvyniams.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Pasirinkite kito pokalbio modelį ir nuspręskite, ar išsaugoti jį istorijoje.&#10;&#10;Pridėta „Gemini Live 1“, nauji modelių eilės keitimo veiksmai ir palaikymas modelių perjungimui pristabdžius.&#10;&#10;Patobulinta „Google“ paieška ir balso komandos Dvyniams.</string>
     <string name="call_message">Žinutė modeliui</string>
     <string name="call_message_send">Siųsti</string>
     <string name="call_message_error">Pranešimo išsiųsti nepavyko.</string>

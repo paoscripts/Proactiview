@@ -11,7 +11,7 @@
     <string name="help_voice">Hangutasítások hívás közben</string>
     <string name="help_voice_examples">„Fejezd be a hívást.”\n„Most készíts egy fotót.”\n„Készíts fotót, amikor az egész arcom látszik a képen.”\n„Készíts képernyőképet.”\n„Szólj, amikor felvillan a képernyő.”\n„Keresd meg az interneten, hol vehetek ilyesmit.”</string>
     <string name="help_voice_light">– Kapcsolja be a zseblámpát.\n– Kapcsold le a zseblámpát.</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVálasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.\\n\\nHozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.\\n\\nTovábbfejlesztett Google-keresés és hangutasítások a Gemini számára.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVálasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.\n\nHozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.\n\nTovábbfejlesztett Google-keresés és hangutasítások a Gemini számára.</string>
     <string name="call_message_open">Írj üzenetet</string>
     <string name="call_message">Üzenet a modellnek</string>
     <string name="call_message_send">Elküld</string>

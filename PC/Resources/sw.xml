@@ -166,7 +166,7 @@
     <string name="whats_new">Nini kipya</string>
     <string name="whats_new_version">Nini kipya katika {0}</string>
     <string name="help_voice_examples">“Katisha simu hii.”&#10;"Piga picha sasa."&#10;"Piga picha uso wangu wote ukiwa kwenye fremu."&#10;"Piga picha ya skrini."&#10;"Niambie wakati skrini inawaka."&#10;"Tafuta kwenye wavuti mahali naweza kununua kitu kama hiki."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Chagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.&amp;#10;&amp;#10;Imeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.&amp;#10;&amp;#10;Utafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Chagua kielelezo cha mazungumzo yako yajayo na uamue kama utaihifadhi katika historia.&#10;&#10;Imeongeza Gemini Live 1, hatua mpya za kubadilisha mpangilio wa muundo na usaidizi wa kubadili miundo wakati umesitishwa.&#10;&#10;Utafutaji wa Google na amri za sauti zilizoboreshwa za Gemini.</string>
     <string name="call_message">Ujumbe kwa mfano</string>
     <string name="call_message_send">Tuma</string>
     <string name="call_message_error">Ujumbe haukuweza kutumwa.</string>

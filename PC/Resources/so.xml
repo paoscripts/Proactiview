@@ -166,7 +166,7 @@
     <string name="whats_new">Maxaa cusub</string>
     <string name="whats_new_version">Maxaa ka cusub {0}</string>
     <string name="help_voice_examples">"Dhamee wicitaankan."&#10;"Hadda sawir qaad."&#10;"Sawir ka qaad marka wejigayga oo dhan uu ku dhex jiro qaabka."&#10;“Ka qaad sawir shaashadda.”&#10;"Ii sheeg marka ay shaashadu iftiimiso."&#10;"Ka raadi shabakada meesha aan ka iibsan karo wax sidan oo kale ah."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;U dooro tusaalaha sheekadaada xigta oo go'aanso inaad taariikhda ku kaydiso iyo in kale.&amp;#10;&amp;#10;Gemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.&amp;#10;&amp;#10;Raadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;U dooro tusaalaha sheekadaada xigta oo go'aanso inaad taariikhda ku kaydiso iyo in kale.&#10;&#10;Gemini Live 1 oo lagu daray, ficillo cusub oo lagu beddelayo nidaamka moodeelka iyo taageerada beddelka moodooyinka marka la hakiyo.&#10;&#10;Raadinta Google oo la hagaajiyay iyo amarrada codka ee Gemini.</string>
     <string name="call_message">Fariinta ku socota qaabka</string>
     <string name="call_message_send">Dir</string>
     <string name="call_message_error">Fariinta waa la diri waayay</string>

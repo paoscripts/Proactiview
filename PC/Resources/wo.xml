@@ -166,7 +166,7 @@
     <string name="whats_new">Lu bees</string>
     <string name="whats_new_version">Lu bees ci {0}</string>
     <string name="help_voice_examples">"Jeexal woote bii."&#10;"Defal benn nataal leegi."&#10;"Defal foto bi sama kanam yépp nekk ci kaadar bi."&#10;"Jëlal ab nataalu ekraŋ."&#10;"Wax ma kañ la ekraŋ bi leer."&#10;"Seetal ci net bi fan laa mëna jëndee lu mel nii."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Tannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.&amp;#10;&amp;#10;Yokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.&amp;#10;&amp;#10;Seetug Google bu gëna baax ak ndigalu baat ngir Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Tannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.&#10;&#10;Yokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.&#10;&#10;Seetug Google bu gëna baax ak ndigalu baat ngir Gemini.</string>
     <string name="call_message">mesaas ci model bi</string>
     <string name="call_message_send">Yónnee</string>
     <string name="call_message_error">Mënu ñu yónnee mesaas bi.</string>

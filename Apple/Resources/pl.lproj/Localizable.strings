@@ -215,7 +215,7 @@
 "openai_api_key" = "Klucz API";
 "welcome_start" = "Zaczynamy";
 "call.options" = "Więcej opcji sterowania rozmową";
-"release_notes" = "5.3.4 (12)\\n\\nWybierz model do następnej rozmowy i zdecyduj, czy zapisać ją w historii.\\n\\nDodano Gemini Live 1, czynności zmiany kolejności modeli i możliwość przełączania modeli podczas pauzy.\\n\\nUsprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini.";
+"release_notes" = "5.3.4 (12)\n\nWybierz model do następnej rozmowy i zdecyduj, czy zapisać ją w historii.\n\nDodano Gemini Live 1, czynności zmiany kolejności modeli i możliwość przełączania modeli podczas pauzy.\n\nUsprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini.";
 "welcome.description" = "Rozmawiaj na żywo z asystentem i słuchaj opisów tego, co widzi kamera. Asystent może samodzielnie opisać istotną zmianę w obrazie, nawet gdy o nic nie pytasz.";
 "call.toggle_microphone" = "Przełącz mikrofon";
 "call.toggle_camera" = "Przełącz kamerę";

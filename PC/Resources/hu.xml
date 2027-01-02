@@ -166,7 +166,7 @@
     <string name="whats_new">Újdonságok</string>
     <string name="whats_new_version">A {0} újdonságai</string>
     <string name="help_voice_examples">„Fejezd be a hívást.”&#10;„Most készíts egy fotót.”&#10;„Készíts fotót, amikor az egész arcom látszik a képen.”&#10;„Készíts képernyőképet.”&#10;„Szólj, amikor felvillan a képernyő.”&#10;„Keresd meg az interneten, hol vehetek ilyesmit.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Válasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.&amp;#10;&amp;#10;Hozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.&amp;#10;&amp;#10;Továbbfejlesztett Google-keresés és hangutasítások a Gemini számára.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Válasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.&#10;&#10;Hozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.&#10;&#10;Továbbfejlesztett Google-keresés és hangutasítások a Gemini számára.</string>
     <string name="call_message">Üzenet a modellnek</string>
     <string name="call_message_send">Elküld</string>
     <string name="call_message_error">Az üzenetet nem sikerült elküldeni.</string>

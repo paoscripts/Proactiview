@@ -194,7 +194,7 @@
 "openai_api_key" = "Chiave API";
 "welcome_start" = "Iniziamo";
 "call.options" = "Più controlli di conversazione";
-"release_notes" = "5.3.4 (12)\\n\\nScegli un modello per la tua prossima conversazione e decidi se salvarlo nella cronologia.\\n\\nAggiunto Gemini Live 1, nuove azioni per modificare l'ordine dei modelli e supporto per cambiare modello durante la pausa.\\n\\nRicerca Google e comandi vocali migliorati per Gemini.";
+"release_notes" = "5.3.4 (12)\n\nScegli un modello per la tua prossima conversazione e decidi se salvarlo nella cronologia.\n\nAggiunto Gemini Live 1, nuove azioni per modificare l'ordine dei modelli e supporto per cambiare modello durante la pausa.\n\nRicerca Google e comandi vocali migliorati per Gemini.";
 "welcome.description" = "Parla in diretta con un assistente e ascolta le descrizioni di ciò che vede la fotocamera. L’assistente può descrivere i cambiamenti importanti nell’immagine anche senza una domanda.";
 "call.toggle_microphone" = "Microfono muto / Attiva il microfono";
 "call.toggle_camera" = "Accendi la fotocamera / Spegni la fotocamera";

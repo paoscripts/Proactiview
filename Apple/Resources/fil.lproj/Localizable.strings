@@ -194,7 +194,7 @@
 "openai_api_key" = "API key";
 "welcome_start" = "Magsimula na tayo";
 "call.options" = "Higit pang mga kontrol sa pag-uusap";
-"release_notes" = "5.3.4 (12)\\n\\nPumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.\\n\\nIdinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.\\n\\nPinahusay na paghahanap sa Google at mga voice command para sa Gemini.";
+"release_notes" = "5.3.4 (12)\n\nPumili ng modelo para sa iyong susunod na pag-uusap at magpasya kung ise-save ito sa kasaysayan.\n\nIdinagdag ang Gemini Live 1, mga bagong aksyon para sa pagbabago ng pagkakasunud-sunod ng modelo at suporta para sa pagpapalit ng mga modelo habang naka-pause.\n\nPinahusay na paghahanap sa Google at mga voice command para sa Gemini.";
 "welcome.description" = "Makipag-usap nang live sa isang katulong at pakinggan ang paglalarawan ng nakikita ng camera. Depende sa modelo, maaari mo ring marinig ang tungkol sa mahahalagang pagbabago nang hindi nagtatanong.";
 "call.toggle_microphone" = "I-mute ang mikropono / I-unmute ang mikropono";
 "call.toggle_camera" = "I-on ang camera / I-off ang camera";

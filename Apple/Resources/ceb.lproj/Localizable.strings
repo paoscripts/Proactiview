@@ -194,7 +194,7 @@
 "openai_api_key" = "yawe sa API";
 "welcome_start" = "Magsugod ta";
 "call.options" = "Dugang nga kontrol sa panag-istoryahanay";
-"release_notes" = "5.3.4 (12)\\n\\nPagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.\\n\\nGidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.\\n\\nGipaayo ang Google search ug voice commands para sa Gemini.";
+"release_notes" = "5.3.4 (12)\n\nPagpili usa ka modelo alang sa imong sunod nga panag-istoryahanay ug pagdesisyon kung i-save ba kini sa kasaysayan.\n\nGidugang ang Gemini Live 1, bag-ong mga aksyon alang sa pagbag-o sa han-ay sa modelo ug suporta alang sa pagbalhin sa mga modelo samtang gihunong.\n\nGipaayo ang Google search ug voice commands para sa Gemini.";
 "welcome.description" = "Pakigsulti sa usa ka katabang sa aktuwal nga oras ug paminawa ang paghulagway sa makita sa kamera. Depende sa modelo, makadungog ka usab bahin sa hinungdanon nga mga pagbag-o nga wala’y pangutana.";
 "call.toggle_microphone" = "Ihilum ang mikropono / I-unmute ang mikropono";
 "call.toggle_camera" = "I-on ang camera / I-off ang camera";

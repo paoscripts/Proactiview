@@ -11,7 +11,7 @@
     <string name="help_voice">Talekommandoer under en samtale</string>
     <string name="help_voice_examples">“Avslutt samtalen.”\n“Ta et bilde nå.”\n“Ta et bilde når hele ansiktet mitt er med i bildet.”\n“Ta et skjermbilde.”\n“Si fra når skjermen lyser opp.”\n“Søk på nettet etter hvor jeg kan kjøpe noe lignende.”</string>
     <string name="help_voice_light">\"Slå på lommelykten.\"\n\"Slå av lommelykten.\"</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nVelg en modell for din neste samtale, og bestem om du vil lagre den i loggen.\\n\\nLagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.\\n\\nForbedret Google-søk og talekommandoer for Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nVelg en modell for din neste samtale, og bestem om du vil lagre den i loggen.\n\nLagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.\n\nForbedret Google-søk og talekommandoer for Gemini.</string>
     <string name="call_message_open">Skriv en melding</string>
     <string name="call_message">Melding til modellen</string>
     <string name="call_message_send">Sende</string>

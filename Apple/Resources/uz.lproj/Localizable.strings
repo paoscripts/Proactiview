@@ -194,7 +194,7 @@
 "openai_api_key" = "API kaliti";
 "welcome_start" = "Boshlaymiz";
 "call.options" = "Koʻproq suhbat boshqaruvlari";
-"release_notes" = "5.3.4 (12)\\n\\nKeyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.\\n\\nGemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.\\n\\nGemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.";
+"release_notes" = "5.3.4 (12)\n\nKeyingi suhbatingiz uchun modelni tanlang va uni tarixda saqlashga qaror qiling.\n\nGemini Live 1 qo‘shildi, model tartibini o‘zgartirish bo‘yicha yangi harakatlar va pauza paytida modellarni almashtirishni qo‘llab-quvvatlash.\n\nGemini uchun Google qidiruvi va ovozli buyruqlari yaxshilandi.";
 "welcome.description" = "Yordamchi bilan jonli suhbatlashing va kamera koʻrayotgan narsalar tavsifini tinglang. Modelga qarab, muhim o'zgarishlar haqida so'ramasdan ham eshitishingiz mumkin.";
 "call.toggle_microphone" = "Mikrofon ovozini o'chirish / Mikrofon ovozini yoqish";
 "call.toggle_camera" = "Kamerani yoqing / Kamerani o'chiring";

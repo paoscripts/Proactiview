@@ -194,7 +194,7 @@
 "openai_api_key" = "Ċavetta API";
 "welcome_start" = "Nibdew";
 "call.options" = "Aktar kontrolli tal-konversazzjoni";
-"release_notes" = "5.3.4 (12)\\n\\nAgħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.\\n\\nMiżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.\\n\\nTfittxija mtejba Google u kmandi bil-vuċi għal Gemini.";
+"release_notes" = "5.3.4 (12)\n\nAgħżel mudell għall-konversazzjoni li jmiss tiegħek u iddeċiedi jekk issalvahx fl-istorja.\n\nMiżjud Gemini Live 1, azzjonijiet ġodda biex tinbidel l-ordni tal-mudell u appoġġ għall-bidla tal-mudelli waqt waqfa qasira.\n\nTfittxija mtejba Google u kmandi bil-vuċi għal Gemini.";
 "welcome.description" = "Tkellem direttament ma’ assistent u isma’ deskrizzjonijiet ta’ dak li tara l-kamera. Skont il-mudell, tista 'wkoll tisma' dwar bidliet importanti mingħajr ma tistaqsi.";
 "call.toggle_microphone" = "Mikrofonu mute / Attiva l-mikrofonu";
 "call.toggle_camera" = "Ixgħel il-kamera / Itfi l-kamera";

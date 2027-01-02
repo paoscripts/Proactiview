@@ -194,7 +194,7 @@
 "openai_api_key" = "API kulcs";
 "welcome_start" = "Kezdjük";
 "call.options" = "További beszélgetésvezérlők";
-"release_notes" = "5.3.4 (12)\\n\\nVálasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.\\n\\nHozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.\\n\\nTovábbfejlesztett Google-keresés és hangutasítások a Gemini számára.";
+"release_notes" = "5.3.4 (12)\n\nVálasszon modellt a következő beszélgetéshez, és döntse el, hogy elmenti-e a történelembe.\n\nHozzáadtuk a Gemini Live 1-et, új műveleteket a modellek sorrendjének megváltoztatásához, és támogatja a modellváltást szünet közben.\n\nTovábbfejlesztett Google-keresés és hangutasítások a Gemini számára.";
 "welcome.description" = "Beszélgess élőben egy asszisztenssel, és hallgasd meg, mit lát a kamera. Modelltől függően kérés nélkül is hallhat fontos változásokról.";
 "call.toggle_microphone" = "Mikrofon némítása / Mikrofon némításának feloldása";
 "call.toggle_camera" = "Kapcsolja be a kamerát / Kapcsolja ki a kamerát";

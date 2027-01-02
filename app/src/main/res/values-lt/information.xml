@@ -11,7 +11,7 @@
     <string name="help_voice">Balso komandos pokalbio metu</string>
     <string name="help_voice_examples">„Baik skambutį.“\n„Nufotografuok dabar.“\n„Nufotografuok, kai kadre bus visas mano veidas.“\n„Padaryk ekrano nuotrauką.“\n„Pranešk, kai ekranas įsijungs.“\n„Paieškok internete, kur galėčiau nusipirkti ką nors panašaus.“</string>
     <string name="help_voice_light">„Įjunk žibintuvėlį.“\n„Išjunk žibintuvėlį.“</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nPasirinkite kito pokalbio modelį ir nuspręskite, ar išsaugoti jį istorijoje.\\n\\nPridėta „Gemini Live 1“, nauji modelių eilės keitimo veiksmai ir palaikymas modelių perjungimui pristabdžius.\\n\\nPatobulinta „Google“ paieška ir balso komandos Dvyniams.</string>
+    <string name="release_notes">5.3.4 (12)\n\nPasirinkite kito pokalbio modelį ir nuspręskite, ar išsaugoti jį istorijoje.\n\nPridėta „Gemini Live 1“, nauji modelių eilės keitimo veiksmai ir palaikymas modelių perjungimui pristabdžius.\n\nPatobulinta „Google“ paieška ir balso komandos Dvyniams.</string>
     <string name="call_message_open">Parašyk žinutę</string>
     <string name="call_message">Žinutė modeliui</string>
     <string name="call_message_send">Siųsti</string>

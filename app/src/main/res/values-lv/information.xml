@@ -11,7 +11,7 @@
     <string name="help_voice">Balss komandas sarunas laikā</string>
     <string name="help_voice_examples">“Pabeidz zvanu.”\n“Nofotografē tagad.”\n“Nofotografē, kad visa mana seja būs kadrā.”\n“Uzņem ekrānuzņēmumu.”\n“Pasaki, kad ekrāns iedegsies.”\n“Sameklē internetā, kur es varu nopirkt kaut ko līdzīgu.”</string>
     <string name="help_voice_light">“Ieslēdz lukturīti.”\n“Izslēdz lukturīti.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nIzvēlieties modeli savai nākamajai sarunai un izlemiet, vai saglabāt to vēsturē.\\n\\nPievienots Gemini Live 1, jaunas darbības modeļu secības mainīšanai un atbalsts modeļu pārslēgšanai pauzes laikā.\\n\\nUzlabota Google meklēšana un balss komandas Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nIzvēlieties modeli savai nākamajai sarunai un izlemiet, vai saglabāt to vēsturē.\n\nPievienots Gemini Live 1, jaunas darbības modeļu secības mainīšanai un atbalsts modeļu pārslēgšanai pauzes laikā.\n\nUzlabota Google meklēšana un balss komandas Gemini.</string>
     <string name="call_message_open">Uzrakstiet ziņu</string>
     <string name="call_message">Ziņa modelei</string>
     <string name="call_message_send">Sūtīt</string>

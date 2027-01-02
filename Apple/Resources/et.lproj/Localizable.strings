@@ -194,7 +194,7 @@
 "openai_api_key" = "API võti";
 "welcome_start" = "Alustame";
 "call.options" = "Rohkem vestluse juhtelemente";
-"release_notes" = "5.3.4 (12)\\n\\nValige järgmise vestluse jaoks mudel ja otsustage, kas soovite selle ajalukku salvestada.\\n\\nLisatud Gemini Live 1, uued toimingud mudelite järjestuse muutmiseks ja toetus mudelite vahetamiseks pausi ajal.\\n\\nTäiustatud Google'i otsing ja häälkäsklused Gemini jaoks.";
+"release_notes" = "5.3.4 (12)\n\nValige järgmise vestluse jaoks mudel ja otsustage, kas soovite selle ajalukku salvestada.\n\nLisatud Gemini Live 1, uued toimingud mudelite järjestuse muutmiseks ja toetus mudelite vahetamiseks pausi ajal.\n\nTäiustatud Google'i otsing ja häälkäsklused Gemini jaoks.";
 "welcome.description" = "Vestle reaalajas abilisega ja kuula, mida kaamera näeb. Olenevalt mudelist saad olulistest muudatustest kuulda ka küsimata.";
 "call.toggle_microphone" = "Mikrofoni vaigistamine / Tühista mikrofoni vaigistus";
 "call.toggle_camera" = "Lülitage kaamera sisse / Lülitage kaamera välja";

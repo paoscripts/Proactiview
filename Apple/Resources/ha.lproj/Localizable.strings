@@ -194,7 +194,7 @@
 "openai_api_key" = "API key";
 "welcome_start" = "Mu fara";
 "call.options" = "Ƙarin sarrafa tattaunawa";
-"release_notes" = "5.3.4 (12)\\n\\nZaɓi samfurin don tattaunawar ku ta gaba kuma ku yanke shawarar ko za ku ajiye ta a tarihi.\\n\\nƘara Gemini Live 1, sabbin ayyuka don canza tsarin ƙirar da goyan baya don sauya ƙira yayin da aka dakatar.\\n\\nIngantattun binciken Google da umarnin murya don Gemini.";
+"release_notes" = "5.3.4 (12)\n\nZaɓi samfurin don tattaunawar ku ta gaba kuma ku yanke shawarar ko za ku ajiye ta a tarihi.\n\nƘara Gemini Live 1, sabbin ayyuka don canza tsarin ƙirar da goyan baya don sauya ƙira yayin da aka dakatar.\n\nIngantattun binciken Google da umarnin murya don Gemini.";
 "welcome.description" = "Yi hira kai tsaye da mataimaki, ka saurari bayanin abin da kyamara take gani. Dangane da samfurin, zaka iya kuma ji game da muhimman canje-canje ba tare da tambaya ba.";
 "call.toggle_microphone" = "A kashe makirufo / Kunna makirufo ɗin";
 "call.toggle_camera" = "Kunna kamara / Kashe kamara";

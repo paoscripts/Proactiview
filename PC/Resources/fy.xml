@@ -166,7 +166,7 @@
     <string name="whats_new">Wat is nij</string>
     <string name="whats_new_version">Wat is nij yn {0}</string>
     <string name="help_voice_examples">"Beëinigje dizze oprop."&#10;"Nim in foto no."&#10;"Nim in foto as myn hiele gesicht yn it frame is."&#10;"Nim in skermôfbylding."&#10;"Fertel my as it skerm opljochtet."&#10;"Sykje op it web wêr't ik sa'n ding kin keapje."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Kies in model foar jo folgjende konversaasje en beslute as jo it yn 'e skiednis bewarje wolle.&amp;#10;&amp;#10;Gemini Live 1 tafoege, nije aksjes foar it feroarjen fan 'e modelfolchoarder en stipe foar it wikseljen fan modellen wylst it pauze is.&amp;#10;&amp;#10;Ferbettere Google sykjen en stimkommando's foar Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Kies in model foar jo folgjende konversaasje en beslute as jo it yn 'e skiednis bewarje wolle.&#10;&#10;Gemini Live 1 tafoege, nije aksjes foar it feroarjen fan 'e modelfolchoarder en stipe foar it wikseljen fan modellen wylst it pauze is.&#10;&#10;Ferbettere Google sykjen en stimkommando's foar Gemini.</string>
     <string name="call_message">Berjocht oan it model</string>
     <string name="call_message_send">Stjoere</string>
     <string name="call_message_error">It berjocht koe net ferstjoerd wurde.</string>

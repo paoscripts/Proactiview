@@ -194,7 +194,7 @@
 "openai_api_key" = "API-nøkkel";
 "welcome_start" = "La oss komme i gang";
 "call.options" = "Flere samtalekontroller";
-"release_notes" = "5.3.4 (12)\\n\\nVelg en modell for din neste samtale, og bestem om du vil lagre den i loggen.\\n\\nLagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.\\n\\nForbedret Google-søk og talekommandoer for Gemini.";
+"release_notes" = "5.3.4 (12)\n\nVelg en modell for din neste samtale, og bestem om du vil lagre den i loggen.\n\nLagt til Gemini Live 1, nye handlinger for å endre modellrekkefølgen og støtte for å bytte modell mens den er på pause.\n\nForbedret Google-søk og talekommandoer for Gemini.";
 "welcome.description" = "Snakk direkte med en assistent, og hør beskrivelser av det kameraet ser. Avhengig av modell kan du også høre om viktige endringer uten å spørre.";
 "call.toggle_microphone" = "Demp mikrofonen / Slå på mikrofonen";
 "call.toggle_camera" = "Slå på kameraet / Slå av kameraet";

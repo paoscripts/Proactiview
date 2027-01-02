@@ -194,7 +194,7 @@
 "openai_api_key" = "Caabi API";
 "welcome_start" = "Nanu tàmbali";
 "call.options" = "Yeneen doxalinu waxtaan";
-"release_notes" = "5.3.4 (12)\\n\\nTannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.\\n\\nYokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.\\n\\nSeetug Google bu gëna baax ak ndigalu baat ngir Gemini.";
+"release_notes" = "5.3.4 (12)\n\nTannal benn model ngir sa waxtaan bu ci topp nga xool ndax danga koy denc ci jaar-jaar bi am déet.\n\nYokk nañu ci Gemini Live 1, jëf yu bees ngir soppi doxalinu model bi ak jàppale ngir soppi model yi ci diir bi ñuy noppalu.\n\nSeetug Google bu gëna baax ak ndigalu baat ngir Gemini.";
 "welcome.description" = "Waxtaanal ci saa si ak ab jàppalekat te déglu li kamera bi di gis. Su jogee ci model bi, mën nga dégg coppite yu am solo te doo laaj.";
 "call.toggle_microphone" = "Tëjal mikro bi / Ubbiwaat mikro bi";
 "call.toggle_camera" = "Taalal kamera bi / Fatt kamera bi";

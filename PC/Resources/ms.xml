@@ -166,7 +166,7 @@
     <string name="whats_new">Apa yang baharu</string>
     <string name="whats_new_version">Apa yang baharu dalam {0}</string>
     <string name="help_voice_examples">“Tamatkan panggilan ini.”&#10;“Ambil gambar sekarang.”&#10;"Ambil gambar apabila seluruh wajah saya berada dalam bingkai."&#10;“Ambil tangkapan skrin.”&#10;"Beritahu saya apabila skrin menyala."&#10;"Cari di web untuk mengetahui tempat saya boleh membeli sesuatu seperti ini."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Pilih model untuk perbualan anda yang seterusnya dan tentukan sama ada untuk menyimpannya dalam sejarah.&amp;#10;&amp;#10;Gemini Live 1 ditambah, tindakan baharu untuk menukar susunan model dan sokongan untuk menukar model semasa dijeda.&amp;#10;&amp;#10;Carian Google dan arahan suara yang dipertingkatkan untuk Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Pilih model untuk perbualan anda yang seterusnya dan tentukan sama ada untuk menyimpannya dalam sejarah.&#10;&#10;Gemini Live 1 ditambah, tindakan baharu untuk menukar susunan model dan sokongan untuk menukar model semasa dijeda.&#10;&#10;Carian Google dan arahan suara yang dipertingkatkan untuk Gemini.</string>
     <string name="call_message">Mesej kepada model</string>
     <string name="call_message_send">Hantar</string>
     <string name="call_message_error">Mesej tidak dapat dihantar.</string>

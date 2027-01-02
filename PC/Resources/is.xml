@@ -166,7 +166,7 @@
     <string name="whats_new">Hvað er nýtt</string>
     <string name="whats_new_version">Hvað er nýtt í {0}</string>
     <string name="help_voice_examples">"Ljúktu þessu símtali."&#10;"Taktu mynd núna."&#10;"Taktu mynd þegar allt andlit mitt er í rammanum."&#10;"Taktu skjáskot."&#10;"Segðu mér þegar skjárinn kviknar."&#10;"Leitaðu á vefnum að því hvar ég get keypt eitthvað eins og þetta."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Veldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.&amp;#10;&amp;#10;Bætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.&amp;#10;&amp;#10;Bætt Google leit og raddskipanir fyrir Gemini.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Veldu líkan fyrir næsta samtal þitt og ákveðið hvort þú vilt vista það í sögunni.&#10;&#10;Bætti við Gemini Live 1, nýjum aðgerðum til að breyta röð líkana og stuðningur við að skipta um gerðir í hléi.&#10;&#10;Bætt Google leit og raddskipanir fyrir Gemini.</string>
     <string name="call_message">Skilaboð til fyrirsætunnar</string>
     <string name="call_message_send">Senda</string>
     <string name="call_message_error">Ekki tókst að senda skilaboðin.</string>

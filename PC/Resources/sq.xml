@@ -166,7 +166,7 @@
     <string name="whats_new">Çfarë ka të re</string>
     <string name="whats_new_version">Çfarë ka të re në {0}</string>
     <string name="help_voice_examples">"Përfundoni këtë telefonatë."&#10;"Bëni një foto tani."&#10;"Bëni një foto kur e gjithë fytyra ime është në kornizë."&#10;"Bëni një pamje nga ekrani."&#10;"Më thuaj kur të ndizet ekrani."&#10;"Kërko në ueb se ku mund të blej diçka të tillë."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Zgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.&amp;#10;&amp;#10;U shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.&amp;#10;&amp;#10;Kërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Zgjidhni një model për bisedën tuaj të ardhshme dhe vendosni nëse do ta ruani atë në histori.&#10;&#10;U shtua Gemini Live 1, veprime të reja për ndryshimin e renditjes së modelit dhe mbështetje për ndërrimin e modeleve në pauzë.&#10;&#10;Kërkimi i përmirësuar në Google dhe komandat zanore për Binjakët.</string>
     <string name="call_message">Mesazh modeles</string>
     <string name="call_message_send">Dërgo</string>
     <string name="call_message_error">Mesazhi nuk mund të dërgohej.</string>

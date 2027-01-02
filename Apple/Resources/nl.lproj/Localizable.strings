@@ -194,7 +194,7 @@
 "openai_api_key" = "API-sleutel";
 "welcome_start" = "Aan de slag";
 "call.options" = "Meer gespreksbediening";
-"release_notes" = "5.3.4 (12)\\n\\nKies een model voor uw volgende gesprek en beslis of u het in de geschiedenis wilt opslaan.\\n\\nGemini Live 1 toegevoegd, nieuwe acties voor het wijzigen van de modelvolgorde en ondersteuning voor het wisselen van model terwijl het gepauzeerd is.\\n\\nVerbeterde Google-zoekopdrachten en spraakopdrachten voor Gemini.";
+"release_notes" = "5.3.4 (12)\n\nKies een model voor uw volgende gesprek en beslis of u het in de geschiedenis wilt opslaan.\n\nGemini Live 1 toegevoegd, nieuwe acties voor het wijzigen van de modelvolgorde en ondersteuning voor het wisselen van model terwijl het gepauzeerd is.\n\nVerbeterde Google-zoekopdrachten en spraakopdrachten voor Gemini.";
 "welcome.description" = "Praat live met een assistent en hoor beschrijvingen van wat de camera ziet. Afhankelijk van het model kunt u ook zonder vragen over belangrijke wijzigingen horen.";
 "call.toggle_microphone" = "Microfoon dempen / Microfoon weer inschakelen";
 "call.toggle_camera" = "Zet de camera aan / Schakel de camera uit";

@@ -166,7 +166,7 @@
     <string name="whats_new">Ne var ne yok</string>
     <string name="whats_new_version">{0}'deki yenilikler</string>
     <string name="help_voice_examples">“Bu görüşmeyi bitir.”&#10;“Şimdi bir fotoğraf çek.”&#10;“Yüzümün tamamı kadraja girince fotoğraf çek.”&#10;“Ekran görüntüsü al.”&#10;“Ekran aydınlanınca bana haber ver.”&#10;“Buna benzer bir şeyi nereden alabileceğimi internette ara.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Bir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.&amp;#10;&amp;#10;Gemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.&amp;#10;&amp;#10;Gemini için geliştirilmiş Google arama ve sesli komutlar.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Bir sonraki görüşmeniz için bir model seçin ve onu geçmişe kaydedip kaydetmeyeceğinize karar verin.&#10;&#10;Gemini Live 1, model sırasını değiştirmeye yönelik yeni eylemler ve duraklatıldığında model değiştirme desteği eklendi.&#10;&#10;Gemini için geliştirilmiş Google arama ve sesli komutlar.</string>
     <string name="call_message">Modele mesaj</string>
     <string name="call_message_send">Göndermek</string>
     <string name="call_message_error">Mesaj gönderilemedi.</string>

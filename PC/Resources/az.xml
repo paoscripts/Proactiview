@@ -166,7 +166,7 @@
     <string name="whats_new">Yeni nə var</string>
     <string name="whats_new_version">{0}-də yeniliklər</string>
     <string name="help_voice_examples">"Bu zəngi bitir."&#10;"İndi şəkil çəkdirin."&#10;“Üzümün hər yeri kadrda görünəndə şəkil çək.”&#10;"Skrinşot çəkin."&#10;"Ekran işıqlananda mənə deyin."&#10;"Belə bir şey ala biləcəyim yer üçün internetdə axtarın."</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Növbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.&amp;#10;&amp;#10;Əlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.&amp;#10;&amp;#10;Əkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Növbəti söhbətiniz üçün model seçin və onu tarixdə saxlayıb-saxlamamağınıza qərar verin.&#10;&#10;Əlavə edilmiş Gemini Live 1, model sırasını dəyişdirmək üçün yeni tədbirlər və fasilə zamanı modelləri dəyişdirmək üçün dəstək.&#10;&#10;Əkizlər üçün təkmilləşdirilmiş Google axtarış və səs əmrləri.</string>
     <string name="call_message">Modelə mesaj</string>
     <string name="call_message_send">Göndər</string>
     <string name="call_message_error">Mesaj göndərilə bilmədi.</string>

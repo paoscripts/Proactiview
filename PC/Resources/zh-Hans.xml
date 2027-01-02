@@ -164,7 +164,7 @@
     <string name="whats_new">更新内容</string>
     <string name="whats_new_version">{0} 版更新内容</string>
     <string name="help_voice_examples">“结束这次通话。”&#10;“现在拍张照片。”&#10;“等我的整张脸都在画面里时拍照。”&#10;“截屏。”&#10;“屏幕亮起来时告诉我。”&#10;“在网上查一下哪里可以买到这样的东西。”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。&amp;#10;&amp;#10;添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。&amp;#10;&amp;#10;改进了 Gemini 的 Google 搜索和语音命令。</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;为您的下一次对话选择一个模型，并决定是否将其保存在历史记录中。&#10;&#10;添加了 Gemini Live 1、更改模型顺序的新操作以及暂停时切换模型的支持。&#10;&#10;改进了 Gemini 的 Google 搜索和语音命令。</string>
     <string name="call_message">给模特留言</string>
     <string name="call_message_send">发送</string>
     <string name="call_message_error">无法发送消息。</string>

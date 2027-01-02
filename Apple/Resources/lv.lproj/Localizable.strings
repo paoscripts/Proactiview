@@ -194,7 +194,7 @@
 "openai_api_key" = "API atslēga";
 "welcome_start" = "Sāksim";
 "call.options" = "Vairāk sarunu vadīklu";
-"release_notes" = "5.3.4 (12)\\n\\nIzvēlieties modeli savai nākamajai sarunai un izlemiet, vai saglabāt to vēsturē.\\n\\nPievienots Gemini Live 1, jaunas darbības modeļu secības mainīšanai un atbalsts modeļu pārslēgšanai pauzes laikā.\\n\\nUzlabota Google meklēšana un balss komandas Gemini.";
+"release_notes" = "5.3.4 (12)\n\nIzvēlieties modeli savai nākamajai sarunai un izlemiet, vai saglabāt to vēsturē.\n\nPievienots Gemini Live 1, jaunas darbības modeļu secības mainīšanai un atbalsts modeļu pārslēgšanai pauzes laikā.\n\nUzlabota Google meklēšana un balss komandas Gemini.";
 "welcome.description" = "Runā tiešraidē ar asistentu un klausies aprakstus par to, ko redz kamera. Atkarībā no modeļa par svarīgām izmaiņām varat dzirdēt arī bez prasīšanas.";
 "call.toggle_microphone" = "Izslēgt mikrofonu / Ieslēgt mikrofona skaņu";
 "call.toggle_camera" = "Ieslēdziet kameru / Izslēdziet kameru";

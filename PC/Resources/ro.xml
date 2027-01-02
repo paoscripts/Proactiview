@@ -166,7 +166,7 @@
     <string name="whats_new">Ce este nou</string>
     <string name="whats_new_version">Ce este nou în {0}</string>
     <string name="help_voice_examples">„Încheie apelul.”&#10;„Fă o fotografie acum.”&#10;„Fă o fotografie când toată fața mea este în cadru.”&#10;„Fă o captură de ecran.”&#10;„Spune-mi când se aprinde ecranul.”&#10;„Caută pe internet unde pot cumpăra ceva asemănător.”</string>
-    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;Alegeți un model pentru următoarea conversație și decideți dacă îl salvați în istoric.&amp;#10;&amp;#10;S-au adăugat Gemini Live 1, noi acțiuni pentru modificarea ordinii modelului și suport pentru schimbarea modelelor în pauză.&amp;#10;&amp;#10;Căutare Google și comenzi vocale îmbunătățite pentru Gemeni.</string>
+    <string name="release_notes">5.3.4 (12)&#10;&#10;Alegeți un model pentru următoarea conversație și decideți dacă îl salvați în istoric.&#10;&#10;S-au adăugat Gemini Live 1, noi acțiuni pentru modificarea ordinii modelului și suport pentru schimbarea modelelor în pauză.&#10;&#10;Căutare Google și comenzi vocale îmbunătățite pentru Gemeni.</string>
     <string name="call_message">Mesaj pentru model</string>
     <string name="call_message_send">Trimite</string>
     <string name="call_message_error">Mesajul nu a putut fi trimis.</string>

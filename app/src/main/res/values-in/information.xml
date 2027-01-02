@@ -11,7 +11,7 @@
     <string name="help_voice">Perintah suara saat panggilan</string>
     <string name="help_voice_examples">“Akhiri panggilan ini.”\n“Ambil foto sekarang.”\n“Ambil foto saat seluruh wajah saya terlihat.”\n“Ambil tangkapan layar.”\n“Beri tahu saya saat layar menyala.”\n“Cari di internet tempat membeli barang seperti ini.”</string>
     <string name="help_voice_light">“Nyalakan senter.”\n“Matikan senter.”</string>
-    <string name="release_notes">5.3.4 (12)\\n\\nPilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.\\n\\nMenambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.\\n\\nPeningkatan pencarian Google dan perintah suara untuk Gemini.</string>
+    <string name="release_notes">5.3.4 (12)\n\nPilih model untuk percakapan Anda berikutnya dan putuskan apakah akan menyimpannya dalam riwayat.\n\nMenambahkan Gemini Live 1, tindakan baru untuk mengubah urutan model dan dukungan untuk berpindah model saat dijeda.\n\nPeningkatan pencarian Google dan perintah suara untuk Gemini.</string>
     <string name="call_message_open">Tulis pesan</string>
     <string name="call_message">Pesan untuk model</string>
     <string name="call_message_send">Kirim</string>

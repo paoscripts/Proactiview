@@ -215,7 +215,7 @@
 "openai_api_key" = "API key";
 "welcome_start" = "Get started";
 "call.options" = "More conversation controls";
-"release_notes" = "5.3.4 (12)\\n\\nChoose a model for your next conversation and decide whether to save it in history.\\n\\nAdded Gemini Live 1, new actions for changing the model order and support for switching models while paused.\\n\\nImproved Google search and voice commands for Gemini.";
+"release_notes" = "5.3.4 (12)\n\nChoose a model for your next conversation and decide whether to save it in history.\n\nAdded Gemini Live 1, new actions for changing the model order and support for switching models while paused.\n\nImproved Google search and voice commands for Gemini.";
 "welcome.description" = "Talk live with an assistant and hear descriptions of what the camera sees. The assistant can describe important changes in the image even before you ask.";
 "call.toggle_microphone" = "Toggle microphone";
 "call.toggle_camera" = "Toggle camera";
