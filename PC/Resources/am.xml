@@ -166,7 +166,7 @@
     <string name="whats_new">ምን አዲስ ነገር አለ</string>
     <string name="whats_new_version">በ{0} ውስጥ ምን አዲስ ነገር አለ?</string>
     <string name="help_voice_examples">"ይህን ጥሪ ጨርስ።"&#10;"አሁን ፎቶ አንሳ"&#10;"ፊቴ በሙሉ ፍሬም ውስጥ ሲሆን ፎቶ አንሳ።"&#10;"ቅጽበታዊ ገጽ እይታ ያንሱ።"&#10;"ስክሪኑ ሲበራ ንገረኝ"&#10;"እንዲህ ያለ ነገር የት እንደምገዛ ድሩን ፈልግ።"</string>
-    <string name="release_notes">5.3.4 (11)&#10;&#10;በApple መሣሪያዎች ላይ የሞዴሎች ቅደም ተከተልና የፍለጋ ቅንብሮች ይቀመጣሉ። ታሪክ ማንበብ ካልተቻለ እንዳይተካ ይጠበቃል። የማስገቢያና የማውጫ ስሞች ከAndroid ጋር አንድ ናቸው።&#10;&#10;TalkBack, VoiceOver · የማያ ገጽ አንባቢዎች የAPI ቁልፍ ከገባ በኋላም የመስኩን ስም ያነባሉ።&#10;&#10;Android, iPhone, iPad · በሁሉም ደረጃዎች የመነቅነቅ ስሜታዊነት ቀንሷል።&#10;&#10;Android · ከዝማኔ በኋላ የOpenAI ፍለጋ ቅንብር አይቀየርም።&#10;&#10;5.3.4 (10)&#10;&#10;Android, iOS, macOS · ተጨማሪ የውይይት መቆጣጠሪያዎች&#10;TalkBack, VoiceOver · የቀጥታ ግልባጭ አሳይ / የቀጥታ ግልባጭ ደብቅ&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · የGoogle ፍለጋ ተሻሽሏል።&#10;Android, iOS · የረዳት ድምጽ → በውይይት ጊዜ የእጅ ምልክትን ያናውጡ → ውይይቱን ቀጥል&#10;&#10;Android, iOS · የMeta መነጽር ግንኙነት ቅንብር → የመነጽር ካሜራ መዳረሻ ተፈቅዷል።&#10;VoiceOver · መነጽሮች ይገኛሉ → ሬይ-ባን መነጽር ካሜራ&#10;&#10;5.3.4 (9)&#10;&#10;Android, iOS · በማንኛውም ትር ላይ ውይይቱን ለመቀጠል ወይም ለአፍታ ለማቆም ስልኩን ያንቀጥቅጡ።&#10;TalkBack, VoiceOver · ውይይቱን ቀጥል / ውይይቱን ለአፍታ አቁም&#10;&#10;Gemini 4 Live, Gemini Live Duplex 1 · የGoogle ፍለጋ ተሻሽሏል።&#10;Android · Duplex ሲናገር ማቋረጥ ቀላል ሆኗል።&#10;&#10;Android, iOS · የMeta መነጽር ግንኙነት ቅንብር&#10;&#10;Android, iOS, macOS · በውይይት ጊዜ ትሮችን አሳይ&#10;ወደ ሌላ ትር ሲቀይሩ ውይይቱ በራስ ሰር ለጊዜው ይቆማል። ወደ መነሻ ገጹ ሲመለሱ ይቀጥላል።&#10;&#10;Android · ስልኩን ሲያንቀጥቅጡ TalkBack መልሱን አያቋርጥም።&#10;&#10;iPhone, iPad · አቋራጮች እና መግብር&#10;ሦስት የProactiview አቋራጮች ዝግጁ ናቸው። ለመጀመር «ውይይት ጀምር» ይምረጡ። 1 እና 2 በውይይት ጊዜ ይሠራሉ። ተግባራቸውን በProactiview ቅንብሮች ይቀይሩ።&#10;&#10;Gemini Live Duplex አሁን የተነገሩ ትዕዛዞችን የበለጠ በአስተማማኝ ሁኔታ ያስተናግዳል። «ውይይቱን ጨርስ» ወይም «ፎቶ አንሳ» ለማለት ይሞክሩ። በአንድሮይድ እና በ iOS ላይ “የባትሪ መብራቱን ያብሩ” ወይም “የባትሪ መብራቱን ያጥፉ” ማለት ይችላሉ።&#10;&#10;በ iPhone ላይ፣ Gemini Live Duplex የኦዲዮ መዘግየትን ለመቀነስ አሁን WebRTCን ይጠቀማል። በ iOS እና አንድሮይድ ላይ የ Ray-Ban Meta መነጽሮችን በቅንብሮች ውስጥ ማገናኘት እና በጥሪ ጊዜ ካሜራቸውን መጠቀም ይችላሉ። መዳረሻ ለሜታ ቤታ ግብዣ ያስፈልገዋል። WebRTC ለ Gemini Live Duplex ን ስለተገበረ እና በ iOS ላይ ለ Ray-Ban Meta መነጽሮች ድጋፍ ላደረጉት Guliwer777 እናመሰግናለን።&#10;&#10;ውይይትን በታሪክ ውስጥ ሳያስቀምጡ መጀመር ይችላሉ። የአሁኑ ሞዴል ስም መጀመሪያ ይታያል። በስልክ ላይ ካሜራዎችን በአንድ አዝራር ይቀይሩ።&#10;&#10;ችግርን በኢሜይል ያሳውቁ። መዝገቦቹን እና ቅንብሮቹን ሳያካትቱ መላክ ይችላሉ። መዝገቦቹ በመሣሪያው ላይ እስከ 24 ሰዓት እና 1 MB ይቆያሉ።&#10;&#10;Android ለታሪክ የተለየ ትር አለው። Windows የተመሳሳዩን ስሪት አዲስ ግንባታ ያገኛል።&#10;&#10;የመተግበሪያውን ስሪትና ፈጣሪዎች በእገዛ እና እውቂያ ክፍል ውስጥ ያገኛሉ።</string>
+    <string name="release_notes">5.3.4 (12)&amp;#10;&amp;#10;ለቀጣይ ንግግርህ ሞዴል ምረጥ እና በታሪክ ውስጥ ማስቀመጥ አለመቻልህን ወስን።&amp;#10;&amp;#10;Gemini Live 1 ታክሏል፣ የሞዴል ትዕዛዙን ለመለወጥ አዳዲስ እርምጃዎች እና ሞዴሎችን ለመቀያየር ባለበት ቆመ።&amp;#10;&amp;#10;ለጌሚኒ የተሻሻለ የጉግል ፍለጋ እና የድምጽ ትዕዛዞች።</string>
     <string name="call_message">ለአምሳያው መልእክት</string>
     <string name="call_message_send">ላክ</string>
     <string name="call_message_error">መልእክቱ መላክ አልተቻለም።</string>
@@ -206,4 +206,9 @@
     <string name="switch_to_back">ወደ ኋላ ካሜራ ይቀይሩ</string>
     <string name="tips">የአጠቃቀም ምክሮች</string>
     <string name="duplex_shared">የGemini 4 Live ቅንብሮችን ተጠቀም</string>
+    <string name="choose_model">ከመረጡት ሞዴል ጋር ይነጋገሩ</string>
+    <string name="save_this_history">ይህንን ውይይት በታሪክ ውስጥ ያስቀምጡ</string>
+    <string name="save_history">በታሪክ ውስጥ ንግግሮችን አስቀምጥ</string>
+    <string name="end_without_history">ሳታስቀምጥ ውይይቱን ጨርስ</string>
+    <string name="end_with_history">ይህን ውይይት ጨርሰው በታሪክ ውስጥ አስቀምጠው</string>
 </resources>

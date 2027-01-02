@@ -218,4 +218,10 @@
     <string name="call_pause">توقف موقت گفتگو</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s، %2$s</string>
+    <string name="choose_model">با مدل دلخواه خود صحبت کنید</string>
+    <string name="save_this_history">این مکالمه را در تاریخ ذخیره کنید</string>
+    <string name="save_history">مکالمات را در تاریخ ذخیره کنید</string>
+    <string name="using_glasses">با استفاده از دوربین Ray-Ban Meta</string>
+    <string name="end_without_history">مکالمه را بدون ذخیره کردن پایان دهید</string>
+    <string name="end_with_history">این مکالمه را تمام کنید و در تاریخ ذخیره کنید</string>
 </resources>

@@ -1,5 +1,1 @@
-If you turned off OpenAI web search, updating from an older version now keeps it off. Check the setting after reopening the app.
-
-We reduced shake sensitivity at every level. Do everyday movements cause fewer accidental pauses? Shake your phone deliberately, wait two seconds, then shake again to test pausing and resuming.
-
-Does TalkBack announce the name of each filled API key field just once? Please keep your keys private.
+Choose a model for your next conversation and decide whether to save it in history. Added Gemini Live 1, new actions for changing the model order and support for switching models while paused. Improved Google search and voice commands for Gemini.

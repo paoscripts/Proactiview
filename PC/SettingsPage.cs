@@ -26,15 +26,16 @@ internal sealed partial class MainWindow
     {
         "openai" => OpenAiLiveProtocol.Name,
         "duplex" => DuplexLive.Name,
+        "live" => "Gemini Live 1",
         _ => "Gemini 4 Live"
     };
 
-    private TextBox AddDuplexKey(StackPanel panel)
+    private TextBox AddGeminiKey(StackPanel panel, string provider)
     {
         var key = KeyEditor();
-        key.Text = OpenAiCredential.Read(settings.ProtectedDuplexKey);
-        AutomationProperties.SetName(key, strings["key_field"] + " (Gemini Live Duplex 1)");
-        panel.Children.Add(FieldLabel(strings["key_field"] + " (Gemini Live Duplex 1)", key));
+        key.Text = OpenAiCredential.Read(provider == "live" ? settings.ProtectedLiveKey : settings.ProtectedDuplexKey);
+        AutomationProperties.SetName(key, strings["key_field"] + " (" + ModelName(provider) + ")");
+        panel.Children.Add(FieldLabel(strings["key_field"] + " (" + ModelName(provider) + ")", key));
         panel.Children.Add(key);
         var get = Button("get_api_key", () => OpenUrl("https://aistudio.google.com/apikey"));
         panel.Children.Add(get);
@@ -72,7 +73,7 @@ internal sealed partial class MainWindow
         return editor;
     }
 
-    private bool SaveCredentials(Settings draft, string openAiKey, string originalOpenAiKey, string duplexKey)
+    private bool SaveCredentials(Settings draft, string openAiKey, string originalOpenAiKey, string duplexKey, string liveKey)
     {
         try
         {
@@ -80,6 +81,8 @@ internal sealed partial class MainWindow
                 draft = draft with { ProtectedOpenAiKey = OpenAiCredential.Protect(openAiKey) };
             if (duplexKey != OpenAiCredential.Read(settings.ProtectedDuplexKey))
                 draft = draft with { ProtectedDuplexKey = OpenAiCredential.Protect(duplexKey) };
+            if (liveKey != OpenAiCredential.Read(settings.ProtectedLiveKey))
+                draft = draft with { ProtectedLiveKey = OpenAiCredential.Protect(liveKey) };
             return SaveSettings(draft);
         }
         catch (System.Security.Cryptography.CryptographicException)
@@ -125,9 +128,24 @@ internal sealed partial class MainWindow
         {
             if (Keyboard.Modifiers != ModifierKeys.Shift || args.Key is not (Key.Up or Key.Down)) return;
             args.Handled = true;
-            if (orderList.SelectedItem is not Choice selected) return;
+            if (orderList.SelectedItem is Choice selected) Move(selected, args.Key == Key.Up ? -1 : 1);
+        };
+        orderList.ItemContainerGenerator.StatusChanged += (_, _) =>
+        {
+            foreach (var choice in models)
+            {
+                if (orderList.ItemContainerGenerator.ContainerFromItem(choice) is not ListBoxItem row) continue;
+                var menu = new ContextMenu { FlowDirection = page.FlowDirection };
+                if (models.IndexOf(choice) > 0) menu.Items.Add(MenuItem("move_up", () => Move(choice, -1)));
+                if (models.IndexOf(choice) + 1 < models.Count) menu.Items.Add(MenuItem("move_down", () => Move(choice, 1)));
+                row.ContextMenu = menu;
+            }
+        };
+
+        void Move(Choice selected, int delta)
+        {
             var index = models.IndexOf(selected);
-            var next = index + (args.Key == Key.Up ? -1 : 1);
+            var next = index + delta;
             if (index < 0 || next < 0 || next >= models.Count) return;
             models.Move(index, next);
             orderList.SelectedItem = selected;
@@ -136,7 +154,7 @@ internal sealed partial class MainWindow
             orderList.UpdateLayout();
             if (orderList.ItemContainerGenerator.ContainerFromItem(selected) is ListBoxItem item)
                 item.Focus();
-        };
+        }
         panel.Children.Add(orderList);
         return info;
     }
@@ -151,6 +169,7 @@ internal sealed partial class MainWindow
         var info = AddModelOrder(modelContent, out var order);
         var openAi = settings.UsesOpenAi;
         var duplex = settings.UsesDuplex;
+        var live = settings.UsesLive;
         var originalOpenAiKey = OpenAiCredential.Read(settings.ProtectedOpenAiKey);
         var providerTabs = new TabControl { Margin = new Thickness(0, 8, 0, 12) };
         AutomationProperties.SetName(providerTabs, strings["live_model"]);
@@ -160,19 +179,38 @@ internal sealed partial class MainWindow
         var openAiTab = new TabItem { Header = OpenAiLiveProtocol.Name, Content = openAiPanel };
         providerTabs.Items.Add(geminiTab);
         providerTabs.Items.Add(openAiTab);
+        var livePanel = Column();
+        var liveTab = new TabItem { Header = ModelName("live"), Content = livePanel };
+        providerTabs.Items.Add(liveTab);
         var duplexPanel = Column();
         var duplexTab = new TabItem { Header = DuplexLive.Name, Content = duplexPanel };
         providerTabs.Items.Add(duplexTab);
-        providerTabs.SelectedIndex = duplex ? 2 : openAi ? 1 : 0;
+        providerTabs.SelectedItem = live ? liveTab : duplex ? duplexTab : openAi ? openAiTab : geminiTab;
         modelContent.Children.Add(providerTabs);
         var geminiEditor = AddProviderKey(geminiPanel, false, settings.ApiKey);
         var openAiEditor = AddProviderKey(openAiPanel, true, originalOpenAiKey);
+        var promptStrings = strings;
+        var liveShared = SettingsCheckBox(livePanel, "duplex_shared", settings.LiveUseGemini);
+        var liveCustom = Column();
+        livePanel.Children.Add(liveCustom);
+        var liveEditor = AddGeminiKey(liveCustom, "live");
+        var originalLive = NormalizeKey(liveEditor.Text);
+        var liveVoice = settings.LiveVoice ?? "";
+        Button liveVoiceButton = null!;
+        liveVoiceButton = Button("voice_heading", () => ShowVoiceList(
+            NormalizeKey(liveEditor.Text), promptStrings, liveVoice, false, choice =>
+            {
+                liveVoice = choice.Value;
+                SetButtonText(liveVoiceButton, strings.Format("voice_button", choice.Label));
+            }));
+        liveCustom.Children.Add(liveVoiceButton);
+        var liveSearch = SettingsCheckBox(liveCustom, "allow_google_search", settings.AllowLiveSearch);
+        var livePrompt = settings.LiveSystemInstruction ?? strings["assistant_instruction"];
         var shared = SettingsCheckBox(duplexPanel, "duplex_shared", settings.DuplexUseGemini);
         var custom = Column();
         duplexPanel.Children.Add(custom);
-        var duplexEditor = AddDuplexKey(custom);
+        var duplexEditor = AddGeminiKey(custom, "duplex");
         var originalDuplex = NormalizeKey(duplexEditor.Text);
-        var promptStrings = strings;
         var duplexVoice = settings.DuplexVoice ?? "";
         Button duplexVoiceButton = null!;
         duplexVoiceButton = Button("voice_heading", () => ShowVoiceList(
@@ -184,7 +222,7 @@ internal sealed partial class MainWindow
         custom.Children.Add(duplexVoiceButton);
         var duplexSearch = SettingsCheckBox(custom, "allow_google_search", settings.AllowDuplexSearch);
         var duplexPrompt = settings.DuplexSystemInstruction ?? strings["assistant_instruction"];
-        TextBox SelectedKeyEditor() => duplex ? duplexEditor : openAi ? openAiEditor : geminiEditor;
+        TextBox SelectedKeyEditor() => live ? liveEditor : duplex ? duplexEditor : openAi ? openAiEditor : geminiEditor;
         string OpenAiKey() => NormalizeKey(openAiEditor.Text);
         var geminiVoice = settings.Voice;
         var openAiVoice = settings.OpenAiVoice ?? "";
@@ -241,6 +279,7 @@ internal sealed partial class MainWindow
             ReadPrompt();
         };
 
+        var saveHistory = SettingsCheckBox(content, "save_history", settings.SaveHistory);
         var echo = new CheckBox
         {
             Content = strings["echo_protection"], IsChecked = settings.EchoProtection,
@@ -252,6 +291,11 @@ internal sealed partial class MainWindow
         {
             Text = strings["echo_protection_info"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 10)
         });
+        liveShared.Click += (_, _) => {
+            if (liveShared.IsChecked == true) CapturePrompt();
+            ReadPrompt();
+            ShowProvider();
+        };
         shared.Click += (_, _) => {
             if (shared.IsChecked == true) CapturePrompt();
             ReadPrompt();
@@ -263,6 +307,7 @@ internal sealed partial class MainWindow
             if (args.OriginalSource != providerTabs) return;
             CapturePrompt();
             duplex = ReferenceEquals(providerTabs.SelectedItem, duplexTab);
+            live = ReferenceEquals(providerTabs.SelectedItem, liveTab);
             openAi = ReferenceEquals(providerTabs.SelectedItem, openAiTab);
             ReadPrompt();
             ShowProvider();
@@ -370,7 +415,7 @@ internal sealed partial class MainWindow
             prompt.FlowDirection = promptStrings.Culture.TextInfo.IsRightToLeft
                 ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             prompt.Language = System.Windows.Markup.XmlLanguage.GetLanguage(promptStrings.Language);
-            prompt.Text = duplex ? duplexPrompt : openAi
+            prompt.Text = live ? livePrompt : duplex ? duplexPrompt : openAi
                 ? openAiInstruction
                 : prompts.GetValueOrDefault(promptStrings.Language) ?? promptStrings["assistant_instruction"];
             UpdateReset();
@@ -382,6 +427,11 @@ internal sealed partial class MainWindow
         void CapturePrompt()
         {
             var value = prompt.Text.Trim();
+            if (live)
+            {
+                livePrompt = value.Length == 0 ? promptStrings["assistant_instruction"] : value;
+                return;
+            }
             if (duplex)
             {
                 duplexPrompt = value.Length == 0 ? promptStrings["assistant_instruction"] : value;
@@ -406,6 +456,9 @@ internal sealed partial class MainWindow
             {
                 ApiKey = geminiKey, Voice = geminiVoice,
                 WindowsLiveProvider = order[0].Value, ModelOrder = order.Select(item => item.Value).ToArray(),
+                LiveVoice = liveVoice, LiveUseGemini = liveShared.IsChecked == true, AllowLiveSearch = liveSearch.IsChecked == true,
+                LiveSystemInstruction = livePrompt.Trim() == promptStrings["assistant_instruction"].Trim() ? null : livePrompt.Trim(),
+                SaveHistory = saveHistory.IsChecked == true,
                 DuplexVoice = duplexVoice, DuplexUseGemini = shared.IsChecked == true, AllowDuplexSearch = duplexSearch.IsChecked == true,
                 DuplexSystemInstruction = duplexPrompt.Trim() == promptStrings["assistant_instruction"].Trim() ? null : duplexPrompt.Trim(),
                 OpenAiVoice = openAiVoice.Length == 0 ? null : openAiVoice,
@@ -416,7 +469,7 @@ internal sealed partial class MainWindow
                 AllowOpenAiSearch = openAiSearch.IsChecked == true,
                 Prompts = new(prompts), CallShortcuts = callShortcuts(), CaptureFolder = captureFolder,
                 FriendlyCaptureNames = friendlyNames.IsChecked == true, CaptureNameDateTime = dateInName.IsChecked == true,
-                WelcomeCompleted = settings.WelcomeCompleted || geminiKey.Length != 0 || OpenAiKey().Length != 0 || NormalizeKey(duplexEditor.Text).Length != 0
+                WelcomeCompleted = settings.WelcomeCompleted || geminiKey.Length != 0 || OpenAiKey().Length != 0 || NormalizeKey(duplexEditor.Text).Length != 0 || NormalizeKey(liveEditor.Text).Length != 0
             };
         }
 
@@ -424,6 +477,9 @@ internal sealed partial class MainWindow
         {
             var oldShortcuts = saved.CallShortcuts ?? CallShortcuts.Defaults;
             return draft.ApiKey != saved.ApiKey || draft.Voice != saved.Voice || draft.Language != saved.Language
+                || draft.SaveHistory != saved.SaveHistory || draft.LiveUseGemini != saved.LiveUseGemini
+                || draft.LiveVoice != saved.LiveVoice || draft.LiveSystemInstruction != saved.LiveSystemInstruction || draft.AllowLiveSearch != saved.AllowLiveSearch
+                || NormalizeKey(liveEditor.Text) != originalLive
                 || !draft.Order.SequenceEqual(saved.Order) || draft.DuplexUseGemini != saved.DuplexUseGemini
                 || draft.DuplexVoice != saved.DuplexVoice || draft.DuplexSystemInstruction != saved.DuplexSystemInstruction || draft.AllowDuplexSearch != saved.AllowDuplexSearch
                 || NormalizeKey(duplexEditor.Text) != originalDuplex || draft.OpenAiVoice != saved.OpenAiVoice
@@ -447,6 +503,13 @@ internal sealed partial class MainWindow
                 (invalidOpenAi ? openAiEditor : geminiEditor).Focus();
                 return false;
             }
+            var liveKey = NormalizeKey(liveEditor.Text);
+            if (!IsKeyFormat(liveKey))
+            {
+                SetStatus(strings["key_invalid"]);
+                providerTabs.SelectedItem = liveTab;
+                return false;
+            }
             var duplexKey = NormalizeKey(duplexEditor.Text);
             if (!IsKeyFormat(duplexKey))
             {
@@ -460,7 +523,7 @@ internal sealed partial class MainWindow
                 return false;
             }
             var languageChanged = settings.Language != draft.Language;
-            if (!SaveCredentials(draft, openAiKey, originalOpenAiKey, duplexKey)) return false;
+            if (!SaveCredentials(draft, openAiKey, originalOpenAiKey, duplexKey, liveKey)) return false;
             if (languageChanged) strings = new Strings(settings.Language);
             return true;
         }
@@ -495,16 +558,19 @@ internal sealed partial class MainWindow
 
         void ShowProvider()
         {
+            liveCustom.Visibility = liveShared.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
             custom.Visibility = shared.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
-            var showPrompt = !duplex || shared.IsChecked != true;
+            var showPrompt = (!duplex || shared.IsChecked != true) && (!live || liveShared.IsChecked != true);
             prompt.Visibility = resetPrompt.Visibility = showPrompt ? Visibility.Visible : Visibility.Collapsed;
             promptLabel.Visibility = prompt.Visibility;
             if (showPrompt) UpdateReset();
+            SetButtonText(liveVoiceButton, strings.Format("voice_button", VoiceLabel(liveVoice)));
             SetButtonText(duplexVoiceButton, strings.Format("voice_button", VoiceLabel(duplexVoice)));
             SetButtonText(geminiVoiceButton, strings.Format("voice_button", VoiceLabel(geminiVoice)));
             SetButtonText(openAiVoiceButton, strings.Format("voice_button",
                 OpenAiLiveProtocol.VoiceLabel(OpenAiLiveProtocol.Voice(openAiVoice))));
-            AutomationProperties.SetName(prompt, duplex ? strings["system_prompt"] + " · " + DuplexLive.Name
+            AutomationProperties.SetName(prompt, live ? strings["system_prompt"] + " · " + ModelName("live")
+                : duplex ? strings["system_prompt"] + " · " + DuplexLive.Name
                 : strings.ForProvider("system_prompt", openAi));
         }
 

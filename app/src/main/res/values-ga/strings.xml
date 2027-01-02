@@ -218,4 +218,10 @@
     <string name="call_pause">Cuir an comhrá ar sos</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Labhair le múnla de do rogha</string>
+    <string name="save_this_history">Sábháil an comhrá seo sa stair</string>
+    <string name="save_history">Sábháil comhráite sa stair</string>
+    <string name="using_glasses">ag baint úsáide as ceamara Ray-Ban Meta</string>
+    <string name="end_without_history">Cuir deireadh leis an gcomhrá gan sábháil</string>
+    <string name="end_with_history">Críochnaigh agus sábháil an comhrá seo sa stair</string>
 </resources>

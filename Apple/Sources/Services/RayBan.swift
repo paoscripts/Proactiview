@@ -128,6 +128,10 @@ struct GlassesControls {
         if status != next { status = next }
     }
 
+    var cameraAvailable: Bool {
+        enabled && registered && selector?.activeDevice != nil && cameraGranted == true
+    }
+
     func checkCamera() async {
         guard registered, !busy else { return }
         #if DEBUG && targetEnvironment(simulator)

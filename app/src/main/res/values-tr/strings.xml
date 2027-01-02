@@ -218,4 +218,10 @@
     <string name="call_pause">Konuşmayı duraklat</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Seçtiğiniz bir modelle konuşun</string>
+    <string name="save_this_history">Bu görüşmeyi geçmişe kaydet</string>
+    <string name="save_history">Konuşmaları tarihe kaydet</string>
+    <string name="using_glasses">Ray-Ban Meta kamerayı kullanma</string>
+    <string name="end_without_history">Konuşmayı kaydetmeden sonlandır</string>
+    <string name="end_with_history">Bu görüşmeyi sonlandırın ve geçmişe kaydedin</string>
 </resources>

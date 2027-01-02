@@ -218,4 +218,10 @@
     <string name="call_pause">Dakata da tattaunawa</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Yi magana da samfurin da kuka zaɓa</string>
+    <string name="save_this_history">Ajiye wannan zance a tarihi</string>
+    <string name="save_history">Ajiye tattaunawa a tarihi</string>
+    <string name="using_glasses">ta amfani da kyamarar Ray-Ban Meta</string>
+    <string name="end_without_history">Karshen magana ba tare da yin ajiya ba</string>
+    <string name="end_with_history">Ƙare kuma ajiye wannan tattaunawar a cikin tarihi</string>
 </resources>

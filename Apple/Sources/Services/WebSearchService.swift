@@ -38,6 +38,7 @@ final class WebSearchService {
     private let clock: () -> TimeInterval
     private var lastSpeech: TimeInterval = -.infinity
     private var used = false
+    private var completed = false
 
     init(clock: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }) {
         self.clock = clock
@@ -45,7 +46,7 @@ final class WebSearchService {
 
     func hear(_ text: String) {
         let now = clock()
-        if used || now - lastSpeech > 5 { reset() }
+        if completed || used || now - lastSpeech > 5 { reset() }
         lastSpeech = now
         if speech.count <= 2_000 { speech += text }
     }
@@ -98,10 +99,15 @@ final class WebSearchService {
         }
     }
 
+    func completeTurn() {
+        completed = true
+    }
+
     func reset() {
         speech = ""
         lastSpeech = -.infinity
         used = false
+        completed = false
     }
 
     private static func normalize(_ text: String) -> String {

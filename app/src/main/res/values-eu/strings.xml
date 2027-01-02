@@ -218,4 +218,10 @@
     <string name="call_pause">Pausatu elkarrizketa</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Hitz egin nahi duzun modelo batekin</string>
+    <string name="save_this_history">Gorde elkarrizketa hau historian</string>
+    <string name="save_history">Gorde elkarrizketak historian</string>
+    <string name="using_glasses">Ray-Ban Meta kamera erabiliz</string>
+    <string name="end_without_history">Amaitu elkarrizketa gorde gabe</string>
+    <string name="end_with_history">Amaitu eta gorde elkarrizketa hau historian</string>
 </resources>

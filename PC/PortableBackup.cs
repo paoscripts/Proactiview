@@ -67,6 +67,7 @@ internal static class PortableBackup
         var backup = root.Deserialize<Document>(Json);
         if (backup is null || backup.Format != FormatName || backup.Version != Version
             || !MainWindow.IsKeyFormat(backup.Settings.ApiKey)
+            || (backup.Settings.LiveApiKey is { } liveKey && !MainWindow.IsKeyFormat(liveKey))
             || (backup.Settings.DuplexApiKey is { } duplexKey && !MainWindow.IsKeyFormat(duplexKey))
             || (backup.Settings.OpenAiApiKey is { } openAiKey && !MainWindow.IsKeyFormat(openAiKey))
             || backup.Settings.CallShortcuts is { IsValid: false }

@@ -7,7 +7,7 @@ namespace Proactiview;
 // Zdarzenie i czas trwania są jedynymi danymi, które można przekazać z rozmowy.
 internal enum DiagnosticEvent
 {
-    AppStarted, StorageError, MissingKey, Gemini4Live, GeminiLiveDuplex1, GptLive12,
+    AppStarted, StorageError, MissingKey, Gemini4Live, GeminiLive1, GeminiLiveDuplex1, GptLive12,
     Connected, Reconnecting, MicrophoneSent, CameraSent, ScreenSent, FirstAudioAfterConnect,
     MicrophoneOn, MicrophoneOff, CameraOn, ScreenOn, VideoOff, Paused, Resumed,
     MicrophoneError, CameraError, ScreenError, AudioError, PhotoError, HistoryError,
@@ -62,7 +62,7 @@ internal sealed class DiagnosticLog(string directory, TimeProvider? clock = null
         static string Yes(bool enabled) => enabled ? "tak" : "nie";
         var models = settings.Order.Select(id => id switch
         {
-            "openai" => "GPT Live", "duplex" => "Duplex", _ => "Gemini"
+            "openai" => "GPT Live", "duplex" => "Duplex", "live" => "Gemini Live 1", _ => "Gemini"
         });
         var shared = settings.DuplexUseGemini;
         var duplex = shared ? settings.AllowGoogleSearch : settings.AllowDuplexSearch;

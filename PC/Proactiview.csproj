@@ -5,7 +5,7 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>5.3.4.11</Version>
+    <Version>5.3.4.12</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Resources\Proactiview.ico</ApplicationIcon>
     <Product>Proactiview</Product>

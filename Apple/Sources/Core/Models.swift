@@ -53,6 +53,12 @@ struct PortableSettings: Codable, Equatable, Sendable {
 
     var apiKey: String?
     var modelOrder: [String]?
+    var liveVoice: String?
+    var liveApiKey: String?
+    var liveUseGemini: Bool?
+    var liveSystemInstruction: String?
+    var allowLiveSearch: Bool?
+    var saveHistory: Bool?
     var duplexVoice: String?
     var duplexApiKey: String?
     var duplexUseGemini: Bool?
@@ -82,6 +88,12 @@ struct PortableSettings: Codable, Equatable, Sendable {
         allowGoogleSearch: Bool? = nil,
         prompts: [String: String]? = nil,
         modelOrder: [String]? = nil,
+        liveVoice: String? = nil,
+        liveApiKey: String? = nil,
+        liveUseGemini: Bool? = nil,
+        liveSystemInstruction: String? = nil,
+        allowLiveSearch: Bool? = nil,
+        saveHistory: Bool? = nil,
         duplexVoice: String? = nil,
         duplexApiKey: String? = nil,
         duplexUseGemini: Bool? = nil,
@@ -98,6 +110,12 @@ struct PortableSettings: Codable, Equatable, Sendable {
     ) {
         self.apiKey = apiKey
         self.modelOrder = modelOrder
+        self.liveVoice = liveVoice
+        self.liveApiKey = liveApiKey
+        self.liveUseGemini = liveUseGemini
+        self.liveSystemInstruction = liveSystemInstruction
+        self.allowLiveSearch = allowLiveSearch
+        self.saveHistory = saveHistory
         self.duplexVoice = duplexVoice
         self.duplexApiKey = duplexApiKey
         self.duplexUseGemini = duplexUseGemini

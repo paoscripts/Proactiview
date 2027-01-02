@@ -123,8 +123,13 @@ final class GeminiLive extends LiveSession {
     private int cameraToken;
     private boolean sentAudio;
 
+    private final boolean liveOne;
+    private final StringBuilder commandSpeech = new StringBuilder();
+    private boolean handledDeviceCommand;
+
     GeminiLive(String instruction, String voiceName, List<HistoryStore.Entry> history,
-               boolean allowGoogleSearch, Listener listener) {
+               boolean allowGoogleSearch, Listener listener, boolean liveOne) {
+        this.liveOne = liveOne;
         this.instruction = instruction;
         this.voiceName = voiceName;
         initialTurns = recentTurns(history);
@@ -241,6 +246,8 @@ final class GeminiLive extends LiveSession {
     }
 
     int replaceMicrophone() {
+        commandSpeech.setLength(0);
+        handledDeviceCommand = false;
         if (webSearch != null) {
             cancelSearch();
             webSearch.reset();
@@ -310,7 +317,9 @@ final class GeminiLive extends LiveSession {
         public void onOpen(WebSocket webSocket, Response response) {
             main.post(() -> {
                 if (current(webSocket)) {
-                    webSocket.send(setup(instruction, voiceName, handle, seedHistory, webSearch != null).toString());
+                    JSONObject request = setup(instruction, voiceName, handle, seedHistory, webSearch != null);
+                    if (liveOne) put(request.optJSONObject("setup"), "model", "models/gemini-live-1");
+                    webSocket.send(request.toString());
                 }
             });
         }
@@ -420,8 +429,18 @@ final class GeminiLive extends LiveSession {
             }
             JSONObject toolCall = data.optJSONObject("toolCall");
             if (toolCall != null && ready) respondToTools(toolCall.optJSONArray("functionCalls"));
-            if (content != null && content.optBoolean("turnComplete") && webSearch != null && pendingSearchId == null) {
-                webSearch.reset();
+            if (content != null && content.optBoolean("turnComplete")) {
+                if (webSearch != null) webSearch.completeTurn();
+                if (!handledDeviceCommand && hasVoiceInput()) {
+                    String command = listener.duplexCommand(commandSpeech.toString());
+                    if ("light_on".equals(command) || "light_off".equals(command)) {
+                        listener.onLightRequested("light_on".equals(command));
+                    } else if ("end_call".equals(command)) {
+                        end(R.string.call_ended);
+                    }
+                }
+                commandSpeech.setLength(0);
+                handledDeviceCommand = false;
             }
         } catch (JSONException | IllegalArgumentException error) {
             end(R.string.call_api_error);
@@ -611,6 +630,8 @@ final class GeminiLive extends LiveSession {
             String target = args.optString("target");
             if (!"flashlight".equals(target) && !"camera_flash".equals(target)) return json("error", "Unknown light target");
         }
+        if (!hasVoiceInput()) return json("error", "Live voice input is paused or unavailable");
+        handledDeviceCommand = true;
         String error = listener.onLightRequested(on);
         return error == null ? json("enabled", on) : json("error", error);
     }
@@ -620,6 +641,8 @@ final class GeminiLive extends LiveSession {
         if (interrupted) {
             cancelSearch();
             if (webSearch != null) webSearch.reset();
+            commandSpeech.setLength(0);
+            handledDeviceCommand = false;
             listener.onInterrupted();
         }
         transcript(content.optJSONObject("inputTranscription"), false);
@@ -645,7 +668,10 @@ final class GeminiLive extends LiveSession {
         if (entry == null) return;
         String text = entry.optString("text");
         if (!text.isEmpty()) {
-            if (!gemini && webSearch != null && hasVoiceInput()) webSearch.hear(text);
+            if (!gemini && hasVoiceInput()) {
+                if (webSearch != null) webSearch.hear(text);
+                if (commandSpeech.length() < 512) commandSpeech.append(text);
+            }
             listener.onTranscript(gemini, text);
         }
     }

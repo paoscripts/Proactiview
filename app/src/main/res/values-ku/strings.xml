@@ -218,4 +218,10 @@
     <string name="call_pause">Axaftinê rawestîne</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Bi modelek bijartina xwe re bipeyivin</string>
+    <string name="save_this_history">Vê axaftinê di dîrokê de tomar bike</string>
+    <string name="save_history">Axaftinan di dîrokê de hilînin</string>
+    <string name="using_glasses">bikaranîna kamera Ray-Ban Meta</string>
+    <string name="end_without_history">Bêyî tomarkirinê axaftinê biqedînin</string>
+    <string name="end_with_history">Vê axaftinê bi dawî bikin û di dîrokê de tomar bikin</string>
 </resources>

@@ -11,7 +11,7 @@ final class PortableArchiveTests: XCTestCase {
 
     private var customOrder: AppSettings {
         var saved = AppSettings()
-        saved.modelOrder = ["duplex", "openai", "gemini"]
+        saved.modelOrder = ["duplex", "openai", "gemini", "live"]
         saved.liveProvider = "duplex"
         saved.allowGoogleSearch = false
         saved.allowOpenAiSearch = false
@@ -614,7 +614,7 @@ final class PortableArchiveTests: XCTestCase {
     func testKolejnoscModeliUsuwaDuplikatyIUzupełniaBraki() {
         XCTAssertEqual(
             AppSettings.normalizedOrder(["openai", "openai", "nieznany"], preferred: "gemini"),
-            ["openai", "gemini", "duplex"]
+            ["openai", "gemini", "duplex", "live"]
         )
     }
 }

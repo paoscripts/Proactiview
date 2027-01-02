@@ -218,4 +218,10 @@
     <string name="call_pause">会話を一時停止</string>
     <string name="provider_action">%1$s（%2$s）</string>
     <string name="model_option">%1$s。%2$s</string>
+    <string name="choose_model">お好みのモデルに相談してください</string>
+    <string name="save_this_history">この会話を履歴に保存する</string>
+    <string name="save_history">会話を履歴に保存する</string>
+    <string name="using_glasses">レイバンメタカメラを使用</string>
+    <string name="end_without_history">保存せずに会話を終了する</string>
+    <string name="end_with_history">この会話を終了して履歴に保存します</string>
 </resources>

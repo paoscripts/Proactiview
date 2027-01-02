@@ -218,4 +218,10 @@
     <string name="call_pause">సంభాషణను పాజ్ చేయండి</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">మీకు నచ్చిన మోడల్‌తో మాట్లాడండి</string>
+    <string name="save_this_history">ఈ సంభాషణను చరిత్రలో సేవ్ చేయండి</string>
+    <string name="save_history">చరిత్రలో సంభాషణలను సేవ్ చేయండి</string>
+    <string name="using_glasses">రే-బాన్ మెటా కెమెరాను ఉపయోగించడం</string>
+    <string name="end_without_history">సేవ్ చేయకుండానే సంభాషణను ముగించండి</string>
+    <string name="end_with_history">ఈ సంభాషణను ముగించి, చరిత్రలో సేవ్ చేయండి</string>
 </resources>

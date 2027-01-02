@@ -218,4 +218,10 @@
     <string name="call_pause">कुराकानी रोक्नुहोस्</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">आफ्नो रोजाइको मोडेलसँग कुरा गर्नुहोस्</string>
+    <string name="save_this_history">यो कुराकानीलाई इतिहासमा सुरक्षित गर्नुहोस्</string>
+    <string name="save_history">इतिहासमा कुराकानीहरू बचत गर्नुहोस्</string>
+    <string name="using_glasses">रे-ब्यान मेटा क्यामेरा प्रयोग गर्दै</string>
+    <string name="end_without_history">बचत नगरीकन कुराकानी अन्त्य गर्नुहोस्</string>
+    <string name="end_with_history">अन्त्य गर्नुहोस् र इतिहासमा यो कुराकानी बचत गर्नुहोस्</string>
 </resources>

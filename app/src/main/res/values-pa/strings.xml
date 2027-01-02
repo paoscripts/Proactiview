@@ -218,4 +218,10 @@
     <string name="call_pause">ਗੱਲਬਾਤ ਰੋਕੋ</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">ਆਪਣੀ ਪਸੰਦ ਦੇ ਮਾਡਲ ਨਾਲ ਗੱਲ ਕਰੋ</string>
+    <string name="save_this_history">ਇਸ ਗੱਲਬਾਤ ਨੂੰ ਇਤਿਹਾਸ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="save_history">ਇਤਿਹਾਸ ਵਿੱਚ ਗੱਲਬਾਤ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="using_glasses">ਰੇ-ਬੈਨ ਮੈਟਾ ਕੈਮਰੇ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ</string>
+    <string name="end_without_history">ਬਿਨਾਂ ਸੰਭਾਲੇ ਗੱਲਬਾਤ ਨੂੰ ਖਤਮ ਕਰੋ</string>
+    <string name="end_with_history">ਇਸ ਗੱਲਬਾਤ ਨੂੰ ਖਤਮ ਕਰੋ ਅਤੇ ਇਤਿਹਾਸ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
 </resources>

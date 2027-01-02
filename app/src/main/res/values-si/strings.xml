@@ -218,4 +218,10 @@
     <string name="call_pause">සංවාදය මඳකට නවත්වන්න</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">ඔබ කැමති ආකෘතියක් සමඟ කතා කරන්න</string>
+    <string name="save_this_history">මෙම සංවාදය ඉතිහාසයේ සුරකින්න</string>
+    <string name="save_history">ඉතිහාසයේ සංවාද සුරකින්න</string>
+    <string name="using_glasses">Ray-Ban Meta කැමරාව භාවිතයෙන්</string>
+    <string name="end_without_history">සුරැකීමකින් තොරව සංවාදය අවසන් කරන්න</string>
+    <string name="end_with_history">මෙම සංවාදය ඉතිහාසය තුළ අවසන් කර සුරකින්න</string>
 </resources>

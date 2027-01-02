@@ -218,4 +218,10 @@
     <string name="call_pause">Haki wada hadalka</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">La hadal qaabka aad dooratay</string>
+    <string name="save_this_history">Sheekadan ku keydi taariikhda</string>
+    <string name="save_history">Ku keydi sheekada taariikhda</string>
+    <string name="using_glasses">iyadoo la isticmaalayo kamarada Ray-Ban Meta</string>
+    <string name="end_without_history">Jooji wada hadalka adiga oo aan waxba kaydsan</string>
+    <string name="end_with_history">Jooji oo ku keydi sheekadan taariikhda</string>
 </resources>

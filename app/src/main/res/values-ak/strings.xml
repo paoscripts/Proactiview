@@ -218,4 +218,10 @@
     <string name="call_pause">Gyae nkɔmmɔ no kakra</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Wo ne nhwɛsofo bi a wopɛ nkasa</string>
+    <string name="save_this_history">Fa saa nkɔmmɔbɔ yi sie abakɔsɛm mu</string>
+    <string name="save_history">Fa nkɔmmɔbɔ sie abakɔsɛm mu</string>
+    <string name="using_glasses">de Ray-Ban Meta mfoninitwa afiri no di dwuma</string>
+    <string name="end_without_history">Fa nkɔmmɔbɔ no ba awiei a wonkora sika so</string>
+    <string name="end_with_history">Fa saa nkɔmmɔbɔ yi ba awiei na sie wɔ abakɔsɛm mu</string>
 </resources>

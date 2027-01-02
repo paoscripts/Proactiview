@@ -218,4 +218,10 @@
     <string name="call_pause">השהיית השיחה</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s، %2$s</string>
+    <string name="choose_model">שוחח עם דגם לבחירתך</string>
+    <string name="save_this_history">שמור את השיחה הזו בהיסטוריה</string>
+    <string name="save_history">שמור שיחות בהיסטוריה</string>
+    <string name="using_glasses">באמצעות מצלמת Ray-Ban Meta</string>
+    <string name="end_without_history">סיים את השיחה מבלי לשמור</string>
+    <string name="end_with_history">סיים ושמור את השיחה הזו בהיסטוריה</string>
 </resources>

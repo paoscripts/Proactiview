@@ -46,7 +46,9 @@ final class AccessibilityAuditTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["PROACTIVIEW_UI_LANGUAGE"] = "pl"
         app.launchArguments += [
+            "-ProactiviewAppLanguage", "pl",
             "-AppleLanguages",
             "(pl)",
             "-AppleLocale",
@@ -189,6 +191,7 @@ final class AccessibilityAuditTests: XCTestCase {
 
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         XCTAssertTrue(historia.exists)
+        XCTAssertTrue(app.buttons["Porozmawiaj z wybranym modelem"].exists)
         XCTAssertTrue(ustawienia.exists)
         XCTAssertTrue(app.buttons["Otwórz zapisane zdjęcia i zrzuty"].exists)
         XCTAssertTrue(start.isHittable)
@@ -297,6 +300,7 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.buttons["Gemini 4 Live"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["GPT-Live-1.2"].exists)
         XCTAssertTrue(app.buttons["Gemini Live Duplex 1"].exists)
+        XCTAssertTrue(app.buttons["Gemini Live 1"].exists)
 
         app.terminate()
         app.launch()

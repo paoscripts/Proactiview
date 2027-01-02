@@ -216,4 +216,10 @@
     <string name="call_pause">Wstrzymaj rozmowę</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Porozmawiaj z wybranym modelem</string>
+    <string name="save_this_history">Zapisz tę rozmowę w historii</string>
+    <string name="save_history">Zapisuj rozmowy w historii</string>
+    <string name="using_glasses">używając kamery Ray-Ban Meta</string>
+    <string name="end_without_history">Zakończ rozmowę bez zapisywania</string>
+    <string name="end_with_history">Zakończ rozmowę i zapisz ją w historii</string>
 </resources>

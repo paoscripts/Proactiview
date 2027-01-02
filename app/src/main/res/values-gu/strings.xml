@@ -218,4 +218,10 @@
     <string name="call_pause">વાતચીત થોભાવો</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">તમારી પસંદગીના મોડેલ સાથે વાત કરો</string>
+    <string name="save_this_history">આ વાર્તાલાપને ઇતિહાસમાં સાચવો</string>
+    <string name="save_history">વાર્તાલાપને ઇતિહાસમાં સાચવો</string>
+    <string name="using_glasses">રે-બાન મેટા કેમેરાનો ઉપયોગ કરીને</string>
+    <string name="end_without_history">સાચવ્યા વિના વાતચીત સમાપ્ત કરો</string>
+    <string name="end_with_history">આ વાર્તાલાપને ઇતિહાસમાં સમાપ્ત કરો અને સાચવો</string>
 </resources>

@@ -218,4 +218,10 @@
     <string name="call_pause">ಸಂಭಾಷಣೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿ</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಮಾದರಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ</string>
+    <string name="save_this_history">ಈ ಸಂಭಾಷಣೆಯನ್ನು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಸಿ</string>
+    <string name="save_history">ಇತಿಹಾಸದಲ್ಲಿ ಸಂಭಾಷಣೆಗಳನ್ನು ಉಳಿಸಿ</string>
+    <string name="using_glasses">ರೇ-ಬಾನ್ ಮೆಟಾ ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸುವುದು</string>
+    <string name="end_without_history">ಉಳಿಸದೆ ಸಂಭಾಷಣೆಯನ್ನು ಕೊನೆಗೊಳಿಸಿ</string>
+    <string name="end_with_history">ಇತಿಹಾಸದಲ್ಲಿ ಈ ಸಂಭಾಷಣೆಯನ್ನು ಕೊನೆಗೊಳಿಸಿ ಮತ್ತು ಉಳಿಸಿ</string>
 </resources>

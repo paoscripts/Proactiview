@@ -1,5 +1,1 @@
-Na Androidzie aktualizacja ze starszej wersji zachowuje wyłączone wyszukiwanie OpenAI. Sprawdź ustawienie po ponownym uruchomieniu aplikacji.
-
-Zmniejszyliśmy czułość potrząśnięcia na każdym poziomie. Czy zwykłe ruchy rzadziej przerywają rozmowę? Potrząśnij celowo, odczekaj dwie sekundy i potrząśnij ponownie, aby sprawdzić wstrzymanie i wznowienie.
-
-Czy TalkBack podaje nazwę każdego wypełnionego pola klucza API tylko raz? Nie wysyłaj nam kluczy.
+Wybierz model do następnej rozmowy i zdecyduj, czy zapisać ją w historii. Dodano Gemini Live 1, czynności zmiany kolejności modeli i możliwość przełączania modeli podczas pauzy. Usprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini.

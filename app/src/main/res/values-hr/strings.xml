@@ -218,4 +218,10 @@
     <string name="call_pause">Pauziraj razgovor</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Razgovarajte s modelom po svom izboru</string>
+    <string name="save_this_history">Spremi ovaj razgovor u povijest</string>
+    <string name="save_history">Spremite razgovore u povijest</string>
+    <string name="using_glasses">koristeći Ray-Ban Meta kameru</string>
+    <string name="end_without_history">Završite razgovor bez spremanja</string>
+    <string name="end_with_history">Završi i spremi ovaj razgovor u povijest</string>
 </resources>

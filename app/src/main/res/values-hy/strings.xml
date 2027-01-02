@@ -218,4 +218,10 @@
     <string name="call_pause">Դադարեցնել զրույցը ժամանակավորապես</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s – %2$s</string>
+    <string name="choose_model">Խոսեք ձեր ընտրած մոդելի հետ</string>
+    <string name="save_this_history">Պահպանեք այս խոսակցությունը պատմության մեջ</string>
+    <string name="save_history">Պահպանեք խոսակցությունները պատմության մեջ</string>
+    <string name="using_glasses">օգտագործելով Ray-Ban Meta տեսախցիկը</string>
+    <string name="end_without_history">Ավարտեք խոսակցությունը առանց պահելու</string>
+    <string name="end_with_history">Ավարտեք և պահեք այս խոսակցությունը պատմության մեջ</string>
 </resources>

@@ -14,6 +14,7 @@ struct GeminiLiveConfiguration: Sendable {
     var allowGoogleSearch: Bool = false
     var useOpenAi: Bool = false
     var useDuplex = false
+    var useLiveOne = false
 
     func setupMessage(resumptionHandle: String? = nil) throws -> Data {
         var generation: [String: Any] = ["responseModalities": ["AUDIO"]]
@@ -34,7 +35,7 @@ struct GeminiLiveConfiguration: Sendable {
         systemInstruction += "\n\n" + Self.endCallInstruction
 
         var setup: [String: Any] = [
-            "model": "models/gemini-4-live",
+            "model": useLiveOne ? "models/gemini-live-1" : "models/gemini-4-live",
             "generationConfig": generation,
             "systemInstruction": ["parts": [["text": systemInstruction]]],
             "inputAudioTranscription": [:],

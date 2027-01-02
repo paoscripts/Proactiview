@@ -218,4 +218,10 @@
     <string name="call_pause">Pauzēt sarunu</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Runājiet ar izvēlētu modeli</string>
+    <string name="save_this_history">Saglabājiet šo sarunu vēsturē</string>
+    <string name="save_history">Saglabājiet sarunas vēsturē</string>
+    <string name="using_glasses">izmantojot Ray-Ban Meta kameru</string>
+    <string name="end_without_history">Beigt sarunu, nesaglabājot</string>
+    <string name="end_with_history">Pabeidziet un saglabājiet šo sarunu vēsturē</string>
 </resources>

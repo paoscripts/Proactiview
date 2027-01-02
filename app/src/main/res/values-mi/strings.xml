@@ -218,4 +218,10 @@
     <string name="call_pause">Taihoa te kōrero</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Korero ki tetahi tauira e pai ana koe</string>
+    <string name="save_this_history">Tiakina tenei korero ki te hitori</string>
+    <string name="save_history">Tiakina nga korerorero ki te hitori</string>
+    <string name="using_glasses">te whakamahi i te kamera Ray-Ban Meta</string>
+    <string name="end_without_history">Whakamutua te korerorero me te kore e penapena</string>
+    <string name="end_with_history">Whakamutua ka tiakina tenei korero ki te hitori</string>
 </resources>

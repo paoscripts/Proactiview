@@ -218,4 +218,10 @@
     <string name="call_pause">Pozastaviť rozhovor</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Porozprávajte sa s modelom podľa vášho výberu</string>
+    <string name="save_this_history">Uložte túto konverzáciu do histórie</string>
+    <string name="save_history">Uložte konverzácie do histórie</string>
+    <string name="using_glasses">pomocou kamery Ray-Ban Meta</string>
+    <string name="end_without_history">Ukončite konverzáciu bez uloženia</string>
+    <string name="end_with_history">Ukončite a uložte túto konverzáciu do histórie</string>
 </resources>

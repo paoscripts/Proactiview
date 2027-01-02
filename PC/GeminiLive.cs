@@ -8,7 +8,7 @@ namespace Proactiview;
 
 internal sealed class GeminiLive(string apiKey, string instruction, string voice,
     IReadOnlyList<TranscriptLine> history, Uri? endpoint = null,
-    Func<string, string, CancellationToken, Task<object>>? searchWeb = null, bool allowGoogleSearch = true) : ILiveSession
+    Func<string, string, CancellationToken, Task<object>>? searchWeb = null, bool allowGoogleSearch = true, bool liveOne = false) : ILiveSession
 {
     private static readonly Uri GoogleEndpoint = new(
         "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent");
@@ -233,8 +233,8 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
                 if (ready && root.TryGetProperty("toolCall", out var toolCall)
                     && await RespondToToolsAsync(socket, toolCall, StartSearch, lifetime.Token))
                     return new Result("call_ended", false);
-                if (ready && searchTask.IsCompleted && root.TryGetProperty("serverContent", out var completed)
-                    && IsTrue(completed, "turnComplete")) webSearch?.Reset();
+                if (ready && root.TryGetProperty("serverContent", out var completed)
+                    && IsTrue(completed, "turnComplete")) webSearch?.CompleteTurn();
             }
         }
         catch (OperationCanceledException) when (!cancellation.IsCancellationRequested)
@@ -468,7 +468,7 @@ internal sealed class GeminiLive(string apiKey, string instruction, string voice
         instructions.Add(ObservationInstructions);
         var setup = new Dictionary<string, object>
         {
-            ["model"] = "models/gemini-4-live",
+            ["model"] = liveOne ? "models/gemini-live-1" : "models/gemini-4-live",
             ["generationConfig"] = generationConfig,
             ["systemInstruction"] = new { parts = new[] { new { text = string.Join("\n\n", instructions) } } },
             ["tools"] = new[] { new { functionDeclarations = tools } },

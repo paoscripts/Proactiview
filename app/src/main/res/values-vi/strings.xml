@@ -218,4 +218,10 @@
     <string name="call_pause">Tạm dừng cuộc trò chuyện</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Nói chuyện với người mẫu bạn chọn</string>
+    <string name="save_this_history">Lưu cuộc trò chuyện này vào lịch sử</string>
+    <string name="save_history">Lưu cuộc trò chuyện vào lịch sử</string>
+    <string name="using_glasses">sử dụng máy ảnh Ray-Ban Meta</string>
+    <string name="end_without_history">Kết thúc cuộc trò chuyện mà không lưu</string>
+    <string name="end_with_history">Kết thúc và lưu cuộc trò chuyện này vào lịch sử</string>
 </resources>

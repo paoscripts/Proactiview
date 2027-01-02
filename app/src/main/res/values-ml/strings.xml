@@ -218,4 +218,10 @@
     <string name="call_pause">സംഭാഷണം താൽക്കാലികമായി നിർത്തുക</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">നിങ്ങൾക്ക് ഇഷ്ടമുള്ള ഒരു മോഡലുമായി സംസാരിക്കുക</string>
+    <string name="save_this_history">ഈ സംഭാഷണം ചരിത്രത്തിൽ സംരക്ഷിക്കുക</string>
+    <string name="save_history">സംഭാഷണങ്ങൾ ചരിത്രത്തിൽ സംരക്ഷിക്കുക</string>
+    <string name="using_glasses">റേ-ബാൻ മെറ്റാ ക്യാമറ ഉപയോഗിക്കുന്നു</string>
+    <string name="end_without_history">സംരക്ഷിക്കാതെ സംഭാഷണം അവസാനിപ്പിക്കുക</string>
+    <string name="end_with_history">ഈ സംഭാഷണം അവസാനിപ്പിച്ച് ചരിത്രത്തിൽ സംരക്ഷിക്കുക</string>
 </resources>

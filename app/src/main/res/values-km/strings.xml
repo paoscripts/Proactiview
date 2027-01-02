@@ -218,4 +218,10 @@
     <string name="call_pause">ផ្អាកការសន្ទនា</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s – %2$s</string>
+    <string name="choose_model">និយាយជាមួយម៉ូដែលដែលអ្នកជ្រើសរើស</string>
+    <string name="save_this_history">រក្សាទុកការសន្ទនានេះក្នុងប្រវត្តិសាស្ត្រ</string>
+    <string name="save_history">រក្សាទុកការសន្ទនាក្នុងប្រវត្តិ</string>
+    <string name="using_glasses">ដោយប្រើកាមេរ៉ា Ray-Ban Meta</string>
+    <string name="end_without_history">បញ្ចប់ការសន្ទនាដោយមិនរក្សាទុក</string>
+    <string name="end_with_history">បញ្ចប់ និងរក្សាទុកការសន្ទនានេះក្នុងប្រវត្តិសាស្ត្រ</string>
 </resources>

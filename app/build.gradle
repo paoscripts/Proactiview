@@ -8,9 +8,9 @@ def uploadKeyAlias = System.getenv('PROACTIVIEW_UPLOAD_KEY_ALIAS')
 def uploadKeyPassword = System.getenv('PROACTIVIEW_UPLOAD_KEY_PASSWORD')
 def hasUploadSigning = uploadStoreFile && uploadStorePassword && uploadKeyAlias && uploadKeyPassword
 def contentReportEndpoint = System.getenv('PROACTIVIEW_REPORT_ENDPOINT') ?: ''
-def proactiviewVersionCode = (project.findProperty('proactiviewVersionCode') ?: '53').toInteger()
+def proactiviewVersionCode = (project.findProperty('proactiviewVersionCode') ?: '54').toInteger()
 def proactiviewVersionName = project.findProperty('proactiviewVersionName') ?: '5.3.4'
-def proactiviewReleaseBuild = (project.findProperty('proactiviewReleaseBuild') ?: '11').toInteger()
+def proactiviewReleaseBuild = (project.findProperty('proactiviewReleaseBuild') ?: '12').toInteger()
 def metaId = System.getenv('META_APP_ID') ?: ''
 def metaToken = System.getenv('META_CLIENT_TOKEN') ?: ''
 def metaConfigured = metaId ==~ /[1-9][0-9]+/ && !metaToken.isEmpty()

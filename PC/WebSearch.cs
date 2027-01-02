@@ -36,6 +36,7 @@ internal sealed class WebSearch
     private readonly StringBuilder speech = new();
     private long lastSpeech;
     private bool used;
+    private bool completed;
 
     internal static object Tool => new
     {
@@ -53,7 +54,7 @@ internal sealed class WebSearch
     {
         lock (gate)
         {
-            if (used || Stopwatch.GetElapsedTime(lastSpeech).TotalSeconds > 5) Reset();
+            if (completed || used || Stopwatch.GetElapsedTime(lastSpeech).TotalSeconds > 5) Reset();
             lastSpeech = Stopwatch.GetTimestamp();
             if (speech.Length <= 2_000) speech.Append(text);
         }
@@ -72,12 +73,18 @@ internal sealed class WebSearch
         }
     }
 
+    internal void CompleteTurn()
+    {
+        lock (gate) completed = true;
+    }
+
     internal void Reset()
     {
         lock (gate)
         {
             speech.Clear();
             used = false;
+            completed = false;
             lastSpeech = 0;
         }
     }

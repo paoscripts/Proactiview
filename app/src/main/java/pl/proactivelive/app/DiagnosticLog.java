@@ -26,7 +26,7 @@ final class DiagnosticLog {
 
     enum Event {
         APP_START, FOREGROUND, BACKGROUND,
-        GEMINI_4_LIVE, GEMINI_LIVE_DUPLEX_1, GPT_LIVE_1_2,
+        GEMINI_4_LIVE, GEMINI_LIVE_1, GEMINI_LIVE_DUPLEX_1, GPT_LIVE_1_2,
         CONNECTED_MS, FIRST_AUDIO_AFTER_CONNECT_MS, INPUT_TRANSCRIPT_TO_AUDIO_MS, RECONNECTING, SWITCH_MODEL,
         CALL_END, INTERRUPTED, MEDIA_PAUSE, MEDIA_RESUME, PHONE_PAUSE, PHONE_RESUME, TAB_PAUSE, TAB_RESUME,
         MIC_STREAMING, MIC_ERROR, CAMERA_READY, CAMERA_ERROR,
@@ -67,6 +67,7 @@ final class DiagnosticLog {
                     case "gemini" -> "Gemini";
                     case "openai" -> "GPT Live";
                     case "duplex" -> "Duplex";
+                    case "live" -> "Gemini Live 1";
                     default -> null;
                 };
                 if (name == null) continue;

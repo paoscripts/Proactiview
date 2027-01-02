@@ -218,4 +218,10 @@
     <string name="call_pause">संभाषण थांबवा</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s। %2$s</string>
+    <string name="choose_model">तुमच्या आवडीच्या मॉडेलशी बोला</string>
+    <string name="save_this_history">हे संभाषण इतिहासात जतन करा</string>
+    <string name="save_history">इतिहासात संभाषणे जतन करा</string>
+    <string name="using_glasses">रे-बॅन मेटा कॅमेरा वापरणे</string>
+    <string name="end_without_history">सेव्ह न करता संभाषण संपवा</string>
+    <string name="end_with_history">हे संभाषण संपवा आणि इतिहासात जतन करा</string>
 </resources>

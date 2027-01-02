@@ -218,4 +218,10 @@
     <string name="call_pause">Emisa puisano hanyane</string>
     <string name="provider_action">%1$s (%2$s)</string>
     <string name="model_option">%1$s. %2$s</string>
+    <string name="choose_model">Bua le mohlala oo u o khethileng</string>
+    <string name="save_this_history">Boloka puisano ena nalaneng</string>
+    <string name="save_history">Boloka lipuisano nalaneng</string>
+    <string name="using_glasses">sebelisa khamera ea Ray-Ban Meta</string>
+    <string name="end_without_history">Qetella moqoqo ntle le ho boloka</string>
+    <string name="end_with_history">Qetella \'me u boloke puisano ena nalaneng</string>
 </resources>

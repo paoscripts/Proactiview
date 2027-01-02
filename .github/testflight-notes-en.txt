@@ -1,17 +1,5 @@
-Proactiview 5.3.4 (11)
-
-Model order and web search
-In Settings, change the model order and turn off web search for the models of your choice. Leave Settings, then close and reopen the app. Are the order and search switches still as you left them? If you use a shortcut or the Action button on iPhone, start a conversation that way and check which model answers.
-
-History and settings
-Check that your earlier conversations are still there after the update. On iPhone or iPad, lock and unlock the screen, then return to your history. If the app says it can’t access your history, give it a moment. If the message stays on screen, choose “Try again”. Tell us when it happened and whether the list came back.
-
-Find “Import history and settings” and “Export history and settings” in Settings. The names now match Android. You only need to locate the buttons for this test.
-
-API key labels
-Use VoiceOver to move through the filled Gemini and OpenAI key fields. If you use a separate key for Gemini Live Duplex 1, check that field too. Is each name announced once, directly on the field, without a separate stop on the label? You don’t need to change your keys.
-
-Shake gesture on iPhone and iPad
-Turn on “Shake gesture during a conversation”. We reduced sensitivity at every level. During a conversation, walk a few steps and put your device down. Does the conversation keep going? Shake deliberately, wait two seconds, then shake again. Does the first shake pause the conversation and the second resume it?
-
-When reporting a problem, include your device, OS version and the steps that led to it. For shake issues, include your sensitivity level. Please keep API keys, conversations and backup files private.
+- Choose a model for your next conversation on the home screen. Gemini Live 1 supports proactive video and can use your Gemini 4 Live settings or its own API key, voice, instructions and search preference.
+- Set whether to save conversations in history. Use the actions on either start button or the end button to change the decision for one conversation.
+- Move models up or down using screen reader actions. Switch models while inputs are paused and resume with the previous media settings.
+- Improved Google search and spoken commands in Gemini. On iPhone and iPad, the call screen identifies the active model from the start.
+- On Android and iOS, the start button indicates when the Ray-Ban Meta camera is available.

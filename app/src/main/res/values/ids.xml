@@ -21,4 +21,6 @@
     <item type="id" name="call_option_transcript" />
     <item type="id" name="call_option_end" />
     <item type="id" name="report_response" />
+    <item type="id" name="model_up" />
+    <item type="id" name="model_down" />
 </resources>

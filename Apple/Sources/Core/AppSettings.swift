@@ -42,6 +42,10 @@ struct AppSettings: Codable, Equatable, Sendable {
     }
 
     static var defaultLanguageCode: String {
+#if DEBUG && targetEnvironment(simulator)
+        if let requested = ProcessInfo.processInfo.environment["PROACTIVIEW_UI_LANGUAGE"],
+           let code = localizedLanguageCode(requested) { return code }
+#endif
         let preferred = Bundle.main.preferredLocalizations.first ?? "en"
         let primary = Locale(identifier: preferred).language.languageCode?.identifier ?? "en"
         return localizedLanguageCode(preferred) ?? localizedLanguageCode(primary) ?? "en"
@@ -55,11 +59,12 @@ struct AppSettings: Codable, Equatable, Sendable {
     var systemInstruction: String
     var openAiSystemInstruction: String
     var voiceName = ""
-    var modelOrder = ["gemini", "openai", "duplex"]
+    var modelOrder = ["gemini", "openai", "duplex", "live"]
     static func modelName(_ id: String) -> String {
         switch id {
         case "openai": OpenAiLiveTransport.name
         case "duplex": DuplexProtocol.name
+        case "live": "Gemini Live 1"
         default: "Gemini 4 Live"
         }
     }
@@ -69,6 +74,11 @@ struct AppSettings: Codable, Equatable, Sendable {
     var duplexSystemInstruction: String
     var allowDuplexSearch = true
     var duplexVoice = ""
+    var saveHistory = true
+    var liveUseGemini = true
+    var liveSystemInstruction: String
+    var allowLiveSearch = true
+    var liveVoice = ""
 
     // Tylko parametry faktycznie przekazywane przy otwieraniu danej sesji.
     struct LiveOptions: Equatable, Sendable {
@@ -80,19 +90,20 @@ struct AppSettings: Codable, Equatable, Sendable {
 
     func liveOptions(for provider: String) -> LiveOptions {
         let duplex = provider == "duplex" && !duplexUseGemini
+        let live = provider == "live" && !liveUseGemini
         let openAI = provider == "openai"
-        let prompt = duplex ? duplexSystemInstruction : openAI ? openAiSystemInstruction : systemInstruction
+        let prompt = live ? liveSystemInstruction : duplex ? duplexSystemInstruction : openAI ? openAiSystemInstruction : systemInstruction
         return LiveOptions(
             instruction: prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 ? Self.defaultSystemInstruction(for: languageCode) : prompt,
-            voice: duplex ? duplexVoice : openAI ? (openAiVoice.isEmpty ? "marin" : openAiVoice) : voiceName,
-            search: duplex ? allowDuplexSearch : openAI ? allowOpenAiSearch : allowGoogleSearch,
-            usesSharedKey: provider == "duplex" && duplexUseGemini
+            voice: live ? liveVoice : duplex ? duplexVoice : openAI ? (openAiVoice.isEmpty ? "marin" : openAiVoice) : voiceName,
+            search: live ? allowLiveSearch : duplex ? allowDuplexSearch : openAI ? allowOpenAiSearch : allowGoogleSearch,
+            usesSharedKey: (provider == "duplex" && duplexUseGemini) || (provider == "live" && liveUseGemini)
         )
     }
 
     static func normalizedOrder(_ order: [String]?, preferred: String = "gemini") -> [String] {
-        let supported = ["gemini", "openai", "duplex"]
+        let supported = ["gemini", "openai", "duplex", "live"]
         var result: [String] = []
         for id in (order ?? [preferred]) + supported where supported.contains(id) && !result.contains(id) {
             result.append(id)
@@ -149,6 +160,7 @@ struct AppSettings: Codable, Equatable, Sendable {
         case globalHangUpShortcut
         case globalPhotoShortcut
         case modelOrder, duplexUseGemini, duplexSystemInstruction, allowDuplexSearch, duplexVoice
+        case saveHistory, liveUseGemini, liveSystemInstruction, allowLiveSearch, liveVoice
         case liveProvider, openAiVoice, openAiSystemInstruction, allowOpenAiSearch, openAiSearchDefaultMigrated,
              welcomeCompleted
         case firstCallShortcut, secondCallShortcut, firstCallShortcutMessage, secondCallShortcutMessage
@@ -161,6 +173,7 @@ struct AppSettings: Codable, Equatable, Sendable {
         systemInstruction = Self.defaultSystemInstruction(for: languageCode)
         openAiSystemInstruction = systemInstruction
         duplexSystemInstruction = systemInstruction
+        liveSystemInstruction = systemInstruction
     }
 
     init(from decoder: Decoder) throws {
@@ -183,6 +196,11 @@ struct AppSettings: Codable, Equatable, Sendable {
         duplexSystemInstruction = try values.decodeIfPresent(String.self, forKey: .duplexSystemInstruction) ?? systemInstruction
         allowDuplexSearch = try values.decodeIfPresent(Bool.self, forKey: .allowDuplexSearch) ?? true
         duplexVoice = try values.decodeIfPresent(String.self, forKey: .duplexVoice) ?? ""
+        saveHistory = try values.decodeIfPresent(Bool.self, forKey: .saveHistory) ?? true
+        liveUseGemini = try values.decodeIfPresent(Bool.self, forKey: .liveUseGemini) ?? true
+        liveSystemInstruction = try values.decodeIfPresent(String.self, forKey: .liveSystemInstruction) ?? systemInstruction
+        allowLiveSearch = try values.decodeIfPresent(Bool.self, forKey: .allowLiveSearch) ?? true
+        liveVoice = try values.decodeIfPresent(String.self, forKey: .liveVoice) ?? ""
         openAiVoice = try values.decodeIfPresent(String.self, forKey: .openAiVoice) ?? "marin"
         allowOpenAiSearch = try values.decodeIfPresent(Bool.self, forKey: .allowOpenAiSearch) ?? true
         openAiSearchDefaultMigrated = try values.decodeIfPresent(Bool.self, forKey: .openAiSearchDefaultMigrated) ?? false

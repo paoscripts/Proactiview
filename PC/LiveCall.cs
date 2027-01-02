@@ -60,6 +60,8 @@ internal sealed class LiveCall
     public event Action<string>? PhotoNotice;
 
     public Conversation Conversation { get; private set; }
+    public Conversation? OriginalConversation { get; }
+    public MediaState? PausedMedia => pausedMedia;
     public bool HasMicrophoneError { get; private set; }
     public bool EchoProtection
     {
@@ -85,7 +87,8 @@ internal sealed class LiveCall
     public CameraDevice? SelectedCamera { get; private set; }
 
     public LiveCall(Dispatcher dispatcher, LocalStore store, Settings settings, CallOutput output, string apiKey,
-        string instruction, Conversation? previous, nint owner, MediaState? media = null)
+        string instruction, Conversation? previous, nint owner, MediaState? media = null,
+        Conversation? original = null, MediaState? paused = null)
     {
         this.dispatcher = dispatcher;
         this.store = store;
@@ -99,7 +102,9 @@ internal sealed class LiveCall
             MicrophoneEnabled = initial.Microphone;
             videoSource = initial.Screen ? VideoSource.Screen : initial.Camera ? VideoSource.Camera : VideoSource.Off;
         }
-        Conversation = previous is null ? Conversation.New() : previous with { Transcript = [.. previous.Transcript] };
+        pausedMedia = paused;
+        OriginalConversation = original;
+        Conversation = previous is null ? Conversation.New(settings.SaveHistory) : previous with { Transcript = [.. previous.Transcript] };
         var transcript = Conversation.Transcript.ToArray();
         if (settings.UsesDuplex)
         {
@@ -125,7 +130,9 @@ internal sealed class LiveCall
         {
             live = new GeminiLive(apiKey, instruction + "\n\nVideo may show the Windows desktop. When it does, "
                 + "describe the relevant window or control by its label and location in the user's language.",
-                settings.Voice, transcript, allowGoogleSearch: settings.AllowGoogleSearch);
+                settings.UsesLive && !settings.LiveUseGemini ? settings.LiveVoice ?? "" : settings.Voice,
+                transcript, allowGoogleSearch: settings.UsesLive && !settings.LiveUseGemini
+                    ? settings.AllowLiveSearch : settings.AllowGoogleSearch, liveOne: settings.UsesLive);
         }
         live.Ready += () =>
         {
@@ -174,11 +181,13 @@ internal sealed class LiveCall
     public async Task RunAsync()
     {
         store.Diagnostics.Record(settings.UsesDuplex ? DiagnosticEvent.GeminiLiveDuplex1
-            : settings.UsesOpenAi ? DiagnosticEvent.GptLive12 : DiagnosticEvent.Gemini4Live);
+            : settings.UsesOpenAi ? DiagnosticEvent.GptLive12
+            : settings.UsesLive ? DiagnosticEvent.GeminiLive1 : DiagnosticEvent.Gemini4Live);
         store.Diagnostics.Record(echoProtection ? DiagnosticEvent.ECHO_CALL_ON : DiagnosticEvent.ECHO_CALL_OFF);
         if (settings.UsesDuplex) store.Diagnostics.Record(DiagnosticEvent.ECHO_BYPASS_DUPLEX);
         var search = settings.UsesOpenAi ? settings.AllowOpenAiSearch
-            : settings.UsesDuplex && !settings.DuplexUseGemini ? settings.AllowDuplexSearch : settings.AllowGoogleSearch;
+            : settings.UsesDuplex && !settings.DuplexUseGemini ? settings.AllowDuplexSearch
+            : settings.UsesLive && !settings.LiveUseGemini ? settings.AllowLiveSearch : settings.AllowGoogleSearch;
         store.Diagnostics.Record(search ? DiagnosticEvent.CALL_SEARCH_ON : DiagnosticEvent.CALL_SEARCH_OFF);
         try
         {
@@ -611,6 +620,27 @@ internal sealed class LiveCall
             store.Diagnostics.Record(DiagnosticEvent.HistoryError);
             SavingFailed?.Invoke();
         }
+    }
+
+    public void EndWithAlternateHistory()
+    {
+        if (ended) return;
+        Conversation = Conversation with { KeepHistory = !Conversation.KeepHistory };
+        dirty = Conversation.KeepHistory && Conversation.Transcript.Count > 0;
+        if (!Conversation.KeepHistory)
+        {
+            try
+            {
+                if (OriginalConversation is not null) store.SaveConversation(OriginalConversation);
+                else store.DeleteConversations([Conversation.Id]);
+            }
+            catch (Exception ex) when (LocalStore.IsStorageError(ex))
+            {
+                store.Diagnostics.Record(DiagnosticEvent.HistoryError);
+                SavingFailed?.Invoke();
+            }
+        }
+        End();
     }
 
     public void End(string status = "call_ended")

@@ -57,6 +57,16 @@ final class HistoryStore extends SQLiteOpenHelper {
         }
     }
 
+    void discardChanges(String id, int firstNewPosition) {
+        SQLiteDatabase db = getWritableDatabase();
+        if (firstNewPosition == 0) {
+            db.delete("conversations", "id = ?", new String[]{id});
+        } else {
+            db.delete("entries", "conversation_id = ? AND position >= ?",
+                    new String[]{id, Integer.toString(firstNewPosition)});
+        }
+    }
+
     void importConversations(List<PortableBackup.SavedConversation> items) {
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
