@@ -224,4 +224,11 @@
     <string name="using_glasses">ਰੇ-ਬੈਨ ਮੈਟਾ ਕੈਮਰੇ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ</string>
     <string name="end_without_history">ਬਿਨਾਂ ਸੰਭਾਲੇ ਗੱਲਬਾਤ ਨੂੰ ਖਤਮ ਕਰੋ</string>
     <string name="end_with_history">ਇਸ ਗੱਲਬਾਤ ਨੂੰ ਖਤਮ ਕਰੋ ਅਤੇ ਇਤਿਹਾਸ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="duplex_key_missing">Gemini Live Duplex ਕੋਲ ਕੋਈ API ਕੁੰਜੀ ਨਹੀਂ ਹੈ। ਮਾਡਲ ਕੌਂਫਿਗਰੇਸ਼ਨ ਵਿੱਚ ਆਪਣੀ ਸਾਂਝੀ ਕੀਤੀ ਜੈਮਿਨੀ ਕੁੰਜੀ ਜਾਂ ਵੱਖਰੀ ਡੁਪਲੈਕਸ ਕੁੰਜੀ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="duplex_start_error">Gemini Live Duplex ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣੀ Gemini ਕੁੰਜੀ ਅਤੇ ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ। ਕੋਈ ਹੋਰ ਮਾਡਲ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਸੀ.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex Google ਕੋਟਾ ਜਾਂ ਬਿਲਿੰਗ ਸਮੱਸਿਆ ਦੇ ਕਾਰਨ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੋਈ ਹੋਰ ਮਾਡਲ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਸੀ.</string>
+    <string name="rayban_test">ਬਿਨਾਂ ਕਾਲ ਦੇ ਕੈਮਰੇ ਦੀ ਜਾਂਚ ਕਰੋ</string>
+    <string name="rayban_test_waiting">ਐਨਕਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚਿੱਤਰ ਦੀ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ. AI ਨੂੰ ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="rayban_test_ok">ਐਨਕਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚਿੱਤਰ ਪ੍ਰਾਪਤ ਕੀਤਾ।</string>
+    <string name="rayban_test_failed">ਐਨਕਾਂ ਤੋਂ ਕੋਈ ਚਿੱਤਰ ਨਹੀਂ। ਮੈਟਾ ਕਨੈਕਸ਼ਨ ਅਤੇ ਕੈਮਰਾ ਅਨੁਮਤੀ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
 </resources>

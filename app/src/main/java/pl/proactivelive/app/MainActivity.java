@@ -486,6 +486,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
 
     @Override
     protected void onStop() {
+        stopGlassesTest();
         main.removeCallbacks(refreshGlassesStatus);
         resetGlassesPermission();
         ((ProactiviewApp) getApplication()).record(DiagnosticLog.Event.BACKGROUND);
@@ -1143,6 +1144,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
     private TextView glassesInstructions;
     private TextView glassesHint;
     private TextView glassesStatus;
+    private GlassesFeed glassesTest;
+    private Button glassesTestButton;
     private Button glassesConnection;
     private Button glassesPermission;
     private Boolean glassesCameraGranted;
@@ -1193,6 +1196,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         });
         glassesPermission.setVisibility(View.GONE);
         add(body, glassesPermission, 4);
+        glassesTestButton = button(R.string.rayban_test, ButtonStyle.SECONDARY, this::testGlasses);
+        glassesTestButton.setVisibility(View.GONE);
+        add(body, glassesTestButton, 4);
         glassesHint = label(R.string.rayban_hint, 15);
         glassesHint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         glassesHint.setVisibility(View.GONE);
@@ -1201,6 +1207,8 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             if (glassesDialog != dialog) return;
             main.removeCallbacks(refreshGlassesStatus);
             resetGlassesPermission();
+            stopGlassesTest();
+            glassesTestButton = null;
             glassesDialog = null;
             glassesNotice = null;
             glassesInstructions = null;
@@ -1233,6 +1241,29 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         glassesCheckFailed = false;
     }
 
+    private void stopGlassesTest() {
+        if (Build.VERSION.SDK_INT >= 29 && glassesTest != null) glassesTest.close();
+        glassesTest = null;
+    }
+
+    private void testGlasses() {
+        if (Build.VERSION.SDK_INT < 29 || call != null) return;
+        stopGlassesTest();
+        if (!RayBan.enabled(this) || !RayBan.registered()) {
+            setNotice(R.string.rayban_disconnected);
+            return;
+        }
+        setNotice(R.string.rayban_test_waiting);
+        glassesTest = new GlassesFeed(jpeg -> {
+            stopGlassesTest();
+            setNotice(R.string.rayban_test_ok);
+        }, () -> {
+            stopGlassesTest();
+            setNotice(R.string.rayban_test_failed);
+        });
+        glassesTest.start();
+    }
+
     private void refreshGlasses() {
         main.removeCallbacks(refreshGlassesStatus);
         if (glassesDialog == null || !glassesDialog.isShowing() || glassesStatus == null || Build.VERSION.SDK_INT < 29) return;
@@ -1255,6 +1286,9 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
         GlassesControls controls = new GlassesControls(connected, glassesCameraGranted);
         glassesInstructions.setVisibility(controls.showInstructions() ? View.VISIBLE : View.GONE);
         glassesPermission.setVisibility(controls.showPermission() ? View.VISIBLE : View.GONE);
+        boolean canTest = call == null && controls.showConfirmation();
+        if (!canTest) stopGlassesTest();
+        glassesTestButton.setVisibility(canTest ? View.VISIBLE : View.GONE);
         int hint = controls.showPermission() ? R.string.rayban_hint
                 : controls.showConfirmation() ? R.string.rayban_allowed
                 : glassesCheckFailed ? R.string.rayban_failed : 0;
@@ -1273,6 +1307,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, META_BLUETOOTH);
             return;
         }
+        stopGlassesTest();
         setNotice(RayBan.connect(this, !RayBan.registered()) ? 0 : R.string.rayban_failed);
         refreshGlasses();
     }
@@ -2206,7 +2241,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
                 case "live" -> shared ? keys.read() : liveKeys.read();
                 default -> keys.read();
             };
-            if (key == null || key.isEmpty()) continue;
+            if (key == null || key.isBlank()) continue;
             boolean custom = (id.equals("duplex") || id.equals("live")) && !shared;
             boolean search = preferences.getBoolean(searchPreference(id, shared), true);
             models.add(switch (id) {
@@ -2227,11 +2262,13 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             return;
         }
         HistoryStore.Conversation conversation = pendingConversation;
+        boolean duplexFirst = "duplex".equals(pendingProvider)
+                || (pendingProvider == null && "duplex".equals(modelOrder().get(0)));
         load(this::readModels, models -> {
             if (!visible || !starting) return;
-            if (models.isEmpty()) {
+            if (models.isEmpty() || (duplexFirst && ActiveCall.indexOfModel(models, "duplex") < 0)) {
                 starting = false;
-                showSettings(true, R.string.key_missing);
+                showSettings(true, duplexFirst ? R.string.duplex_key_missing : R.string.key_missing);
             } else if (conversation == null) {
                 if (pendingProvider != null) {
                     int selected = 0;
@@ -3379,6 +3416,7 @@ public final class MainActivity extends Activity implements ActiveCall.Listener 
             if (!call.outsideCallTab() || tabFor(screen) != tabFor(destination)) call.pauseForTab();
             if (destination == Screen.SETTINGS || destination == Screen.MODEL_SETTINGS) call.visitedSettings = true;
         }
+        stopGlassesTest();
         if (reportEditor != null) reportEditor.dismiss();
         if (voicePicker != null) voicePicker.dismiss();
         delayedKeySaves.values().forEach(main::removeCallbacks);

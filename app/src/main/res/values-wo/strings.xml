@@ -224,4 +224,11 @@
     <string name="using_glasses">jëfandikoo kamera Meta Ray-Ban</string>
     <string name="end_without_history">Jeexal waxtaan wi te doo denc</string>
     <string name="end_with_history">Jeexal te denc waxtaan wii ci jaar-jaar bi</string>
+    <string name="duplex_key_missing">Gemini Duplex amul caabi API. Saytu sa caabi Gemini bi nga bokk wala nga tàqale caabi Duplex bi ci tabb Model bi.</string>
+    <string name="duplex_start_error">Gemini Live Duplex mënu ci boole. Saytu sa caabi Gemini ak lëkkaloo reso bi. Amul beneen model buñu tàmbali.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex mënu ci boole ndax Google dafa am jafe-jafe faktiir. Amul beneen model buñu tàmbali.</string>
+    <string name="rayban_test">Test lunettes camera sans appel</string>
+    <string name="rayban_test_waiting">Xaar nataal ci weer yi. Yonnee wuñu dara ci IA.</string>
+    <string name="rayban_test_ok">Dama jot nataal ci weer yi.</string>
+    <string name="rayban_test_failed">Amul nataal ci weer yi. Saytu lëkkaloo Meta ak sañ-sañu kamera.</string>
 </resources>

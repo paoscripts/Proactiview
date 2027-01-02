@@ -224,4 +224,11 @@
     <string name="using_glasses">iyadoo la isticmaalayo kamarada Ray-Ban Meta</string>
     <string name="end_without_history">Jooji wada hadalka adiga oo aan waxba kaydsan</string>
     <string name="end_with_history">Jooji oo ku keydi sheekadan taariikhda</string>
+    <string name="duplex_key_missing">Gemini Live Duplex ma laha fure API. Hubi furahaaga Gemini ee la wadaago ama kala saar furaha Duplex ee qaabeynta moodeelka.</string>
+    <string name="duplex_start_error">Gemini Live Duplex way isku xidhi wayday Hubi furahaaga Gemini iyo isku xidhka shabakada Nooc kale lama bilaabin.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex ma xidhiidhin karayn kootada Google ama arrin biilasha awgeed. Nooc kale lama bilaabin.</string>
+    <string name="rayban_test">Tijaabi kamarada muraayadaha bilaa wicis</string>
+    <string name="rayban_test_waiting">Sugitaanka sawirka muraayadaha Wax AI looma diro</string>
+    <string name="rayban_test_ok">Waxaan ka helay sawir muraayadaha</string>
+    <string name="rayban_test_failed">Ma jiro sawir muraayadaha. Hubi xidhiidhka Meta iyo ogolaanshaha kamarada.</string>
 </resources>

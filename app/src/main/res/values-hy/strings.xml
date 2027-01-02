@@ -224,4 +224,11 @@
     <string name="using_glasses">օգտագործելով Ray-Ban Meta տեսախցիկը</string>
     <string name="end_without_history">Ավարտեք խոսակցությունը առանց պահելու</string>
     <string name="end_with_history">Ավարտեք և պահեք այս խոսակցությունը պատմության մեջ</string>
+    <string name="duplex_key_missing">Gemini Live Duplex-ը չունի API բանալի: Ստուգեք ձեր ընդհանուր Երկվորյակ բանալին կամ առանձին Duplex ստեղնը Model configuration-ում:</string>
+    <string name="duplex_start_error">Gemini Live Duplex-ը չկարողացավ միանալ: Ստուգեք ձեր Gemini բանալին և ցանցային կապը: Ոչ մի այլ մոդել չի սկսվել:</string>
+    <string name="duplex_start_quota">Gemini Live Duplex-ը չկարողացավ միանալ Google-ի քվոտայի կամ վճարման խնդրի պատճառով: Ոչ մի այլ մոդել չի սկսվել:</string>
+    <string name="rayban_test">Փորձարկեք ակնոցների տեսախցիկը առանց զանգի</string>
+    <string name="rayban_test_waiting">Ակնոցից պատկերի սպասում: AI-ին ոչինչ չի ուղարկվում:</string>
+    <string name="rayban_test_ok">Ստացել է պատկեր ակնոցից:</string>
+    <string name="rayban_test_failed">Ակնոցներից պատկեր չկա: Ստուգեք Meta կապը և տեսախցիկի թույլտվությունը:</string>
 </resources>

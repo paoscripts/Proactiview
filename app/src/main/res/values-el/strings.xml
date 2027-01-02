@@ -224,4 +224,11 @@
     <string name="using_glasses">χρησιμοποιώντας την κάμερα Ray-Ban Meta</string>
     <string name="end_without_history">Τερματίστε τη συνομιλία χωρίς αποθήκευση</string>
     <string name="end_with_history">Τερματίστε και αποθηκεύστε αυτήν τη συνομιλία στο ιστορικό</string>
+    <string name="duplex_key_missing">Το Gemini Live Duplex δεν έχει κλειδί API. Ελέγξτε το κοινόχρηστο κλειδί Gemini ή το ξεχωριστό κλειδί διπλής όψης στη διαμόρφωση μοντέλου.</string>
+    <string name="duplex_start_error">Δεν ήταν δυνατή η σύνδεση του Gemini Live Duplex. Ελέγξτε το κλειδί Gemini και τη σύνδεση δικτύου. Κανένα άλλο μοντέλο δεν ξεκίνησε.</string>
+    <string name="duplex_start_quota">Το Gemini Live Duplex δεν μπόρεσε να συνδεθεί λόγω προβλήματος ορίου ή χρέωσης της Google. Κανένα άλλο μοντέλο δεν ξεκίνησε.</string>
+    <string name="rayban_test">Δοκιμή κάμερας γυαλιών χωρίς κλήση</string>
+    <string name="rayban_test_waiting">Περιμένοντας μια εικόνα από τα γυαλιά. Τίποτα δεν αποστέλλεται στο AI.</string>
+    <string name="rayban_test_ok">Έλαβε μια εικόνα από τα γυαλιά.</string>
+    <string name="rayban_test_failed">Καμία εικόνα από τα γυαλιά. Ελέγξτε τη σύνδεση Meta και την άδεια της κάμερας.</string>
 </resources>

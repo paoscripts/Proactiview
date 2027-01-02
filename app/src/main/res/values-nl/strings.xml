@@ -224,4 +224,11 @@
     <string name="using_glasses">met behulp van de Ray-Ban Meta-camera</string>
     <string name="end_without_history">Beëindig het gesprek zonder op te slaan</string>
     <string name="end_with_history">Beëindig dit gesprek en sla het op in de geschiedenis</string>
+    <string name="duplex_key_missing">Gemini Live Duplex heeft geen API-sleutel. Controleer uw gedeelde Gemini-sleutel of afzonderlijke duplexsleutel in Modelconfiguratie.</string>
+    <string name="duplex_start_error">Gemini Live Duplex kan geen verbinding maken. Controleer uw Gemini-sleutel en netwerkverbinding. Er is geen ander model gestart.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex kan geen verbinding maken vanwege een Google-quota- of factureringsprobleem. Er is geen ander model gestart.</string>
+    <string name="rayban_test">Testbrilcamera zonder telefoontje</string>
+    <string name="rayban_test_waiting">Wachten op beeld uit de bril. Er wordt niets naar AI verzonden.</string>
+    <string name="rayban_test_ok">Afbeelding van de bril ontvangen.</string>
+    <string name="rayban_test_failed">Geen beeld uit de bril. Controleer de metaverbinding en cameratoestemming.</string>
 </resources>

@@ -224,4 +224,11 @@
     <string name="using_glasses">ដោយប្រើកាមេរ៉ា Ray-Ban Meta</string>
     <string name="end_without_history">បញ្ចប់ការសន្ទនាដោយមិនរក្សាទុក</string>
     <string name="end_with_history">បញ្ចប់ និងរក្សាទុកការសន្ទនានេះក្នុងប្រវត្តិសាស្ត្រ</string>
+    <string name="duplex_key_missing">Gemini Live Duplex មិនមានសោ API ទេ។ ពិនិត្យមើលកូនសោ Gemini ដែលបានចែករំលែករបស់អ្នក ឬកូនសោ Duplex ដាច់ដោយឡែកនៅក្នុងការកំណត់រចនាសម្ព័ន្ធគំរូ។</string>
+    <string name="duplex_start_error">Gemini Live Duplex មិនអាចភ្ជាប់បានទេ។ ពិនិត្យមើលកូនសោ Gemini និងការតភ្ជាប់បណ្តាញរបស់អ្នក។ មិនមានម៉ូដែលផ្សេងទៀតត្រូវបានចាប់ផ្តើមទេ។</string>
+    <string name="duplex_start_quota">Gemini Live Duplex មិនអាចភ្ជាប់បានទេ ដោយសារកូតា Google ឬបញ្ហាចេញវិក្កយបត្រ។ មិនមានម៉ូដែលផ្សេងទៀតត្រូវបានចាប់ផ្តើមទេ។</string>
+    <string name="rayban_test">សាកល្បងកាមេរ៉ាវ៉ែនតាដោយគ្មានការហៅទូរស័ព្ទ</string>
+    <string name="rayban_test_waiting">រង់ចាំរូបភាពពីវ៉ែនតា។ គ្មានអ្វីត្រូវបានផ្ញើទៅ AI ទេ។</string>
+    <string name="rayban_test_ok">បានទទួលរូបភាពពីវ៉ែនតា។</string>
+    <string name="rayban_test_failed">គ្មានរូបភាពពីវ៉ែនតាទេ។ ពិនិត្យការភ្ជាប់មេតា និងការអនុញ្ញាតកាមេរ៉ា។</string>
 </resources>

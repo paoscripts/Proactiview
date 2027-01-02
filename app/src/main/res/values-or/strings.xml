@@ -224,4 +224,11 @@
     <string name="using_glasses">ରେ-ବ୍ୟାନ୍ ମେଟା କ୍ୟାମେରା ବ୍ୟବହାର କରି |</string>
     <string name="end_without_history">ସଞ୍ଚୟ ନକରି ବାର୍ତ୍ତାଳାପକୁ ସମାପ୍ତ କରନ୍ତୁ |</string>
     <string name="end_with_history">ଇତିହାସରେ ଏହି ବାର୍ତ୍ତାଳାପକୁ ଶେଷ ଏବଂ ସଂରକ୍ଷଣ କର |</string>
+    <string name="duplex_key_missing">ମିଥୁନ ଲାଇଭ ଡୁପ୍ଲେକ୍ସର କ API ଣସି API ଚାବି ନାହିଁ | ମଡେଲ୍ ବିନ୍ୟାସନରେ ଆପଣଙ୍କର ଅଂଶୀଦାର ମିଥୁନ କି କିମ୍ବା ଅଲଗା ଡୁପ୍ଲେକ୍ସ କି ଯାଞ୍ଚ କରନ୍ତୁ |</string>
+    <string name="duplex_start_error">ମିଥୁନ ଲାଇଭ ଡୁପ୍ଲେକ୍ସ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ | ଆପଣଙ୍କର ମିଥୁନ କି ଏବଂ ନେଟୱର୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ | ଅନ୍ୟ କ model ଣସି ମଡେଲ୍ ଆରମ୍ଭ ହୋଇନାହିଁ |</string>
+    <string name="duplex_start_quota">ଗୁଗୁଲ୍ କୋଟା କିମ୍ବା ବିଲିଂ ସମସ୍ୟା ହେତୁ ମିଥୁନ ଲାଇଭ୍ ଡୁପ୍ଲେକ୍ସ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଅନ୍ୟ କ model ଣସି ମଡେଲ୍ ଆରମ୍ଭ ହୋଇନାହିଁ |</string>
+    <string name="rayban_test">ବିନା କଲ୍ ରେ ଗ୍ଲାସ୍ କ୍ୟାମେରା ପରୀକ୍ଷା କରନ୍ତୁ |</string>
+    <string name="rayban_test_waiting">ଚଷମା ଠାରୁ ଏକ ପ୍ରତିଛବି ପାଇଁ ଅପେକ୍ଷା | AI କୁ କିଛି ପଠାଯାଏ ନାହିଁ |</string>
+    <string name="rayban_test_ok">ଚଷମା ଠାରୁ ଏକ ପ୍ରତିଛବି ଗ୍ରହଣ କଲେ |</string>
+    <string name="rayban_test_failed">ଗ୍ଲାସରୁ କ image ଣସି ପ୍ରତିଛବି ନାହିଁ | ମେଟା ସଂଯୋଗ ଏବଂ କ୍ୟାମେରା ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ |</string>
 </resources>

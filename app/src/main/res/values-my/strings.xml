@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta ကင်မရာကို အသုံးပြု</string>
     <string name="end_without_history">မသိမ်းဆည်းဘဲ စကားဝိုင်းကို အဆုံးသတ်ပါ။</string>
     <string name="end_with_history">ဤစကားဝိုင်းကို အဆုံးသတ်ပြီး မှတ်တမ်းတွင် သိမ်းဆည်းပါ။</string>
+    <string name="duplex_key_missing">Gemini Live Duplex တွင် API သော့မရှိပါ။ Model configuration တွင် သင်၏မျှဝေထားသော Gemini key သို့မဟုတ် သီးခြား Duplex key ကိုစစ်ဆေးပါ။</string>
+    <string name="duplex_start_error">Gemini Live Duplex ကို ချိတ်ဆက်၍မရပါ။ သင်၏ Gemini သော့နှင့် ကွန်ရက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။ အခြားမော်ဒယ်ကို စတင်ခဲ့ခြင်းမရှိပါ။</string>
+    <string name="duplex_start_quota">Gemini Live Duplex သည် Google ခွဲတမ်း သို့မဟုတ် ငွေတောင်းခံမှုပြဿနာကြောင့် ချိတ်ဆက်၍မရပါ။ အခြားမော်ဒယ်ကို စတင်ခဲ့ခြင်းမရှိပါ။</string>
+    <string name="rayban_test">ဖုန်းမခေါ်ဘဲ မျက်မှန်ကင်မရာကို စမ်းသပ်ပါ။</string>
+    <string name="rayban_test_waiting">မျက်မှန်မှပုံတစ်ပုံကို စောင့်နေသည်။ AI ကို ဘာမှ မပို့ဘူး။</string>
+    <string name="rayban_test_ok">မျက်မှန်မှ ပုံရိပ်တစ်ခု ရရှိခဲ့သည်။</string>
+    <string name="rayban_test_failed">မျက်မှန်မှပုံမပြပါ။ Meta ချိတ်ဆက်မှုနှင့် ကင်မရာခွင့်ပြုချက်ကို စစ်ဆေးပါ။</string>
 </resources>

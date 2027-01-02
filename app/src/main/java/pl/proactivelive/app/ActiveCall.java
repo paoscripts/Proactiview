@@ -151,7 +151,7 @@ final class ActiveCall implements GeminiLive.Listener {
     private LiveSession transport() {
         return switch (model.id) {
             case "openai" -> new OpenAiLive(context, model.instruction, model.voice, transcript, model.webSearch, this);
-            case "duplex" -> new DuplexLive(model, transcript, this);
+            case "duplex" -> new DuplexLive(context, model, transcript, this);
             default -> new GeminiLive(model.instruction, model.voice, transcript, model.webSearch, this, model.id.equals("live"));
         };
     }
@@ -403,6 +403,7 @@ final class ActiveCall implements GeminiLive.Listener {
         if (closed || !interruptions.last(reason)) return;
         app.record(reason == CallInterruptions.Reason.TAB ? Event.TAB_RESUME : Event.PHONE_RESUME);
         if (speaker != null) speaker.resume();
+        if (!interruptions.shouldResumeInputs()) gemini.setInterrupted(false);
         if (interruptions.shouldResumeInputs() && isMediaPaused()) resumeInputs();
     }
 
@@ -411,6 +412,7 @@ final class ActiveCall implements GeminiLive.Listener {
         MediaBeforePause previous = paused;
         paused = null;
         responsePause.resume();
+        if (gemini instanceof DuplexLive duplex) duplex.resumePlayback();
         microphoneState = previous.microphone() ? MediaState.STARTING : MediaState.OFF;
         cameraState = previous.camera() ? MediaState.STARTING : MediaState.OFF;
         restoreFlashlight = previous.flashlight();
@@ -699,16 +701,33 @@ final class ActiveCall implements GeminiLive.Listener {
 
     private void startMicrophone() {
         LiveSession session = gemini;
+        if (session instanceof DuplexLive duplex) {
+            microphoneToken = duplex.replaceMicrophone();
+            duplex.setMic(true);
+            return;
+        }
+        startNativeMicrophone(session);
+    }
+
+    @Override public void onDuplexMicrophoneReady() {
+        if (closed || !connected || !usesDuplex() || !wantsMicrophone()) return;
+        microphoneState = MediaState.ON;
+        microphoneStreaming = true;
+        app.record(Event.MIC_STREAMING);
+        if (microphoneEnableCue) sounds.play(CallSounds.Cue.ENABLE);
+        microphoneEnableCue = false;
+        playConnectionCueWhenReady();
+        listener.onStateChanged();
+    }
+
+    private void startNativeMicrophone(LiveSession session) {
         int token = microphoneToken = session.replaceMicrophone();
         CallAudio.Speaker playback = speaker;
         var monitor = new DiagnosticLog.EchoMonitor(app::record);
-        var duplexMonitor = new DuplexMicMonitor();
         microphone = new CallAudio.Microphone(context, (pcm, length) -> {
-                    boolean blocked = !(session instanceof DuplexLive) && echoProtection && playback.mayEcho();
+                    boolean blocked = echoProtection && playback.mayEcho();
                     monitor.observe(blocked);
-                    boolean sent = !blocked && session.audio(token, pcm, length);
-                    if (sent && session instanceof DuplexLive) duplexMonitor.sent(playback.playingSpeech());
-                    return sent;
+                    return !blocked && session.audio(token, pcm, length);
                 },
                 () -> main.post(() -> {
                     if (closed || session != gemini || token != microphoneToken) return;
@@ -734,27 +753,13 @@ final class ActiveCall implements GeminiLive.Listener {
         microphone.start();
     }
 
-    private final class DuplexMicMonitor {
-        private long previous;
-        private boolean confirmed;
-
-        void sent(boolean playingSpeech) {
-            long now = SystemClock.elapsedRealtime();
-            if (playingSpeech && !confirmed) {
-                app.record(Event.DUPLEX_MIC_DURING_REPLY);
-                confirmed = true;
-            }
-            if (previous != 0 && now - previous >= 250) app.record(Event.DUPLEX_MIC_GAP_MS, now - previous);
-            previous = now;
-        }
-    }
-
     private void stopMicrophone() {
         microphoneToken = gemini.replaceMicrophone();
         releaseMicrophone();
     }
 
     private void releaseMicrophone() {
+        if (gemini instanceof DuplexLive duplex) duplex.setMic(false);
         microphoneStreaming = false;
         if (microphone != null) {
             microphone.close();
@@ -766,7 +771,7 @@ final class ActiveCall implements GeminiLive.Listener {
         if (composingMessage) return;
         if (Build.VERSION.SDK_INT >= 29 && RayBan.enabled(context)) {
             LiveSession session = gemini;
-            glasses = new GlassesFeed(model.id.equals("openai") ? 7 : 2, jpeg -> {
+            glasses = new GlassesFeed(jpeg -> {
                 if (closed || session != gemini || !connected || glasses == null || !wantsCamera()) return;
                 if (!usingGlasses) {
                     if (camera != null) {
@@ -911,6 +916,7 @@ final class ActiveCall implements GeminiLive.Listener {
         wasConnected = true;
         if (interruptions.active()) speaker.pause();
         if (microphone == null && wantsMicrophone()) startMicrophone();
+        if (gemini instanceof DuplexLive duplex && isMediaPaused()) duplex.pauseInputs();
         if (camera == null && glasses == null && wantsCamera()) startCamera();
         playConnectionCueWhenReady();
         listener.onStateChanged();
@@ -1052,6 +1058,11 @@ final class ActiveCall implements GeminiLive.Listener {
             previousModel = null;
             listener.onMediaNotice(status);
             replaceSession(rollback, 0, false);
+            return;
+        }
+        if (failed && !sessionReady && !wasConnected && usesDuplex()) {
+            listener.onCallEnded(status == R.string.call_quota_error
+                    ? R.string.duplex_start_quota : R.string.duplex_start_error);
             return;
         }
         if (failed && !refreshingModel && (!sessionReady || status == R.string.call_quota_error) && attempts < models.size()) {

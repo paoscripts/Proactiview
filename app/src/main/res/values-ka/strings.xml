@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta კამერის გამოყენებით</string>
     <string name="end_without_history">დაასრულეთ საუბარი შენახვის გარეშე</string>
     <string name="end_with_history">დაასრულეთ და შეინახეთ ეს საუბარი ისტორიაში</string>
+    <string name="duplex_key_missing">Gemini Live Duplex-ს არ აქვს API გასაღები. შეამოწმეთ თქვენი საერთო Gemini გასაღები ან ცალკე Duplex გასაღები მოდელის კონფიგურაციაში.</string>
+    <string name="duplex_start_error">Gemini Live Duplex-ის დაკავშირება ვერ მოხერხდა. შეამოწმეთ თქვენი Gemini გასაღები და ქსელის კავშირი. სხვა მოდელი არ დაწყებულა.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex-მა ვერ დაკავშირება Google-ის კვოტის ან ბილინგის პრობლემის გამო. სხვა მოდელი არ დაწყებულა.</string>
+    <string name="rayban_test">სათვალეების კამერის ტესტი ზარის გარეშე</string>
+    <string name="rayban_test_waiting">ველოდები სურათს სათვალიდან. არაფერი არ იგზავნება AI-ზე.</string>
+    <string name="rayban_test_ok">მიიღო სურათი სათვალეებიდან.</string>
+    <string name="rayban_test_failed">სათვალიდან სურათი არ არის. შეამოწმეთ Meta კავშირი და კამერის ნებართვა.</string>
 </resources>

@@ -4,19 +4,53 @@
 <audio autoplay playsinline></audio>
 <script>
 'use strict';
-const notify = (kind, fields = {}) => webkit.messageHandlers.duplex.postMessage({kind, ...fields});
+const notify = (kind, fields = {}) => {
+    const message = {kind, ...fields};
+    if (window.DuplexMedia) window.DuplexMedia.post(JSON.stringify(message));
+    else webkit.messageHandlers.duplex.postMessage(message);
+};
+const androidDuplex = !!window.DuplexMedia;
 const player = document.querySelector('audio');
 const replies = makeReplyPause(player, () => notify('reply-muted'));
 let pc, stream, channel, micSender, enabled = false, paused = false, ended = false, epoch = 0;
 let lastFrame = -Infinity, busy = false, videoGeneration = 0;
 let pendingFrame, frameTimer;
+let microphoneSender, microphoneRequest, microphoneVersion = 0;
+function releaseMicrophone() {
+    ++microphoneVersion;
+    if (!stream) return;
+    stream.getTracks().forEach(track => track.stop());
+    stream = undefined;
+}
+function syncMicrophone() {
+    if (!enabled || paused || ended) {
+        releaseMicrophone();
+        return;
+    }
+    if (!microphoneSender || stream || microphoneRequest) return;
+    const sender = microphoneSender, version = microphoneVersion;
+    const current = () => sender === microphoneSender && version === microphoneVersion && enabled && !paused && !ended;
+    microphoneRequest = (async () => {
+        const captured = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}, video:false});
+        if (!current()) { captured.getTracks().forEach(track => track.stop()); return; }
+        stream = captured;
+        await sender.replaceTrack(captured.getAudioTracks()[0]);
+        if (current()) notify('mic-ready');
+    })().catch(() => {
+        if (current()) { enabled = false; releaseMicrophone(); reportFailure(); }
+    }).finally(() => {
+        microphoneRequest = undefined;
+        if (!current()) syncMicrophone();
+    });
+}
 function clearPendingFrame() {
     clearTimeout(frameTimer);
     pendingFrame = frameTimer = undefined;
 }
 function reportFailure() { if (!ended) notify('failure'); }
 function setAudio() {
-    if (stream) for (const track of stream.getAudioTracks()) track.enabled = enabled && !paused;
+    if (androidDuplex) syncMicrophone();
+    else if (stream) for (const track of stream.getAudioTracks()) track.enabled = enabled && !paused;
     player.muted = paused || replies.muted;
     if (!paused && player.srcObject && player.paused) player.play().catch(reportFailure);
 }
@@ -29,6 +63,7 @@ function release(eventType) {
     }
     channel = null;
     micSender = null;
+    if (androidDuplex) { microphoneSender = undefined; releaseMicrophone(); }
     pc?.close();
     pc = null;
     player.pause();
@@ -37,7 +72,7 @@ function release(eventType) {
 }
 async function connect() {
     const generation = ++epoch;
-    if (!stream) {
+    if (!androidDuplex && !stream) {
         const captured = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}, video:false});
         if (generation !== epoch || ended) { captured.getTracks().forEach(t => t.stop()); return; }
         stream = captured;
@@ -45,7 +80,10 @@ async function connect() {
     }
     setAudio();
     const peer = pc = new RTCPeerConnection();
-    micSender = peer.addTrack(stream.getAudioTracks()[0], stream);
+    if (androidDuplex) {
+        microphoneSender = peer.addTransceiver('audio', {direction:'sendrecv'}).sender;
+        syncMicrophone();
+    } else micSender = peer.addTrack(stream.getAudioTracks()[0], stream);
     peer.addTransceiver('video', {direction:'recvonly'});
     peer.ontrack = e => {
         if (pc !== peer || e.track.kind !== 'audio') return;
@@ -64,7 +102,7 @@ async function connect() {
     dc.binaryType = 'arraybuffer';
     dc.onopen = () => {
         if (pc !== peer) return;
-        if (paused) micSender.replaceTrack(null).catch(reportFailure);
+        if (!androidDuplex && paused) micSender.replaceTrack(null).catch(reportFailure);
         notify('ready');
     };
     dc.onclose = dc.onerror = () => { if (pc === peer) reportFailure(); };
@@ -104,15 +142,15 @@ async function connect() {
 // Obraz jest opcjonalny. Nie kolejkuj kolejnych zdjęć przy wolnym łączu.
 async function frame(data) {
     const dc = channel, version = videoGeneration;
-    if (paused || busy || dc?.readyState !== 'open' || dc.bufferedAmount > 0) return;
+    if (paused || dc?.readyState !== 'open' || dc.bufferedAmount > 0) return;
     const wait = 1000 - (performance.now() - lastFrame);
-    if (wait > 0) {
+    if (busy || wait > 0) {
         pendingFrame = data;
         if (frameTimer === undefined) frameTimer = setTimeout(() => {
             const latest = pendingFrame;
             clearPendingFrame();
             if (latest) frame(latest);
-        }, Math.ceil(wait));
+        }, Math.max(50, Math.ceil(wait)));
         return;
     }
     clearPendingFrame();
@@ -151,7 +189,7 @@ window.receiveDuplex = command => {
             enabled = command.enabled;
             paused = command.paused;
             setAudio();
-            if (changed && channel?.readyState === 'open') {
+            if (!androidDuplex && changed && channel?.readyState === 'open') {
                 micSender.replaceTrack(paused ? null : stream.getAudioTracks()[0]).catch(reportFailure);
             }
             break;

@@ -224,4 +224,11 @@
     <string name="using_glasses">kasutades Ray-Ban Meta kaamerat</string>
     <string name="end_without_history">Lõpetage vestlus ilma salvestamata</string>
     <string name="end_with_history">Lõpetage ja salvestage see vestlus ajalukku</string>
+    <string name="duplex_key_missing">Gemini Live Duplexil pole API-võtit. Kontrollige oma jagatud Gemini võtit või eraldi Duplex-võtit jaotises Mudeli konfiguratsioon.</string>
+    <string name="duplex_start_error">Gemini Live Duplex ei saanud ühendust. Kontrollige oma Gemini võtit ja võrguühendust. Ühtegi teist mudelit ei käivitatud.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex ei saanud ühendust Google\'i kvoodi või arveldusprobleemi tõttu. Ühtegi teist mudelit ei käivitatud.</string>
+    <string name="rayban_test">Katsetage prillide kaamerat ilma kõneta</string>
+    <string name="rayban_test_waiting">Ootab prillidest pilti. AI-le ei saadeta midagi.</string>
+    <string name="rayban_test_ok">Sai prillidest pildi.</string>
+    <string name="rayban_test_failed">Prillidelt pole pilti. Kontrollige metaühendust ja kaamera luba.</string>
 </resources>

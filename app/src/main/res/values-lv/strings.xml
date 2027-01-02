@@ -224,4 +224,11 @@
     <string name="using_glasses">izmantojot Ray-Ban Meta kameru</string>
     <string name="end_without_history">Beigt sarunu, nesaglabājot</string>
     <string name="end_with_history">Pabeidziet un saglabājiet šo sarunu vēsturē</string>
+    <string name="duplex_key_missing">Gemini Live Duplex nav API atslēgas. Pārbaudiet savu koplietoto Gemini atslēgu vai atsevišķu Duplex atslēgu modeļa konfigurācijā.</string>
+    <string name="duplex_start_error">Gemini Live Duplex nevarēja izveidot savienojumu. Pārbaudiet Gemini atslēgu un tīkla savienojumu. Neviens cits modelis netika palaists.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex nevarēja izveidot savienojumu Google kvotas vai norēķinu problēmas dēļ. Neviens cits modelis netika palaists.</string>
+    <string name="rayban_test">Pārbaudiet briļļu kameru bez zvana</string>
+    <string name="rayban_test_waiting">Gaida attēlu no brillēm. AI nekas netiek nosūtīts.</string>
+    <string name="rayban_test_ok">Saņēma attēlu no brillēm.</string>
+    <string name="rayban_test_failed">Nav attēla no brillēm. Pārbaudiet Meta savienojumu un kameras atļauju.</string>
 </resources>

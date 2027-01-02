@@ -224,4 +224,11 @@
     <string name="using_glasses">utilitzant la càmera Ray-Ban Meta</string>
     <string name="end_without_history">Finalitza la conversa sense desar</string>
     <string name="end_with_history">Finalitza i desa aquesta conversa a l\'historial</string>
+    <string name="duplex_key_missing">Gemini Live Duplex no té clau API. Comproveu la vostra clau Gemini compartida o la clau dúplex independent a la configuració del model.</string>
+    <string name="duplex_start_error">Gemini Live Duplex no s\'ha pogut connectar. Comproveu la vostra clau Gemini i la connexió de xarxa. No es va iniciar cap altre model.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex no s\'ha pogut connectar a causa d\'un problema de facturació o de quota de Google. No es va iniciar cap altre model.</string>
+    <string name="rayban_test">Prova la càmera de les ulleres sense trucar</string>
+    <string name="rayban_test_waiting">Esperant una imatge de les ulleres. No s\'envia res a l\'IA.</string>
+    <string name="rayban_test_ok">Va rebre una imatge de les ulleres.</string>
+    <string name="rayban_test_failed">Cap imatge de les ulleres. Comproveu la connexió Meta i el permís de la càmera.</string>
 </resources>

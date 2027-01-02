@@ -224,4 +224,11 @@
     <string name="using_glasses">kwa kutumia kamera ya Ray-Ban Meta</string>
     <string name="end_without_history">Maliza mazungumzo bila kuhifadhi</string>
     <string name="end_with_history">Maliza na uhifadhi mazungumzo haya katika historia</string>
+    <string name="duplex_key_missing">Gemini Live Duplex haina ufunguo wa API. Angalia ufunguo wako wa Gemini ulioshirikiwa au tenga kitufe cha Duplex katika usanidi wa Model.</string>
+    <string name="duplex_start_error">Gemini Live Duplex haikuweza kuunganisha. Angalia ufunguo wako wa Gemini na muunganisho wa mtandao. Hakuna mfano mwingine ulioanzishwa.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex haikuweza kuunganisha kwa sababu ya mgawo wa Google au suala la bili. Hakuna mfano mwingine ulioanzishwa.</string>
+    <string name="rayban_test">Jaribu kamera ya miwani bila simu</string>
+    <string name="rayban_test_waiting">Inasubiri picha kutoka kwa glasi. Hakuna kitu kinachotumwa kwa AI.</string>
+    <string name="rayban_test_ok">Imepokea picha kutoka kwa glasi.</string>
+    <string name="rayban_test_failed">Hakuna picha kutoka kwa glasi. Angalia muunganisho wa Meta na ruhusa ya kamera.</string>
 </resources>

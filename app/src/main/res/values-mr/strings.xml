@@ -224,4 +224,11 @@
     <string name="using_glasses">रे-बॅन मेटा कॅमेरा वापरणे</string>
     <string name="end_without_history">सेव्ह न करता संभाषण संपवा</string>
     <string name="end_with_history">हे संभाषण संपवा आणि इतिहासात जतन करा</string>
+    <string name="duplex_key_missing">जेमिनी लाइव्ह डुप्लेक्समध्ये एपीआय की नाही. मॉडेल कॉन्फिगरेशनमध्ये तुमची शेअर केलेली मिथुन की किंवा वेगळी डुप्लेक्स की तपासा.</string>
+    <string name="duplex_start_error">Gemini Live Duplex कनेक्ट होऊ शकले नाही. तुमची मिथुन की आणि नेटवर्क कनेक्शन तपासा. दुसरे कोणतेही मॉडेल सुरू केले नाही.</string>
+    <string name="duplex_start_quota">Google कोटा किंवा बिलिंग समस्येमुळे Gemini Live Duplex कनेक्ट होऊ शकले नाही. दुसरे कोणतेही मॉडेल सुरू केले नाही.</string>
+    <string name="rayban_test">कॉल न करता चष्मा कॅमेरा चाचणी करा</string>
+    <string name="rayban_test_waiting">चष्म्यातून प्रतिमेची वाट पाहत आहे. AI ला काहीही पाठवले जात नाही.</string>
+    <string name="rayban_test_ok">चष्म्यातून एक प्रतिमा प्राप्त झाली.</string>
+    <string name="rayban_test_failed">चष्म्यातून कोणतीही प्रतिमा नाही. मेटा कनेक्शन आणि कॅमेरा परवानगी तपासा.</string>
 </resources>

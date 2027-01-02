@@ -224,4 +224,11 @@
     <string name="using_glasses">レイバンメタカメラを使用</string>
     <string name="end_without_history">保存せずに会話を終了する</string>
     <string name="end_with_history">この会話を終了して履歴に保存します</string>
+    <string name="duplex_key_missing">Gemini Live Duplex には API キーがありません。モデル構成で共有 Gemini キーまたは個別の Duplex キーを確認してください。</string>
+    <string name="duplex_start_error">Gemini Live Duplex に接続できませんでした。 Gemini キーとネットワーク接続を確認してください。他のモデルは開始されていません。</string>
+    <string name="duplex_start_quota">Google の割り当てまたは請求の問題により、Gemini Live Duplex に接続できませんでした。他のモデルは開始されていません。</string>
+    <string name="rayban_test">電話をかけずにメガネ型カメラをテストする</string>
+    <string name="rayban_test_waiting">メガネからの画像を待っています。 AIには何も送信されません。</string>
+    <string name="rayban_test_ok">メガネから画像を受け取りました。</string>
+    <string name="rayban_test_failed">メガネからの画像はありません。メタ接続とカメラの許可を確認してください。</string>
 </resources>

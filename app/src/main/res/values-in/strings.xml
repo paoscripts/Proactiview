@@ -224,4 +224,11 @@
     <string name="using_glasses">menggunakan kamera Ray-Ban Meta</string>
     <string name="end_without_history">Akhiri percakapan tanpa menyimpan</string>
     <string name="end_with_history">Akhiri dan simpan percakapan ini dalam riwayat</string>
+    <string name="duplex_key_missing">Gemini Live Duplex tidak memiliki kunci API. Periksa kunci Gemini bersama Anda atau kunci Duplex terpisah dalam konfigurasi Model.</string>
+    <string name="duplex_start_error">Gemini Live Duplex tidak dapat terhubung. Periksa kunci Gemini dan koneksi jaringan Anda. Tidak ada model lain yang dimulai.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex tidak dapat terhubung karena masalah kuota atau penagihan Google. Tidak ada model lain yang dimulai.</string>
+    <string name="rayban_test">Uji kamera kacamata tanpa panggilan</string>
+    <string name="rayban_test_waiting">Menunggu gambar dari kacamata. Tidak ada yang dikirim ke AI.</string>
+    <string name="rayban_test_ok">Menerima gambar dari kacamata.</string>
+    <string name="rayban_test_failed">Tidak ada gambar dari kacamata. Periksa koneksi Meta dan izin kamera.</string>
 </resources>

@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta kamerasidan foydalanish</string>
     <string name="end_without_history">Saqlamasdan suhbatni tugating</string>
     <string name="end_with_history">Ushbu suhbatni tugating va tarixga saqlang</string>
+    <string name="duplex_key_missing">Gemini Live Duplex-da API kaliti yo\'q. Umumiy Gemini kalitini yoki Model konfiguratsiyasida alohida Dupleks kalitni tekshiring.</string>
+    <string name="duplex_start_error">Gemini Live Duplex ulana olmadi. Gemini kaliti va tarmoq ulanishini tekshiring. Boshqa model ishga tushirilmagan.</string>
+    <string name="duplex_start_quota">Google kvotasi yoki hisob-kitob muammosi tufayli Gemini Live Duplex ulana olmadi. Boshqa model ishga tushirilmagan.</string>
+    <string name="rayban_test">Qo\'ng\'iroqsiz ko\'zoynak kamerasini sinab ko\'ring</string>
+    <string name="rayban_test_waiting">Ko\'zoynakdan tasvirni kutish. AIga hech narsa yuborilmaydi.</string>
+    <string name="rayban_test_ok">Ko\'zoynakdan rasm olindi.</string>
+    <string name="rayban_test_failed">Ko\'zoynakdan rasm yo\'q. Meta ulanish va kamera ruxsatini tekshiring.</string>
 </resources>

@@ -224,4 +224,11 @@
     <string name="using_glasses">با استفاده از دوربین Ray-Ban Meta</string>
     <string name="end_without_history">مکالمه را بدون ذخیره کردن پایان دهید</string>
     <string name="end_with_history">این مکالمه را تمام کنید و در تاریخ ذخیره کنید</string>
+    <string name="duplex_key_missing">Gemini Live Duplex کلید API ندارد. کلید Gemini مشترک یا کلید دوبلکس جداگانه خود را در پیکربندی مدل بررسی کنید.</string>
+    <string name="duplex_start_error">Gemini Live Duplex نمی تواند متصل شود. کلید Gemini و اتصال شبکه خود را بررسی کنید. هیچ مدل دیگری راه اندازی نشد.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex به دلیل سهمیه Google یا مشکل صورت‌حساب نتوانست متصل شود. هیچ مدل دیگری راه اندازی نشد.</string>
+    <string name="rayban_test">تست دوربین عینک بدون تماس</string>
+    <string name="rayban_test_waiting">منتظر تصویری از عینک هستیم. هیچ چیزی به هوش مصنوعی ارسال نمی شود.</string>
+    <string name="rayban_test_ok">تصویری از عینک دریافت کرد.</string>
+    <string name="rayban_test_failed">تصویری از عینک وجود ندارد. اتصال متا و مجوز دوربین را بررسی کنید.</string>
 </resources>

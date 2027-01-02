@@ -224,4 +224,11 @@
     <string name="using_glasses">pomocou kamery Ray-Ban Meta</string>
     <string name="end_without_history">Ukončite konverzáciu bez uloženia</string>
     <string name="end_with_history">Ukončite a uložte túto konverzáciu do histórie</string>
+    <string name="duplex_key_missing">Gemini Live Duplex nemá žiadny kľúč API. Skontrolujte svoj zdieľaný kľúč Gemini alebo samostatný duplexný kľúč v konfigurácii modelu.</string>
+    <string name="duplex_start_error">Gemini Live Duplex sa nepodarilo pripojiť. Skontrolujte svoj kľúč Gemini a sieťové pripojenie. Žiadny iný model nebol spustený.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex sa nepodarilo pripojiť z dôvodu kvóty Google alebo problému s fakturáciou. Žiadny iný model nebol spustený.</string>
+    <string name="rayban_test">Otestujte kameru okuliarov bez hovoru</string>
+    <string name="rayban_test_waiting">Čaká sa na obraz z okuliarov. Do AI sa nič neposiela.</string>
+    <string name="rayban_test_ok">Prijatý obrázok z okuliarov.</string>
+    <string name="rayban_test_failed">Žiadny obraz z okuliarov. Skontrolujte pripojenie Meta a povolenie fotoaparátu.</string>
 </resources>

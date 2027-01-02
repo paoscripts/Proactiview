@@ -224,4 +224,11 @@
     <string name="using_glasses">باستخدام كاميرا Ray-Ban Meta</string>
     <string name="end_without_history">قم بإنهاء المحادثة دون حفظها</string>
     <string name="end_with_history">قم بإنهاء هذه المحادثة وحفظها في التاريخ</string>
+    <string name="duplex_key_missing">لا يحتوي Gemini Live Duplex على مفتاح API. تحقق من مفتاح Gemini المشترك أو المفتاح المزدوج المنفصل في تكوين النموذج.</string>
+    <string name="duplex_start_error">تعذر على Gemini Live Duplex الاتصال. تحقق من مفتاح الجوزاء واتصال الشبكة. ولم يبدأ أي نموذج آخر.</string>
+    <string name="duplex_start_quota">تعذر على Gemini Live Duplex الاتصال بسبب مشكلة في حصة Google أو الفوترة. ولم يبدأ أي نموذج آخر.</string>
+    <string name="rayban_test">اختبار نظارة الكاميرا بدون مكالمة</string>
+    <string name="rayban_test_waiting">في انتظار الصورة من النظارات. لا يتم إرسال أي شيء إلى الذكاء الاصطناعي.</string>
+    <string name="rayban_test_ok">حصلت على صورة من النظارات.</string>
+    <string name="rayban_test_failed">لا توجد صورة من النظارات. تحقق من اتصال Meta وإذن الكاميرا.</string>
 </resources>

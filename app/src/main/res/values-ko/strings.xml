@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta 카메라를 사용하여</string>
     <string name="end_without_history">저장하지 않고 대화 종료</string>
     <string name="end_with_history">이 대화를 종료하고 기록에 저장하세요.</string>
+    <string name="duplex_key_missing">Gemini Live Duplex에는 API 키가 없습니다. 모델 구성에서 공유된 Gemini 키 또는 별도의 Duplex 키를 확인하세요.</string>
+    <string name="duplex_start_error">Gemini Live Duplex를 연결할 수 없습니다. Gemini 키와 네트워크 연결을 확인하세요. 다른 모델은 시작되지 않았습니다.</string>
+    <string name="duplex_start_quota">Google 할당량 또는 결제 문제로 인해 Gemini Live Duplex를 연결할 수 없습니다. 다른 모델은 시작되지 않았습니다.</string>
+    <string name="rayban_test">통화 없이 안경 카메라 테스트</string>
+    <string name="rayban_test_waiting">안경에서 이미지를 기다리고 있습니다. AI에는 아무것도 전송되지 않습니다.</string>
+    <string name="rayban_test_ok">안경에서 이미지를 받았습니다.</string>
+    <string name="rayban_test_failed">안경에 이미지가 없습니다. 메타 연결 및 카메라 권한을 확인하세요.</string>
 </resources>

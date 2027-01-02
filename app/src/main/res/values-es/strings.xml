@@ -224,4 +224,11 @@
     <string name="using_glasses">usando la metacámara Ray-Ban</string>
     <string name="end_without_history">Finalizar la conversación sin guardar</string>
     <string name="end_with_history">Finaliza y guarda esta conversación en el historial.</string>
+    <string name="duplex_key_missing">Gemini Live Duplex no tiene clave API. Verifique su clave Gemini compartida o su clave Duplex separada en la configuración del modelo.</string>
+    <string name="duplex_start_error">Gemini Live Duplex no pudo conectarse. Verifique su clave Gemini y su conexión de red. No se inició ningún otro modelo.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex no pudo conectarse debido a una cuota de Google o un problema de facturación. No se inició ningún otro modelo.</string>
+    <string name="rayban_test">Probar la cámara de las gafas sin necesidad de llamar</string>
+    <string name="rayban_test_waiting">Esperando una imagen de las gafas. No se envía nada a la IA.</string>
+    <string name="rayban_test_ok">Recibí una imagen de las gafas.</string>
+    <string name="rayban_test_failed">No hay imagen de las gafas. Verifique la conexión Meta y el permiso de la cámara.</string>
 </resources>

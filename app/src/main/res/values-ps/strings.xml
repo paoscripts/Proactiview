@@ -224,4 +224,11 @@
     <string name="using_glasses">د Ray-بان میټا کیمرې کارول</string>
     <string name="end_without_history">د خوندي کولو پرته خبرې پای ته ورسوئ</string>
     <string name="end_with_history">دا خبرې پای ته ورسوئ او په تاریخ کې یې وساتئ</string>
+    <string name="duplex_key_missing">Gemini Live Duplex هیڅ API کیلي نلري. د ماډل ترتیب کې خپل شریک جیمیني کیلي یا جلا ډوپلیکس کیلي چیک کړئ.</string>
+    <string name="duplex_start_error">Gemini Live Duplex وصل نشو. خپل Gemini کیلي او د شبکې پیوستون وګورئ. بل کوم ماډل نه دی پیل شوی.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex د ګوګل کوټې یا بلینګ مسلې له امله وصل نشو. بل کوم ماډل نه دی پیل شوی.</string>
+    <string name="rayban_test">د تلیفون پرته د شیشې کیمره ازموینه وکړئ</string>
+    <string name="rayban_test_waiting">د شیشې څخه د عکس انتظار. AI ته هیڅ شی نه لیږل کیږي.</string>
+    <string name="rayban_test_ok">د شیشې څخه یو عکس ترلاسه کړ.</string>
+    <string name="rayban_test_failed">د شیشې څخه هیڅ عکس نشته. د میټا پیوستون او د کیمرې اجازه چیک کړئ.</string>
 </resources>

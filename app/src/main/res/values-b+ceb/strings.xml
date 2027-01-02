@@ -224,4 +224,11 @@
     <string name="using_glasses">gamit ang Ray-Ban Meta camera</string>
     <string name="end_without_history">Tapusa ang panag-istoryahanay nga wala magtipig</string>
     <string name="end_with_history">Tapusa ug i-save kini nga panag-istoryahanay sa kasaysayan</string>
+    <string name="duplex_key_missing">Ang Gemini Live Duplex walay API key. Susiha ang imong gipaambit nga Gemini key o bulag nga Duplex key sa Model configuration.</string>
+    <string name="duplex_start_error">Ang Gemini Live Duplex dili makakonektar. Susiha ang imong Gemini key ug koneksyon sa network. Walay laing modelo nga gisugdan.</string>
+    <string name="duplex_start_quota">Ang Gemini Live Duplex dili makakonektar tungod sa Google quota o isyu sa pagsingil. Walay laing modelo nga gisugdan.</string>
+    <string name="rayban_test">Pagsulay sa mga baso sa camera nga wala’y tawag</string>
+    <string name="rayban_test_waiting">Naghulat alang sa usa ka imahe gikan sa mga baso. Walay gipadala sa AI.</string>
+    <string name="rayban_test_ok">Nakadawat ug imahe gikan sa mga baso.</string>
+    <string name="rayban_test_failed">Walay imahe gikan sa mga baso. Susiha ang koneksyon sa Meta ug pagtugot sa camera.</string>
 </resources>

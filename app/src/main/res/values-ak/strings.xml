@@ -224,4 +224,11 @@
     <string name="using_glasses">de Ray-Ban Meta mfoninitwa afiri no di dwuma</string>
     <string name="end_without_history">Fa nkɔmmɔbɔ no ba awiei a wonkora sika so</string>
     <string name="end_with_history">Fa saa nkɔmmɔbɔ yi ba awiei na sie wɔ abakɔsɛm mu</string>
+    <string name="duplex_key_missing">Gemini Live Duplex nni API safoa biara. Hwɛ wo Gemini safoa a woakyɛ anaa Duplex safoa a ɛtetew mu wɔ Model nhyehyɛe mu.</string>
+    <string name="duplex_start_error">Gemini Live Duplex antumi ankɔ. Hwɛ wo Gemini safoa ne netɛw nkitahodi. Wɔamfa nhwɛso foforo biara amfi ase.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex antumi ankɔ esiane Google quota anaa sikatua ho asɛm nti. Wɔamfa nhwɛso foforo biara amfi ase.</string>
+    <string name="rayban_test">Sɔ glasses camera hwɛ a wonfrɛ wo</string>
+    <string name="rayban_test_waiting">Ɔretwɛn mfonini bi a efi ahwehwɛ no mu. Wɔmfa biribiara nkɔma AI.</string>
+    <string name="rayban_test_ok">Onyaa mfonini bi fii ahwehwɛ no mu.</string>
+    <string name="rayban_test_failed">Mfonini biara nni ahwehwɛ no mu. Hwɛ Meta nkitahodi ne kamera ho kwan.</string>
 </resources>

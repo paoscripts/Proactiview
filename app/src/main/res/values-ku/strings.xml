@@ -224,4 +224,11 @@
     <string name="using_glasses">bikaranîna kamera Ray-Ban Meta</string>
     <string name="end_without_history">Bêyî tomarkirinê axaftinê biqedînin</string>
     <string name="end_with_history">Vê axaftinê bi dawî bikin û di dîrokê de tomar bikin</string>
+    <string name="duplex_key_missing">Gemini Live Duplex tu mifteya API-ê tune. Di veavakirina Modelê de mifteya xweya Gemini ya hevpar an bişkojka Duplex-a veqetandî kontrol bikin.</string>
+    <string name="duplex_start_error">Gemini Live Duplex nekarî têkeve hev. Mifteya xwe û girêdana torê ya Gemini kontrol bikin. Modelek din nehatiye destpêkirin.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex ji ber kotaya Google an pirsgirêkek fatûreyê nikarîbû bi hev ve girêbide. Modelek din nehatiye destpêkirin.</string>
+    <string name="rayban_test">Kamera qedehên ceribandinê bêyî bangek</string>
+    <string name="rayban_test_waiting">Li benda wêneyekî ji qedehên. Tiştek ji AI-ê re nayê şandin.</string>
+    <string name="rayban_test_ok">Ji şûşeyan wêneyek wergirtiye.</string>
+    <string name="rayban_test_failed">Ne wêneyek ji qedehên. Têkiliya Meta û destûra kamerayê kontrol bikin.</string>
 </resources>

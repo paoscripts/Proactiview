@@ -224,4 +224,11 @@
     <string name="using_glasses">бо истифода аз камераи Meta Ray-Ban</string>
     <string name="end_without_history">Сӯҳбатро бидуни захира анҷом диҳед</string>
     <string name="end_with_history">Ин сӯҳбатро хотима диҳед ва дар таърих захира кунед</string>
+    <string name="duplex_key_missing">Gemini Live Duplex калиди API надорад. Калиди муштараки Gemini ё калиди ҷудогонаи Дуплексро дар конфигуратсияи Модели санҷед.</string>
+    <string name="duplex_start_error">Gemini Live Duplex пайваст шуда натавонист. Калиди Gemini ва пайвасти шабакавии худро санҷед. Ягон модели дигар оғоз нашудааст.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex аз сабаби квотаи Google ё мушкилоти ҳисобдорӣ пайваст шуда натавонист. Ягон модели дигар оғоз нашудааст.</string>
+    <string name="rayban_test">Камераи айнакро бе занг санҷед</string>
+    <string name="rayban_test_waiting">Мунтазири тасвир аз айнак. Ҳеҷ чиз ба AI фиристода намешавад.</string>
+    <string name="rayban_test_ok">Аз айнак акс гирифт.</string>
+    <string name="rayban_test_failed">Аз айнак тасвир нест. Пайвасти Meta ва иҷозати камераро тафтиш кунед.</string>
 </resources>

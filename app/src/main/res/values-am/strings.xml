@@ -224,4 +224,11 @@
     <string name="using_glasses">የ Ray-Ban Meta ካሜራ በመጠቀም</string>
     <string name="end_without_history">ሳታስቀምጥ ውይይቱን ጨርስ</string>
     <string name="end_with_history">ይህን ውይይት ጨርሰው በታሪክ ውስጥ አስቀምጠው</string>
+    <string name="duplex_key_missing">Gemini Live Duplex የኤፒአይ ቁልፍ የለውም። የተጋራውን የጌሚኒ ቁልፍ ይፈትሹ ወይም በሞዴል ውቅረት ውስጥ Duplex ቁልፍን ይለዩ።</string>
+    <string name="duplex_start_error">Gemini Live Duplex መገናኘት አልቻለም። የጌሚኒ ቁልፍዎን እና የአውታረ መረብ ግንኙነትዎን ያረጋግጡ። ሌላ ሞዴል አልተጀመረም።</string>
+    <string name="duplex_start_quota">በGoogle ኮታ ወይም በክፍያ ችግር ምክንያት Gemini Live Duplex መገናኘት አልቻለም። ሌላ ሞዴል አልተጀመረም።</string>
+    <string name="rayban_test">ያለ ጥሪ የመነጽር ካሜራን ሞክር</string>
+    <string name="rayban_test_waiting">ከብርጭቆዎች ምስልን በመጠባበቅ ላይ. ምንም ነገር ወደ AI አይላክም።</string>
+    <string name="rayban_test_ok">ከመነጽሮች ምስል ተቀብሏል።</string>
+    <string name="rayban_test_failed">ከመነጽሮች ምንም ምስል የለም. የሜታ ግንኙነትን እና የካሜራ ፈቃዱን ያረጋግጡ።</string>
 </resources>

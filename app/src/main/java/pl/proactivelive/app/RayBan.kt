@@ -27,6 +27,7 @@ import java.io.ByteArrayOutputStream
 import java.util.function.Consumer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
@@ -129,7 +130,6 @@ internal object RayBan {
 
 @RequiresApi(29)
 internal class GlassesFeed(
-    private val fps: Int,
     private val frame: Consumer<ByteArray>,
     private val lost: Runnable
 ) {
@@ -149,11 +149,15 @@ internal class GlassesFeed(
         scope.launch {
             val delays = longArrayOf(4000, 12000, 30000, 60000)
             var attempts = 0
+            var recovering = false
             while (isActive) {
+                var delivered = false
                 try {
-                    Wearables.registrationState.first { it == RegistrationState.REGISTERED }
                     val selector = AutoDeviceSelector()
-                    selector.activeDeviceFlow().first { it != null }
+                    withTimeout(18000) {
+                        Wearables.registrationState.first { it == RegistrationState.REGISTERED }
+                        selector.activeDeviceFlow().first { it != null }
+                    }
                     delay(1000)
                     if (Wearables.checkPermissionStatus(Permission.CAMERA).getOrNull() != PermissionStatus.Granted) {
                         lost.run()
@@ -161,6 +165,7 @@ internal class GlassesFeed(
                     }
                     var firstFrame = 0L
                     stream(selector) { jpeg ->
+                        delivered = true
                         if (firstFrame == 0L) firstFrame = SystemClock.elapsedRealtime()
                         if (SystemClock.elapsedRealtime() - firstFrame >= 30000) attempts = 0
                         latest = jpeg
@@ -173,7 +178,13 @@ internal class GlassesFeed(
                     // A broken session must never keep a stale frame available for photos.
                 }
                 latest = null
+                if (delivered && !recovering) {
+                    recovering = true
+                    delay(1800)
+                    continue
+                }
                 lost.run()
+                recovering = false
                 if (attempts == delays.size) break
                 delay(delays[attempts++])
             }
@@ -189,24 +200,25 @@ internal class GlassesFeed(
             }
             check(session.state.value == DeviceSessionState.STARTED)
             val camera = session.addCamera(
-                StreamConfiguration(videoQuality = VideoQuality.MEDIUM, frameRate = fps, compressVideo = false)
+                StreamConfiguration(videoQuality = VideoQuality.LOW, frameRate = 2, compressVideo = false)
             ).getOrThrow()
             try {
                 val stream = camera.stream
-                stream.start().getOrThrow()
                 coroutineScope {
                     val frames = Channel<VideoFrame>(Channel.CONFLATED)
-                    val receiver = launch { stream.videoStream.collect { frames.trySend(it) } }
+                    val receiver = launch(start = CoroutineStart.UNDISPATCHED) {
+                        stream.videoStream.collect { frames.trySend(it) }
+                    }
                     val watchdog = launch {
-                        stream.state.first { it == StreamState.CLOSED || it == StreamState.PAUSED ||
-                            it == StreamState.STOPPING }
+                        stream.state.first { it == StreamState.CLOSED || it == StreamState.STOPPING }
                         frames.close()
                     }
                     try {
+                        withTimeout(15000) { stream.start().getOrThrow() }
                         var streak = 0
                         var previous = 0L
                         while (isActive) {
-                            val input = withTimeout(if (streak >= 3) 18000L else 20000L) {
+                            val input = withTimeout(if (streak >= 3) 8000L else 15000L) {
                                 frames.receive()
                             }
                             val jpeg = withContext(Dispatchers.Default) { encode(input) }
@@ -222,7 +234,7 @@ internal class GlassesFeed(
                     }
                 }
             } finally {
-                camera.close()
+                camera.stop()
             }
         } finally {
             session.stop()

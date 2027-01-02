@@ -224,4 +224,11 @@
     <string name="using_glasses">með Ray-Ban Meta myndavélinni</string>
     <string name="end_without_history">Ljúktu samtalinu án þess að vista</string>
     <string name="end_with_history">Ljúktu og vistaðu þetta samtal í sögunni</string>
+    <string name="duplex_key_missing">Gemini Live Duplex hefur engan API lykil. Athugaðu sameiginlega Tvíburalykilinn þinn eða sérstakan tvíhliða lykil í gerðastillingu.</string>
+    <string name="duplex_start_error">Gemini Live Duplex gat ekki tengst. Athugaðu Gemini lykilinn þinn og nettengingu. Engin önnur gerð var sett í gang.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex gat ekki tengst vegna Google kvóta eða innheimtuvandamála. Engin önnur gerð var sett í gang.</string>
+    <string name="rayban_test">Prófaðu gleraugu myndavél án þess að hringja</string>
+    <string name="rayban_test_waiting">Bíð eftir mynd úr gleraugunum. Ekkert er sent til gervigreindar.</string>
+    <string name="rayban_test_ok">Fékk mynd úr gleraugunum.</string>
+    <string name="rayban_test_failed">Engin mynd af gleraugunum. Athugaðu Meta tenginguna og myndavélarheimildina.</string>
 </resources>

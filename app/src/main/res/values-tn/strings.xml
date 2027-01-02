@@ -224,4 +224,11 @@
     <string name="using_glasses">go dirisa khemera ya Meta ya Ray-Ban</string>
     <string name="end_without_history">Fetsa motlotlo o sa boloke</string>
     <string name="end_with_history">Fetsa o bo o boloke motlotlo ono mo hisitoring</string>
+    <string name="duplex_key_missing">Gemini Tshela Duplex ga e na senotlolo sa API. Tlhola senotlolo sa gago sa Gemini se se abelanwang kgotsa senotlolo sa Duplex se se farologaneng mo thulaganyong ya Model.</string>
+    <string name="duplex_start_error">Gemini Tshela Duplex e ne e sa kgone go golagana. Tlhola senotlolo sa gago sa Gemini le kgolagano ya neteweke. Ga go na sekao se sengwe se se neng sa simololwa.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex ga e a kgona go golagana ka ntlha ya khouta ya Google kgotsa bothata jwa go duela. Ga go na sekao se sengwe se se neng sa simololwa.</string>
+    <string name="rayban_test">Khamera ya digalase tsa teko ntle le mogala</string>
+    <string name="rayban_test_waiting">Go emetse setshwantsho go tswa mo digalaseng. Ga gona sepe se se romelelwang AI.</string>
+    <string name="rayban_test_ok">Amogetse setshwantsho go tswa mo digalaseng.</string>
+    <string name="rayban_test_failed">Ga go na setshwantsho go tswa mo digalaseng. Hlahloba kgokelo ya Meta le tumello ya khamera.</string>
 </resources>

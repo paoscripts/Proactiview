@@ -82,6 +82,7 @@ final class GeminiLive extends LiveSession {
 
     interface Listener {
         void onConnected();
+        default void onDuplexMicrophoneReady() { }
         void onReconnecting();
         void onSearchEvent(DiagnosticLog.Event event);
         void onAudio(byte[] pcm);

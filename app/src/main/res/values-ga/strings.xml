@@ -224,4 +224,11 @@
     <string name="using_glasses">ag baint úsáide as ceamara Ray-Ban Meta</string>
     <string name="end_without_history">Cuir deireadh leis an gcomhrá gan sábháil</string>
     <string name="end_with_history">Críochnaigh agus sábháil an comhrá seo sa stair</string>
+    <string name="duplex_key_missing">Níl eochair API ag Gemini Live Duplex. Seiceáil d\'eochair Gemini roinnte nó eochair Duplex ar leith i gcumraíocht an tSamhail.</string>
+    <string name="duplex_start_error">Níorbh fhéidir le Gemini Live Duplex ceangal. Seiceáil d\'eochair Gemini agus nasc líonra. Níor cuireadh tús le múnla ar bith eile.</string>
+    <string name="duplex_start_quota">Níorbh fhéidir le Gemini Live Duplex nascadh mar gheall ar chuóta Google nó saincheist bhilleála. Níor cuireadh tús le múnla ar bith eile.</string>
+    <string name="rayban_test">Tástáil ceamara spéaclaí gan glaoch</string>
+    <string name="rayban_test_waiting">Ag fanacht le híomhá ó na spéaclaí. Ní chuirtear aon rud chuig AI.</string>
+    <string name="rayban_test_ok">Fuair ​​​​íomhá ó na spéaclaí.</string>
+    <string name="rayban_test_failed">Gan íomhá ó na spéaclaí. Seiceáil an nasc Meta agus cead an cheamara.</string>
 </resources>

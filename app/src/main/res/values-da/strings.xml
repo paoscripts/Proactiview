@@ -224,4 +224,11 @@
     <string name="using_glasses">ved hjælp af Ray-Ban Meta-kameraet</string>
     <string name="end_without_history">Afslut samtalen uden at gemme</string>
     <string name="end_with_history">Afslut og gem denne samtale i historikken</string>
+    <string name="duplex_key_missing">Gemini Live Duplex har ingen API-nøgle. Tjek din delte Gemini-nøgle eller separate Duplex-nøgle i Modelkonfiguration.</string>
+    <string name="duplex_start_error">Gemini Live Duplex kunne ikke oprette forbindelse. Tjek din Gemini-nøgle og netværksforbindelse. Ingen anden model blev startet.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex kunne ikke oprette forbindelse på grund af et Google-kvote- eller faktureringsproblem. Ingen anden model blev startet.</string>
+    <string name="rayban_test">Test briller kamera uden opkald</string>
+    <string name="rayban_test_waiting">Venter på et billede fra brillerne. Intet sendes til AI.</string>
+    <string name="rayban_test_ok">Modtog et billede fra brillerne.</string>
+    <string name="rayban_test_failed">Intet billede fra brillerne. Tjek Meta-forbindelsen og kameratilladelsen.</string>
 </resources>

@@ -224,4 +224,11 @@
     <string name="using_glasses">folosind camera Ray-Ban Meta</string>
     <string name="end_without_history">Încheiați conversația fără a salva</string>
     <string name="end_with_history">Încheiați și salvați această conversație în istorie</string>
+    <string name="duplex_key_missing">Gemini Live Duplex nu are cheie API. Verificați cheia Gemini partajată sau cheia Duplex separată în configurația modelului.</string>
+    <string name="duplex_start_error">Gemini Live Duplex nu s-a putut conecta. Verificați cheia Gemini și conexiunea la rețea. Nu a fost lansat niciun alt model.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex nu s-a putut conecta din cauza unei cote Google sau a unei probleme de facturare. Nu a fost lansat niciun alt model.</string>
+    <string name="rayban_test">Testați camera ochelarilor fără un apel</string>
+    <string name="rayban_test_waiting">În așteptarea unei imagini din ochelari. Nimic nu este trimis către AI.</string>
+    <string name="rayban_test_ok">Am primit o imagine de la ochelari.</string>
+    <string name="rayban_test_failed">Nicio imagine de la ochelari. Verificați conexiunea Meta și permisiunea camerei.</string>
 </resources>

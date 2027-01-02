@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta камер ашиглан</string>
     <string name="end_without_history">Хадгалалгүйгээр харилцан яриаг дуусга</string>
     <string name="end_with_history">Энэ харилцан яриаг дуусгаад түүхэнд хадгална уу</string>
+    <string name="duplex_key_missing">Gemini Live Duplex-д API түлхүүр байхгүй. Загварын тохиргооноос хуваалцсан Gemini түлхүүр эсвэл тусдаа Duplex түлхүүрийг шалгана уу.</string>
+    <string name="duplex_start_error">Gemini Live Duplex холбогдож чадсангүй. Gemini түлхүүр болон сүлжээний холболтоо шалгана уу. Өөр загвар гараагүй.</string>
+    <string name="duplex_start_quota">Google-ийн квот эсвэл төлбөрийн асуудлаас болж Gemini Live Duplex холбогдож чадсангүй. Өөр загвар гараагүй.</string>
+    <string name="rayban_test">Дуудлагагүйгээр нүдний шилний камерыг туршиж үзээрэй</string>
+    <string name="rayban_test_waiting">Нүдний шилнээс зураг хүлээж байна. AI руу юу ч илгээгддэггүй.</string>
+    <string name="rayban_test_ok">Нүдний шилнээс зураг хүлээн авлаа.</string>
+    <string name="rayban_test_failed">Нүдний шилнээс ямар ч зураг алга. Мета холболт болон камерын зөвшөөрлийг шалгана уу.</string>
 </resources>

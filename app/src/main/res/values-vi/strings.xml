@@ -224,4 +224,11 @@
     <string name="using_glasses">sử dụng máy ảnh Ray-Ban Meta</string>
     <string name="end_without_history">Kết thúc cuộc trò chuyện mà không lưu</string>
     <string name="end_with_history">Kết thúc và lưu cuộc trò chuyện này vào lịch sử</string>
+    <string name="duplex_key_missing">Gemini Live Duplex không có khóa API. Kiểm tra khóa Gemini chung của bạn hoặc khóa Song công riêng trong cấu hình Mô hình.</string>
+    <string name="duplex_start_error">Gemini Live Duplex không thể kết nối. Kiểm tra khóa Gemini và kết nối mạng của bạn. Không có mô hình nào khác được bắt đầu.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex không thể kết nối do hạn ngạch của Google hoặc vấn đề thanh toán. Không có mô hình nào khác được bắt đầu.</string>
+    <string name="rayban_test">Thử nghiệm camera kính không cần cuộc gọi</string>
+    <string name="rayban_test_waiting">Chờ đợi một hình ảnh từ kính. Không có gì được gửi đến AI.</string>
+    <string name="rayban_test_ok">Nhận được một hình ảnh từ kính.</string>
+    <string name="rayban_test_failed">Không có hình ảnh từ kính. Kiểm tra kết nối Meta và quyền của máy ảnh.</string>
 </resources>

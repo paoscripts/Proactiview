@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta කැමරාව භාවිතයෙන්</string>
     <string name="end_without_history">සුරැකීමකින් තොරව සංවාදය අවසන් කරන්න</string>
     <string name="end_with_history">මෙම සංවාදය ඉතිහාසය තුළ අවසන් කර සුරකින්න</string>
+    <string name="duplex_key_missing">Gemini Live Duplex හි API යතුරක් නොමැත. ආදර්ශ වින්‍යාසය තුළ ඔබගේ බෙදාගත් Gemini යතුර හෝ වෙනම Duplex යතුර පරීක්ෂා කරන්න.</string>
+    <string name="duplex_start_error">Gemini Live Duplex සම්බන්ධ වීමට නොහැකි විය. ඔබගේ Gemini යතුර සහ ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න. වෙනත් ආකෘතියක් ආරම්භ කර නැත.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex හට Google කෝටාවක් හෝ බිල්පත් ගැටලුවක් නිසා සම්බන්ධ වීමට නොහැකි විය. වෙනත් ආකෘතියක් ආරම්භ කර නැත.</string>
+    <string name="rayban_test">ඇමතුමකින් තොරව වීදුරු කැමරාව පරීක්ෂා කරන්න</string>
+    <string name="rayban_test_waiting">කණ්නාඩි වලින් රූපයක් එනතෙක් බලා සිටීම. AI වෙත කිසිවක් යවන්නේ නැත.</string>
+    <string name="rayban_test_ok">කණ්නාඩි වලින් රූපයක් ලැබුණා.</string>
+    <string name="rayban_test_failed">කණ්නාඩි වලින් රූපයක් නැත. මෙටා සම්බන්ධතාවය සහ කැමරා අවසරය පරීක්ෂා කරන්න.</string>
 </resources>

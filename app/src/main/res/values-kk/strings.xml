@@ -224,4 +224,11 @@
     <string name="using_glasses">Ray-Ban Meta камерасын пайдалану</string>
     <string name="end_without_history">Сақтамай-ақ сөйлесуді аяқтаңыз</string>
     <string name="end_with_history">Осы әңгімені аяқтап, тарихта сақтаңыз</string>
+    <string name="duplex_key_missing">Gemini Live Duplex қолданбасында API кілті жоқ. Үлгі конфигурациясында ортақ Gemini кілтін немесе бөлек дуплексті кілтті тексеріңіз.</string>
+    <string name="duplex_start_error">Gemini Live Duplex қосыла алмады. Gemini кілтін және желі қосылымын тексеріңіз. Басқа модель басталған жоқ.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex Google квотасы немесе төлем мәселесіне байланысты қосыла алмады. Басқа модель басталған жоқ.</string>
+    <string name="rayban_test">Қоңыраусыз көзілдірік камерасын сынаңыз</string>
+    <string name="rayban_test_waiting">Көзілдіріктен сурет күтуде. AI-ға ештеңе жіберілмейді.</string>
+    <string name="rayban_test_ok">Көзілдіріктен сурет алынды.</string>
+    <string name="rayban_test_failed">Көзілдіріктен сурет жоқ. Мета қосылымын және камера рұқсатын тексеріңіз.</string>
 </resources>

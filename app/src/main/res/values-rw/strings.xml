@@ -224,4 +224,11 @@
     <string name="using_glasses">ukoresheje kamera ya Ray-Ban Meta</string>
     <string name="end_without_history">Kurangiza ikiganiro utizigamye</string>
     <string name="end_with_history">Kurangiza no kubika iki kiganiro mumateka</string>
+    <string name="duplex_key_missing">Gemini Live Duplex nta rufunguzo rwa API. Reba urufunguzo rwawe rwa Gemini cyangwa urufunguzo rwa Duplex muburyo bwa Model.</string>
+    <string name="duplex_start_error">Gemini Live Duplex ntishobora guhuza. Reba urufunguzo rwa Gemini hamwe numuyoboro. Nta bundi buryo bwatangiye.</string>
+    <string name="duplex_start_quota">Gemini Live Duplex ntishobora guhuza kubera igipimo cya Google cyangwa ikibazo cyo kwishyuza. Nta bundi buryo bwatangiye.</string>
+    <string name="rayban_test">Gerageza ibirahuri kamera nta guhamagara</string>
+    <string name="rayban_test_waiting">Gutegereza ishusho kuva mubirahure. Ntakintu cyoherejwe muri AI.</string>
+    <string name="rayban_test_ok">Yakiriye ishusho mu kirahure.</string>
+    <string name="rayban_test_failed">Nta shusho iva mu kirahure. Reba ihuza rya Meta nu ruhushya rwa kamera.</string>
 </resources>
