@@ -1787,29 +1787,6 @@
     "whats_new.search",
     "whats_new.share"
   ],
-  "Apple/Resources/uk.lproj/Localizable.strings": [
-    "call.media_disabled",
-    "call.message",
-    "call.message_error",
-    "call.message_open",
-    "call.message_send",
-    "help.accessibility",
-    "help.accessibility_text",
-    "help.privacy",
-    "help.search_privacy",
-    "help.voice_commands",
-    "help.voice_examples",
-    "history.share",
-    "home.help",
-    "home.whats_new",
-    "settings.allow_google_search",
-    "settings.allow_google_search_info",
-    "settings.shortcut_disable_media_global",
-    "whats_new.accessibility",
-    "whats_new.message",
-    "whats_new.search",
-    "whats_new.share"
-  ],
   "Apple/Resources/ur.lproj/Localizable.strings": [
     "call.media_disabled",
     "settings.shortcut_disable_media_global"

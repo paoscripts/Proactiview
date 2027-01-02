@@ -1,8 +1,8 @@
-"NSMicrophoneUsageDescription" = "Proactiview використовує мікрофон для голосових розмов з моделлю.";
-"NSCameraUsageDescription" = "Proactiview використовує камеру, щоб модель могла описати ваше оточення.";
-"NSPhotoLibraryAddUsageDescription" = "Proactiview зберігає фотографії, зроблені під час розмови, в альбом Proactiview.";
-"NSScreenCaptureUsageDescription" = "Proactiview ділиться вашим екраном з моделлю, щоб описати те, що видно.";
-"NSPhotoLibraryUsageDescription" = "Відкрийте зроблені зображення";
+"NSMicrophoneUsageDescription" = "Proactiview використовує мікрофон, щоб ви могли розмовляти з помічником.";
+"NSCameraUsageDescription" = "Proactiview використовує камеру, щоб помічник міг описувати ваше оточення.";
+"NSPhotoLibraryAddUsageDescription" = "Proactiview зберігає фотографії, зроблені під час розмови, в альбомі Proactiview.";
+"NSScreenCaptureUsageDescription" = "Proactiview надає помічнику доступ до вашого екрана, щоб описувати його вміст.";
+"NSPhotoLibraryUsageDescription" = "Proactiview потрібен доступ до фотографій, щоб показувати зображення, збережені під час розмов.";
 "START_CONVERSATION" = "Почати розмову";
-"NSBluetoothAlwaysUsageDescription" = "Proactiview використовує Bluetooth для підключення до окулярів Ray-Ban Meta.";
-"NSLocalNetworkUsageDescription" = "Proactiview використовує локальну мережу для отримання відео з окулярів Ray-Ban Meta.";
+"NSBluetoothAlwaysUsageDescription" = "Proactiview використовує Bluetooth, щоб підключатися до окулярів Ray-Ban Meta.";
+"NSLocalNetworkUsageDescription" = "Proactiview використовує локальну мережу, щоб отримувати зображення з окулярів Ray-Ban Meta.";

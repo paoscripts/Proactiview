@@ -1,3 +1,3 @@
-"Start a conversation in ${applicationName}" = "Почати розмову — ${applicationName}";
-"Run the first call shortcut in ${applicationName}" = "Скорочена дія для розмови 1 — ${applicationName}";
-"Run the second call shortcut in ${applicationName}" = "Скорочена дія для розмови 2 — ${applicationName}";
+"Start a conversation in ${applicationName}" = "Почати розмову в ${applicationName}";
+"Run the first call shortcut in ${applicationName}" = "Запустити швидку команду 1 у ${applicationName}";
+"Run the second call shortcut in ${applicationName}" = "Запустити швидку команду 2 у ${applicationName}";
