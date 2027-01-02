@@ -331,7 +331,7 @@ private struct WelcomeView: View {
 
     var body: some View {
         Form {
-            Section(L("app.name")) {
+            Section {
                 Text(L("welcome.description"))
                 NavigationLink(L("model_order")) { ModelOrderView(draft: $draft) }
                 ProviderKeyField(title: L("settings.api_key") + " (Gemini)", key: $gemini, openAi: false)
@@ -348,6 +348,10 @@ private struct WelcomeView: View {
                 }
                 Button(L("welcome_start")) { save() }
                 Button(L("settings.import")) { importing = true }
+            } header: {
+                Text(L("app.name"))
+                    .foregroundStyle(Color.primary)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
         .onAppear {

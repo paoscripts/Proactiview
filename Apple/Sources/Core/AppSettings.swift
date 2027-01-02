@@ -42,6 +42,10 @@ struct AppSettings: Codable, Equatable, Sendable {
     }
 
     static var defaultLanguageCode: String {
+#if DEBUG && targetEnvironment(simulator)
+        if let requested = ProcessInfo.processInfo.environment["PROACTIVIEW_UI_LANGUAGE"],
+           let code = localizedLanguageCode(requested) { return code }
+#endif
         let preferred = Bundle.main.preferredLocalizations.first ?? "en"
         let primary = Locale(identifier: preferred).language.languageCode?.identifier ?? "en"
         return localizedLanguageCode(preferred) ?? localizedLanguageCode(primary) ?? "en"
