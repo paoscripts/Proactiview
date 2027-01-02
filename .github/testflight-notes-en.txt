@@ -3,3 +3,4 @@
 - Move models up or down using screen reader actions. Switch models while inputs are paused and resume with the previous media settings.
 - Improved Google search and spoken commands in Gemini. On iPhone and iPad, the call screen identifies the active model from the start.
 - On Android and iOS, the start button indicates when the Ray-Ban Meta camera is available.
+- Updated the Ukrainian translation. Thanks to Hordiiko.

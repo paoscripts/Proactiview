@@ -1,6 +1,6 @@
 # Proactiview for Apple platforms
 
-This directory contains the SwiftUI implementation of Proactiview for iPhone, iPad and Mac. It supports live voice and camera conversations with Google’s Gemini 4 Live and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
+This directory contains the SwiftUI implementation of Proactiview for iPhone, iPad and Mac. It supports live voice and camera conversations with Google’s Gemini 4 Live, Gemini Live 1 and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
 
 ## Install the Apple beta
 
@@ -10,7 +10,7 @@ The TestFlight workflow builds the shared iPhone and iPad app and the separate M
 
 ## Highlights
 
-- Live conversations with Gemini 4 Live, Gemini Live Duplex 1 and GPT-Live-1.2.
+- Live conversations with Gemini 4 Live, Gemini Live 1, Gemini Live Duplex 1 and GPT-Live-1.2.
 - Camera streaming, camera switching, flashlight control, and photo capture on iPhone and iPad.
 - Screen sharing on iPhone, iPad and Mac, with configurable call shortcuts on Mac.
 - **Open captured images** on the home screen shows Proactiview captures from the Photos library on iPhone and iPad and opens their folder in Finder on Mac.
@@ -25,7 +25,9 @@ The TestFlight workflow builds the shared iPhone and iPad app and the separate M
 
 On the welcome screen, set the model order, enter at least one API key and select **Get started**. To change the order later, use **Settings > Models and API key configuration > Model order**. Proactiview skips models without a key. If a connection fails or the provider reports a quota limit, Proactiview tries the next configured model. Use **Switch model** under **More conversation controls** to switch manually. The new session receives recent messages as context. [Gemini API keys](https://aistudio.google.com/apikey) · [OpenAI Platform API keys](https://platform.openai.com/api-keys)
 
-Gemini Live Duplex 1 supports free and paid Gemini API keys. It uses Gemini 4 Live settings by default. Clear “Use Gemini 4 Live settings” to configure it separately.
+Gemini Live 1 and Gemini Live Duplex 1 use Gemini 4 Live settings by default. Clear “Use Gemini 4 Live settings” to configure a separate API key, voice, system instruction and search preference for either model. Gemini Live 1 supports proactive video.
+
+Choose **Talk to a model of your choice** on the home screen to select a model for one call. You can switch models during a manual pause. Use the actions on either start button or on the end button to change whether to save the current call. Set the default in Settings.
 
 GPT-Live requires an OpenAI Platform project with access to `gpt-live-1.2`. Its audio and video use WebRTC through WebKit. Choose a voice and play a preview in Settings. The preview uses the OpenAI API. [GPT-Live-1.2 documentation](https://developers.openai.com/api/docs/models/gpt-live-1.2)
 
@@ -91,7 +93,7 @@ Run the `Proactiview-iOS` test plan from Xcode to execute the portable archive t
 - `Sources/App` contains the SwiftUI application, navigation, and screen composition.
 - `Sources/Core` contains settings, localization, conversation models, persistence, and portable archives.
 - `Sources/Services` contains the Gemini and OpenAI transports, audio, camera, screen capture, shortcuts, Keychain storage, and accessibility announcements.
-- [`LiveMedia`](../LiveMedia/) contains the shared WebRTC media bridge for GPT-Live.
+- [`LiveMedia`](../LiveMedia/) contains the shared WebRTC media bridge for GPT-Live and Gemini Live Duplex 1.
 - `Resources` contains localized strings, the privacy manifest, app icons, and call sounds.
 - `Tests` and `UITests` contain portable archive and accessibility checks.
 - `Supporting` contains sandbox entitlements and App Store export settings.

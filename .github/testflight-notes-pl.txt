@@ -3,3 +3,4 @@
 - Zmieniaj kolejność modeli za pomocą czynności czytnika ekranu. Możesz też przełączyć model w trakcie pauzy i wznowić rozmowę z poprzednimi ustawieniami mikrofonu i obrazu.
 - Usprawniono wyszukiwanie w Google i obsługę poleceń głosowych w Gemini. Na iPhonie i iPadzie ekran rozmowy od początku podaje nazwę modelu.
 - Na Androidzie i iOS przycisk rozpoczęcia rozmowy informuje o dostępności kamery Ray-Ban Meta.
+- Poprawiono tłumaczenie ukraińskie. Dziękujemy Hordiiko.

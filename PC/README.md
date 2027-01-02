@@ -1,6 +1,6 @@
 # Proactiview for Windows
 
-Proactiview lets blind and low-vision people ask about their surroundings and hear live descriptions of the camera view. It supports Google’s Gemini 4 Live and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
+Proactiview lets blind and low-vision people ask about their surroundings and hear live descriptions of the camera view. It supports Google’s Gemini 4 Live, Gemini Live 1 and Gemini Live Duplex 1, and OpenAI’s GPT-Live-1.2.
 
 [Download the latest Windows x64 release](https://github.com/paoscripts/Proactiview/releases/latest/download/Proactiview-Windows-x64.zip)
 
@@ -12,7 +12,9 @@ GPT-Live audio, camera and screen sharing use Microsoft Edge WebView2 Runtime. E
 
 ## Model order and switching
 
-Use **Shift+Up** or **Shift+Down** to move a model in the list. Proactiview starts with the first model that has a key. Gemini Live Duplex 1 uses the Gemini 4 Live settings by default. Use **Switch model** during a call to move to the next configured model. Proactiview can also switch automatically after a connection failure or a quota limit.
+Use **Shift+Up** or **Shift+Down** to move a model in the list. Proactiview starts with the first model that has a key. Gemini Live 1 and Gemini Live Duplex 1 use the Gemini 4 Live settings by default. Each can have its own key, voice, instructions and search preference. Use **Switch model** during a call to move to the next configured model. Proactiview can also switch automatically after a connection failure or a quota limit.
+
+Choose **Talk to a model of your choice** on the home screen to select a model for one call. You can switch models during a manual pause. Use **Shift+F10** on either start button or on the end button to change whether to save the current call. Set the default in Settings.
 
 ## Get started
 
@@ -23,7 +25,7 @@ Use **Shift+Up** or **Shift+Down** to move a model in the list. Proactiview star
 
 If a device is unavailable, check the permissions for desktop apps in Windows privacy settings. A call stays active when the window is minimized and ends when the window is closed.
 
-For Gemini 4 Live and GPT-Live, enter text in the message field during a call. Press Enter or select **Send**. Gemini Live Duplex 1 uses voice input.
+For Gemini 4 Live, Gemini Live 1 and GPT-Live, enter text in the message field during a call. Press Enter or select **Send**. Gemini Live Duplex 1 uses voice input.
 
 With the camera on, select **Take photo** or press **Ctrl+Shift+P**. You can also say “Take a photo and name it letter,” “Take a photo when my whole face is in frame,” or “Take a screenshot.” A sound confirms the save. Photo filenames begin with `img`, and screenshot filenames begin with `screen`. Settings lets you control automatic descriptions and date and time separately. The default folder is **Pictures/Proactiview**. Select **Open captured images** on the home screen to open it. Use Settings to choose a different folder.
 
@@ -49,7 +51,7 @@ Proactiview checks GitHub at startup and downloads verified updates, including n
 
 ## Data file
 
-`settings.json` next to `Proactiview.exe` stores settings, credentials and conversation history. The Gemini key and transcripts are readable in this file. The OpenAI key and any separate Duplex key are protected for the current Windows user. Use the export option to move keys between devices.
+`settings.json` next to `Proactiview.exe` stores settings, credentials and conversation history. The Gemini key and transcripts are readable in this file. The OpenAI key and any separate Live 1 or Duplex key are protected for the current Windows user. Use the export option to move keys between devices.
 
 Use **Export history and settings** for a portable copy. The **Include API keys** checkbox above the export button is selected by default. Clear it to export without keys. Importing that copy preserves the destination device's keys.
 

@@ -4,7 +4,7 @@ Proactiview helps blind and low-vision people understand their surroundings thro
 
 ## Privacy and support
 
-Ray-Ban Meta camera support requires a Meta beta invitation and Android 10 or later or iOS 17.2 or later. Pair the glasses in Meta AI, connect in Settings and grant access to the glasses camera.
+Ray-Ban Meta camera support requires a Meta beta invitation and Android 10 or later or iOS 17.2 or later. Pair the glasses in Meta AI, connect in Settings and grant access to the glasses camera. On Android, select **Test glasses camera without a call** in the glasses settings to check the feed locally. The test sends no images to the AI provider.
 
 Read the [privacy policy](https://proactiview.github.io/privacy.html), [terms of service](https://proactiview.github.io/terms.html) and [data deletion instructions](https://proactiview.github.io/delete-data.html). Platform-specific policies are available for [Android](https://proactiview.github.io/privacy-android.html) and [Apple platforms](https://proactiview.github.io/privacy-apple.html).
 
@@ -28,13 +28,13 @@ Choose **Talk to a model of your choice** on the home screen to select a model f
 
 **Save conversations in history** is on by default. Use the screen reader actions on either start button or on the end button to change the choice for a single call. On Windows, press **Shift+F10** on the button. Ending a continued call without saving keeps the earlier history intact.
 
-Open a saved conversation and select **Continue conversation** to give the selected model the latest portion of its transcript. New turns are added to the same entry.
+Open a saved conversation and select **Continue conversation** to give the selected model the latest portion of its transcript. If you save the conversation, new turns are added to the same entry.
 
 ## Choose and switch models
 
 All four models accept live audio and camera input. To use GPT-Live-1.2, enter an OpenAI Platform project key with access to GPT-Live. On Windows, GPT-Live uses Microsoft Edge WebView2 Runtime. [GPT-Live-1.2 documentation](https://developers.openai.com/api/docs/models/gpt-live-1.2) · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
-In **Settings > Models and API key configuration > Model order**, put your preferred model first. Use **Move up** or **Move down** in the screen reader actions on a model. You can also select it to open the menu. On Windows, focus the list and use **Shift+Up** or **Shift+Down**, then save Settings. Proactiview skips models without credentials and tries the next configured model if a connection fails or the provider reports a quota limit. **Switch model** moves to the next configured model during a call and passes recent messages as context.
+In **Settings > Models and API key configuration > Model order**, put your preferred model first. Use **Move up** or **Move down** in the screen reader actions on a model. You can also select it to open the menu. On Windows, focus the list and use **Shift+Up** or **Shift+Down**, then save Settings. Proactiview normally skips models without credentials and tries the next configured model if a connection fails or the provider reports a quota limit. On Android, if you start with Gemini Live Duplex 1, a missing key or a failed initial connection shows an error and stops the attempt. **Switch model** moves to the next configured model during a call and passes recent messages as context.
 
 Gemini Live 1 supports proactive video. Gemini Live 1 and Gemini Live Duplex 1 can each use Gemini 4 Live settings or a separate API key, voice, instruction and search preference. You can switch models during a manual pause. Resume the call to restore the previous media settings. [Gemini Live 1](https://aistudio.google.com/docs/models/gemini-live-1) · [Proactive video](https://aistudio.google.com/docs/live-api/capabilities#proactive-video)
 
@@ -85,7 +85,7 @@ A sound confirms that the image was saved. On Android and Windows, photo filenam
 
 Use **Export history and settings** and **Import history and settings** in Settings. Select **Include API keys** to include the configured keys in the export. Clear it to create a copy without keys. Importing that copy preserves the keys saved on the destination device. Import replaces the settings included in the file and adds conversations that are missing on the device. Conversations with matching IDs keep their local content.
 
-During a call, the app sends microphone audio and frames from the active video source to the selected provider. The app keeps conversation transcripts locally. Exports contain readable transcripts and can include readable API keys.
+During a call, the app sends microphone audio and frames from the active video source to the selected provider. The app stores saved transcripts locally. Exports contain readable transcripts and can include readable API keys.
 
 The data file is UTF-8 JSON, up to 32 MiB. Its top-level fields are `format` (`"Proactiview"`), `version` (`1`), `settings`, and `conversations`.
 
